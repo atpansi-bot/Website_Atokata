@@ -37,7 +37,7 @@ function GameUpdatesIndex() {
       <p className="mt-2 text-sm text-muted-foreground">{patches.length} versi/patch dalam dataset.</p>
       {patches.length === 0 ? (
         <p className="mt-6 text-sm text-muted-foreground">
-          Belum ada patch notes untuk judul ini di source/updates.json.
+          Belum ada catatan pembaruan untuk judul ini.
         </p>
       ) : (
         <ul className="mt-6 space-y-3">

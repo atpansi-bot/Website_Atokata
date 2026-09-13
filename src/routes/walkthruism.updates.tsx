@@ -20,11 +20,11 @@ function UpdatesIndex() {
     <article>
       <h1 className="font-serif text-4xl">Updates</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-        Arsip versi dan patch. Data dari dataset — bukan changelog fiktif.
+        Riwayat versi dan catatan pembaruan untuk judul di katalog.
       </p>
       {patches.length === 0 ? (
         <p className="mt-8 text-sm text-muted-foreground">
-          Belum ada entri di <code className="text-xs">source/updates.json</code>.
+          Belum ada catatan pembaruan yang dipublikasikan.
         </p>
       ) : (
         <ul className="mt-8 space-y-3">

@@ -25,7 +25,7 @@ function ReleasesPage() {
       </p>
       {releases.length === 0 ? (
         <p className="mt-8 text-sm text-muted-foreground">
-          Belum ada entri di <code className="text-xs">source/releases-tracker.json</code>.
+          Belum ada jadwal rilis yang dipublikasikan.
         </p>
       ) : (
         <ul className="mt-8 space-y-3">

@@ -488,7 +488,7 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
   return (
     <div>
       <p className="text-sm text-muted-foreground">
-        Filter UX · URL sinkron · {meta.documentCount} di indeks ·{" "}
+        {meta.documentCount} judul dalam hasil
         {new Date(meta.generatedAt).toLocaleString("id-ID")}
       </p>
 

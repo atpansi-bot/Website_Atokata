@@ -173,8 +173,8 @@ export function FullDamageCalculator({ games }: Props) {
   if (!games.length) {
     return (
       <p className="text-sm text-muted-foreground">
-        Belum ada game dengan calculation module. Tambahkan entri di{" "}
-        <code className="text-xs">source/calculator-modules.json</code> atau set{" "}
+        Belum ada judul yang mendukung kalkulator kerusakan.{" "}
+        <code className="text-xs">katalog</code> atau set{" "}
         <code className="text-xs">hasDamageCalculator</code> pada game.
       </p>
     );

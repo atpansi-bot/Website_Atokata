@@ -12,11 +12,6 @@ type Props = {
   onModeChange?: (mode: ContentMode) => void;
 };
 
-/**
- * Content Mode control — separate from search filters.
- * Adult stays OFF until age gate is completed.
- * Preference stored in localStorage only after consent.
- */
 export function ContentModeControl({ onModeChange }: Props) {
   const [mode, setMode] = useState<ContentMode>("safe");
   const [gateOpen, setGateOpen] = useState(false);
@@ -27,6 +22,23 @@ export function ContentModeControl({ onModeChange }: Props) {
     setMode(pref.mode);
     onModeChange?.(pref.mode);
   }, [onModeChange]);
+
+  useEffect(() => {
+    if (!gateOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setGateOpen(false);
+        setAffirmed(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [gateOpen]);
 
   const apply = useCallback(
     (next: ContentMode) => {
@@ -41,15 +53,16 @@ export function ContentModeControl({ onModeChange }: Props) {
       setContentModeSafe();
       apply("safe");
       setGateOpen(false);
+      setAffirmed(false);
       return;
     }
     if (next === "mature") {
       setContentModeMature();
       apply("mature");
       setGateOpen(false);
+      setAffirmed(false);
       return;
     }
-    // Adult: never auto-enable
     setAffirmed(false);
     setGateOpen(true);
   }
@@ -59,27 +72,33 @@ export function ContentModeControl({ onModeChange }: Props) {
     setContentModeAdultConfirmed();
     apply("adult");
     setGateOpen(false);
+    setAffirmed(false);
+  }
+
+  function closeGate() {
+    setGateOpen(false);
+    setAffirmed(false);
   }
 
   function disableAdult() {
     clearAdultAccess();
     apply("safe");
-    setGateOpen(false);
+    closeGate();
   }
 
   return (
     <div className="rounded-2xl border border-border bg-card/40 p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Content mode</p>
+      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Mode konten</p>
       <p className="mt-1 text-xs text-muted-foreground">
-        Kontrol akses konten untuk UX (bukan DRM / security barrier). Data adult tidak ada di payload
-        default; dimuat terpisah setelah konfirmasi. Bukan platform konten seksual. Default: Safe.
+        Pilih seberapa longgar filter konten. Mode dewasa memerlukan konfirmasi usia dan tidak aktif
+        secara default.
       </p>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Content mode">
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Mode konten">
         {(
           [
-            { id: "safe" as const, label: "Safe" },
-            { id: "mature" as const, label: "Mature" },
-            { id: "adult" as const, label: "Adult" },
+            { id: "safe" as const, label: "Aman" },
+            { id: "mature" as const, label: "Dewasa" },
+            { id: "adult" as const, label: "Ketat 18+" },
           ] as const
         ).map((m) => (
           <button
@@ -99,7 +118,7 @@ export function ContentModeControl({ onModeChange }: Props) {
       </div>
       {mode === "adult" ? (
         <button type="button" className="mt-2 text-xs text-muted-foreground underline" onClick={disableAdult}>
-          Matikan Adult / kembali ke Safe
+          Kembali ke mode aman
         </button>
       ) : null}
 
@@ -109,19 +128,21 @@ export function ContentModeControl({ onModeChange }: Props) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="age-gate-title"
+          onClick={closeGate}
         >
-          <div className="w-full max-w-md rounded-2xl bg-background p-6 shadow-xl">
+          <div
+            className="w-full max-w-md rounded-2xl bg-background p-6 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             <h2 id="age-gate-title" className="font-serif text-2xl">
               Konfirmasi usia
             </h2>
             <p className="mt-3 text-sm text-muted-foreground">
-              Mode Adult memuat payload klasifikasi adult secara terpisah setelah Anda setuju. Ini
-              kontrol akses UX, bukan pengamanan kriptografis. Walkthruism tetap database game —
-              tidak membuat atau menyimpan konten seksual eksplisit baru.
+              Mode ini dapat menampilkan klasifikasi konten untuk pemain dewasa. Walkthruism tetap
+              merupakan katalog game, bukan platform konten seksual.
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
-              Dengan melanjutkan, Anda menyatakan bahwa Anda sudah cukup umur menurut hukum yang
-              berlaku di wilayah Anda, dan Anda memilih untuk melihat klasifikasi tersebut.
+              Dengan melanjutkan, Anda menyatakan sudah cukup umur menurut hukum di wilayah Anda.
             </p>
             <label className="mt-4 flex items-start gap-2 text-sm">
               <input
@@ -130,7 +151,7 @@ export function ContentModeControl({ onModeChange }: Props) {
                 onChange={(e) => setAffirmed(e.target.checked)}
                 className="mt-1"
               />
-              <span>Saya sudah cukup umur menurut hukum di wilayah saya dan ingin mengaktifkan mode Adult.</span>
+              <span>Saya sudah cukup umur dan ingin mengaktifkan mode ini.</span>
             </label>
             <div className="mt-6 flex flex-wrap gap-2">
               <button
@@ -139,13 +160,9 @@ export function ContentModeControl({ onModeChange }: Props) {
                 onClick={confirmAdult}
                 className="h-10 rounded-md bg-primary px-4 text-sm text-primary-foreground disabled:opacity-40"
               >
-                Aktifkan Adult
+                Lanjutkan
               </button>
-              <button
-                type="button"
-                onClick={() => setGateOpen(false)}
-                className="h-10 rounded-md bg-secondary px-4 text-sm"
-              >
+              <button type="button" onClick={closeGate} className="h-10 rounded-md bg-secondary px-4 text-sm">
                 Batal
               </button>
             </div>

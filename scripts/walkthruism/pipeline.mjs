@@ -122,7 +122,10 @@ async function ingest() {
     }
   }
 
-  if (!gamesRaw?.length) fail("no games from remote or src/data/walkthruism/source/{games.json,games.csv}");
+  if (!gamesRaw?.length) {
+    console.warn("[pipeline] no games yet — emitting empty catalog (site under construction)");
+    gamesRaw = [];
+  }
 
   let genres = [];
   let platforms = [];
@@ -133,7 +136,7 @@ async function ingest() {
 
   // Markdown guides from GitHub (structured sections)
   if (await exists(mdGuidesDir)) {
-    const files = (await readdir(mdGuidesDir)).filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
+    const files = (await readdir(mdGuidesDir)).filter((f) => (f.endsWith(".md") || f.endsWith(".mdx")) && !/^readme\.md$/i.test(f));
     for (const f of files) {
       const raw = await readFile(join(mdGuidesDir, f), "utf8");
       const fileSlug = f.replace(/\.mdx?$/, "");

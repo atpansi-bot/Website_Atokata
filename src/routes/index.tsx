@@ -162,7 +162,7 @@ function Home() {
             ))}
           </ol>
           <p className="mt-3 text-sm text-muted-foreground">
-            {games.length} judul, enam kategori. Skor keseluruhan dihitung dari dataset ranking.
+            {games.length ? `${games.length} judul dalam peringkat preferensi.` : "Peringkat preferensi belum diisi."}
           </p>
           <Link to="/games/rankings" className="mt-2 inline-block text-sm hover:underline">
             Lihat ranking lengkap

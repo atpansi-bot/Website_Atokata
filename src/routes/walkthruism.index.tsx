@@ -51,7 +51,7 @@ function WalkthruismHome() {
           Statistik katalog
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Angka dari dataset statis yang di-build ke CDN — bukan estimasi.
+          Angka mengikuti data katalog.
           {stats.generatedAt ? ` Terakhir digenerate ${new Date(stats.generatedAt).toLocaleString("id-ID")}.` : null}
         </p>
         <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -74,7 +74,7 @@ function WalkthruismHome() {
           Sorotan di katalog
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Judul dengan skor tinggi yang sudah tersedia di Walkthruism.
+          Judul berperingkat tinggi di katalog.
         </p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {highlights.map((g) => (

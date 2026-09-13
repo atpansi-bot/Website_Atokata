@@ -237,7 +237,7 @@ export const helpNav = [
 export const walkthruismNav = [
   { to: "/walkthruism", label: "Beranda" },
   { to: "/walkthruism/games", label: "Cari" },
-  { to: "/walkthruism/guides", label: "Log" },
+  { to: "/walkthruism/guides", label: "Panduan" },
 ] as const;
 
 export const botforgeNav = [{ to: "/botforge", label: "Beranda" }] as const;

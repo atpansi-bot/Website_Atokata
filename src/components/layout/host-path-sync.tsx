@@ -1,16 +1,15 @@
 import { useRouter } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { browserPathToAppPath, detectSiteFromHost } from "@/data/site";
 
 /**
- * Sync router path with subdomain short URLs without dropping ?query= params
- * (previous navigate({ to }) wiped search and caused "flash then empty").
+ * Map subdomain short paths → app paths before paint when possible.
  */
 export function HostPathSync() {
   const router = useRouter();
   const done = useRef(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (done.current) return;
     if (typeof window === "undefined") return;
 
@@ -25,13 +24,13 @@ export function HostPathSync() {
     }
 
     done.current = true;
-    const search = window.location.search.startsWith("?")
+    const raw = window.location.search.startsWith("?")
       ? window.location.search.slice(1)
       : window.location.search;
     void router.navigate({
       to: appPath,
       replace: true,
-      search: Object.fromEntries(new URLSearchParams(search)),
+      search: Object.fromEntries(new URLSearchParams(raw)),
     });
   }, [router]);
 

@@ -23,7 +23,7 @@ function CalculatorPage() {
       <h1 className="font-serif text-4xl">Damage calculator</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
         Hanya game yang mempunyai calculation module. Output dihitung oleh{" "}
-        <code className="text-xs">CalculationEngine</code> — tanpa angka hardcoded. Engine baru didaftarkan ke registry tanpa menulis ulang halaman ini.
+        Hasil dihitung dari data dan rumus judul yang dipilih.
       </p>
       <p className="mt-2 text-xs text-muted-foreground">
         <Link to="/walkthruism/games" className="hover:underline">
