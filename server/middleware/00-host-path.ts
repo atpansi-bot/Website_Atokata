@@ -1,15 +1,8 @@
 /**
- * Map subdomain Host → prefixed app path for SSR.
- * Browser: help.atokata.my.id/     → app: /help
- * Browser: help.atokata.my.id/faq  → app: /help/faq
- *
- * Vercel host rewrites should do the same; this middleware covers cases where
- * the serverless request still sees the public pathname `/`.
+ * Map subdomain Host → app path prefix before routing/SSR.
+ * walkthruism.atokata.my.id/guides → /walkthruism/guides
  */
-type HostEvent = {
-  node?: { req?: { url?: string; headers?: Record<string, string | string[] | undefined> } };
-  path?: string;
-};
+import { defineEventHandler, getRequestHeader, getRequestURL } from "h3";
 
 const PREFIX: Record<string, string> = {
   "help.atokata.my.id": "/help",
@@ -17,38 +10,49 @@ const PREFIX: Record<string, string> = {
   "botforge.atokata.my.id": "/botforge",
 };
 
-function headerHost(headers?: Record<string, string | string[] | undefined>): string {
-  if (!headers) return "";
-  const raw = headers["x-forwarded-host"] ?? headers["host"] ?? "";
-  const v = Array.isArray(raw) ? raw[0] : raw;
-  return (v ?? "").split(",")[0]?.trim().split(":")[0]?.toLowerCase() ?? "";
+function normalizeHost(raw: string | undefined): string {
+  if (!raw) return "";
+  return raw.split(",")[0]?.trim().split(":")[0]?.toLowerCase() ?? "";
 }
 
-export default async function hostPathMiddleware(
-  event: HostEvent,
-  next: () => unknown | Promise<unknown>,
-): Promise<unknown> {
-  const req = event.node?.req;
-  if (!req?.url) return next();
-
-  const host = headerHost(req.headers as Record<string, string | string[] | undefined>);
+export default defineEventHandler((event) => {
+  const host = normalizeHost(
+    getRequestHeader(event, "x-forwarded-host") ?? getRequestHeader(event, "host"),
+  );
   const prefix = PREFIX[host];
-  if (!prefix) return next();
+  if (!prefix) return;
 
-  const raw = req.url;
-  const q = raw.indexOf("?");
-  const pathname = q >= 0 ? raw.slice(0, q) : raw;
-  const search = q >= 0 ? raw.slice(q) : "";
+  const url = getRequestURL(event);
+  let pathname = url.pathname || "/";
 
-  if (pathname === prefix || pathname.startsWith(`${prefix}/`)) {
-    return next();
+  // Already prefixed
+  if (pathname === prefix || pathname.startsWith(`${prefix}/`)) return;
+
+  // Skip assets / internal
+  if (
+    pathname.startsWith("/__") ||
+    pathname.startsWith("/api") ||
+    pathname.startsWith("/assets") ||
+    pathname.startsWith("/_server") ||
+    pathname.includes(".")
+  ) {
+    return;
   }
 
-  if (pathname === "/" || pathname === "") {
-    req.url = `${prefix}${search}`;
-  } else if (!pathname.startsWith("/__") && !pathname.startsWith("/api") && !pathname.startsWith("/assets")) {
-    req.url = `${prefix}${pathname.startsWith("/") ? pathname : `/${pathname}`}${search}`;
-  }
+  const nextPath =
+    pathname === "/" || pathname === ""
+      ? prefix
+      : `${prefix}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
 
-  return next();
-}
+  // Rewrite internal path for Nitro / TanStack router
+  if (event.node?.req) {
+    const search = url.search || "";
+    event.node.req.url = `${nextPath}${search}`;
+  }
+  // Also set path on event when available
+  try {
+    (event as { path?: string }).path = nextPath;
+  } catch {
+    /* ignore */
+  }
+});

@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef } from "react";
 import { browserPathToAppPath, detectSiteFromHost } from "@/data/site";
 
 /**
- * Map subdomain short paths → app paths before paint when possible.
+ * Backup if host-path-bootstrap.js did not run: map short subdomain paths → app routes.
  */
 export function HostPathSync() {
   const router = useRouter();
@@ -14,10 +14,14 @@ export function HostPathSync() {
     if (typeof window === "undefined") return;
 
     const host = window.location.hostname;
-    if (detectSiteFromHost(host) === "main") return;
+    if (detectSiteFromHost(host) === "main") {
+      done.current = true;
+      return;
+    }
 
     const appPath = browserPathToAppPath(window.location.pathname, host);
     const current = router.state.location.pathname;
+
     if (appPath === current) {
       done.current = true;
       return;

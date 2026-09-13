@@ -20,6 +20,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#0c0d0c" },
       { name: "application-name", content: APP_NAME },
     ],
+    scripts: [{ src: "/host-path-bootstrap.js" }],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },

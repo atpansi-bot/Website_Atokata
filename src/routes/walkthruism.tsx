@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 const nav = [
   { to: "/walkthruism", label: "Beranda", exact: true },
   { to: "/walkthruism/games", label: "Cari" },
-  { to: "/walkthruism/guides", label: "Log" },
-  { to: "/walkthruism/calculator", label: "Calculator" },
-  { to: "/walkthruism/updates", label: "Updates" },
-  { to: "/walkthruism/releases", label: "Releases" },
+  { to: "/walkthruism/guides", label: "Panduan" },
+  { to: "/walkthruism/calculator", label: "Kalkulator" },
+  { to: "/walkthruism/updates", label: "Pembaruan" },
+  { to: "/walkthruism/releases", label: "Rilis" },
 ] as const;
 
 export const Route = createFileRoute("/walkthruism")({

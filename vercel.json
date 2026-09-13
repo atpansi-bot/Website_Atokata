@@ -2,62 +2,32 @@
   "rewrites": [
     {
       "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "help.atokata.my.id"
-        }
-      ],
+      "has": [{ "type": "host", "value": "help.atokata.my.id" }],
       "destination": "/help"
     },
     {
       "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "help.atokata.my.id"
-        }
-      ],
+      "has": [{ "type": "host", "value": "help.atokata.my.id" }],
       "destination": "/help/:path*"
     },
     {
       "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "walkthruism.atokata.my.id"
-        }
-      ],
+      "has": [{ "type": "host", "value": "walkthruism.atokata.my.id" }],
       "destination": "/walkthruism"
     },
     {
       "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "walkthruism.atokata.my.id"
-        }
-      ],
+      "has": [{ "type": "host", "value": "walkthruism.atokata.my.id" }],
       "destination": "/walkthruism/:path*"
     },
     {
       "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "botforge.atokata.my.id"
-        }
-      ],
+      "has": [{ "type": "host", "value": "botforge.atokata.my.id" }],
       "destination": "/botforge"
     },
     {
       "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "botforge.atokata.my.id"
-        }
-      ],
+      "has": [{ "type": "host", "value": "botforge.atokata.my.id" }],
       "destination": "/botforge/:path*"
     }
   ],
@@ -69,6 +39,12 @@
           "key": "Cache-Control",
           "value": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"
         }
+      ]
+    },
+    {
+      "source": "/host-path-bootstrap.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=300" }
       ]
     }
   ]
