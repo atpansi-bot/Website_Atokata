@@ -401,6 +401,20 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
   await writeFile(join(publicData, "games-list.json"), JSON.stringify(games));
   await writeFile(join(publicData, "guides-list.json"), JSON.stringify(catalog.guides));
   await writeFile(join(publicData, "search-index.json"), JSON.stringify(searchIndex));
+
+  // Client Fuse index (bundled import path) — always sync with catalog
+  const searchDir = join(root, "src/data/walkthruism/search");
+  await mkdir(searchDir, { recursive: true });
+  const fusePack = {
+    meta: {
+      documentCount: searchIndex.length,
+      generatedAt: stats.generatedAt,
+      visibility: "safe",
+    },
+    documents: searchIndex,
+  };
+  await writeFile(join(searchDir, "games-search-index.json"), JSON.stringify(fusePack));
+
   await writeFile(join(publicData, "by-genre.json"), JSON.stringify(byGenre));
   await writeFile(join(publicData, "by-platform.json"), JSON.stringify(byPlatform));
   await writeFile(join(publicData, "stats.json"), JSON.stringify(stats));
