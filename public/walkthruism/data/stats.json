@@ -1,1 +1,6 @@
-{"games":66,"guides":9,"genres":36,"platforms":10,"generatedAt":"2026-09-12T15:32:10.634Z","datasetVersion":"jamstack-66g","identity":"Global Video Game Database, Guide, Archive & Interactive Analysis Platform","pipeline":"ingest→validate→normalize→relations→index→static","ingestionSource":"github-json"}
+{
+  "games": 0,
+  "guides": 0,
+  "genres": 0,
+  "platforms": 0
+}

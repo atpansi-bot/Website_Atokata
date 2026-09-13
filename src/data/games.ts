@@ -1,3 +1,9 @@
+/**
+ * Preferensi & ranking game di hub Atokata.
+ * Daftar sengaja KOSONG selama situs masih dalam pengerjaan.
+ * Tambahkan judul satu per satu lewat entri di `games` + `rankings`.
+ */
+
 export const rankingCategories = [
   {
     id: "gameplay",
@@ -53,156 +59,24 @@ export type RankingCategoryId = (typeof rankingCategories)[number]["id"];
 
 export const categoryOrder: RankingCategoryId[] = rankingCategories.map((c) => c.id);
 
-export const games = [
-  {
-    slug: "elden-ring",
-    title: "Elden Ring",
-    year: 2022,
-    studio: "FromSoftware",
-    platforms: ["PlayStation", "Xbox", "PC"],
-    note: "Dunia terbuka yang memberi ruang untuk membaca, tersesat, dan menyusun sendiri cara maju.",
-  },
-  {
-    slug: "hollow-knight-silksong",
-    title: "Hollow Knight: Silksong",
-    year: 2025,
-    studio: "Team Cherry",
-    platforms: ["Nintendo Switch", "PlayStation", "Xbox", "PC"],
-    note: "Metroidvania yang menuntut presisi, dengan arah seni yang tetap jelas di ruang sempit.",
-  },
-  {
-    slug: "mgsv",
-    title: "Metal Gear Solid V: The Phantom Pain",
-    year: 2015,
-    studio: "Kojima Productions",
-    platforms: ["PlayStation", "Xbox", "PC"],
-    note: "Sistem sandi dan infiltrasi yang memberi banyak cara menyelesaikan satu situasi.",
-  },
-  {
-    slug: "wuthering-waves",
-    title: "Wuthering Waves",
-    year: 2024,
-    studio: "Kuro Games",
-    platforms: ["PlayStation", "PC", "Mobile"],
-    note: "Aksi yang rapat, dengan konten yang terus bertambah di model live service.",
-  },
-  {
-    slug: "expedition-33",
-    title: "Clair Obscur: Expedition 33",
-    year: 2025,
-    studio: "Sandfall Interactive",
-    platforms: ["PlayStation", "Xbox", "PC"],
-    note: "Turn-based yang disusun dengan arah seni yang sangat spesifik.",
-  },
-  {
-    slug: "persona-5-royal",
-    title: "Persona 5 Royal",
-    year: 2019,
-    studio: "Atlus",
-    platforms: ["PlayStation", "Xbox", "Nintendo Switch", "PC"],
-    note: "Kalender, dungeon, dan gaya visual yang menyatu sebagai satu bahasa.",
-  },
-  {
-    slug: "yakuza-0",
-    title: "Yakuza 0",
-    year: 2015,
-    studio: "Ryu Ga Gotoku Studio",
-    platforms: ["PlayStation", "Xbox", "PC"],
-    note: "Kamurocho dan Sotenbori sebagai panggung cerita, kejar-kejaran, dan selingan yang panjang.",
-  },
-  {
-    slug: "kcd2",
-    title: "Kingdom Come: Deliverance II",
-    year: 2025,
-    studio: "Warhorse Studios",
-    platforms: ["PlayStation", "Xbox", "PC"],
-    note: "Simulasi yang menuntut perhatian pada tubuh, percakapan, dan tempat.",
-  },
-  {
-    slug: "final-fantasy-vi",
-    title: "Final Fantasy VI",
-    year: 1994,
-    studio: "Square",
-    platforms: ["Super NES", "Pixel Remaster"],
-    note: "Ensemble yang lebar, dengan tema yang tetap terasa setelah puluhan tahun.",
-  },
-] as const;
 
-export type GameSlug = (typeof games)[number]["slug"];
+export const games: { slug: string; title: string; year?: number; summary?: string }[] = [];
+
+export type GameSlug = string;
 
 export const rankings: Record<RankingCategoryId, GameSlug[]> = {
-  gameplay: [
-    "elden-ring",
-    "hollow-knight-silksong",
-    "mgsv",
-    "wuthering-waves",
-    "expedition-33",
-    "persona-5-royal",
-    "yakuza-0",
-    "kcd2",
-    "final-fantasy-vi",
-  ],
-  story: [
-    "persona-5-royal",
-    "yakuza-0",
-    "final-fantasy-vi",
-    "kcd2",
-    "expedition-33",
-    "elden-ring",
-    "hollow-knight-silksong",
-    "wuthering-waves",
-    "mgsv",
-  ],
-  graphics: [
-    "expedition-33",
-    "elden-ring",
-    "hollow-knight-silksong",
-    "persona-5-royal",
-    "wuthering-waves",
-    "kcd2",
-    "mgsv",
-    "yakuza-0",
-    "final-fantasy-vi",
-  ],
-  sound: [
-    "persona-5-royal",
-    "elden-ring",
-    "final-fantasy-vi",
-    "hollow-knight-silksong",
-    "expedition-33",
-    "yakuza-0",
-    "mgsv",
-    "wuthering-waves",
-    "kcd2",
-  ],
-  performance: [
-    "mgsv",
-    "persona-5-royal",
-    "hollow-knight-silksong",
-    "final-fantasy-vi",
-    "elden-ring",
-    "expedition-33",
-    "kcd2",
-    "yakuza-0",
-    "wuthering-waves",
-  ],
-  replay: [
-    "elden-ring",
-    "persona-5-royal",
-    "wuthering-waves",
-    "mgsv",
-    "yakuza-0",
-    "kcd2",
-    "expedition-33",
-    "hollow-knight-silksong",
-    "final-fantasy-vi",
-  ],
+  gameplay: [],
+  story: [],
+  graphics: [],
+  sound: [],
+  replay: [],
+  performance: []
 };
 
 export function getGame(slug: string) {
-  return games.find((game) => game.slug === slug);
+  return games.find((g) => g.slug === slug);
 }
 
 export function getCategory(id: string) {
-  return rankingCategories.find((category) => category.id === id);
+  return rankingCategories.find((c) => c.id === id);
 }
