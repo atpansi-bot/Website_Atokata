@@ -1,13 +1,17 @@
 import { createBrowserHistory, createRouter } from "@tanstack/react-router";
-import { appPathToBrowserPath, browserPathToAppPath } from "@/data/site";
+import { appPathToBrowserPath } from "@/data/site";
 import { AppErrorComponent } from "@/lib/error-component";
 import { routeTree } from "./routeTree.gen";
 
 /**
- * Host-aware history: on help.atokata.my.id the browser shows `/` or `/faq`,
- * while the route tree expects `/help` and `/help/faq` (same as Vercel rewrite
- * destinations). Without this mapping, the client hydrates the hub home page
- * and the UI looks "stuck" after the address bar changes.
+ * On project subdomains the address bar uses short paths (`/games`).
+ * Route modules for those short paths exist and pick content by Host.
+ *
+ * IMPORTANT: do NOT remap location.pathname on read (browser → app).
+ * That caused SSR HTML for `/` to hydrate against client route `/walkthruism`
+ * → React #418 hydration mismatch → visible blink.
+ *
+ * Only map app paths → short browser paths when pushing/replacing links.
  */
 function createHostAwareHistory() {
   const base = createBrowserHistory();
@@ -26,12 +30,8 @@ function createHostAwareHistory() {
 
   return {
     get location() {
-      const loc = base.location;
-      const host = typeof window !== "undefined" ? window.location.hostname : "";
-      return {
-        ...loc,
-        pathname: browserPathToAppPath(loc.pathname, host),
-      };
+      // Keep the real browser pathname so SSR and client match the same route.
+      return base.location;
     },
     get subscribers() {
       return base.subscribers;
@@ -69,13 +69,14 @@ export function getRouter() {
   const isBrowser = typeof document !== "undefined";
   return createRouter({
     routeTree,
-    history: isBrowser ? (createHostAwareHistory() as ReturnType<typeof createBrowserHistory>) : undefined,
+    history: isBrowser
+      ? (createHostAwareHistory() as ReturnType<typeof createBrowserHistory>)
+      : undefined,
     defaultErrorComponent: AppErrorComponent,
     defaultPreload: "intent",
     scrollRestoration: true,
   });
 }
-
 
 declare module "@tanstack/react-router" {
   interface Register {

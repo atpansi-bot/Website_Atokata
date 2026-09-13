@@ -1,7 +1,4 @@
-/**
- * Path mapping is handled by createHostAwareHistory in src/router.tsx.
- * Do not navigate/replace here — that caused double flash and /walkthruism/walkthruism URLs.
- */
+/** Path remapping disabled — short paths are real routes; remapping caused hydration blink. */
 export function HostPathSync() {
   return null;
 }
