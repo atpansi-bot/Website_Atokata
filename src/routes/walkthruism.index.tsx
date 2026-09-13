@@ -42,7 +42,7 @@ function WalkthruismHome() {
           Cari & filter game
         </Link>
         <Link to="/walkthruism/guides" className="rounded-full bg-secondary px-4 py-2 text-sm">
-          Log pembaruan
+          Panduan
         </Link>
       </div>
 
@@ -76,24 +76,30 @@ function WalkthruismHome() {
         <p className="mt-2 text-sm text-muted-foreground">
           Judul berperingkat tinggi di katalog.
         </p>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {highlights.map((g) => (
-            <li key={g.slug} className="rounded-2xl bg-card p-4 shadow-[var(--shadow-border)]">
-              <Link
-                to="/walkthruism/games/$slug"
-                params={{ slug: g.slug }}
-                className="font-medium hover:underline"
-              >
-                {g.title}
-              </Link>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {g.developer}
-                {g.metacritic != null ? ` · Metacritic ${g.metacritic}` : ""}
-                {` · ${g.release_year}`}
-              </p>
-            </li>
-          ))}
-        </ul>
+        {highlights.length === 0 ? (
+          <p className="mt-6 text-sm text-muted-foreground">
+            Belum ada judul di katalog. Sorotan akan muncul setelah entri ditambahkan.
+          </p>
+        ) : (
+          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            {highlights.map((g) => (
+              <li key={g.slug} className="rounded-2xl bg-card p-4 shadow-[var(--shadow-border)]">
+                <Link
+                  to="/walkthruism/games/$slug"
+                  params={{ slug: g.slug }}
+                  className="font-medium hover:underline"
+                >
+                  {g.title}
+                </Link>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {g.developer}
+                  {g.metacritic != null ? ` · Metacritic ${g.metacritic}` : ""}
+                  {` · ${g.release_year}`}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="mt-14" aria-labelledby="log-heading">
