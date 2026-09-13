@@ -1,0 +1,25 @@
+{
+  "id": "sts-1",
+  "slug": "slay-the-spire-ironclad-act-1",
+  "title": "Ironclad Act 1: deck thinning",
+  "summary": "Kapan membuang Strike/Defend dan pathing elite.",
+  "difficulty": "normal",
+  "updated_at": "2026-02-14",
+  "game": {
+    "slug": "slay-the-spire",
+    "title": "Slay the Spire"
+  },
+  "sections": [
+    {
+      "position": 1,
+      "heading": "Deck size",
+      "body": "Remove starter Strike/Defend di shop atau events bila memungkinkan."
+    },
+    {
+      "position": 2,
+      "heading": "Pathing",
+      "body": "Satu elite Act 1 wajar jika HP di atas setengah. Rest setelah elite sebelum boss."
+    }
+  ],
+  "content_kind": "guide"
+}

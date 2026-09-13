@@ -1,0 +1,72 @@
+[
+  {
+    "id": "mobile",
+    "slug": "mobile",
+    "name": "Mobile",
+    "family": "Mobile",
+    "manufacturer": ""
+  },
+  {
+    "id": "nintendo-switch",
+    "slug": "nintendo-switch",
+    "name": "Nintendo Switch",
+    "family": "Nintendo",
+    "manufacturer": ""
+  },
+  {
+    "id": "nintendo-switch-2",
+    "slug": "nintendo-switch-2",
+    "name": "Nintendo Switch 2",
+    "family": "Nintendo",
+    "manufacturer": ""
+  },
+  {
+    "id": "pc",
+    "slug": "pc",
+    "name": "PC",
+    "family": "Computer",
+    "manufacturer": ""
+  },
+  {
+    "id": "playstation-3",
+    "slug": "playstation-3",
+    "name": "PlayStation 3",
+    "family": "PlayStation",
+    "manufacturer": ""
+  },
+  {
+    "id": "playstation-4",
+    "slug": "playstation-4",
+    "name": "PlayStation 4",
+    "family": "PlayStation",
+    "manufacturer": ""
+  },
+  {
+    "id": "playstation-5",
+    "slug": "playstation-5",
+    "name": "PlayStation 5",
+    "family": "PlayStation",
+    "manufacturer": ""
+  },
+  {
+    "id": "wii-u",
+    "slug": "wii-u",
+    "name": "Wii U",
+    "family": "Nintendo",
+    "manufacturer": ""
+  },
+  {
+    "id": "xbox-one",
+    "slug": "xbox-one",
+    "name": "Xbox One",
+    "family": "Xbox",
+    "manufacturer": ""
+  },
+  {
+    "id": "xbox-series-x-s",
+    "slug": "xbox-series-x-s",
+    "name": "Xbox Series X|S",
+    "family": "Xbox",
+    "manufacturer": ""
+  }
+]

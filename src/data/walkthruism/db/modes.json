@@ -1,0 +1,32 @@
+[
+  {
+    "id": "co-op",
+    "slug": "co-op",
+    "name": "Co-op"
+  },
+  {
+    "id": "competitive",
+    "slug": "competitive",
+    "name": "Competitive"
+  },
+  {
+    "id": "multiplayer",
+    "slug": "multiplayer",
+    "name": "Multiplayer"
+  },
+  {
+    "id": "offline",
+    "slug": "offline",
+    "name": "Offline"
+  },
+  {
+    "id": "online",
+    "slug": "online",
+    "name": "Online"
+  },
+  {
+    "id": "singleplayer",
+    "slug": "singleplayer",
+    "name": "Singleplayer"
+  }
+]

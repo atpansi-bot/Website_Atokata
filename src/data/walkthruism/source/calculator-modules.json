@@ -1,0 +1,4 @@
+{
+  "_note": "Games that expose /calculator module. engineId must match a CalculationEngine id. No hardcoded damage results — only engine wiring.",
+  "modules": []
+}

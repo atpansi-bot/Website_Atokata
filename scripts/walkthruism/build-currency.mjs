@@ -1,0 +1,60 @@
+#!/usr/bin/env node
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const sourcePath = join(root, "src/data/walkthruism/source/currency.json");
+const outDir = join(root, "src/data/walkthruism/currency");
+const publicDir = join(root, "public/walkthruism/data/currency");
+
+let rows = [];
+try {
+  const raw = JSON.parse(await readFile(sourcePath, "utf8"));
+  rows = Array.isArray(raw) ? raw : raw.profiles || [];
+} catch {
+  rows = [];
+}
+
+const cleaned = [];
+for (const p of rows) {
+  if (!p?.id || !p?.gameSlug || !p?.gameId || !p?.currencyName || !p?.currencyPerPull) {
+    console.warn("[currency] skip invalid", p?.id);
+    continue;
+  }
+  cleaned.push(p);
+}
+
+const database = {
+  meta: {
+    generatedAt: new Date().toISOString(),
+    count: cleaned.length,
+    identity: "Walkthruism Gacha / Currency Module",
+  },
+  profiles: cleaned,
+};
+
+await mkdir(outDir, { recursive: true });
+await mkdir(publicDir, { recursive: true });
+await writeFile(join(outDir, "database.json"), JSON.stringify(database));
+await writeFile(join(publicDir, "database.json"), JSON.stringify(database));
+
+try {
+  await readFile(sourcePath, "utf8");
+} catch {
+  await mkdir(join(root, "src/data/walkthruism/source"), { recursive: true });
+  await writeFile(
+    sourcePath,
+    JSON.stringify(
+      {
+        profiles: [],
+        _note:
+          "Only games with real currency systems. Rates must come from documented income; calculator reads this file only.",
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+}
+
+console.log(`[currency] ${cleaned.length} profiles`);

@@ -1,0 +1,53 @@
+{
+  "fetchedAt": "2026-09-12T15:32:08.984Z",
+  "hits": {
+    "apex-legends": {
+      "provider": "freetogame",
+      "externalId": "23",
+      "title": "Apex Legends"
+    },
+    "counter-strike-2": {
+      "provider": "freetogame",
+      "externalId": "24",
+      "title": "Counter-Strike 2"
+    },
+    "dota-2": {
+      "provider": "freetogame",
+      "externalId": "229",
+      "title": "Dota 2"
+    },
+    "fortnite": {
+      "provider": "freetogame",
+      "externalId": "57",
+      "title": "Fortnite"
+    },
+    "genshin-impact": {
+      "provider": "freetogame",
+      "externalId": "475",
+      "title": "Genshin Impact"
+    },
+    "league-of-legends": {
+      "provider": "freetogame",
+      "externalId": "286",
+      "title": "League of Legends"
+    },
+    "rocket-league": {
+      "provider": "freetogame",
+      "externalId": "474",
+      "title": "Rocket League"
+    },
+    "valorant": {
+      "provider": "freetogame",
+      "externalId": "466",
+      "title": "Valorant"
+    },
+    "warframe": {
+      "provider": "freetogame",
+      "externalId": "3",
+      "title": "Warframe"
+    }
+  },
+  "notices": [
+    "freetogame: index 416"
+  ]
+}

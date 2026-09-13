@@ -1,0 +1,25 @@
+{
+  "id": "re4-1",
+  "slug": "re4-remake-village",
+  "title": "Village: resource dan knife",
+  "summary": "Parry knife, ammo, dan Merchant sebelum church key.",
+  "difficulty": "normal",
+  "updated_at": "2026-03-30",
+  "game": {
+    "slug": "resident-evil-4-remake",
+    "title": "Resident Evil 4 (Remake)"
+  },
+  "sections": [
+    {
+      "position": 1,
+      "heading": "Knife parry",
+      "body": "Parry chainsaw dan grab dengan timing knife. Hemat handgun ammo."
+    },
+    {
+      "position": 2,
+      "heading": "Merchant",
+      "body": "Spinel untuk upgrade capacity/power. Herbal mix green+red efisien."
+    }
+  ],
+  "content_kind": "guide"
+}

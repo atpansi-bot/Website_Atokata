@@ -1,0 +1,100 @@
+{
+  "id": "celeste",
+  "slug": "celeste",
+  "title": "Celeste",
+  "release_year": 2018,
+  "developer": "Maddy Makes Games",
+  "publisher": "Maddy Makes Games",
+  "summary": "Precision platformer tentang pendakian Gunung Celeste.",
+  "metacritic": 92,
+  "series_id": null,
+  "genres": [
+    "Platformer"
+  ],
+  "genreRows": [
+    {
+      "id": "platformer",
+      "name": "Platformer",
+      "description": "Loncatan, timing, rute presisi."
+    }
+  ],
+  "platforms": [
+    "PC",
+    "PlayStation 4",
+    "Xbox One",
+    "Nintendo Switch"
+  ],
+  "platformRows": [
+    {
+      "id": "pc",
+      "name": "PC",
+      "family": "Computer"
+    },
+    {
+      "id": "ps4",
+      "name": "PlayStation 4",
+      "family": "PlayStation"
+    },
+    {
+      "id": "xbox-one",
+      "name": "Xbox One",
+      "family": "Xbox"
+    },
+    {
+      "id": "switch",
+      "name": "Nintendo Switch",
+      "family": "Nintendo"
+    }
+  ],
+  "tags": [
+    {
+      "id": "tag-singleplayer",
+      "name": "Singleplayer",
+      "kind": "mode"
+    },
+    {
+      "id": "tag-difficult",
+      "name": "High Difficulty",
+      "kind": "tone"
+    }
+  ],
+  "attributes": [
+    {
+      "key": "offline_capable",
+      "label": "Offline capable",
+      "value_type": "boolean",
+      "value": true
+    },
+    {
+      "key": "primary_input",
+      "label": "Primary input",
+      "value_type": "text",
+      "value": "gamepad or keyboard"
+    }
+  ],
+  "guides": [
+    {
+      "slug": "celeste-forsaken-city",
+      "title": "Forsaken City: mekanik dash",
+      "summary": "Dash, coyote time, dan checkpoint tanpa mengandalkan assist mode.",
+      "difficulty": "easy"
+    }
+  ],
+  "status": "released",
+  "contentVisibility": "safe",
+  "capabilities": {
+    "hasCharacters": false,
+    "hasWeapons": false,
+    "hasElements": false,
+    "hasBanners": false,
+    "hasStages": false,
+    "hasMaps": false,
+    "hasCrafting": false,
+    "hasCurrency": false,
+    "hasDamageCalculator": false,
+    "hasGuides": true,
+    "hasBosses": false,
+    "hasVehicles": false,
+    "hasDeck": false
+  }
+}

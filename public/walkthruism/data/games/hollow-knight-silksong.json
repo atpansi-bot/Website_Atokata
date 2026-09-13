@@ -1,0 +1,87 @@
+{
+  "id": "silksong",
+  "slug": "hollow-knight-silksong",
+  "title": "Hollow Knight: Silksong",
+  "release_year": 2025,
+  "developer": "Team Cherry",
+  "publisher": "Team Cherry",
+  "summary": "Metroidvania dengan Hornet, area baru, mobility diperluas.",
+  "metacritic": null,
+  "series_id": "hollow-knight",
+  "genres": [
+    "Metroidvania",
+    "Action",
+    "Platformer"
+  ],
+  "genreRows": [
+    {
+      "id": "metroidvania",
+      "name": "Metroidvania",
+      "description": "Map terkunci ability, backtracking."
+    },
+    {
+      "id": "action",
+      "name": "Action",
+      "description": "Penekanan pada refleks, timing, dan kontrol langsung."
+    },
+    {
+      "id": "platformer",
+      "name": "Platformer",
+      "description": "Loncatan, timing, rute presisi."
+    }
+  ],
+  "platforms": [
+    "PC",
+    "PlayStation 5",
+    "Xbox Series X|S",
+    "Nintendo Switch"
+  ],
+  "platformRows": [
+    {
+      "id": "pc",
+      "name": "PC",
+      "family": "Computer"
+    },
+    {
+      "id": "ps5",
+      "name": "PlayStation 5",
+      "family": "PlayStation"
+    },
+    {
+      "id": "xbox-series",
+      "name": "Xbox Series X|S",
+      "family": "Xbox"
+    },
+    {
+      "id": "switch",
+      "name": "Nintendo Switch",
+      "family": "Nintendo"
+    }
+  ],
+  "tags": [
+    {
+      "id": "tag-singleplayer",
+      "name": "Singleplayer",
+      "kind": "mode"
+    }
+  ],
+  "attributes": [],
+  "guides": [],
+  "status": "released",
+  "contentVisibility": "safe",
+  "capabilities": {
+    "hasCharacters": false,
+    "hasWeapons": true,
+    "hasElements": false,
+    "hasBanners": false,
+    "hasStages": false,
+    "hasMaps": true,
+    "hasCrafting": false,
+    "hasCurrency": false,
+    "hasDamageCalculator": false,
+    "hasGuides": false,
+    "hasBosses": true,
+    "hasVehicles": false,
+    "hasDeck": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "adultOnly": [
+    "adult",
+    "pornographic",
+    "pornography",
+    "explicit sexual content",
+    "sexual content",
+    "nsfw",
+    "hentai",
+    "eroge",
+    "nudity-explicit"
+  ],
+  "explicitSexualTags": [
+    "sexual themes",
+    "sexual content",
+    "nudity",
+    "adult only",
+    "pornographic",
+    "hentai",
+    "eroge"
+  ],
+  "mature": [
+    "mature",
+    "mature themes",
+    "violence",
+    "gore",
+    "horror",
+    "strong language",
+    "gambling mechanics"
+  ],
+  "notes": "Classification labels for content mode query filtering — not media payloads."
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "english",
+    "slug": "english",
+    "name": "English",
+    "iso639": "en"
+  },
+  {
+    "id": "indonesian",
+    "slug": "indonesian",
+    "name": "Indonesian",
+    "iso639": "id"
+  },
+  {
+    "id": "japanese",
+    "slug": "japanese",
+    "name": "Japanese",
+    "iso639": "ja"
+  },
+  {
+    "id": "simplified-chinese",
+    "slug": "simplified-chinese",
+    "name": "Simplified Chinese",
+    "iso639": "zh-Hans"
+  }
+]

@@ -1,0 +1,2009 @@
+[
+  {
+    "id": "eighty-days",
+    "slug": "80-days",
+    "title": "80 Days",
+    "developerIds": [
+      "inkle"
+    ],
+    "publisherIds": [
+      "inkle"
+    ],
+    "genreIds": [
+      "interactive-fiction",
+      "adventure"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "mobile",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2014,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Interactive fiction adaptasi Around the World in Eighty Days dengan rute naratif bercabang dan manajemen resource perjalanan.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 88,
+      "scale": 100
+    }
+  },
+  {
+    "id": "among-us",
+    "slug": "among-us",
+    "title": "Among Us",
+    "developerIds": [
+      "innersloth"
+    ],
+    "publisherIds": [
+      "innersloth"
+    ],
+    "genreIds": [
+      "simulation"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one",
+      "nintendo-switch",
+      "mobile"
+    ],
+    "releaseYear": 2018,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Social deduction multiplayer di kapal antariksa.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 85,
+      "scale": 100
+    }
+  },
+  {
+    "id": "animal-crossing-nh",
+    "slug": "animal-crossing-new-horizons",
+    "title": "Animal Crossing: New Horizons",
+    "developerIds": [
+      "nintendo-epd"
+    ],
+    "publisherIds": [
+      "nintendo"
+    ],
+    "genreIds": [
+      "simulation"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "nintendo-switch"
+    ],
+    "releaseYear": 2020,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Life sim pulau dengan crafting dan musim real-time.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 90,
+      "scale": 100
+    }
+  },
+  {
+    "id": "apex",
+    "slug": "apex-legends",
+    "title": "Apex Legends",
+    "developerIds": [
+      "respawn-entertainment"
+    ],
+    "publisherIds": [
+      "electronic-arts"
+    ],
+    "genreIds": [
+      "battle-royale",
+      "shooter"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2019,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Battle royale hero-shooter dengan legend abilities.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 88,
+      "scale": 100
+    }
+  },
+  {
+    "id": "balatro",
+    "slug": "balatro",
+    "title": "Balatro",
+    "developerIds": [
+      "localthunk"
+    ],
+    "publisherIds": [
+      "playstack"
+    ],
+    "genreIds": [
+      "card-game",
+      "roguelike"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "xbox-series-x-s",
+      "nintendo-switch",
+      "mobile"
+    ],
+    "releaseYear": 2024,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Rogue deckbuilder poker-like dengan jokers.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 90,
+      "scale": 100
+    }
+  },
+  {
+    "id": "baldurs-gate-3",
+    "slug": "baldurs-gate-3",
+    "title": "Baldur's Gate 3",
+    "developerIds": [
+      "larian-studios"
+    ],
+    "publisherIds": [
+      "larian-studios"
+    ],
+    "genreIds": [
+      "rpg"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "xbox-series-x-s"
+    ],
+    "releaseYear": 2023,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "CRPG D&D 5e dengan kooperasi dan cabang narasi lebar.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 96,
+      "scale": 100
+    }
+  },
+  {
+    "id": "beat-saber",
+    "slug": "beat-saber",
+    "title": "Beat Saber",
+    "developerIds": [
+      "beat-games"
+    ],
+    "publisherIds": [
+      "beat-games-meta"
+    ],
+    "genreIds": [
+      "rhythm"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "playstation-5"
+    ],
+    "releaseYear": 2019,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Rhythm VR memotong blok sesuai beat.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 93,
+      "scale": 100
+    }
+  },
+  {
+    "id": "bloodborne",
+    "slug": "bloodborne",
+    "title": "Bloodborne",
+    "developerIds": [
+      "fromsoftware"
+    ],
+    "publisherIds": [
+      "sony-computer-entertainment"
+    ],
+    "genreIds": [
+      "action",
+      "rpg",
+      "souls-like"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "playstation-4"
+    ],
+    "releaseYear": 2015,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Action RPG gothic dengan rally system dan tekanan agresif.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 92,
+      "scale": 100
+    }
+  },
+  {
+    "id": "celeste",
+    "slug": "celeste",
+    "title": "Celeste",
+    "developerIds": [
+      "maddy-makes-games"
+    ],
+    "publisherIds": [
+      "maddy-makes-games"
+    ],
+    "genreIds": [
+      "platformer"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2018,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Precision platformer tentang pendakian Gunung Celeste.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 92,
+      "scale": 100
+    }
+  },
+  {
+    "id": "civilization-6",
+    "slug": "civilization-vi",
+    "title": "Civilization VI",
+    "developerIds": [
+      "firaxis-games"
+    ],
+    "publisherIds": [
+      "2k"
+    ],
+    "genreIds": [
+      "strategy",
+      "turn-based"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2016,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Turn-based 4X empire building dengan district system.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 88,
+      "scale": 100
+    }
+  },
+  {
+    "id": "expedition-33",
+    "slug": "clair-obscur-expedition-33",
+    "title": "Clair Obscur: Expedition 33",
+    "developerIds": [
+      "sandfall-interactive"
+    ],
+    "publisherIds": [
+      "kepler-interactive"
+    ],
+    "genreIds": [
+      "rpg",
+      "jrpg",
+      "turn-based"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "xbox-series-x-s"
+    ],
+    "releaseYear": 2025,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Turn-based RPG dengan arah seni painterly dan timing dalam combat."
+  },
+  {
+    "id": "cs2",
+    "slug": "counter-strike-2",
+    "title": "Counter-Strike 2",
+    "developerIds": [
+      "valve"
+    ],
+    "publisherIds": [
+      "valve"
+    ],
+    "genreIds": [
+      "fps",
+      "shooter"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc"
+    ],
+    "releaseYear": 2023,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "FPS kompetitif objective-based dengan Source 2.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 82,
+      "scale": 100
+    }
+  },
+  {
+    "id": "doom-eternal",
+    "slug": "doom-eternal",
+    "title": "DOOM Eternal",
+    "developerIds": [
+      "id-software"
+    ],
+    "publisherIds": [
+      "bethesda"
+    ],
+    "genreIds": [
+      "shooter",
+      "action",
+      "fps"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "playstation-5",
+      "xbox-one",
+      "xbox-series-x-s",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2020,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "FPS movement-combat dengan resource dari musuh.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 88,
+      "scale": 100
+    }
+  },
+  {
+    "id": "dark-souls-3",
+    "slug": "dark-souls-3",
+    "title": "Dark Souls III",
+    "developerIds": [
+      "fromsoftware"
+    ],
+    "publisherIds": [
+      "bandai-namco"
+    ],
+    "genreIds": [
+      "action",
+      "rpg",
+      "souls-like"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-one"
+    ],
+    "releaseYear": 2016,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Action RPG dengan level design saling terhubung.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 89,
+      "scale": 100
+    }
+  },
+  {
+    "id": "dead-by-daylight",
+    "slug": "dead-by-daylight",
+    "title": "Dead by Daylight",
+    "developerIds": [
+      "behaviour-interactive"
+    ],
+    "publisherIds": [
+      "behaviour-interactive"
+    ],
+    "genreIds": [
+      "horror",
+      "survival"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2016,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Asymmetric 4v1 horror survivor/killer.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 71,
+      "scale": 100
+    }
+  },
+  {
+    "id": "disco-elysium",
+    "slug": "disco-elysium",
+    "title": "Disco Elysium",
+    "developerIds": [
+      "za-um"
+    ],
+    "publisherIds": [
+      "za-um"
+    ],
+    "genreIds": [
+      "rpg"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "playstation-5",
+      "xbox-series-x-s",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2019,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "RPG dialog dan skill check di Martinaise.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 91,
+      "scale": 100
+    }
+  },
+  {
+    "id": "doki-doki",
+    "slug": "doki-doki-literature-club",
+    "title": "Doki Doki Literature Club!",
+    "developerIds": [
+      "team-salvato"
+    ],
+    "publisherIds": [
+      "team-salvato"
+    ],
+    "genreIds": [
+      "visual-novel",
+      "dating-sim"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc"
+    ],
+    "releaseYear": 2017,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Meta visual novel yang memecah ekspektasi dating-sim.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 78,
+      "scale": 100
+    }
+  },
+  {
+    "id": "dota-2",
+    "slug": "dota-2",
+    "title": "Dota 2",
+    "developerIds": [
+      "valve"
+    ],
+    "publisherIds": [
+      "valve"
+    ],
+    "genreIds": [
+      "moba",
+      "strategy"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc"
+    ],
+    "releaseYear": 2013,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "MOBA kompleks dengan itemisasi dalam.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 90,
+      "scale": 100
+    }
+  },
+  {
+    "id": "fifa-23",
+    "slug": "ea-sports-fc-24",
+    "title": "EA Sports FC 24",
+    "developerIds": [
+      "ea-vancouver-ea-romania"
+    ],
+    "publisherIds": [
+      "electronic-arts"
+    ],
+    "genreIds": [
+      "sports",
+      "simulation"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2023,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Football simulation dengan Ultimate Team dan clubs.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 73,
+      "scale": 100
+    }
+  },
+  {
+    "id": "elden-ring",
+    "slug": "elden-ring",
+    "title": "Elden Ring",
+    "developerIds": [
+      "fromsoftware"
+    ],
+    "publisherIds": [
+      "bandai-namco"
+    ],
+    "genreIds": [
+      "action",
+      "rpg",
+      "souls-like",
+      "open-world"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one"
+    ],
+    "releaseYear": 2022,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Action RPG open world dengan combat teliti, eksplorasi bebas, dan lore tersebar.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 96,
+      "scale": 100
+    }
+  },
+  {
+    "id": "escape-from-tarkov",
+    "slug": "escape-from-tarkov",
+    "title": "Escape from Tarkov",
+    "developerIds": [
+      "battlestate-games"
+    ],
+    "publisherIds": [
+      "battlestate-games"
+    ],
+    "genreIds": [
+      "fps",
+      "extraction",
+      "survival"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc"
+    ],
+    "releaseYear": 2017,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Hardcore extraction shooter dengan inventory persistence."
+  },
+  {
+    "id": "ffxiv",
+    "slug": "final-fantasy-xiv",
+    "title": "Final Fantasy XIV",
+    "developerIds": [
+      "square-enix"
+    ],
+    "publisherIds": [
+      "square-enix"
+    ],
+    "genreIds": [
+      "mmorpg",
+      "rpg"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s"
+    ],
+    "releaseYear": 2013,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "MMORPG dengan story expansion dan job system.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 86,
+      "scale": 100
+    }
+  },
+  {
+    "id": "fortnite",
+    "slug": "fortnite",
+    "title": "Fortnite",
+    "developerIds": [
+      "epic-games"
+    ],
+    "publisherIds": [
+      "epic-games"
+    ],
+    "genreIds": [
+      "battle-royale",
+      "shooter"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one",
+      "nintendo-switch",
+      "mobile"
+    ],
+    "releaseYear": 2017,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Battle royale dengan building dan mode kreatif.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 78,
+      "scale": 100
+    }
+  },
+  {
+    "id": "forza-horizon-5",
+    "slug": "forza-horizon-5",
+    "title": "Forza Horizon 5",
+    "developerIds": [
+      "playground-games"
+    ],
+    "publisherIds": [
+      "xbox-game-studios"
+    ],
+    "genreIds": [
+      "racing",
+      "open-world"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "xbox-series-x-s",
+      "xbox-one"
+    ],
+    "releaseYear": 2021,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Open-world racing di Meksiko dengan festival dan roster mobil lebar.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 92,
+      "scale": 100
+    }
+  },
+  {
+    "id": "genshin",
+    "slug": "genshin-impact",
+    "title": "Genshin Impact",
+    "developerIds": [
+      "mihoyo"
+    ],
+    "publisherIds": [
+      "cognosphere"
+    ],
+    "genreIds": [
+      "action",
+      "rpg",
+      "open-world",
+      "gacha"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "mobile"
+    ],
+    "releaseYear": 2020,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Open-world action RPG dengan gacha characters — satu entri di antara banyak genre, bukan identitas platform.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 84,
+      "scale": 100
+    }
+  },
+  {
+    "id": "god-of-war-2018",
+    "slug": "god-of-war-2018",
+    "title": "God of War",
+    "developerIds": [
+      "santa-monica-studio"
+    ],
+    "publisherIds": [
+      "sony-interactive-entertainment"
+    ],
+    "genreIds": [
+      "action",
+      "adventure"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4"
+    ],
+    "releaseYear": 2018,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Action adventure over-the-shoulder di mitologi Nordik.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 94,
+      "scale": 100
+    }
+  },
+  {
+    "id": "gow-ragnarok",
+    "slug": "god-of-war-ragnarok",
+    "title": "God of War Ragnarök",
+    "developerIds": [
+      "santa-monica-studio"
+    ],
+    "publisherIds": [
+      "sony-interactive-entertainment"
+    ],
+    "genreIds": [
+      "action",
+      "adventure"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "playstation-5"
+    ],
+    "releaseYear": 2022,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Kelanjutan Kratos dan Atreus menghadapi Ragnarök.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 94,
+      "scale": 100
+    }
+  },
+  {
+    "id": "gran-turismo-7",
+    "slug": "gran-turismo-7",
+    "title": "Gran Turismo 7",
+    "developerIds": [
+      "polyphony-digital"
+    ],
+    "publisherIds": [
+      "sony-interactive-entertainment"
+    ],
+    "genreIds": [
+      "racing",
+      "simulation"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "playstation-5",
+      "playstation-4"
+    ],
+    "releaseYear": 2022,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Sim-cade racing dengan GT Café dan sport mode.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 87,
+      "scale": 100
+    }
+  },
+  {
+    "id": "hades",
+    "slug": "hades",
+    "title": "Hades",
+    "developerIds": [
+      "supergiant-games"
+    ],
+    "publisherIds": [
+      "supergiant-games"
+    ],
+    "genreIds": [
+      "roguelike",
+      "action"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "playstation-5",
+      "xbox-series-x-s",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2020,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Roguelike action di Underworld dengan build per-run dan narasi berlapis.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 93,
+      "scale": 100
+    }
+  },
+  {
+    "id": "hades-2",
+    "slug": "hades-ii",
+    "title": "Hades II",
+    "developerIds": [
+      "supergiant-games"
+    ],
+    "publisherIds": [
+      "supergiant-games"
+    ],
+    "genreIds": [
+      "roguelike",
+      "action"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc"
+    ],
+    "releaseYear": 2024,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Roguelike action lanjutan dengan Melinoë."
+  },
+  {
+    "id": "hollow-knight",
+    "slug": "hollow-knight",
+    "title": "Hollow Knight",
+    "developerIds": [
+      "team-cherry"
+    ],
+    "publisherIds": [
+      "team-cherry"
+    ],
+    "genreIds": [
+      "metroidvania",
+      "action",
+      "platformer"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2017,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Metroidvania 2D di Hallownest dengan combat presisi dan map padat.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 90,
+      "scale": 100
+    }
+  },
+  {
+    "id": "silksong",
+    "slug": "hollow-knight-silksong",
+    "title": "Hollow Knight: Silksong",
+    "developerIds": [
+      "team-cherry"
+    ],
+    "publisherIds": [
+      "team-cherry"
+    ],
+    "genreIds": [
+      "metroidvania",
+      "action",
+      "platformer"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "xbox-series-x-s",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2025,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Metroidvania dengan Hornet, area baru, mobility diperluas."
+  },
+  {
+    "id": "into-the-breach",
+    "slug": "into-the-breach",
+    "title": "Into the Breach",
+    "developerIds": [
+      "subset-games"
+    ],
+    "publisherIds": [
+      "subset-games"
+    ],
+    "genreIds": [
+      "tactical",
+      "strategy",
+      "turn-based"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2018,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Tactical turn-based mechs vs bugs dengan perfect-information turns.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 90,
+      "scale": 100
+    }
+  },
+  {
+    "id": "it-takes-two",
+    "slug": "it-takes-two",
+    "title": "It Takes Two",
+    "developerIds": [
+      "hazelight-studios"
+    ],
+    "publisherIds": [
+      "electronic-arts"
+    ],
+    "genreIds": [
+      "adventure",
+      "platformer"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one"
+    ],
+    "releaseYear": 2021,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Co-op only adventure dengan mekanik berganti per chapter.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 88,
+      "scale": 100
+    }
+  },
+  {
+    "id": "katana-zero",
+    "slug": "katana-zero",
+    "title": "Katana ZERO",
+    "developerIds": [
+      "askiisoft"
+    ],
+    "publisherIds": [
+      "devolver-digital"
+    ],
+    "genreIds": [
+      "action",
+      "platformer"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2019,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Noir action platformer dengan slow-mo sword combat.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 83,
+      "scale": 100
+    }
+  },
+  {
+    "id": "lol",
+    "slug": "league-of-legends",
+    "title": "League of Legends",
+    "developerIds": [
+      "riot-games"
+    ],
+    "publisherIds": [
+      "riot-games"
+    ],
+    "genreIds": [
+      "moba"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc"
+    ],
+    "releaseYear": 2009,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "MOBA 5v5 dengan roster champion dan esports.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 78,
+      "scale": 100
+    }
+  },
+  {
+    "id": "mgsv",
+    "slug": "metal-gear-solid-v",
+    "title": "Metal Gear Solid V: The Phantom Pain",
+    "developerIds": [
+      "kojima-productions"
+    ],
+    "publisherIds": [
+      "konami"
+    ],
+    "genreIds": [
+      "action",
+      "adventure",
+      "open-world"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "playstation-3",
+      "xbox-one"
+    ],
+    "releaseYear": 2015,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Stealth action open-structure dengan infiltrasi fleksibel.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 93,
+      "scale": 100
+    }
+  },
+  {
+    "id": "minecraft",
+    "slug": "minecraft",
+    "title": "Minecraft",
+    "developerIds": [
+      "mojang-studios"
+    ],
+    "publisherIds": [
+      "mojang-microsoft"
+    ],
+    "genreIds": [
+      "adventure",
+      "simulation",
+      "sandbox"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "playstation-5",
+      "xbox-one",
+      "xbox-series-x-s",
+      "nintendo-switch",
+      "mobile"
+    ],
+    "releaseYear": 2011,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Sandbox voxel survival/creative dengan redstone dan dunia procedural.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 93,
+      "scale": 100
+    }
+  },
+  {
+    "id": "nba-2k24",
+    "slug": "nba-2k24",
+    "title": "NBA 2K24",
+    "developerIds": [
+      "visual-concepts"
+    ],
+    "publisherIds": [
+      "2k"
+    ],
+    "genreIds": [
+      "sports",
+      "simulation"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2023,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Basketball simulation dengan MyCAREER dan MyTEAM.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 79,
+      "scale": 100
+    }
+  },
+  {
+    "id": "ninja-gaiden-black",
+    "slug": "ninja-gaiden-black",
+    "title": "Ninja Gaiden Black",
+    "developerIds": [
+      "team-ninja"
+    ],
+    "publisherIds": [
+      "tecmo"
+    ],
+    "genreIds": [
+      "action"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "xbox-one"
+    ],
+    "releaseYear": 2005,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Action hack-and-slash dengan combat padat era Xbox klasik.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 86,
+      "scale": 100
+    }
+  },
+  {
+    "id": "osrs",
+    "slug": "old-school-runescape",
+    "title": "Old School RuneScape",
+    "developerIds": [
+      "jagex"
+    ],
+    "publisherIds": [
+      "jagex"
+    ],
+    "genreIds": [
+      "mmorpg",
+      "rpg"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "mobile"
+    ],
+    "releaseYear": 2013,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "MMORPG tile-based dengan skill grinding dan economy player-driven.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 87,
+      "scale": 100
+    }
+  },
+  {
+    "id": "outer-wilds",
+    "slug": "outer-wilds",
+    "title": "Outer Wilds",
+    "developerIds": [
+      "mobius-digital"
+    ],
+    "publisherIds": [
+      "annapurna-interactive"
+    ],
+    "genreIds": [
+      "adventure",
+      "puzzle"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2019,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Eksplorasi tata surya dalam loop 22 menit; pengetahuan adalah progresi.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 85,
+      "scale": 100
+    }
+  },
+  {
+    "id": "overwatch-2",
+    "slug": "overwatch-2",
+    "title": "Overwatch 2",
+    "developerIds": [
+      "blizzard-entertainment"
+    ],
+    "publisherIds": [
+      "blizzard-entertainment"
+    ],
+    "genreIds": [
+      "shooter",
+      "tps"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2022,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Hero shooter 5v5 dengan role queue.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 79,
+      "scale": 100
+    }
+  },
+  {
+    "id": "persona-5-royal",
+    "slug": "persona-5-royal",
+    "title": "Persona 5 Royal",
+    "developerIds": [
+      "atlus"
+    ],
+    "publisherIds": [
+      "atlus"
+    ],
+    "genreIds": [
+      "jrpg",
+      "rpg"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "playstation-5",
+      "xbox-series-x-s",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2019,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "JRPG kalender dengan dungeon dan social links.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 95,
+      "scale": 100
+    }
+  },
+  {
+    "id": "phasmophobia",
+    "slug": "phasmophobia",
+    "title": "Phasmophobia",
+    "developerIds": [
+      "kinetic-games"
+    ],
+    "publisherIds": [
+      "kinetic-games"
+    ],
+    "genreIds": [
+      "horror",
+      "survival"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "xbox-series-x-s"
+    ],
+    "releaseYear": 2020,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Co-op ghost hunting dengan evidence types.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 76,
+      "scale": 100
+    }
+  },
+  {
+    "id": "ace-attorney-trilogy",
+    "slug": "phoenix-wright-ace-attorney-trilogy",
+    "title": "Phoenix Wright: Ace Attorney Trilogy",
+    "developerIds": [
+      "capcom"
+    ],
+    "publisherIds": [
+      "capcom"
+    ],
+    "genreIds": [
+      "visual-novel",
+      "adventure"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2019,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Visual novel courtroom dengan evidence dan cross-examination.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 81,
+      "scale": 100
+    }
+  },
+  {
+    "id": "portal-2",
+    "slug": "portal-2",
+    "title": "Portal 2",
+    "developerIds": [
+      "valve"
+    ],
+    "publisherIds": [
+      "valve"
+    ],
+    "genreIds": [
+      "puzzle"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-3",
+      "xbox-one"
+    ],
+    "releaseYear": 2011,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Puzzle first-person dengan portal gun dan kampanye co-op.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 95,
+      "scale": 100
+    }
+  },
+  {
+    "id": "re4-remake",
+    "slug": "resident-evil-4-remake",
+    "title": "Resident Evil 4 (Remake)",
+    "developerIds": [
+      "capcom"
+    ],
+    "publisherIds": [
+      "capcom"
+    ],
+    "genreIds": [
+      "horror",
+      "action",
+      "shooter",
+      "survival-horror"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s"
+    ],
+    "releaseYear": 2023,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Survival horror over-the-shoulder dengan resource management.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 93,
+      "scale": 100
+    }
+  },
+  {
+    "id": "returnal",
+    "slug": "returnal",
+    "title": "Returnal",
+    "developerIds": [
+      "housemarque"
+    ],
+    "publisherIds": [
+      "sony-interactive-entertainment"
+    ],
+    "genreIds": [
+      "roguelike",
+      "shooter"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5"
+    ],
+    "releaseYear": 2021,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Third-person roguelike shooter di Atropos.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 86,
+      "scale": 100
+    }
+  },
+  {
+    "id": "rocket-league",
+    "slug": "rocket-league",
+    "title": "Rocket League",
+    "developerIds": [
+      "psyonix"
+    ],
+    "publisherIds": [
+      "epic-games"
+    ],
+    "genreIds": [
+      "sports",
+      "racing"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2015,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Soccer dengan mobil rocket-powered.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 86,
+      "scale": 100
+    }
+  },
+  {
+    "id": "sekiro",
+    "slug": "sekiro",
+    "title": "Sekiro: Shadows Die Twice",
+    "developerIds": [
+      "fromsoftware"
+    ],
+    "publisherIds": [
+      "activision"
+    ],
+    "genreIds": [
+      "action",
+      "souls-like"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-one"
+    ],
+    "releaseYear": 2019,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Action berpusat posture dan deflection di era Sengoku fiktif.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 90,
+      "scale": 100
+    }
+  },
+  {
+    "id": "slay-the-spire",
+    "slug": "slay-the-spire",
+    "title": "Slay the Spire",
+    "developerIds": [
+      "mega-crit"
+    ],
+    "publisherIds": [
+      "mega-crit"
+    ],
+    "genreIds": [
+      "roguelike",
+      "strategy",
+      "card-game"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-one",
+      "nintendo-switch",
+      "mobile"
+    ],
+    "releaseYear": 2019,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Deckbuilder roguelike dengan path map dan sinergi kartu.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 89,
+      "scale": 100
+    }
+  },
+  {
+    "id": "starcraft-2",
+    "slug": "starcraft-2",
+    "title": "StarCraft II",
+    "developerIds": [
+      "blizzard-entertainment"
+    ],
+    "publisherIds": [
+      "blizzard-entertainment"
+    ],
+    "genreIds": [
+      "real-time-strategy",
+      "strategy"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc"
+    ],
+    "releaseYear": 2010,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "RTS esports dengan three races dan ladder.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 93,
+      "scale": 100
+    }
+  },
+  {
+    "id": "stardew-valley",
+    "slug": "stardew-valley",
+    "title": "Stardew Valley",
+    "developerIds": [
+      "concernedape"
+    ],
+    "publisherIds": [
+      "concernedape"
+    ],
+    "genreIds": [
+      "simulation"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-one",
+      "nintendo-switch",
+      "mobile"
+    ],
+    "releaseYear": 2016,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Farm simulation dengan hubungan warga, musim, dan crafting.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 89,
+      "scale": 100
+    }
+  },
+  {
+    "id": "street-fighter-6",
+    "slug": "street-fighter-6",
+    "title": "Street Fighter 6",
+    "developerIds": [
+      "capcom"
+    ],
+    "publisherIds": [
+      "capcom"
+    ],
+    "genreIds": [
+      "fighting"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s"
+    ],
+    "releaseYear": 2023,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Fighting dengan Drive system dan Modern/Classic controls.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 92,
+      "scale": 100
+    }
+  },
+  {
+    "id": "tetris-99",
+    "slug": "tetris-99",
+    "title": "Tetris 99",
+    "developerIds": [
+      "arika"
+    ],
+    "publisherIds": [
+      "nintendo"
+    ],
+    "genreIds": [
+      "puzzle",
+      "battle-royale"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "nintendo-switch"
+    ],
+    "releaseYear": 2019,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Battle royale puzzle 99-player.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 83,
+      "scale": 100
+    }
+  },
+  {
+    "id": "tetris-effect",
+    "slug": "tetris-effect-connected",
+    "title": "Tetris Effect: Connected",
+    "developerIds": [
+      "monstars-resonair"
+    ],
+    "publisherIds": [
+      "enhance"
+    ],
+    "genreIds": [
+      "puzzle"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-series-x-s",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2020,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Puzzle blok dengan presentasi audiovisual dan mode multiplayer.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 88,
+      "scale": 100
+    }
+  },
+  {
+    "id": "botw",
+    "slug": "zelda-breath-of-the-wild",
+    "title": "The Legend of Zelda: Breath of the Wild",
+    "developerIds": [
+      "nintendo-epd"
+    ],
+    "publisherIds": [
+      "nintendo"
+    ],
+    "genreIds": [
+      "adventure",
+      "open-world",
+      "action"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "nintendo-switch",
+      "wii-u"
+    ],
+    "releaseYear": 2017,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Open-air adventure dengan physics systemic dan eksplorasi bebas.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 97,
+      "scale": 100
+    }
+  },
+  {
+    "id": "totk",
+    "slug": "zelda-tears-of-the-kingdom",
+    "title": "The Legend of Zelda: Tears of the Kingdom",
+    "developerIds": [
+      "nintendo-epd"
+    ],
+    "publisherIds": [
+      "nintendo"
+    ],
+    "genreIds": [
+      "adventure",
+      "open-world",
+      "action"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "nintendo-switch"
+    ],
+    "releaseYear": 2023,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Systemic Zelda dengan Ultrahand, Fuse, Ascend.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 96,
+      "scale": 100
+    }
+  },
+  {
+    "id": "witcher-3",
+    "slug": "the-witcher-3",
+    "title": "The Witcher 3: Wild Hunt",
+    "developerIds": [
+      "cd-projekt-red"
+    ],
+    "publisherIds": [
+      "cd-projekt"
+    ],
+    "genreIds": [
+      "rpg",
+      "open-world",
+      "adventure"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "playstation-5",
+      "xbox-one",
+      "xbox-series-x-s",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2015,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Open-world RPG dengan quest padat narasi.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 92,
+      "scale": 100
+    }
+  },
+  {
+    "id": "r6-siege",
+    "slug": "rainbow-six-siege",
+    "title": "Tom Clancy's Rainbow Six Siege",
+    "developerIds": [
+      "ubisoft-montreal"
+    ],
+    "publisherIds": [
+      "ubisoft"
+    ],
+    "genreIds": [
+      "fps",
+      "shooter",
+      "tactical"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one"
+    ],
+    "releaseYear": 2015,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Tactical FPS destruction-based dengan operator roster.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 79,
+      "scale": 100
+    }
+  },
+  {
+    "id": "valorant",
+    "slug": "valorant",
+    "title": "VALORANT",
+    "developerIds": [
+      "riot-games"
+    ],
+    "publisherIds": [
+      "riot-games"
+    ],
+    "genreIds": [
+      "fps",
+      "shooter"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "xbox-series-x-s"
+    ],
+    "releaseYear": 2020,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Tactical FPS 5v5 dengan agent abilities.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 80,
+      "scale": 100
+    }
+  },
+  {
+    "id": "vampire-survivors",
+    "slug": "vampire-survivors",
+    "title": "Vampire Survivors",
+    "developerIds": [
+      "poncle"
+    ],
+    "publisherIds": [
+      "poncle"
+    ],
+    "genreIds": [
+      "roguelite",
+      "survival"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "xbox-series-x-s",
+      "nintendo-switch",
+      "mobile"
+    ],
+    "releaseYear": 2022,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Survival roguelite auto-attack dengan weapon evolution.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 86,
+      "scale": 100
+    }
+  },
+  {
+    "id": "warframe",
+    "slug": "warframe",
+    "title": "Warframe",
+    "developerIds": [
+      "digital-extremes"
+    ],
+    "publisherIds": [
+      "digital-extremes"
+    ],
+    "genreIds": [
+      "action",
+      "shooter",
+      "tps"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-5",
+      "playstation-4",
+      "xbox-series-x-s",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2013,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Co-op action dengan frame powers dan parkour.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 69,
+      "scale": 100
+    }
+  },
+  {
+    "id": "xcom-2",
+    "slug": "xcom-2",
+    "title": "XCOM 2",
+    "developerIds": [
+      "firaxis-games"
+    ],
+    "publisherIds": [
+      "2k"
+    ],
+    "genreIds": [
+      "tactical",
+      "strategy",
+      "turn-based"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc",
+      "playstation-4",
+      "xbox-one",
+      "nintendo-switch"
+    ],
+    "releaseYear": 2016,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Tactical turn-based squad combat melawan alien occupation.",
+    "rating": {
+      "source": "Metacritic",
+      "score": 88,
+      "scale": 100
+    }
+  },
+  {
+    "id": "osu",
+    "slug": "osu",
+    "title": "osu!",
+    "developerIds": [
+      "dean-herbert"
+    ],
+    "publisherIds": [
+      "ppy"
+    ],
+    "genreIds": [
+      "rhythm"
+    ],
+    "tagIds": [],
+    "platformIds": [
+      "pc"
+    ],
+    "releaseYear": 2007,
+    "updatedAt": "2026-09-12T06:06:32.085Z",
+    "status": "released",
+    "description": "Rhythm game community-driven dengan multiple modes."
+  }
+]

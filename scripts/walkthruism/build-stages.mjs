@@ -1,0 +1,70 @@
+#!/usr/bin/env node
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
+const sourcePath = join(root, "src/data/walkthruism/source/stages.json");
+const outDir = join(root, "src/data/walkthruism/stages");
+const publicDir = join(root, "public/walkthruism/data/stages");
+
+let rows = [];
+try {
+  const raw = JSON.parse(await readFile(sourcePath, "utf8"));
+  rows = Array.isArray(raw) ? raw : raw.stages || [];
+} catch {
+  rows = [];
+}
+
+const cleaned = [];
+const seen = new Set();
+for (const s of rows) {
+  if (!s?.id || !s?.slug || !s?.name || !s?.gameId || !s?.gameSlug) {
+    console.warn("[stages] skip invalid", s?.id || s?.slug);
+    continue;
+  }
+  const key = `${s.gameSlug}::${s.slug}`;
+  if (seen.has(key)) continue;
+  seen.add(key);
+  cleaned.push(s);
+}
+
+const byGame = {};
+for (const s of cleaned) {
+  (byGame[s.gameSlug] ||= []).push(s.slug);
+}
+
+const database = {
+  meta: {
+    generatedAt: new Date().toISOString(),
+    count: cleaned.length,
+    identity: "Walkthruism Stage / Map Database",
+  },
+  stages: cleaned,
+  byGame,
+};
+
+await mkdir(outDir, { recursive: true });
+await mkdir(publicDir, { recursive: true });
+await writeFile(join(outDir, "database.json"), JSON.stringify(database));
+await writeFile(join(publicDir, "database.json"), JSON.stringify(database));
+await writeFile(join(outDir, "stages.json"), JSON.stringify(cleaned, null, 2) + "\n");
+
+try {
+  await readFile(sourcePath, "utf8");
+} catch {
+  await mkdir(join(root, "src/data/walkthruism/source"), { recursive: true });
+  await writeFile(
+    sourcePath,
+    JSON.stringify(
+      {
+        stages: [],
+        _note: "Only for games with hasStages/hasMaps/hasLocations/hasDungeons.",
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+}
+
+console.log(`[stages] ${cleaned.length} entries`);

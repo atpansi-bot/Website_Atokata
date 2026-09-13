@@ -1,0 +1,18 @@
+[
+  {
+    "gameSlug": "example-gacha-only-when-real",
+    "enabledKinds": ["character", "weapon", "element", "banner", "event"],
+    "label": "profile:gacha-character",
+    "notes": "Example only — do not enable without real entity rows."
+  },
+  {
+    "gameSlug": "example-class-rpg",
+    "enabledKinds": ["class", "skill", "equipment", "dungeon", "quest"],
+    "label": "profile:class-rpg"
+  },
+  {
+    "gameSlug": "example-racing",
+    "enabledKinds": ["vehicle", "track", "livery", "championship"],
+    "label": "profile:racing"
+  }
+]

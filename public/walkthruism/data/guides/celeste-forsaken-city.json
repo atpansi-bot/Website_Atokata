@@ -1,0 +1,25 @@
+{
+  "id": "cel-1",
+  "slug": "celeste-forsaken-city",
+  "title": "Forsaken City: mekanik dash",
+  "summary": "Dash, coyote time, dan checkpoint tanpa mengandalkan assist mode.",
+  "difficulty": "easy",
+  "updated_at": "2026-07-20",
+  "game": {
+    "slug": "celeste",
+    "title": "Celeste"
+  },
+  "sections": [
+    {
+      "position": 1,
+      "heading": "Dasar gerakan",
+      "body": "Lari, loncat, dash satu kali di udara. Dash mengisi ulang saat tanah atau crystal hijau."
+    },
+    {
+      "position": 2,
+      "heading": "Strawberry dan Cassette",
+      "body": "Strawberry opsional. Cassette membuka B-Side; selesaikan A-Side dulu jika baru belajar."
+    }
+  ],
+  "content_kind": "guide"
+}

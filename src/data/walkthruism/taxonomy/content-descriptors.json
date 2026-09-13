@@ -1,0 +1,10 @@
+[
+  { "id": "violence", "slug": "violence", "name": "Violence" },
+  { "id": "gore", "slug": "gore", "name": "Gore" },
+  { "id": "horror", "slug": "horror", "name": "Horror" },
+  { "id": "sexual", "slug": "sexual-themes", "name": "Sexual themes" },
+  { "id": "mature", "slug": "mature-themes", "name": "Mature themes" },
+  { "id": "gambling", "slug": "gambling-mechanics", "name": "Gambling mechanics" },
+  { "id": "language", "slug": "strong-language", "name": "Strong language" },
+  { "id": "other", "slug": "other", "name": "Other" }
+]

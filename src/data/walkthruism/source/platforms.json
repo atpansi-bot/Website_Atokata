@@ -1,0 +1,52 @@
+[
+  {
+    "id": "mobile",
+    "name": "Mobile",
+    "family": "Mobile"
+  },
+  {
+    "id": "switch",
+    "name": "Nintendo Switch",
+    "family": "Nintendo"
+  },
+  {
+    "id": "switch-2",
+    "name": "Nintendo Switch 2",
+    "family": "Nintendo"
+  },
+  {
+    "id": "pc",
+    "name": "PC",
+    "family": "Computer"
+  },
+  {
+    "id": "ps3",
+    "name": "PlayStation 3",
+    "family": "PlayStation"
+  },
+  {
+    "id": "ps4",
+    "name": "PlayStation 4",
+    "family": "PlayStation"
+  },
+  {
+    "id": "ps5",
+    "name": "PlayStation 5",
+    "family": "PlayStation"
+  },
+  {
+    "id": "wii-u",
+    "name": "Wii U",
+    "family": "Nintendo"
+  },
+  {
+    "id": "xbox-one",
+    "name": "Xbox One",
+    "family": "Xbox"
+  },
+  {
+    "id": "xbox-series",
+    "name": "Xbox Series X|S",
+    "family": "Xbox"
+  }
+]

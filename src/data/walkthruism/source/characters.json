@@ -1,0 +1,4 @@
+{
+  "characters": [],
+  "_note": "Add character rows only for games with hasCharacters / module kind character. Schema is extensible."
+}

@@ -1,0 +1,4 @@
+{
+  "monsters": [],
+  "_note": "Boss multi-phase: use phases[].index 1,2,3 with per-phase HP/res/mechanics. Only for games with hasBosses/hasEnemies."
+}
