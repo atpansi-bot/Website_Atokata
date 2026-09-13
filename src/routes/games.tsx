@@ -8,20 +8,21 @@ import { validateFilterSearch } from "@/lib/walkthruism/filter";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/games")({
-  validateSearch: (s: Record<string, unknown>) => {
-    // only apply WT search validation on walkthruism host — hub games uses different search
-    return s as Record<string, unknown>;
+  validateSearch: (raw: Record<string, unknown>) => {
+    // Hub child routes ignore unknown params; Walkthruism uses filter schema.
+    try {
+      return validateFilterSearch(raw ?? {});
+    } catch {
+      return {};
+    }
   },
-  loader: async ({ location }) => {
+  loader: async () => {
     const site = await resolveSiteVariantAsync();
     if (site === "walkthruism") {
       return {
         site,
         genres: listGenres().map((g) => ({ id: g.id, name: g.name })),
         platforms: listPlatforms().map((p) => ({ id: p.id, name: p.name })),
-        search: validateFilterSearch(
-          Object.fromEntries(new URLSearchParams(location.search.replace(/^\?/, ""))),
-        ),
       } as const;
     }
     return { site: "main" as const };
@@ -45,17 +46,23 @@ export const Route = createFileRoute("/games")({
 
 function GamesRoot() {
   const data = Route.useLoaderData();
+  const search = Route.useSearch();
+
   if (data.site === "walkthruism") {
     return (
       <WalkthruismChrome>
-        <GlobalGameSearch
-          genres={data.genres}
-          platforms={data.platforms}
-          initialSearch={data.search}
-        />
+        <h1 className="font-serif text-4xl">Cari game</h1>
+        <div className="mt-6">
+          <GlobalGameSearch
+            genres={data.genres}
+            platforms={data.platforms}
+            initialSearch={search}
+          />
+        </div>
       </WalkthruismChrome>
     );
   }
+
   return (
     <SiteShell>
       <Outlet />
