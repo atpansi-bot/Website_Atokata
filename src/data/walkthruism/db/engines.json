@@ -1,1 +1,379 @@
-[]
+[
+  {
+    "id": "unreal",
+    "slug": "unreal",
+    "name": "Unreal Engine",
+    "developer": "Epic Games",
+    "versions": [
+      "4",
+      "5",
+      "5.1",
+      "5.2",
+      "5.3",
+      "5.4"
+    ],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xbox-series",
+      "xbox-one",
+      "switch",
+      "android",
+      "ios",
+      "macos",
+      "linux"
+    ],
+    "license": "Source-available (royalty above threshold)",
+    "website": "https://www.unrealengine.com",
+    "metadata": {
+      "family": "unreal",
+      "openSource": false
+    }
+  },
+  {
+    "id": "unity",
+    "slug": "unity",
+    "name": "Unity",
+    "developer": "Unity Technologies",
+    "versions": [
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "6"
+    ],
+    "platforms": [
+      "pc",
+      "macos",
+      "linux",
+      "ps5",
+      "ps4",
+      "xbox-series",
+      "xbox-one",
+      "switch",
+      "android",
+      "ios",
+      "web",
+      "vr"
+    ],
+    "license": "Proprietary (tiered plans)",
+    "website": "https://unity.com",
+    "metadata": {
+      "family": "unity",
+      "openSource": false
+    }
+  },
+  {
+    "id": "godot",
+    "slug": "godot",
+    "name": "Godot",
+    "developer": "Godot Engine contributors",
+    "versions": [
+      "3.x",
+      "4.x"
+    ],
+    "platforms": [
+      "pc",
+      "macos",
+      "linux",
+      "android",
+      "ios",
+      "web"
+    ],
+    "license": "MIT",
+    "website": "https://godotengine.org",
+    "metadata": {
+      "family": "godot",
+      "openSource": true
+    }
+  },
+  {
+    "id": "cryengine",
+    "slug": "cryengine",
+    "name": "CryEngine",
+    "developer": "Crytek",
+    "versions": [
+      "5"
+    ],
+    "platforms": [
+      "pc",
+      "ps4",
+      "xbox-one"
+    ],
+    "license": "Proprietary",
+    "website": "https://www.cryengine.com",
+    "metadata": {
+      "family": "cryengine"
+    }
+  },
+  {
+    "id": "source",
+    "slug": "source",
+    "name": "Source",
+    "developer": "Valve",
+    "versions": [
+      "1",
+      "2"
+    ],
+    "platforms": [
+      "pc",
+      "linux",
+      "macos"
+    ],
+    "license": "Proprietary",
+    "website": "https://developer.valvesoftware.com",
+    "metadata": {
+      "family": "source",
+      "aliases": [
+        "Source 2",
+        "Source2"
+      ]
+    }
+  },
+  {
+    "id": "source-2",
+    "slug": "source-2",
+    "name": "Source 2",
+    "developer": "Valve",
+    "versions": [
+      "2"
+    ],
+    "platforms": [
+      "pc",
+      "linux"
+    ],
+    "license": "Proprietary",
+    "website": "https://developer.valvesoftware.com",
+    "metadata": {
+      "family": "source",
+      "parentEngineId": "source"
+    }
+  },
+  {
+    "id": "id-tech",
+    "slug": "id-tech",
+    "name": "id Tech",
+    "developer": "id Software",
+    "versions": [
+      "6",
+      "7",
+      "8"
+    ],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xbox-series",
+      "xbox-one"
+    ],
+    "license": "Proprietary",
+    "website": "https://www.idsoftware.com",
+    "metadata": {
+      "family": "id-tech"
+    }
+  },
+  {
+    "id": "frostbite",
+    "slug": "frostbite",
+    "name": "Frostbite",
+    "developer": "EA / DICE",
+    "versions": [
+      "3",
+      "4"
+    ],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xbox-series",
+      "xbox-one"
+    ],
+    "license": "Internal",
+    "website": null,
+    "metadata": {
+      "family": "frostbite"
+    }
+  },
+  {
+    "id": "creation",
+    "slug": "creation",
+    "name": "Creation Engine",
+    "developer": "Bethesda Game Studios",
+    "versions": [
+      "1",
+      "2"
+    ],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xbox-series",
+      "xbox-one"
+    ],
+    "license": "Internal",
+    "website": null,
+    "metadata": {
+      "family": "creation"
+    }
+  },
+  {
+    "id": "re-engine",
+    "slug": "re-engine",
+    "name": "RE Engine",
+    "developer": "Capcom",
+    "versions": [],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xbox-series",
+      "xbox-one"
+    ],
+    "license": "Internal",
+    "website": null,
+    "metadata": {
+      "family": "re-engine"
+    }
+  },
+  {
+    "id": "mt-framework",
+    "slug": "mt-framework",
+    "name": "MT Framework",
+    "developer": "Capcom",
+    "versions": [],
+    "platforms": [
+      "pc",
+      "ps4",
+      "xbox-one"
+    ],
+    "license": "Internal",
+    "website": null,
+    "metadata": {
+      "family": "capcom"
+    }
+  },
+  {
+    "id": "redengine",
+    "slug": "redengine",
+    "name": "REDengine",
+    "developer": "CD Projekt RED",
+    "versions": [
+      "3",
+      "4"
+    ],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xbox-series",
+      "xbox-one"
+    ],
+    "license": "Internal",
+    "website": null,
+    "metadata": {
+      "family": "redengine"
+    }
+  },
+  {
+    "id": "anvil",
+    "slug": "anvil",
+    "name": "Anvil / Ubisoft Anvil",
+    "developer": "Ubisoft",
+    "versions": [],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xbox-series",
+      "xbox-one"
+    ],
+    "license": "Internal",
+    "website": null,
+    "metadata": {
+      "family": "ubisoft"
+    }
+  },
+  {
+    "id": "snowdrop",
+    "slug": "snowdrop",
+    "name": "Snowdrop",
+    "developer": "Massive Entertainment / Ubisoft",
+    "versions": [],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4",
+      "xbox-series",
+      "xbox-one"
+    ],
+    "license": "Internal",
+    "website": null,
+    "metadata": {
+      "family": "ubisoft"
+    }
+  },
+  {
+    "id": "decima",
+    "slug": "decima",
+    "name": "Decima",
+    "developer": "Guerrilla Games",
+    "versions": [],
+    "platforms": [
+      "pc",
+      "ps5",
+      "ps4"
+    ],
+    "license": "Internal",
+    "website": null,
+    "metadata": {
+      "family": "decima"
+    }
+  },
+  {
+    "id": "fox",
+    "slug": "fox",
+    "name": "Fox Engine",
+    "developer": "Kojima Productions / Konami",
+    "versions": [],
+    "platforms": [
+      "pc",
+      "ps4",
+      "ps3",
+      "xbox-one"
+    ],
+    "license": "Internal",
+    "website": null,
+    "metadata": {
+      "family": "fox"
+    }
+  },
+  {
+    "id": "proprietary",
+    "slug": "proprietary",
+    "name": "Proprietary",
+    "developer": "Various",
+    "versions": [],
+    "platforms": [],
+    "license": "Varies",
+    "website": null,
+    "metadata": {
+      "family": "proprietary",
+      "catchAll": true
+    }
+  },
+  {
+    "id": "other",
+    "slug": "other",
+    "name": "Other / unspecified",
+    "developer": "—",
+    "versions": [],
+    "platforms": [],
+    "license": null,
+    "website": null,
+    "metadata": {
+      "family": "other",
+      "catchAll": true
+    }
+  }
+]

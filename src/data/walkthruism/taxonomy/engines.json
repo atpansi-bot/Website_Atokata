@@ -2,56 +2,109 @@
   {
     "id": "unreal",
     "slug": "unreal",
-    "name": "Unreal Engine"
+    "name": "Unreal Engine",
+    "description": "Epic Games"
   },
   {
     "id": "unity",
     "slug": "unity",
-    "name": "Unity"
+    "name": "Unity",
+    "description": "Unity Technologies"
   },
   {
     "id": "godot",
     "slug": "godot",
-    "name": "Godot"
+    "name": "Godot",
+    "description": "Godot Engine contributors"
   },
   {
     "id": "cryengine",
     "slug": "cryengine",
-    "name": "CryEngine"
+    "name": "CryEngine",
+    "description": "Crytek"
   },
   {
     "id": "source",
     "slug": "source",
-    "name": "Source / Source 2"
+    "name": "Source",
+    "description": "Valve"
+  },
+  {
+    "id": "source-2",
+    "slug": "source-2",
+    "name": "Source 2",
+    "description": "Valve"
   },
   {
     "id": "id-tech",
     "slug": "id-tech",
-    "name": "id Tech"
+    "name": "id Tech",
+    "description": "id Software"
   },
   {
     "id": "frostbite",
     "slug": "frostbite",
-    "name": "Frostbite"
+    "name": "Frostbite",
+    "description": "EA / DICE"
   },
   {
     "id": "creation",
     "slug": "creation",
-    "name": "Creation Engine"
+    "name": "Creation Engine",
+    "description": "Bethesda Game Studios"
   },
   {
     "id": "re-engine",
     "slug": "re-engine",
-    "name": "RE Engine"
+    "name": "RE Engine",
+    "description": "Capcom"
+  },
+  {
+    "id": "mt-framework",
+    "slug": "mt-framework",
+    "name": "MT Framework",
+    "description": "Capcom"
+  },
+  {
+    "id": "redengine",
+    "slug": "redengine",
+    "name": "REDengine",
+    "description": "CD Projekt RED"
+  },
+  {
+    "id": "anvil",
+    "slug": "anvil",
+    "name": "Anvil / Ubisoft Anvil",
+    "description": "Ubisoft"
+  },
+  {
+    "id": "snowdrop",
+    "slug": "snowdrop",
+    "name": "Snowdrop",
+    "description": "Massive Entertainment / Ubisoft"
+  },
+  {
+    "id": "decima",
+    "slug": "decima",
+    "name": "Decima",
+    "description": "Guerrilla Games"
+  },
+  {
+    "id": "fox",
+    "slug": "fox",
+    "name": "Fox Engine",
+    "description": "Kojima Productions / Konami"
   },
   {
     "id": "proprietary",
     "slug": "proprietary",
-    "name": "Proprietary"
+    "name": "Proprietary",
+    "description": "Various"
   },
   {
     "id": "other",
     "slug": "other",
-    "name": "Other / unspecified"
+    "name": "Other / unspecified",
+    "description": "—"
   }
 ]
