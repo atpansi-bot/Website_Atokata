@@ -152,3 +152,13 @@ export function searchGames(
 
   return list;
 }
+
+
+/** Lazy CDN indexes — prefer these over bundling full DB */
+export {
+  loadTypeIndex,
+  loadGlobalIndex,
+  loadSearchManifest,
+  loadGamesIndexLazy,
+  clearIndexCache,
+} from "./index-loader";

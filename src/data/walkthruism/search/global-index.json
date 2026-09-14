@@ -1,0 +1,35 @@
+{
+  "type": "global",
+  "version": 1,
+  "generatedAt": "2026-09-14T02:42:13.975Z",
+  "count": 0,
+  "documents": [],
+  "totals": {
+    "games": 0,
+    "guides": 0,
+    "characters": 0,
+    "weapons": 0
+  },
+  "indexes": {
+    "games": {
+      "file": "games-index.json",
+      "count": 0,
+      "chunked": false
+    },
+    "guides": {
+      "file": "guides-index.json",
+      "count": 0,
+      "chunked": false
+    },
+    "characters": {
+      "file": "characters-index.json",
+      "count": 0,
+      "chunked": false
+    },
+    "weapons": {
+      "file": "weapons-index.json",
+      "count": 0,
+      "chunked": false
+    }
+  }
+}

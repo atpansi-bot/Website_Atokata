@@ -1,205 +1,415 @@
 #!/usr/bin/env node
 /**
- * Build Fuse/FlexSearch-ready global search index from Global Game Database.
- * Auto-generated at build — UI must not hardcode game lists.
+ * SEARCH INDEX generation (build-time only)
+ *
+ * Emits compact indexes — never the full relational database — for browser search:
+ *   games-index.json
+ *   characters-index.json
+ *   weapons-index.json
+ *   guides-index.json
+ *   global-index.json   (manifest + optional tiny cross-type entries)
+ *
+ * Chunking: when a type exceeds CHUNK_THRESHOLD, split by first letter under
+ *   public/walkthruism/data/search/chunks/{type}/
+ *
+ * Client must lazy-load only the type (and letter) needed.
  */
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir, access } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const dbPath = join(root, "src/data/walkthruism/db/database.json");
-const outDir = join(root, "src/data/walkthruism/search");
-const publicOut = join(root, "public/walkthruism/data");
+const catalogPath = join(root, "src/data/walkthruism/generated/catalog.json");
+const sourceGuides = join(root, "src/data/walkthruism/source/guides.json");
+const charactersDir = join(root, "src/data/walkthruism/characters");
+const universalDir = join(root, "src/data/walkthruism/universal");
+const outSearch = join(root, "src/data/walkthruism/search");
+const publicSearch = join(root, "public/walkthruism/data/search");
+const publicData = join(root, "public/walkthruism/data");
 
-const db = JSON.parse(await readFile(dbPath, "utf8"));
+const CHUNK_THRESHOLD = 80; // documents per type before letter-chunking
+const CHUNK_SIZE_SOFT = 40;
 
-const byId = (arr) => new Map((arr || []).map((x) => [x.id, x]));
-
-const publishers = byId(db.publishers);
-const developers = byId(db.developers);
-const studios = byId(db.studios);
-const engines = byId(db.engines);
-const genres = byId(db.genres);
-const tags = byId(db.tags);
-const platforms = byId(db.platforms);
-const languages = byId(db.languages);
-const regions = byId(db.regions);
-
-function names(ids, map) {
-  return (ids || []).map((id) => map.get(id)?.name).filter(Boolean);
+async function exists(p) {
+  try {
+    await access(p);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
-const documents = (db.games || []).map((g) => {
-  const publisherNames = names(g.publisherIds, publishers);
-  const developerNames = names(g.developerIds, developers);
-  const studioNames = names(g.studioIds, studios);
-  const engineNames = names(g.engineIds, engines);
-  const genreNames = names(g.genreIds, genres);
-  const tagNames = names(g.tagIds, tags);
-  // Derive searchable tags from genres/modes signals already on the game (no invented publishers)
-  const derivedTags = new Set(tagNames);
-  for (const gn of names(g.genreIds, genres)) {
-    const low = gn.toLowerCase();
-    if (low.includes("indie")) derivedTags.add("Indie");
-    if (low === "open world" || low.includes("open-world") || low.includes("open world")) derivedTags.add("Open World");
+async function readJsonSafe(p, fallback) {
+  try {
+    return JSON.parse(await readFile(p, "utf8"));
+  } catch {
+    return fallback;
   }
-  if (g.multiplayer) derivedTags.add("Multiplayer");
-  if (g.singleplayer) derivedTags.add("Singleplayer");
-  if (g.coop) derivedTags.add("Co-op");
-  if (g.competitive) derivedTags.add("Competitive");
-  // modeIds resolved names
-  for (const mid of g.modeIds || []) {
-    const m = (db.modes || []).find((x) => x.id === mid);
-    if (m?.name) derivedTags.add(m.name);
-  }
-  const tagNamesFinal = [...derivedTags];
-  const platformNames = names(g.platformIds, platforms);
-  const languageNames = names(g.languageIds, languages);
-  const regionNames = names(g.regionIds, regions);
-  const alt = g.alternativeTitles || [];
+}
 
+function byId(arr) {
+  return new Map((arr || []).map((x) => [x.id, x]));
+}
+
+function names(ids, map) {
+  return (ids || []).map((id) => map.get(id)?.name || id).filter(Boolean);
+}
+
+function letterKey(title) {
+  const c = String(title || "")
+    .trim()
+    .charAt(0)
+    .toUpperCase();
+  if (c >= "A" && c <= "Z") return c;
+  return "#";
+}
+
+function haystack(...parts) {
+  return parts
+    .flat()
+    .filter(Boolean)
+    .map(String)
+    .join(" ")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Compact game doc — no full description dump beyond short summary */
+function gameDoc(g, maps) {
+  const publisherNames = names(g.publisherIds, maps.publishers);
+  const developerNames = names(g.developerIds, maps.developers);
+  const studioNames = names(g.studioIds, maps.studios);
+  const engineNames = names(g.engineIds, maps.engines);
+  const genreNames = names(g.genreIds, maps.genres);
+  const tagNames = names(g.tagIds, maps.tags);
+  const platformNames = names(g.platformIds, maps.platforms);
+  const alt = g.alternativeTitles || [];
   return {
+    type: "game",
     id: g.id,
     slug: g.slug,
     title: g.title,
     alternativeTitles: alt,
-    publishers: publisherNames,
     developers: developerNames,
+    publishers: publisherNames,
     studios: studioNames,
     engines: engineNames,
     genres: genreNames,
-    tags: tagNamesFinal,
+    tags: tagNames,
     platforms: platformNames,
-    languages: languageNames,
-    regions: regionNames,
-    description: g.description || "",
-    releaseYear: g.releaseYear ?? null,
-    status: g.status,
-    ratingScore: g.rating?.score ?? null,
-    contentVisibility: g.contentVisibility || (g.adultContent?.hasSexualContent ? "adult" : g.adultContent?.hasAdultThemes ? "mature" : "safe"),
-    // Single haystack for simple filters + Fuse keys below
-    haystack: [
+    releaseYear: g.releaseYear ?? (g.releaseDate ? Number(String(g.releaseDate).slice(0, 4)) : null),
+    status: g.status || "released",
+    ratingScore: g.rating?.score ?? g.metacritic ?? null,
+    contentVisibility: g.contentVisibility || "safe",
+    haystack: haystack(
       g.title,
-      ...alt,
-      ...publisherNames,
-      ...developerNames,
-      ...studioNames,
-      ...engineNames,
-      ...genreNames,
-      ...tagNamesFinal,
-      ...platformNames,
-      ...languageNames,
-      ...regionNames,
-      g.description || "",
-    ]
-      .join(" ")
-      .toLowerCase(),
+      alt,
+      developerNames,
+      publisherNames,
+      studioNames,
+      engineNames,
+      genreNames,
+      tagNames,
+      platformNames,
+    ),
   };
-});
-
-const indexMeta = {
-  generatedAt: new Date().toISOString(),
-  documentCount: documents.length,
-  fields: [
-    "title",
-    "alternativeTitles",
-    "publishers",
-    "developers",
-    "studios",
-    "engines",
-    "genres",
-    "tags",
-    "platforms",
-    "languages",
-    "regions",
-  ],
-  fuseKeys: [
-    { name: "title", weight: 0.28 },
-    { name: "alternativeTitles", weight: 0.12 },
-    { name: "publishers", weight: 0.1 },
-    { name: "developers", weight: 0.1 },
-    { name: "studios", weight: 0.06 },
-    { name: "engines", weight: 0.05 },
-    { name: "genres", weight: 0.1 },
-    { name: "tags", weight: 0.06 },
-    { name: "platforms", weight: 0.07 },
-    { name: "languages", weight: 0.03 },
-    { name: "regions", weight: 0.03 },
-  ],
-};
-
-await mkdir(outDir, { recursive: true });
-await mkdir(publicOut, { recursive: true });
-await mkdir(join(publicOut, "search"), { recursive: true });
-
-function visOf(d) {
-  const v = d.contentVisibility || "safe";
-  return v === "adult" || v === "mature" ? v : "safe";
 }
 
-const safeDocs = documents.filter((d) => visOf(d) === "safe");
-const matureDocs = documents.filter((d) => visOf(d) === "mature");
-const adultDocs = documents.filter((d) => visOf(d) === "adult");
-
-function pack(docs, visibility) {
+function guideDoc(g) {
   return {
-    meta: {
-      ...indexMeta,
-      documentCount: docs.length,
-      visibility,
-      note:
-        visibility === "adult"
-          ? "UX-gated payload — not a security boundary; not included in default client bundle."
-          : visibility === "safe"
-            ? "Default public payload for Safe mode."
-            : "Fetched when Mature mode is selected.",
-    },
-    documents: docs,
+    type: "guide",
+    id: g.id || g.slug,
+    slug: g.slug,
+    title: g.title,
+    gameSlug: g.gameSlug || g.game || null,
+    category: g.category || null,
+    tags: g.tags || [],
+    difficulty: g.difficulty || null,
+    haystack: haystack(g.title, g.summary, g.category, g.tags, g.gameSlug),
   };
 }
 
-// Default index = SAFE only (bundled / static import). Adult never in default payload.
-const safePack = pack(safeDocs, "safe");
-await writeFile(join(outDir, "games-search-index.json"), JSON.stringify(safePack));
-await writeFile(join(publicOut, "games-search-index.json"), JSON.stringify(safePack));
-await writeFile(join(publicOut, "search", "safe.json"), JSON.stringify(safePack));
-await writeFile(join(publicOut, "search", "mature.json"), JSON.stringify(pack(matureDocs, "mature")));
-// Adult: public path exists for post-gate fetch only — not statically imported into the app shell.
-await writeFile(join(publicOut, "search", "adult.json"), JSON.stringify(pack(adultDocs, "adult")));
-// Manifest without embedding adult rows
-await writeFile(
-  join(publicOut, "search", "manifest.json"),
-  JSON.stringify({
-    generatedAt: indexMeta.generatedAt,
-    classes: {
-      safe: { path: "/walkthruism/data/search/safe.json", count: safeDocs.length, default: true },
-      mature: { path: "/walkthruism/data/search/mature.json", count: matureDocs.length, default: false },
-      adult: {
-        path: "/walkthruism/data/search/adult.json",
-        count: adultDocs.length,
-        default: false,
-        requiresAgeGate: true,
-        securityNote: "Age gate is UX access control, not DRM. Do not treat as a security barrier.",
+function characterDoc(c) {
+  return {
+    type: "character",
+    id: c.id || c.slug,
+    slug: c.slug || c.id,
+    name: c.name || c.title,
+    gameSlug: c.gameSlug || c.gameId || null,
+    rarity: c.rarity ?? null,
+    element: c.element || null,
+    role: c.role || null,
+    haystack: haystack(c.name, c.title, c.gameSlug, c.element, c.role, c.tags),
+  };
+}
+
+function weaponDoc(w) {
+  return {
+    type: "weapon",
+    id: w.id || w.slug,
+    slug: w.slug || w.id,
+    name: w.name || w.title,
+    gameSlug: w.gameSlug || w.gameId || null,
+    typeName: w.type || w.weaponType || null,
+    rarity: w.rarity ?? null,
+    haystack: haystack(w.name, w.title, w.gameSlug, w.type, w.weaponType, w.tags),
+  };
+}
+
+async function loadCharacters() {
+  const out = [];
+  // universal entities
+  const entities = await readJsonSafe(join(universalDir, "entities.json"), []);
+  if (Array.isArray(entities)) {
+    for (const e of entities) {
+      if (e?.kind === "character" || e?.entityType === "character") out.push(e);
+    }
+  }
+  // optional characters/*.json
+  if (await exists(charactersDir)) {
+    for (const f of await readdir(charactersDir)) {
+      if (!f.endsWith(".json")) continue;
+      const data = await readJsonSafe(join(charactersDir, f), null);
+      if (Array.isArray(data)) out.push(...data);
+      else if (data?.characters) out.push(...data.characters);
+    }
+  }
+  return out;
+}
+
+async function loadWeapons() {
+  const out = [];
+  const entities = await readJsonSafe(join(universalDir, "entities.json"), []);
+  if (Array.isArray(entities)) {
+    for (const e of entities) {
+      if (e?.kind === "weapon" || e?.entityType === "weapon") out.push(e);
+    }
+  }
+  const weaponsPath = join(root, "src/data/walkthruism/weapons");
+  if (await exists(weaponsPath)) {
+    for (const f of await readdir(weaponsPath)) {
+      if (!f.endsWith(".json")) continue;
+      const data = await readJsonSafe(join(weaponsPath, f), null);
+      if (Array.isArray(data)) out.push(...data);
+      else if (data?.weapons) out.push(...data.weapons);
+    }
+  }
+  return out;
+}
+
+async function writeChunks(type, docs) {
+  const chunkDir = join(publicSearch, "chunks", type);
+  await mkdir(chunkDir, { recursive: true });
+  const byLetter = {};
+  for (const d of docs) {
+    const title = d.title || d.name || d.slug || "";
+    const k = letterKey(title);
+    (byLetter[k] ||= []).push(d);
+  }
+  const manifest = { type, chunked: true, letters: {}, total: docs.length };
+  for (const [letter, items] of Object.entries(byLetter)) {
+    const file = `search-${letter}.json`;
+    await writeFile(join(chunkDir, file), JSON.stringify({ type, letter, documents: items }));
+    manifest.letters[letter] = { file, count: items.length };
+  }
+  await writeFile(join(chunkDir, "manifest.json"), JSON.stringify(manifest, null, 2));
+  return manifest;
+}
+
+async function main() {
+  await mkdir(outSearch, { recursive: true });
+  await mkdir(publicSearch, { recursive: true });
+  await mkdir(publicData, { recursive: true });
+
+  const db = await readJsonSafe(dbPath, { games: [] });
+  const catalog = await readJsonSafe(catalogPath, { games: [], guides: [] });
+
+  const maps = {
+    publishers: byId(db.publishers),
+    developers: byId(db.developers),
+    studios: byId(db.studios),
+    engines: byId(db.engines || []),
+    genres: byId(db.genres || catalog.genres),
+    tags: byId(db.tags),
+    platforms: byId(db.platforms || catalog.platforms),
+  };
+
+  // Prefer generated catalog when present (even if empty — WIP catalog must not pull legacy db rows)
+  const gamesSrc = Array.isArray(catalog.games)
+    ? catalog.games
+    : db.games || [];
+
+  const gamesIndex = gamesSrc.map((g) => {
+    // catalog list items may already be flat
+    if (g.publisherIds || g.developerIds) return gameDoc(g, maps);
+    return {
+      type: "game",
+      id: g.id || g.slug,
+      slug: g.slug,
+      title: g.title,
+      alternativeTitles: g.alternativeTitles || [],
+      developers: g.developers || (g.developer ? [g.developer] : []),
+      publishers: g.publishers || (g.publisher ? [g.publisher] : []),
+      studios: g.studios || [],
+      engines: g.engines || [],
+      genres: g.genres || [],
+      tags: g.tags || [],
+      platforms: g.platforms || [],
+      releaseYear: g.release_year ?? g.releaseYear ?? null,
+      status: g.status || "released",
+      ratingScore: g.metacritic ?? g.ratingScore ?? null,
+      contentVisibility: g.contentVisibility || "safe",
+      haystack: haystack(
+        g.title,
+        g.developer,
+        g.publisher,
+        g.summary,
+        g.genres,
+        g.platforms,
+      ),
+    };
+  });
+
+  const guidesSrc =
+    (Array.isArray(catalog.guides) && catalog.guides.length
+      ? catalog.guides
+      : await readJsonSafe(sourceGuides, [])) || [];
+  const guidesIndex = (Array.isArray(guidesSrc) ? guidesSrc : []).map(guideDoc);
+
+  const charactersIndex = (await loadCharacters()).map(characterDoc);
+  const weaponsIndex = (await loadWeapons()).map(weaponDoc);
+
+  // Content-mode splits for games (safe payload default)
+  const safeGames = gamesIndex.filter((d) => d.contentVisibility === "safe" || !d.contentVisibility);
+  const matureGames = gamesIndex.filter((d) => d.contentVisibility === "mature");
+  const adultGames = gamesIndex.filter((d) => d.contentVisibility === "adult");
+
+  async function writeIndex(name, documents, { chunk = true } = {}) {
+    const payload = {
+      type: name.replace(/-index$/, ""),
+      version: 1,
+      generatedAt: new Date().toISOString(),
+      count: documents.length,
+      documents,
+    };
+    // Module-side copy (SSR / import when small)
+    await writeFile(join(outSearch, `${name}.json`), JSON.stringify(payload));
+    // Public CDN copy
+    await writeFile(join(publicSearch, `${name}.json`), JSON.stringify(payload));
+    // Legacy path used by older loaders
+    if (name === "games-index") {
+      const clientShape = {
+        meta: {
+          documentCount: documents.length,
+          generatedAt: payload.generatedAt,
+          visibility: "safe",
+        },
+        documents: documents.filter((d) => d.contentVisibility === "safe" || !d.contentVisibility),
+      };
+      await writeFile(join(outSearch, "games-search-index.json"), JSON.stringify(clientShape));
+      await writeFile(join(publicData, "games-search-index.json"), JSON.stringify(payload));
+      await writeFile(join(publicData, "search-index.json"), JSON.stringify(documents));
+      await writeFile(join(publicSearch, "safe.json"), JSON.stringify({ documents: safeGames }));
+      await writeFile(join(publicSearch, "mature.json"), JSON.stringify({ documents: matureGames }));
+      await writeFile(join(publicSearch, "adult.json"), JSON.stringify({ documents: adultGames }));
+    }
+
+    let chunkManifest = null;
+    if (chunk && documents.length > CHUNK_THRESHOLD) {
+      chunkManifest = await writeChunks(payload.type, documents);
+    }
+    return { name, count: documents.length, chunked: Boolean(chunkManifest), chunkManifest };
+  }
+
+  const results = [];
+  results.push(await writeIndex("games-index", gamesIndex));
+  results.push(await writeIndex("characters-index", charactersIndex));
+  results.push(await writeIndex("weapons-index", weaponsIndex));
+  results.push(await writeIndex("guides-index", guidesIndex));
+
+  // Global: lightweight pointers only — not full docs of every type
+  const globalEntries = [
+    ...gamesIndex.map((d) => ({
+      type: "game",
+      id: d.id,
+      slug: d.slug,
+      title: d.title,
+      haystack: d.haystack,
+    })),
+    ...guidesIndex.map((d) => ({
+      type: "guide",
+      id: d.id,
+      slug: d.slug,
+      title: d.title,
+      haystack: d.haystack,
+    })),
+    ...charactersIndex.map((d) => ({
+      type: "character",
+      id: d.id,
+      slug: d.slug,
+      title: d.name,
+      haystack: d.haystack,
+    })),
+    ...weaponsIndex.map((d) => ({
+      type: "weapon",
+      id: d.id,
+      slug: d.slug,
+      title: d.name,
+      haystack: d.haystack,
+    })),
+  ];
+
+  const globalPayload = {
+    type: "global",
+    version: 1,
+    generatedAt: new Date().toISOString(),
+    count: globalEntries.length,
+    /** Full global list only if small; otherwise client uses per-type indexes */
+    documents: globalEntries.length <= CHUNK_THRESHOLD ? globalEntries : [],
+    totals: {
+      games: gamesIndex.length,
+      guides: guidesIndex.length,
+      characters: charactersIndex.length,
+      weapons: weaponsIndex.length,
+    },
+    indexes: {
+      games: {
+        file: "games-index.json",
+        count: gamesIndex.length,
+        chunked: gamesIndex.length > CHUNK_THRESHOLD,
+      },
+      guides: {
+        file: "guides-index.json",
+        count: guidesIndex.length,
+        chunked: guidesIndex.length > CHUNK_THRESHOLD,
+      },
+      characters: {
+        file: "characters-index.json",
+        count: charactersIndex.length,
+        chunked: charactersIndex.length > CHUNK_THRESHOLD,
+      },
+      weapons: {
+        file: "weapons-index.json",
+        count: weaponsIndex.length,
+        chunked: weaponsIndex.length > CHUNK_THRESHOLD,
       },
     },
-  }),
-);
+  };
+  await writeFile(join(outSearch, "global-index.json"), JSON.stringify(globalPayload, null, 2));
+  await writeFile(join(publicSearch, "global-index.json"), JSON.stringify(globalPayload));
+  await writeFile(join(publicSearch, "manifest.json"), JSON.stringify(globalPayload.indexes));
 
-await writeFile(
-  join(outDir, "fuse-options.json"),
-  JSON.stringify(
-    {
-      keys: indexMeta.fuseKeys,
-      threshold: 0.38,
-      ignoreLocation: true,
-      includeScore: true,
-    },
-    null,
-    2,
-  ),
-);
+  // fuse options stay committed
+  console.log(
+    "[search-index]",
+    results.map((r) => `${r.name}=${r.count}${r.chunked ? "(chunked)" : ""}`).join(" "),
+    `global=${globalEntries.length}`,
+  );
+}
 
-console.log(
-  `[search-index] total=${documents.length} safe=${safeDocs.length} mature=${matureDocs.length} adult=${adultDocs.length}`,
-);
+main().catch((e) => {
+  console.error("[search-index]", e);
+  process.exit(1);
+});
