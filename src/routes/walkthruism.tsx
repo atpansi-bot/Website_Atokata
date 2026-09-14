@@ -14,6 +14,7 @@ const nav = [
   { to: "/walkthruism/engines", label: "Engine" },
   { to: "/walkthruism/publishers", label: "Publisher" },
   { to: "/walkthruism/developers", label: "Developer" },
+  { to: "/walkthruism/platforms", label: "Platform" },
 ] as const;
 
 export const Route = createFileRoute("/walkthruism")({

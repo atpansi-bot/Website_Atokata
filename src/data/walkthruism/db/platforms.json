@@ -4,69 +4,259 @@
     "slug": "mobile",
     "name": "Mobile",
     "family": "Mobile",
-    "manufacturer": ""
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "nintendo-switch",
     "slug": "nintendo-switch",
     "name": "Nintendo Switch",
     "family": "Nintendo",
-    "manufacturer": ""
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "nintendo-switch-2",
     "slug": "nintendo-switch-2",
     "name": "Nintendo Switch 2",
     "family": "Nintendo",
-    "manufacturer": ""
-  },
-  {
-    "id": "pc",
-    "slug": "pc",
-    "name": "PC",
-    "family": "Computer",
-    "manufacturer": ""
-  },
-  {
-    "id": "playstation-3",
-    "slug": "playstation-3",
-    "name": "PlayStation 3",
-    "family": "PlayStation",
-    "manufacturer": ""
-  },
-  {
-    "id": "playstation-4",
-    "slug": "playstation-4",
-    "name": "PlayStation 4",
-    "family": "PlayStation",
-    "manufacturer": ""
-  },
-  {
-    "id": "playstation-5",
-    "slug": "playstation-5",
-    "name": "PlayStation 5",
-    "family": "PlayStation",
-    "manufacturer": ""
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "wii-u",
     "slug": "wii-u",
     "name": "Wii U",
     "family": "Nintendo",
-    "manufacturer": ""
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
-    "id": "xbox-one",
-    "slug": "xbox-one",
-    "name": "Xbox One",
-    "family": "Xbox",
-    "manufacturer": ""
+    "id": "playstation-3",
+    "slug": "playstation-3",
+    "name": "PlayStation 3",
+    "family": "PlayStation",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "playstation-4",
+    "slug": "playstation-4",
+    "name": "PlayStation 4",
+    "family": "PlayStation",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "playstation-5",
+    "slug": "playstation-5",
+    "name": "PlayStation 5",
+    "family": "PlayStation",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "xbox-series-x-s",
     "slug": "xbox-series-x-s",
     "name": "Xbox Series X|S",
     "family": "Xbox",
-    "manufacturer": ""
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "cloud",
+    "slug": "cloud",
+    "name": "Cloud streaming",
+    "family": "cloud",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "linux",
+    "slug": "linux",
+    "name": "Linux",
+    "family": "computer",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "macos",
+    "slug": "macos",
+    "name": "macOS",
+    "family": "computer",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "pc",
+    "slug": "pc",
+    "name": "PC",
+    "family": "computer",
+    "manufacturer": null,
+    "description": "Windows / desktop PC",
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "rog-ally",
+    "slug": "rog-ally",
+    "name": "ROG Ally / Windows handheld",
+    "family": "handheld",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "steam-deck",
+    "slug": "steam-deck",
+    "name": "Steam Deck",
+    "family": "handheld",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "android",
+    "slug": "android",
+    "name": "Android",
+    "family": "mobile",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "ios",
+    "slug": "ios",
+    "name": "iOS",
+    "family": "mobile",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "switch",
+    "slug": "switch",
+    "name": "Nintendo Switch",
+    "family": "nintendo",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "switch-2",
+    "slug": "switch-2",
+    "name": "Nintendo Switch 2",
+    "family": "nintendo",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "ps4",
+    "slug": "ps4",
+    "name": "PlayStation 4",
+    "family": "playstation",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "ps5",
+    "slug": "ps5",
+    "name": "PlayStation 5",
+    "family": "playstation",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "quest",
+    "slug": "quest",
+    "name": "Meta Quest",
+    "family": "vr",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "psvr2",
+    "slug": "psvr2",
+    "name": "PlayStation VR2",
+    "family": "vr",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "vr",
+    "slug": "vr",
+    "name": "VR headsets",
+    "family": "vr",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "browser",
+    "slug": "browser",
+    "name": "Browser",
+    "family": "web",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "xbox-one",
+    "slug": "xbox-one",
+    "name": "Xbox One",
+    "family": "xbox",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
+  },
+  {
+    "id": "xbox-series",
+    "slug": "xbox-series",
+    "name": "Xbox Series X|S",
+    "family": "xbox",
+    "manufacturer": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   }
 ]

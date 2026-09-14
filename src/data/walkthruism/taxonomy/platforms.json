@@ -1,5 +1,104 @@
 [
   {
+    "id": "mobile",
+    "slug": "mobile",
+    "name": "Mobile",
+    "description": null,
+    "meta": {
+      "family": "Mobile"
+    }
+  },
+  {
+    "id": "nintendo-switch",
+    "slug": "nintendo-switch",
+    "name": "Nintendo Switch",
+    "description": null,
+    "meta": {
+      "family": "Nintendo"
+    }
+  },
+  {
+    "id": "nintendo-switch-2",
+    "slug": "nintendo-switch-2",
+    "name": "Nintendo Switch 2",
+    "description": null,
+    "meta": {
+      "family": "Nintendo"
+    }
+  },
+  {
+    "id": "wii-u",
+    "slug": "wii-u",
+    "name": "Wii U",
+    "description": null,
+    "meta": {
+      "family": "Nintendo"
+    }
+  },
+  {
+    "id": "playstation-3",
+    "slug": "playstation-3",
+    "name": "PlayStation 3",
+    "description": null,
+    "meta": {
+      "family": "PlayStation"
+    }
+  },
+  {
+    "id": "playstation-4",
+    "slug": "playstation-4",
+    "name": "PlayStation 4",
+    "description": null,
+    "meta": {
+      "family": "PlayStation"
+    }
+  },
+  {
+    "id": "playstation-5",
+    "slug": "playstation-5",
+    "name": "PlayStation 5",
+    "description": null,
+    "meta": {
+      "family": "PlayStation"
+    }
+  },
+  {
+    "id": "xbox-series-x-s",
+    "slug": "xbox-series-x-s",
+    "name": "Xbox Series X|S",
+    "description": null,
+    "meta": {
+      "family": "Xbox"
+    }
+  },
+  {
+    "id": "cloud",
+    "slug": "cloud",
+    "name": "Cloud streaming",
+    "description": null,
+    "meta": {
+      "family": "cloud"
+    }
+  },
+  {
+    "id": "linux",
+    "slug": "linux",
+    "name": "Linux",
+    "description": null,
+    "meta": {
+      "family": "computer"
+    }
+  },
+  {
+    "id": "macos",
+    "slug": "macos",
+    "name": "macOS",
+    "description": null,
+    "meta": {
+      "family": "computer"
+    }
+  },
+  {
     "id": "pc",
     "slug": "pc",
     "name": "PC",
@@ -9,73 +108,28 @@
     }
   },
   {
-    "id": "macos",
-    "slug": "macos",
-    "name": "macOS",
+    "id": "rog-ally",
+    "slug": "rog-ally",
+    "name": "ROG Ally / Windows handheld",
+    "description": null,
     "meta": {
-      "family": "computer"
+      "family": "handheld"
     }
   },
   {
-    "id": "linux",
-    "slug": "linux",
-    "name": "Linux",
+    "id": "steam-deck",
+    "slug": "steam-deck",
+    "name": "Steam Deck",
+    "description": null,
     "meta": {
-      "family": "computer"
-    }
-  },
-  {
-    "id": "ps5",
-    "slug": "ps5",
-    "name": "PlayStation 5",
-    "meta": {
-      "family": "playstation"
-    }
-  },
-  {
-    "id": "ps4",
-    "slug": "ps4",
-    "name": "PlayStation 4",
-    "meta": {
-      "family": "playstation"
-    }
-  },
-  {
-    "id": "xbox-series",
-    "slug": "xbox-series",
-    "name": "Xbox Series X|S",
-    "meta": {
-      "family": "xbox"
-    }
-  },
-  {
-    "id": "xbox-one",
-    "slug": "xbox-one",
-    "name": "Xbox One",
-    "meta": {
-      "family": "xbox"
-    }
-  },
-  {
-    "id": "switch",
-    "slug": "switch",
-    "name": "Nintendo Switch",
-    "meta": {
-      "family": "nintendo"
-    }
-  },
-  {
-    "id": "switch-2",
-    "slug": "switch-2",
-    "name": "Nintendo Switch 2",
-    "meta": {
-      "family": "nintendo"
+      "family": "handheld"
     }
   },
   {
     "id": "android",
     "slug": "android",
     "name": "Android",
+    "description": null,
     "meta": {
       "family": "mobile"
     }
@@ -84,54 +138,52 @@
     "id": "ios",
     "slug": "ios",
     "name": "iOS",
+    "description": null,
     "meta": {
       "family": "mobile"
     }
   },
   {
-    "id": "steam-deck",
-    "slug": "steam-deck",
-    "name": "Steam Deck",
+    "id": "switch",
+    "slug": "switch",
+    "name": "Nintendo Switch",
+    "description": null,
     "meta": {
-      "family": "handheld"
+      "family": "nintendo"
     }
   },
   {
-    "id": "rog-ally",
-    "slug": "rog-ally",
-    "name": "ROG Ally / Windows handheld",
+    "id": "switch-2",
+    "slug": "switch-2",
+    "name": "Nintendo Switch 2",
+    "description": null,
     "meta": {
-      "family": "handheld"
+      "family": "nintendo"
     }
   },
   {
-    "id": "browser",
-    "slug": "browser",
-    "name": "Browser",
+    "id": "ps4",
+    "slug": "ps4",
+    "name": "PlayStation 4",
+    "description": null,
     "meta": {
-      "family": "web"
+      "family": "playstation"
     }
   },
   {
-    "id": "cloud",
-    "slug": "cloud",
-    "name": "Cloud streaming",
+    "id": "ps5",
+    "slug": "ps5",
+    "name": "PlayStation 5",
+    "description": null,
     "meta": {
-      "family": "cloud"
-    }
-  },
-  {
-    "id": "vr",
-    "slug": "vr",
-    "name": "VR headsets",
-    "meta": {
-      "family": "vr"
+      "family": "playstation"
     }
   },
   {
     "id": "quest",
     "slug": "quest",
     "name": "Meta Quest",
+    "description": null,
     "meta": {
       "family": "vr"
     }
@@ -140,8 +192,45 @@
     "id": "psvr2",
     "slug": "psvr2",
     "name": "PlayStation VR2",
+    "description": null,
     "meta": {
       "family": "vr"
+    }
+  },
+  {
+    "id": "vr",
+    "slug": "vr",
+    "name": "VR headsets",
+    "description": null,
+    "meta": {
+      "family": "vr"
+    }
+  },
+  {
+    "id": "browser",
+    "slug": "browser",
+    "name": "Browser",
+    "description": null,
+    "meta": {
+      "family": "web"
+    }
+  },
+  {
+    "id": "xbox-one",
+    "slug": "xbox-one",
+    "name": "Xbox One",
+    "description": null,
+    "meta": {
+      "family": "xbox"
+    }
+  },
+  {
+    "id": "xbox-series",
+    "slug": "xbox-series",
+    "name": "Xbox Series X|S",
+    "description": null,
+    "meta": {
+      "family": "xbox"
     }
   }
 ]
