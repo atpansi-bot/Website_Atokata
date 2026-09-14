@@ -2,256 +2,613 @@
   {
     "id": "arika",
     "slug": "arika",
-    "name": "Arika"
+    "name": "Arika",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "askiisoft",
     "slug": "askiisoft",
-    "name": "Askiisoft"
+    "name": "Askiisoft",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "atlus",
     "slug": "atlus",
-    "name": "Atlus"
+    "name": "Atlus",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "battlestate-games",
     "slug": "battlestate-games",
-    "name": "Battlestate Games"
+    "name": "Battlestate Games",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "beat-games",
     "slug": "beat-games",
-    "name": "Beat Games"
+    "name": "Beat Games",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "behaviour-interactive",
     "slug": "behaviour-interactive",
-    "name": "Behaviour Interactive"
+    "name": "Behaviour Interactive",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "blizzard-entertainment",
     "slug": "blizzard-entertainment",
-    "name": "Blizzard Entertainment"
+    "name": "Blizzard Entertainment",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "capcom",
     "slug": "capcom",
-    "name": "Capcom"
+    "name": "Capcom",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "cd-projekt-red",
     "slug": "cd-projekt-red",
-    "name": "CD Projekt Red"
+    "name": "CD Projekt Red",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "concernedape",
     "slug": "concernedape",
-    "name": "ConcernedApe"
+    "name": "ConcernedApe",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "dean-herbert",
     "slug": "dean-herbert",
-    "name": "Dean Herbert"
+    "name": "Dean Herbert",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "digital-extremes",
     "slug": "digital-extremes",
-    "name": "Digital Extremes"
+    "name": "Digital Extremes",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "ea-vancouver-ea-romania",
     "slug": "ea-vancouver-ea-romania",
-    "name": "EA Vancouver / EA Romania"
+    "name": "EA Vancouver / EA Romania",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "epic-games",
     "slug": "epic-games",
-    "name": "Epic Games"
+    "name": "Epic Games",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "firaxis-games",
     "slug": "firaxis-games",
-    "name": "Firaxis Games"
+    "name": "Firaxis Games",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "fromsoftware",
     "slug": "fromsoftware",
-    "name": "FromSoftware"
+    "name": "FromSoftware",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "hazelight-studios",
     "slug": "hazelight-studios",
-    "name": "Hazelight Studios"
+    "name": "Hazelight Studios",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "housemarque",
     "slug": "housemarque",
-    "name": "Housemarque"
+    "name": "Housemarque",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "id-software",
     "slug": "id-software",
-    "name": "id Software"
+    "name": "id Software",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "inkle",
     "slug": "inkle",
-    "name": "inkle"
+    "name": "inkle",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "innersloth",
     "slug": "innersloth",
-    "name": "Innersloth"
+    "name": "Innersloth",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "jagex",
     "slug": "jagex",
-    "name": "Jagex"
+    "name": "Jagex",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "kinetic-games",
     "slug": "kinetic-games",
-    "name": "Kinetic Games"
+    "name": "Kinetic Games",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "kojima-productions",
     "slug": "kojima-productions",
-    "name": "Kojima Productions"
+    "name": "Kojima Productions",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "larian-studios",
     "slug": "larian-studios",
-    "name": "Larian Studios"
+    "name": "Larian Studios",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "localthunk",
     "slug": "localthunk",
-    "name": "LocalThunk"
+    "name": "LocalThunk",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "maddy-makes-games",
     "slug": "maddy-makes-games",
-    "name": "Maddy Makes Games"
+    "name": "Maddy Makes Games",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "mega-crit",
     "slug": "mega-crit",
-    "name": "Mega Crit"
+    "name": "Mega Crit",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "mihoyo",
     "slug": "mihoyo",
-    "name": "miHoYo"
+    "name": "miHoYo",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "mobius-digital",
     "slug": "mobius-digital",
-    "name": "Mobius Digital"
+    "name": "Mobius Digital",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "mojang-studios",
     "slug": "mojang-studios",
-    "name": "Mojang Studios"
+    "name": "Mojang Studios",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "monstars-resonair",
     "slug": "monstars-resonair",
-    "name": "Monstars / Resonair"
+    "name": "Monstars / Resonair",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "nintendo-epd",
     "slug": "nintendo-epd",
-    "name": "Nintendo EPD"
+    "name": "Nintendo EPD",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "playground-games",
     "slug": "playground-games",
-    "name": "Playground Games"
+    "name": "Playground Games",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "polyphony-digital",
     "slug": "polyphony-digital",
-    "name": "Polyphony Digital"
+    "name": "Polyphony Digital",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "poncle",
     "slug": "poncle",
-    "name": "poncle"
+    "name": "poncle",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "psyonix",
     "slug": "psyonix",
-    "name": "Psyonix"
+    "name": "Psyonix",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "respawn-entertainment",
     "slug": "respawn-entertainment",
-    "name": "Respawn Entertainment"
+    "name": "Respawn Entertainment",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "riot-games",
     "slug": "riot-games",
-    "name": "Riot Games"
+    "name": "Riot Games",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "sandfall-interactive",
     "slug": "sandfall-interactive",
-    "name": "Sandfall Interactive"
+    "name": "Sandfall Interactive",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "santa-monica-studio",
     "slug": "santa-monica-studio",
-    "name": "Santa Monica Studio"
+    "name": "Santa Monica Studio",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "square-enix",
     "slug": "square-enix",
-    "name": "Square Enix"
+    "name": "Square Enix",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "subset-games",
     "slug": "subset-games",
-    "name": "Subset Games"
+    "name": "Subset Games",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "supergiant-games",
     "slug": "supergiant-games",
-    "name": "Supergiant Games"
+    "name": "Supergiant Games",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "team-cherry",
     "slug": "team-cherry",
-    "name": "Team Cherry"
+    "name": "Team Cherry",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "team-ninja",
     "slug": "team-ninja",
-    "name": "Team Ninja"
+    "name": "Team Ninja",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "team-salvato",
     "slug": "team-salvato",
-    "name": "Team Salvato"
+    "name": "Team Salvato",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "ubisoft-montreal",
     "slug": "ubisoft-montreal",
-    "name": "Ubisoft Montreal"
+    "name": "Ubisoft Montreal",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "valve",
     "slug": "valve",
-    "name": "Valve"
+    "name": "Valve",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "visual-concepts",
     "slug": "visual-concepts",
-    "name": "Visual Concepts"
+    "name": "Visual Concepts",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "za-um",
     "slug": "za-um",
-    "name": "ZA/UM"
+    "name": "ZA/UM",
+    "role": "developer",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   }
 ]

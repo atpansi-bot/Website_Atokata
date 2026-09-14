@@ -2,231 +2,553 @@
   {
     "id": "2k",
     "slug": "2k",
-    "name": "2K"
+    "name": "2K",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "activision",
     "slug": "activision",
-    "name": "Activision"
+    "name": "Activision",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "annapurna-interactive",
     "slug": "annapurna-interactive",
-    "name": "Annapurna Interactive"
+    "name": "Annapurna Interactive",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "atlus",
     "slug": "atlus",
-    "name": "Atlus"
+    "name": "Atlus",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "bandai-namco",
     "slug": "bandai-namco",
-    "name": "Bandai Namco"
+    "name": "Bandai Namco",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "battlestate-games",
     "slug": "battlestate-games",
-    "name": "Battlestate Games"
+    "name": "Battlestate Games",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "beat-games-meta",
     "slug": "beat-games-meta",
-    "name": "Beat Games / Meta"
+    "name": "Beat Games / Meta",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "behaviour-interactive",
     "slug": "behaviour-interactive",
-    "name": "Behaviour Interactive"
+    "name": "Behaviour Interactive",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "bethesda",
     "slug": "bethesda",
-    "name": "Bethesda"
+    "name": "Bethesda",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "blizzard-entertainment",
     "slug": "blizzard-entertainment",
-    "name": "Blizzard Entertainment"
+    "name": "Blizzard Entertainment",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "capcom",
     "slug": "capcom",
-    "name": "Capcom"
+    "name": "Capcom",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "cd-projekt",
     "slug": "cd-projekt",
-    "name": "CD Projekt"
+    "name": "CD Projekt",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "cognosphere",
     "slug": "cognosphere",
-    "name": "Cognosphere"
+    "name": "Cognosphere",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "concernedape",
     "slug": "concernedape",
-    "name": "ConcernedApe"
+    "name": "ConcernedApe",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "devolver-digital",
     "slug": "devolver-digital",
-    "name": "Devolver Digital"
+    "name": "Devolver Digital",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "digital-extremes",
     "slug": "digital-extremes",
-    "name": "Digital Extremes"
+    "name": "Digital Extremes",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "electronic-arts",
     "slug": "electronic-arts",
-    "name": "Electronic Arts"
+    "name": "Electronic Arts",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "enhance",
     "slug": "enhance",
-    "name": "Enhance"
+    "name": "Enhance",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "epic-games",
     "slug": "epic-games",
-    "name": "Epic Games"
+    "name": "Epic Games",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "inkle",
     "slug": "inkle",
-    "name": "inkle"
+    "name": "inkle",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "innersloth",
     "slug": "innersloth",
-    "name": "Innersloth"
+    "name": "Innersloth",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "jagex",
     "slug": "jagex",
-    "name": "Jagex"
+    "name": "Jagex",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "kepler-interactive",
     "slug": "kepler-interactive",
-    "name": "Kepler Interactive"
+    "name": "Kepler Interactive",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "kinetic-games",
     "slug": "kinetic-games",
-    "name": "Kinetic Games"
+    "name": "Kinetic Games",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "konami",
     "slug": "konami",
-    "name": "Konami"
+    "name": "Konami",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "larian-studios",
     "slug": "larian-studios",
-    "name": "Larian Studios"
+    "name": "Larian Studios",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "maddy-makes-games",
     "slug": "maddy-makes-games",
-    "name": "Maddy Makes Games"
+    "name": "Maddy Makes Games",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "mega-crit",
     "slug": "mega-crit",
-    "name": "Mega Crit"
+    "name": "Mega Crit",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "mojang-microsoft",
     "slug": "mojang-microsoft",
-    "name": "Mojang / Microsoft"
+    "name": "Mojang / Microsoft",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "nintendo",
     "slug": "nintendo",
-    "name": "Nintendo"
+    "name": "Nintendo",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "playstack",
     "slug": "playstack",
-    "name": "Playstack"
+    "name": "Playstack",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "poncle",
     "slug": "poncle",
-    "name": "poncle"
+    "name": "poncle",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "ppy",
     "slug": "ppy",
-    "name": "ppy"
+    "name": "ppy",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "riot-games",
     "slug": "riot-games",
-    "name": "Riot Games"
+    "name": "Riot Games",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "sony-computer-entertainment",
     "slug": "sony-computer-entertainment",
-    "name": "Sony Computer Entertainment"
+    "name": "Sony Computer Entertainment",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "sony-interactive-entertainment",
     "slug": "sony-interactive-entertainment",
-    "name": "Sony Interactive Entertainment"
+    "name": "Sony Interactive Entertainment",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "square-enix",
     "slug": "square-enix",
-    "name": "Square Enix"
+    "name": "Square Enix",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "subset-games",
     "slug": "subset-games",
-    "name": "Subset Games"
+    "name": "Subset Games",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "supergiant-games",
     "slug": "supergiant-games",
-    "name": "Supergiant Games"
+    "name": "Supergiant Games",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "team-cherry",
     "slug": "team-cherry",
-    "name": "Team Cherry"
+    "name": "Team Cherry",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "team-salvato",
     "slug": "team-salvato",
-    "name": "Team Salvato"
+    "name": "Team Salvato",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "tecmo",
     "slug": "tecmo",
-    "name": "Tecmo"
+    "name": "Tecmo",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "ubisoft",
     "slug": "ubisoft",
-    "name": "Ubisoft"
+    "name": "Ubisoft",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "valve",
     "slug": "valve",
-    "name": "Valve"
+    "name": "Valve",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "xbox-game-studios",
     "slug": "xbox-game-studios",
-    "name": "Xbox Game Studios"
+    "name": "Xbox Game Studios",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   },
   {
     "id": "za-um",
     "slug": "za-um",
-    "name": "ZA/UM"
+    "name": "ZA/UM",
+    "role": "publisher",
+    "country": null,
+    "founded": null,
+    "website": null,
+    "description": null,
+    "aliases": [],
+    "metadata": {}
   }
 ]
