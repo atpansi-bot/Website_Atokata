@@ -1,7 +1,13 @@
+import { lazy, Suspense } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { listCalculatorGames } from "@/lib/walkthruism/formula/calculator-modules";
-import { FullDamageCalculator } from "@/components/walkthruism/full-damage-calculator";
+
+const LazyFullDamageCalculator = lazy(() =>
+  import("@/components/walkthruism/full-damage-calculator").then((m) => ({
+    default: m.FullDamageCalculator,
+  })),
+);
 
 export const Route = createFileRoute("/walkthruism/calculator")({
   loader: () => ({ games: listCalculatorGames() }),
@@ -31,7 +37,17 @@ function CalculatorPage() {
         </Link>
       </p>
       <div className="mt-8">
-        <FullDamageCalculator games={games} />
+        <Suspense
+          fallback={
+            <div className="flex h-48 items-center justify-center rounded-xl border border-border/50 bg-card/40">
+              <span className="text-sm text-muted-foreground animate-pulse">
+                Memuat kalkulator…
+              </span>
+            </div>
+          }
+        >
+          <LazyFullDamageCalculator games={games} />
+        </Suspense>
       </div>
     </article>
   );

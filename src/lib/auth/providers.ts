@@ -25,11 +25,11 @@ export type AuthProvider = {
   label: string;
 };
 
-export type GrokProvider = AuthProvider;
+export type GatewayAuthProvider = AuthProvider;
 
 export const AUTH_PROVIDERS: readonly AuthProvider[] = [
   { providerId: "auth-google", idp: "google", label: "Google" },
   { providerId: "auth-x", idp: "twitter", label: "X" },
 ];
 
-export const GROK_PROVIDERS: readonly AuthProvider[] = AUTH_PROVIDERS;
+export const GATEWAY_PROVIDERS: readonly AuthProvider[] = AUTH_PROVIDERS;

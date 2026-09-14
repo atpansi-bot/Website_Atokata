@@ -32,7 +32,7 @@ export function gateIdentityEnabled(): boolean {
 
 export function gateTokenAudience(): string {
   if (isWorkspacePreview()) return PREVIEW_AUDIENCE;
-  return `app:${env("APP_PROJECT_ID") ?? env("GROK_PROJECT_ID")}`;
+  return `app:${env("APP_PROJECT_ID") ?? env("GATEWAY_PROJECT_ID")}`;
 }
 
 async function defaultJwksFetch(url: string): Promise<GateJwks | null> {
@@ -123,7 +123,7 @@ export async function verifyGateIdentityToken(
 type GateEndpoints = { issuer: string; jwksUrl: string };
 
 export function resolveGateEndpoints(headers: Headers): GateEndpoints | null {
-  const explicit = env("APP_GATE_ORIGIN") ?? env("GROK_GATE_ORIGIN");
+  const explicit = env("APP_GATE_ORIGIN") ?? env("GATEWAY_GATE_ORIGIN");
   if (explicit) {
     const origin = explicit.replace(/\/+$/, "");
     return { issuer: origin, jwksUrl: `${origin}${GATE_JWKS_PATH}` };
@@ -151,9 +151,7 @@ export function resolveGateEndpoints(headers: Headers): GateEndpoints | null {
     issuer = "https://gate.app-builder-testing.com";
   } else if (
     host === "atokata.my.id" ||
-    host.endsWith(".atokata.my.id") ||
-    host === "grok.me" ||
-    host.endsWith(".grok.me")
+    host.endsWith(".atokata.my.id")
   ) {
     issuer = "https://gate.atokata.my.id";
   }
@@ -182,7 +180,7 @@ export async function gateIdentityFromHeaders(
 ): Promise<GateIdentity | null> {
   if (!gateIdentityEnabled()) return null;
   const token = (
-    headers.get(GATE_IDENTITY_HEADER) ?? headers.get("x-grok-identity")
+    headers.get(GATE_IDENTITY_HEADER) ?? headers.get("x-app-identity")
   )?.trim();
   if (!token) return null;
   const endpoints = resolveGateEndpoints(headers);

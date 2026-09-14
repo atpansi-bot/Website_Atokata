@@ -1,23 +1,24 @@
 import { createBrowserHistory, createRouter } from "@tanstack/react-router";
-import { appPathToBrowserPath } from "@/data/site";
+import { parseHref } from "@tanstack/history";
+import { appPathToBrowserPath, browserPathToAppPath } from "@/data/site";
 import { AppErrorComponent } from "@/lib/error-component";
 import { routeTree } from "./routeTree.gen";
 
 /**
- * On project subdomains the address bar uses short paths (`/games`).
- * Route modules for those short paths exist and pick content by Host.
+ * On ecosystem subdomains (e.g. help.atokata.my.id), the browser displays
+ * short paths (`/faq`, `/status`, `/contact`). The router tree defines them
+ * with their logical prefixes (`/help/faq`, `/help/status`, `/help/contact`).
  *
- * IMPORTANT: do NOT remap location.pathname on read (browser → app).
- * That caused SSR HTML for `/` to hydrate against client route `/walkthruism`
- * → React #418 hydration mismatch → visible blink.
- *
- * Only map app paths → short browser paths when pushing/replacing links.
+ * createHostAwareHistory synchronizes both sides:
+ * - parseLocation: maps short browser path back to internal app route on load & history pop
+ * - createHref: maps internal app route to short browser path for links and address bar updates
  */
 function createHostAwareHistory() {
-  const base = createBrowserHistory();
-
   function toBrowser(path: string): string {
     if (typeof window === "undefined") return path;
+    if (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("mailto:")) {
+      return path;
+    }
     const hashIdx = path.indexOf("#");
     const searchIdx = path.indexOf("?");
     let cut = path.length;
@@ -28,50 +29,40 @@ function createHostAwareHistory() {
     return appPathToBrowserPath(pathname, window.location.hostname) + suffix;
   }
 
-  return {
-    get location() {
-      // Keep the real browser pathname so SSR and client match the same route.
-      return base.location;
+  function toApp(path: string): string {
+    if (typeof window === "undefined") return path;
+    if (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("mailto:")) {
+      return path;
+    }
+    const hashIdx = path.indexOf("#");
+    const searchIdx = path.indexOf("?");
+    let cut = path.length;
+    if (searchIdx >= 0) cut = Math.min(cut, searchIdx);
+    if (hashIdx >= 0) cut = Math.min(cut, hashIdx);
+    const pathname = path.slice(0, cut) || "/";
+    const suffix = path.slice(cut);
+    return browserPathToAppPath(pathname, window.location.hostname) + suffix;
+  }
+
+  return createBrowserHistory({
+    parseLocation: () => {
+      const pathname = window.location.pathname || "/";
+      const search = window.location.search || "";
+      const hash = window.location.hash || "";
+      const appHref = toApp(`${pathname}${search}${hash}`);
+      return parseHref(appHref, window.history.state);
     },
-    get subscribers() {
-      return base.subscribers;
+    createHref: (path: string) => {
+      return toBrowser(path);
     },
-    subscribe: base.subscribe.bind(base),
-    push(to: string | { pathname?: string; search?: string; hash?: string }, state?: unknown) {
-      if (typeof to === "string") return base.push(toBrowser(to), state as object);
-      if (to && typeof to === "object") {
-        const pathname = to.pathname ? toBrowser(to.pathname) : to.pathname;
-        return base.push({ ...to, pathname }, state as object);
-      }
-      return base.push(to as string, state as object);
-    },
-    replace(to: string | { pathname?: string; search?: string; hash?: string }, state?: unknown) {
-      if (typeof to === "string") return base.replace(toBrowser(to), state as object);
-      if (to && typeof to === "object") {
-        const pathname = to.pathname ? toBrowser(to.pathname) : to.pathname;
-        return base.replace({ ...to, pathname }, state as object);
-      }
-      return base.replace(to as string, state as object);
-    },
-    go: base.go.bind(base),
-    back: base.back.bind(base),
-    forward: base.forward.bind(base),
-    createHref: (to: string) => {
-      const href = base.createHref?.(to) ?? to;
-      return typeof window !== "undefined" ? toBrowser(href) : href;
-    },
-    notify: base.notify?.bind(base),
-    destroy: base.destroy?.bind(base),
-  };
+  });
 }
 
 export function getRouter() {
   const isBrowser = typeof document !== "undefined";
   return createRouter({
     routeTree,
-    history: isBrowser
-      ? (createHostAwareHistory() as ReturnType<typeof createBrowserHistory>)
-      : undefined,
+    history: isBrowser ? createHostAwareHistory() : undefined,
     defaultErrorComponent: AppErrorComponent,
     defaultPreload: "intent",
     scrollRestoration: true,

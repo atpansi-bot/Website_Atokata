@@ -40,8 +40,8 @@ async function main() {
       },
     ),
   );
-  await writeFile(join(dataRoot, "genres.json"), JSON.stringify(catalog.genres || [], null, 2));
-  await writeFile(join(dataRoot, "platforms.json"), JSON.stringify(catalog.platforms || [], null, 2));
+  await writeFile(join(dataRoot, "genres.json"), JSON.stringify(catalog.genres || []));
+  await writeFile(join(dataRoot, "platforms.json"), JSON.stringify(catalog.platforms || []));
   console.log(`[walkthruism:ensure] OK games=${games.length} guides=${guides.length}`);
 }
 

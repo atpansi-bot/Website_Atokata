@@ -14,7 +14,7 @@ export const PREVIEW_CLIENT_SECRET =
 
 /** The shared auth broker issuer (OIDC discovery lives under it). */
 export const AUTH_ISSUER_DEFAULT = "https://auth.atokata.my.id";
-export const GROK_ISSUER_DEFAULT = AUTH_ISSUER_DEFAULT;
+export const GATEWAY_ISSUER_DEFAULT = AUTH_ISSUER_DEFAULT;
 
 /**
  * Host patterns whose callbacks the preview client accepts. Better Auth derives
@@ -25,5 +25,5 @@ export const GROK_ISSUER_DEFAULT = AUTH_ISSUER_DEFAULT;
 export const PREVIEW_ALLOWED_HOSTS = [
   "*.preview-sandbox.com",
   "*.sandbox.run.app",
-  "*.grok-sandbox.com",
+  "*.app-sandbox.com",
 ] as const;

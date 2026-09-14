@@ -18,7 +18,7 @@ export function hasGateSessionMarker(): boolean {
       const trimmed = pair.trim();
       return (
         trimmed.startsWith(`${GATE_SESSION_MARKER_COOKIE}=`) ||
-        trimmed.startsWith("__Host-grok_gate_session=")
+        trimmed.startsWith("__Host-app_gate_session=")
       );
     });
 }

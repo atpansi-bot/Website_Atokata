@@ -17,6 +17,14 @@ export const Route = createRootRoute({
         content:
           "Situs personal Atokata: profil, proyek, tautan sosial, minat, preferensi game, dan pusat bantuan.",
       },
+      { property: "og:title", content: APP_NAME },
+      {
+        property: "og:description",
+        content:
+          "Situs personal Atokata: profil, proyek, tautan sosial, minat, preferensi game, dan pusat bantuan.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: "/og.jpg" },
       { name: "theme-color", content: "#0c0d0c" },
       { name: "application-name", content: APP_NAME },
     ],
@@ -24,6 +32,8 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
       { rel: "apple-touch-icon", href: "/icon-192.png" },
+      { rel: "dns-prefetch", href: "https://fonts.googleapis.com" },
+      { rel: "dns-prefetch", href: "https://fonts.gstatic.com" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

@@ -37,10 +37,10 @@ import { Pool } from "pg";
 import { ensureDbReady, getPglite } from "../db";
 import { emailAndPasswordEnabled } from "./email-password";
 import { GATE_PROVIDER_ID, gateIdentitySessions } from "./gate-session.server";
-import { AUTH_PROVIDERS, GROK_PROVIDERS } from "./providers";
+import { AUTH_PROVIDERS, GATEWAY_PROVIDERS } from "./providers";
 import { pgliteDialect } from "./pglite-dialect";
 import {
-  GROK_ISSUER_DEFAULT,
+  GATEWAY_ISSUER_DEFAULT,
   PREVIEW_ALLOWED_HOSTS,
   PREVIEW_CLIENT_ID,
   PREVIEW_CLIENT_SECRET,
@@ -76,12 +76,12 @@ const authDisabled = env("VITE_AUTH_ENABLED") === "false";
 // Broker federation creds: the deployer injects a per-app client when deployed;
 // otherwise fall back to the shared live-preview client (see `./preview`).
 const authIssuer =
-  env("APP_AUTH_ISSUER") ?? env("GROK_AUTH_ISSUER") ?? GROK_ISSUER_DEFAULT;
+  env("APP_AUTH_ISSUER") ?? env("GATEWAY_AUTH_ISSUER") ?? GATEWAY_ISSUER_DEFAULT;
 const authClientId =
-  env("APP_AUTH_CLIENT_ID") ?? env("GROK_AUTH_CLIENT_ID") ?? PREVIEW_CLIENT_ID;
+  env("APP_AUTH_CLIENT_ID") ?? env("GATEWAY_AUTH_CLIENT_ID") ?? PREVIEW_CLIENT_ID;
 const authClientSecret =
   env("APP_AUTH_CLIENT_SECRET") ??
-  env("GROK_AUTH_CLIENT_SECRET") ??
+  env("GATEWAY_AUTH_CLIENT_SECRET") ??
   PREVIEW_CLIENT_SECRET;
 
 /** True when federated sign-in is active (real auth is enforced). */
@@ -90,7 +90,7 @@ export const authConfigured =
 
 // This app's own Better Auth origin. When deployed the deployer injects the
 // public URL. In the sandbox live preview there's no fixed URL (each preview gets
-// a dynamic `*.grok-sandbox.com` host), so we hand Better Auth a dynamic baseURL:
+// a dynamic host), so we hand Better Auth a dynamic baseURL:
 // it derives the origin per-request from the (proxied) host, validated against the
 // preview allowlist, which makes the OAuth `redirect_uri` the concrete preview URL
 // the broker's preview client accepts.
@@ -155,7 +155,7 @@ export const SESSION_TOKEN_COOKIE = "__Host-auth.session_token";
 // breaking brackets (models often trip on the conditional plugin spread).
 const brokerOAuthPlugin = authConfigured
   ? genericOAuth({
-      config: GROK_PROVIDERS.map(({ providerId, idp }) => ({
+      config: GATEWAY_PROVIDERS.map(({ providerId, idp }) => ({
         providerId,
         clientId: authClientId as string,
         clientSecret: authClientSecret as string,
@@ -261,4 +261,4 @@ export function readSessionToken(): string | null {
 
 // Re-exported for convenience; the array lives in the dependency-free
 // `providers.ts` so the client can import it too.
-export { AUTH_PROVIDERS, GROK_PROVIDERS } from "./providers";
+export { AUTH_PROVIDERS, GATEWAY_PROVIDERS } from "./providers";

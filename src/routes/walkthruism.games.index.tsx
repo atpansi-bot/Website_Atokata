@@ -1,8 +1,14 @@
+import { lazy, Suspense } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
-import { GlobalGameSearch } from "@/components/walkthruism/global-game-search";
 import { listGenres, listPlatforms } from "@/lib/walkthruism/db/client";
 import { validateFilterSearch } from "@/lib/walkthruism/filter";
+
+const LazyGlobalGameSearch = lazy(() =>
+  import("@/components/walkthruism/global-game-search").then((m) => ({
+    default: m.GlobalGameSearch,
+  })),
+);
 
 export const Route = createFileRoute("/walkthruism/games/")({
   validateSearch: (s: Record<string, unknown>) => validateFilterSearch(s),
@@ -28,7 +34,17 @@ function GamesSearchPage() {
     <>
       <h1 className="font-serif text-4xl">Cari game</h1>
       <div className="mt-6">
-        <GlobalGameSearch genres={genres} platforms={platforms} initialSearch={search} />
+        <Suspense
+          fallback={
+            <div className="flex h-48 items-center justify-center rounded-xl border border-border/50 bg-card/40">
+              <span className="text-sm text-muted-foreground animate-pulse">
+                Memuat pencarian game…
+              </span>
+            </div>
+          }
+        >
+          <LazyGlobalGameSearch genres={genres} platforms={platforms} initialSearch={search} />
+        </Suspense>
       </div>
     </>
   );

@@ -1,10 +1,16 @@
+import { lazy, Suspense } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { WalkthruismChrome } from "@/components/walkthruism/chrome";
-import { FullDamageCalculator } from "@/components/walkthruism/full-damage-calculator";
 import { listCalculatorGames } from "@/lib/walkthruism/formula/calculator-modules";
 import { resolveSiteVariantAsync } from "@/lib/request-site";
 import { pageHead } from "@/lib/seo";
 import { notFound } from "@tanstack/react-router";
+
+const LazyFullDamageCalculator = lazy(() =>
+  import("@/components/walkthruism/full-damage-calculator").then((m) => ({
+    default: m.FullDamageCalculator,
+  })),
+);
 
 export const Route = createFileRoute("/calculator")({
   loader: async () => {
@@ -27,7 +33,17 @@ export const Route = createFileRoute("/calculator")({
           Hasil dihitung dari data dan rumus judul yang dipilih.
         </p>
         <div className="mt-8">
-          <FullDamageCalculator games={games} />
+          <Suspense
+            fallback={
+              <div className="flex h-48 items-center justify-center rounded-xl border border-border/50 bg-card/40">
+                <span className="text-sm text-muted-foreground animate-pulse">
+                  Memuat kalkulator…
+                </span>
+              </div>
+            }
+          >
+            <LazyFullDamageCalculator games={games} />
+          </Suspense>
         </div>
       </WalkthruismChrome>
     );

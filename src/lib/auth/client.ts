@@ -1,7 +1,7 @@
 import { genericOAuthClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 import { runPreSignInSignOut, runSignOut } from "../../../scripts/sign-out-plan.mjs";
-import { GROK_PROVIDERS } from "./providers";
+import { GATEWAY_PROVIDERS } from "./providers";
 
 /**
  * Better Auth client for this React SPA (browser-side).
@@ -31,14 +31,14 @@ export const authClient = createAuthClient({
 /**
  * True when sign-in UI should be shown — i.e. whenever `VITE_AUTH_ENABLED` is
  * not `"false"`. The shipped template sets it to `"false"`
- * (`.grok/app-env.json`), which selects the dev user (see `use-current-user`);
+ * (`.app-env/app-env.json`), which selects the dev user (see `use-current-user`);
  * with the key removed, sign-in is real in preview (baked preview client) and
  * when deployed (injected per-app client).
  */
 export const authEnabled = import.meta.env.VITE_AUTH_ENABLED !== "false";
 
 /** The upstream providers to render sign-in buttons for. */
-export { AUTH_PROVIDERS, GROK_PROVIDERS } from "./providers";
+export { AUTH_PROVIDERS, GATEWAY_PROVIDERS } from "./providers";
 
 // ── Live-preview bearer token ────────────────────────────────────────────────
 // The embedded preview iframe has partitioned cookies, so we keep the session's
@@ -46,7 +46,7 @@ export { AUTH_PROVIDERS, GROK_PROVIDERS } from "./providers";
 // to server functions, via `@/lib/auth/middleware`). Empty everywhere except the
 // preview after a popup sign-in, so the cookie path is untouched elsewhere.
 const BEARER_KEY = "auth.bearer-token";
-const LEGACY_BEARER_KEY = "grok-auth.bearer-token";
+const LEGACY_BEARER_KEY = "app-auth.bearer-token";
 
 /** The stored preview bearer token, or null. */
 export function getBearerToken(): string | null {
@@ -84,14 +84,14 @@ function inLivePreview(): boolean {
   if (typeof window === "undefined") return false;
   return (
     window.self !== window.top ||
-    window.location.hostname.endsWith(".grok-sandbox.com") ||
+    window.location.hostname.endsWith(".sandbox.local") ||
     window.location.hostname.endsWith(".sandbox.run.app")
   );
 }
 
 /** Message the popup posts back to the opener once sign-in completes. */
 type PopupMessage = {
-  source: "auth-popup" | "grok-auth-popup";
+  source: "auth-popup" | "app-auth-popup";
   token: string | null;
   error?: string;
 };
@@ -203,7 +203,7 @@ function waitForPopupToken(popup: Window): Promise<string | null> {
       const data = event.data as PopupMessage | undefined;
       if (
         !data ||
-        (data.source !== "auth-popup" && data.source !== "grok-auth-popup")
+        (data.source !== "auth-popup" && data.source !== "app-auth-popup")
       )
         return;
       settle(data.token ?? null);

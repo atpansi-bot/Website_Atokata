@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { parseContact } from "./schema.ts";
+import { payloadForWebhook } from "./submit.server.ts";
 
 describe("contact validation", () => {
   it("accepts a complete message", () => {
@@ -25,5 +26,61 @@ describe("contact validation", () => {
       message: "halo",
     });
     assert.equal(result.success, false);
+  });
+
+  it("formats Discord webhook payload with content and embeds", () => {
+    const data = {
+      name: "Raka",
+      contact: "raka@example.com",
+      subject: "Tanya Walkthruism",
+      category: "proyek" as const,
+      project: "walkthruism" as const,
+      message: "Halo, ini pesan percobaan.",
+    };
+    const payload = payloadForWebhook(
+      "c_test123",
+      data,
+      "https://discord.com/api/webhooks/123/token456",
+    ) as { content: string; embeds: Array<{ title: string; fields: Array<{ name: string; value: string }> }> };
+
+    assert.ok(payload.content.length > 0, "Discord payload must have non-empty content");
+    assert.ok(Array.isArray(payload.embeds), "Discord payload must have embeds array");
+    assert.equal(payload.embeds[0].title, "Tanya Walkthruism");
+  });
+
+  it("formats Slack webhook payload with text field", () => {
+    const data = {
+      name: "Raka",
+      contact: "raka@example.com",
+      subject: "Tanya",
+      category: "umum" as const,
+      message: "Halo Slack.",
+    };
+    const payload = payloadForWebhook(
+      "c_test456",
+      data,
+      "https://hooks.slack.com/services/T00/B00/X00",
+    ) as { text: string };
+
+    assert.ok(payload.text.includes("Halo Slack"));
+  });
+
+  it("formats generic webhook payload with data fields and text compatibility", () => {
+    const data = {
+      name: "Raka",
+      contact: "raka@example.com",
+      subject: "Tanya",
+      category: "umum" as const,
+      message: "Halo Generic.",
+    };
+    const payload = payloadForWebhook("c_test789", data, "https://api.example.com/webhook") as {
+      id: string;
+      message: string;
+      content: string;
+    };
+
+    assert.equal(payload.id, "c_test789");
+    assert.equal(payload.message, "Halo Generic.");
+    assert.ok(payload.content.includes("Halo Generic."));
   });
 });

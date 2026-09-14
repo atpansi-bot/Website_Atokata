@@ -155,6 +155,24 @@ export default defineConfig(({ command, isPreview }) => ({
     strictPort: true,
   },
   resolve: { tsconfigPaths: true },
+  build: {
+    target: "es2022",
+    cssCodeSplit: true,
+    chunkSizeWarningLimit: 800,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            if (id.includes("@radix-ui")) return "vendor-radix";
+            if (id.includes("fuse.js")) return "vendor-fuse";
+            if (id.includes("cmdk")) return "vendor-cmdk";
+            if (id.includes("lucide-react")) return "vendor-lucide";
+            if (id.includes("zod")) return "vendor-zod";
+          }
+        },
+      },
+    },
+  },
   plugins: [
     pgliteBootstrapPlugin(),
     // Before tanstackStart so /auth/popup never falls through to the SPA.
@@ -171,6 +189,49 @@ export default defineConfig(({ command, isPreview }) => ({
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
+            compressPublicAssets: true,
+            routeRules: {
+              "/": { headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" } },
+              "/about": { headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" } },
+              "/profile": { headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" } },
+              "/projects/**": { headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" } },
+              "/terms": { headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800" } },
+              "/privacy": { headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800" } },
+              "/hobbies/**": { headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" } },
+              "/help/**": { headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" } },
+              "/walkthruism/**": { headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" } },
+              "/botforge/**": { headers: { "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" } },
+              "/walkthruism/data/**": { headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000" } },
+              "/assets/**": { headers: { "Cache-Control": "public, max-age=31536000, immutable" } },
+              "/_build/**": { headers: { "Cache-Control": "public, max-age=31536000, immutable" } },
+              "/favicon.svg": { headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800" } },
+              "/icon-*.png": { headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800" } },
+            },
+            prerender: {
+              crawlLinks: false,
+              routes: [
+                "/",
+                "/about",
+                "/profile",
+                "/projects",
+                "/terms",
+                "/privacy",
+                "/hobbies",
+                "/help",
+                "/help/faq",
+                "/help/status",
+                "/help/contact",
+                "/help/troubleshooting",
+                "/help/projects",
+                "/help/search",
+                "/botforge",
+                "/walkthruism",
+                "/walkthruism/about",
+                "/walkthruism/catalog",
+                "/walkthruism/taxonomy",
+                "/walkthruism/modules",
+              ],
+            },
           }),
         ]
       : []),

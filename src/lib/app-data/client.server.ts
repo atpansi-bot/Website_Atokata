@@ -31,7 +31,7 @@ type InboundContext = {
 };
 
 function connectorsBaseFor(publicHost: string | null): string | null {
-  const explicit = env("CONNECTORS_URL") ?? env("GROK_CONNECTORS_URL");
+  const explicit = env("CONNECTORS_URL") ?? env("GATEWAY_CONNECTORS_URL");
   if (explicit) return explicit.replace(/\/+$/, "");
 
   const host = publicHost?.toLowerCase();
@@ -44,9 +44,7 @@ function connectorsBaseFor(publicHost: string | null): string | null {
   }
   if (
     host === "atokata.my.id" ||
-    host.endsWith(".atokata.my.id") ||
-    host === "grok.me" ||
-    host.endsWith(".grok.me")
+    host.endsWith(".atokata.my.id")
   ) {
     return `https://${CONNECTORS_HOST_PROD}`;
   }
@@ -70,7 +68,7 @@ function inboundContext(): InboundContext {
   const envToken =
     process.env.NODE_ENV === "production"
       ? null
-      : (env("CONNECTOR_ACCESS_TOKEN") ?? env("GROK_CONNECTOR_ACCESS_TOKEN") ?? null);
+      : (env("CONNECTOR_ACCESS_TOKEN") ?? env("GATEWAY_CONNECTOR_ACCESS_TOKEN") ?? null);
   return {
     token: headerToken ?? envToken,
     publicHost,

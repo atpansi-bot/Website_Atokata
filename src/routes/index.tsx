@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { Link, createFileRoute, redirect } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { EcosystemLink } from "@/components/layout/ecosystem-link";
 import { SiteShell } from "@/components/layout/site-shell";
@@ -11,27 +11,17 @@ import { games } from "@/data/games";
 import { overallRanking } from "@/lib/games/ranking";
 import { pageHead, personJsonLd, websiteJsonLd } from "@/lib/seo";
 import { resolveSiteVariantAsync } from "@/lib/request-site";
-import { WalkthruismChrome } from "@/components/walkthruism/chrome";
-import { wtStats } from "@/lib/walkthruism/functions";
-import { highlightGames, recentActivity } from "@/data/walkthruism/activity-log";
-
 export const Route = createFileRoute("/")({
   loader: async () => {
     const site = await resolveSiteVariantAsync();
     if (site === "walkthruism") {
-      const s = await wtStats();
-      return {
-        site,
-        stats: s,
-        highlights: highlightGames(6),
-        activity: recentActivity(3),
-      } as const;
+      throw redirect({ to: "/walkthruism" });
     }
     if (site === "help") {
-      return { site } as const;
+      throw redirect({ to: "/help" });
     }
     if (site === "botforge") {
-      return { site } as const;
+      throw redirect({ to: "/botforge" });
     }
     return { site: "main" as const };
   },
@@ -50,32 +40,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const data = Route.useLoaderData();
-  if (data.site === "walkthruism") {
-    return <WalkthruismHomeOnRoot data={data} />;
-  }
-  if (data.site === "help") {
-    return (
-      <SiteShell variant="help">
-        <h1 className="font-serif text-4xl">Help Center</h1>
-        <p className="mt-2 text-muted-foreground">Bantuan dan dokumentasi ekosistem Atokata.</p>
-        <Link to="/help" className="mt-4 inline-block text-sm underline">
-          Buka Help
-        </Link>
-      </SiteShell>
-    );
-  }
-  if (data.site === "botforge") {
-    return (
-      <SiteShell variant="botforge">
-        <h1 className="font-serif text-4xl">Botforge</h1>
-        <p className="mt-2 text-muted-foreground">Proyek Botforge dalam ekosistem Atokata.</p>
-        <Link to="/botforge" className="mt-4 inline-block text-sm underline">
-          Buka Botforge
-        </Link>
-      </SiteShell>
-    );
-  }
   const topGames = overallRanking().slice(0, 3);
 
   return (
@@ -219,80 +183,5 @@ function Home() {
         </div>
       </section>
     </SiteShell>
-  );
-}
-
-
-function WalkthruismHomeOnRoot({
-  data,
-}: {
-  data: {
-    stats: { games: number; guides: number; genres: number; platforms: number; generatedAt?: string };
-    highlights: { slug: string; title: string; developer: string; metacritic?: number | null; release_year: number }[];
-    activity: { id: string; title: string; summary: string; href?: string }[];
-  };
-}) {
-  const { stats, highlights, activity } = data;
-  return (
-    <WalkthruismChrome>
-      <p className="text-xs tracking-[0.18em] text-muted-foreground uppercase">Walkthruism</p>
-      <h1 className="mt-2 max-w-2xl font-serif text-4xl leading-tight md:text-5xl">
-        Global Video Game Database, Guide, Archive & Interactive Analysis
-      </h1>
-      <p className="mt-4 max-w-2xl text-muted-foreground">
-        Katalog video game lintas genre. Modul data hanya muncul jika relevan untuk judul tersebut.
-      </p>
-      <div className="mt-8 flex flex-wrap gap-2">
-        <Link to="/walkthruism/games" className="rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground">
-          Cari & filter game
-        </Link>
-        <Link to="/walkthruism/guides" className="rounded-full bg-secondary px-4 py-2 text-sm">
-          Panduan
-        </Link>
-      </div>
-      <section className="mt-14">
-        <h2 className="font-serif text-3xl">Statistik katalog</h2>
-        <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {[
-            { label: "Game", value: stats.games },
-            { label: "Genre", value: stats.genres },
-            { label: "Platform", value: stats.platforms },
-            { label: "Entri terkait", value: stats.guides },
-          ].map((item) => (
-            <div key={item.label} className="rounded-2xl bg-card p-4">
-              <dt className="text-xs text-muted-foreground">{item.label}</dt>
-              <dd className="mt-1 font-serif text-3xl tabular-nums">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-      <section className="mt-14">
-        <h2 className="font-serif text-3xl">Sorotan</h2>
-        {highlights.length === 0 ? (
-          <p className="mt-4 text-sm text-muted-foreground">Belum ada judul di katalog.</p>
-        ) : (
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {highlights.map((g) => (
-              <li key={g.slug} className="rounded-2xl bg-card p-4">
-                <Link to="/walkthruism/games/$slug" params={{ slug: g.slug }} className="font-medium hover:underline">
-                  {g.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-      <section className="mt-14">
-        <h2 className="font-serif text-3xl">Aktivitas</h2>
-        <ul className="mt-4 space-y-3">
-          {activity.map((e) => (
-            <li key={e.id} className="text-sm">
-              <span className="font-medium">{e.title}</span>
-              <p className="text-muted-foreground">{e.summary}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </WalkthruismChrome>
   );
 }

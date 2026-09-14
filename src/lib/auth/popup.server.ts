@@ -20,7 +20,7 @@ import { auth, SESSION_TOKEN_COOKIE } from "./server";
 
 /** Message shape the popup posts to the opener (must match `client.ts`). */
 type PopupMessage = {
-  source: "auth-popup" | "grok-auth-popup";
+  source: "auth-popup" | "app-auth-popup";
   token: string | null;
   error?: string;
 };

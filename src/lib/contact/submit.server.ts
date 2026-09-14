@@ -1,4 +1,4 @@
-import { parseContact, type ContactInput } from "./schema";
+import { parseContact, type ContactInput } from "./schema.ts";
 
 type RateBucket = { timestamps: number[] };
 
@@ -72,14 +72,20 @@ export async function handleContact(request: Request, raw: unknown): Promise<Con
 
   if (webhook) {
     try {
+      const payload = payloadForWebhook(id, data, webhook);
       const response = await fetch(webhook, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(payloadForWebhook(id, data)),
+        body: JSON.stringify(payload),
       });
       forwarded = response.ok;
       if (!response.ok) {
-        console.info("[contact] webhook_failed", { id, status: response.status });
+        const errorText = await response.text().catch(() => "");
+        console.info("[contact] webhook_failed", {
+          id,
+          status: response.status,
+          body: errorText.slice(0, 200),
+        });
       }
     } catch (error) {
       console.info("[contact] webhook_error", {
@@ -99,7 +105,42 @@ export async function handleContact(request: Request, raw: unknown): Promise<Con
   return { ok: true, id, forwarded };
 }
 
-function payloadForWebhook(id: string, data: ContactInput) {
+export function payloadForWebhook(id: string, data: ContactInput, webhookUrl: string) {
+  const isDiscord = webhookUrl.includes("discord.com/api/webhooks");
+  const isSlack = webhookUrl.includes("hooks.slack.com");
+
+  if (isDiscord) {
+    const fields = [
+      { name: "Pengirim", value: data.name || "-", inline: true },
+      { name: "Kontak", value: data.contact || "-", inline: true },
+      { name: "Kategori", value: data.category || "-", inline: true },
+    ];
+    if (data.project) {
+      fields.push({ name: "Proyek", value: data.project, inline: true });
+    }
+
+    return {
+      username: "Atokata Contact",
+      content: `**[Pesan Kontak Baru]**\n**Dari:** ${data.name} (${data.contact})\n**Kategori:** ${data.category}${data.project ? ` | **Proyek:** ${data.project}` : ""}\n**Subjek:** ${data.subject}\n**Pesan:**\n${data.message}`,
+      embeds: [
+        {
+          title: data.subject || "Pesan Baru",
+          description: data.message.length > 2000 ? `${data.message.slice(0, 1997)}...` : data.message,
+          color: 0x22c55e,
+          fields,
+          footer: { text: `ID: ${id}` },
+          timestamp: new Date().toISOString(),
+        },
+      ],
+    };
+  }
+
+  if (isSlack) {
+    return {
+      text: `*[Pesan Kontak Baru]*\n*Dari:* ${data.name} (${data.contact})\n*Subjek:* ${data.subject}\n*Pesan:*\n${data.message}`,
+    };
+  }
+
   return {
     id,
     name: data.name,
@@ -109,5 +150,7 @@ function payloadForWebhook(id: string, data: ContactInput) {
     project: data.project || null,
     message: data.message,
     receivedAt: new Date().toISOString(),
+    content: `[Pesan Kontak] ${data.name} (${data.contact}): ${data.subject} - ${data.message}`,
+    text: `[Pesan Kontak] ${data.name} (${data.contact}): ${data.subject} - ${data.message}`,
   };
 }
