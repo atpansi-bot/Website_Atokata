@@ -8,14 +8,7 @@ import { validateFilterSearch } from "@/lib/walkthruism/filter";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/games")({
-  validateSearch: (raw: Record<string, unknown>) => {
-    // Hub child routes ignore unknown params; Walkthruism uses filter schema.
-    try {
-      return validateFilterSearch(raw ?? {});
-    } catch {
-      return {};
-    }
-  },
+  validateSearch: (raw: Record<string, unknown>) => validateFilterSearch(raw ?? {}),
   loader: async () => {
     const site = await resolveSiteVariantAsync();
     if (site === "walkthruism") {

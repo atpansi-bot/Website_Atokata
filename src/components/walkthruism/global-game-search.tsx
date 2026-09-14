@@ -216,9 +216,9 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
 
   useEffect(() => {
     const t = window.setTimeout(() => {
+      // Update search only — keep current path (/games or /walkthruism/games)
       void navigate({
-        to: "/walkthruism/games",
-        search: criteriaToSearch(criteria),
+        search: criteriaToSearch(criteria) as never,
         replace: true,
       });
     }, 200);

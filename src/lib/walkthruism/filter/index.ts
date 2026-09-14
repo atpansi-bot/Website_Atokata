@@ -11,6 +11,9 @@ export {
   criteriaToSearch,
   searchToCriteria,
   validateFilterSearch,
+  parseSearchParamsString,
+  serializeFilterSearch,
+  splitList,
 } from "./url";
 export type { FilterSearchParams } from "./url";
 export { matchAnd, matchOr, matchNot } from "./boolean";
