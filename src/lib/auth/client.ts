@@ -38,20 +38,24 @@ export const authClient = createAuthClient({
 export const authEnabled = import.meta.env.VITE_AUTH_ENABLED !== "false";
 
 /** The upstream providers to render sign-in buttons for. */
-export { GROK_PROVIDERS };
+export { AUTH_PROVIDERS, GROK_PROVIDERS } from "./providers";
 
 // ── Live-preview bearer token ────────────────────────────────────────────────
 // The embedded preview iframe has partitioned cookies, so we keep the session's
 // bearer token in sessionStorage and attach it to every Better Auth request (and
 // to server functions, via `@/lib/auth/middleware`). Empty everywhere except the
 // preview after a popup sign-in, so the cookie path is untouched elsewhere.
-const BEARER_KEY = "grok-auth.bearer-token";
+const BEARER_KEY = "auth.bearer-token";
+const LEGACY_BEARER_KEY = "grok-auth.bearer-token";
 
 /** The stored preview bearer token, or null. */
 export function getBearerToken(): string | null {
   if (typeof window === "undefined") return null;
   try {
-    return window.sessionStorage.getItem(BEARER_KEY);
+    return (
+      window.sessionStorage.getItem(BEARER_KEY) ??
+      window.sessionStorage.getItem(LEGACY_BEARER_KEY)
+    );
   } catch {
     return null;
   }
@@ -60,37 +64,47 @@ export function getBearerToken(): string | null {
 function setBearerToken(token: string | null): void {
   if (typeof window === "undefined") return;
   try {
-    if (token) window.sessionStorage.setItem(BEARER_KEY, token);
-    else window.sessionStorage.removeItem(BEARER_KEY);
+    if (token) {
+      window.sessionStorage.setItem(BEARER_KEY, token);
+    } else {
+      window.sessionStorage.removeItem(BEARER_KEY);
+      window.sessionStorage.removeItem(LEGACY_BEARER_KEY);
+    }
   } catch {
     /* storage unavailable — ignore */
   }
 }
 
 /**
- * The sandbox live preview runs this app inside an iframe on a `*.grok-sandbox.com`
- * host, where a full-page redirect to the broker can't work — so sign-in uses a
- * popup there and a normal redirect everywhere else.
+ * The sandbox live preview runs this app inside an iframe, where a full-page
+ * redirect to the broker can't work — so sign-in uses a popup there and a normal
+ * redirect everywhere else.
  */
 function inLivePreview(): boolean {
+  if (typeof window === "undefined") return false;
   return (
-    typeof window !== "undefined" &&
-    window.location.hostname.endsWith(".grok-sandbox.com")
+    window.self !== window.top ||
+    window.location.hostname.endsWith(".grok-sandbox.com") ||
+    window.location.hostname.endsWith(".sandbox.run.app")
   );
 }
 
 /** Message the popup posts back to the opener once sign-in completes. */
-type PopupMessage = { source: "grok-auth-popup"; token: string | null; error?: string };
+type PopupMessage = {
+  source: "auth-popup" | "grok-auth-popup";
+  token: string | null;
+  error?: string;
+};
 
 /**
- * Start sign-in with one upstream provider (`providerId` from `GROK_PROVIDERS`),
- * federating through the Grok auth broker.
+ * Start sign-in with one upstream provider (`providerId` from `AUTH_PROVIDERS`),
+ * federating through the auth broker.
  *
- * - **Live preview** (`*.grok-sandbox.com` iframe): opens a POPUP to
- *   `/auth/popup`, served by the template Vite plugin (see `vite.config.ts` +
- *   `popup.server.ts`) — 302s to the broker/upstream login (no app chrome) and,
- *   on return, posts the session bearer token back. We store it and refresh the
- *   session; no top-level navigation of the iframe to the broker.
+ * - **Live preview** (iframe): opens a POPUP to `/auth/popup`, served by the
+ *   template Vite plugin (see `vite.config.ts` + `popup.server.ts`) — 302s to the
+ *   broker/upstream login (no app chrome) and, on return, posts the session bearer
+ *   token back. We store it and refresh the session; no top-level navigation of the
+ *   iframe to the broker.
  * - **Deployed** (and local non-iframe): a normal full-page redirect into the broker.
  *
  * Either way it clears any existing local session FIRST so switching providers
@@ -165,7 +179,7 @@ function openSignInPopup(providerId: string): Window | null {
   const origin = window.location.origin;
   const url = `${origin}/auth/popup?providerId=${encodeURIComponent(providerId)}`;
   // Unique name per attempt so a prior attempt stuck on the SPA is not reused.
-  const name = `grok-signin-${Date.now()}`;
+  const name = `auth-signin-${Date.now()}`;
   return window.open(url, name, "popup,width=500,height=650");
 }
 
@@ -187,7 +201,11 @@ function waitForPopupToken(popup: Window): Promise<string | null> {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== origin) return;
       const data = event.data as PopupMessage | undefined;
-      if (!data || data.source !== "grok-auth-popup") return;
+      if (
+        !data ||
+        (data.source !== "auth-popup" && data.source !== "grok-auth-popup")
+      )
+        return;
       settle(data.token ?? null);
     };
     // Fallback when the user dismisses the popup. Grace period lets the

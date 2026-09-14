@@ -428,9 +428,9 @@ describe("gateIdentityUserInfo", () => {
       }),
       {
         id: "User-1",
-        email: "user-1@viewer.grok.invalid",
+        email: "user-1@viewer.app.invalid",
         emailVerified: false,
-        name: "Grok user",
+        name: "App user",
       },
     );
   });
@@ -454,7 +454,7 @@ describe("gateIdentityUserInfo", () => {
 });
 
 describe("sessionBoundToGateIdentity", () => {
-  const provider = "grok-gate";
+  const provider = "auth-gate";
 
   it("keeps the session when it is bound to the same gate sub", () => {
     assert.equal(

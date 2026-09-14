@@ -6,14 +6,14 @@ import {
 } from "jose";
 import { env, isWorkspacePreview } from "../env.server.ts";
 
-export const GATE_IDENTITY_HEADER = "x-grok-identity";
+export const GATE_IDENTITY_HEADER = "x-gate-identity";
 export const GATE_JWKS_PATH = "/__gate/identity-key";
 
 const JWKS_CACHE_TTL_MS = 300_000;
 const PREVIEW_AUDIENCE = "preview";
 export const PREVIEW_GATE_ORIGIN = "http://127.0.0.1:6014";
-const FALLBACK_EMAIL_DOMAIN = "viewer.grok.invalid";
-const FALLBACK_NAME = "Grok user";
+const FALLBACK_EMAIL_DOMAIN = "viewer.app.invalid";
+const FALLBACK_NAME = "App user";
 
 export type GateIdentity = {
   sub: string;
@@ -32,7 +32,7 @@ export function gateIdentityEnabled(): boolean {
 
 export function gateTokenAudience(): string {
   if (isWorkspacePreview()) return PREVIEW_AUDIENCE;
-  return `app:${env("GROK_PROJECT_ID")}`;
+  return `app:${env("APP_PROJECT_ID") ?? env("GROK_PROJECT_ID")}`;
 }
 
 async function defaultJwksFetch(url: string): Promise<GateJwks | null> {
@@ -123,7 +123,7 @@ export async function verifyGateIdentityToken(
 type GateEndpoints = { issuer: string; jwksUrl: string };
 
 export function resolveGateEndpoints(headers: Headers): GateEndpoints | null {
-  const explicit = env("GROK_GATE_ORIGIN");
+  const explicit = env("APP_GATE_ORIGIN") ?? env("GROK_GATE_ORIGIN");
   if (explicit) {
     const origin = explicit.replace(/\/+$/, "");
     return { issuer: origin, jwksUrl: `${origin}${GATE_JWKS_PATH}` };
@@ -149,8 +149,13 @@ export function resolveGateEndpoints(headers: Headers): GateEndpoints | null {
     host.endsWith(".app-builder-testing.com")
   ) {
     issuer = "https://gate.app-builder-testing.com";
-  } else if (host === "grok.me" || host.endsWith(".grok.me")) {
-    issuer = "https://gate.grok.me";
+  } else if (
+    host === "atokata.my.id" ||
+    host.endsWith(".atokata.my.id") ||
+    host === "grok.me" ||
+    host.endsWith(".grok.me")
+  ) {
+    issuer = "https://gate.atokata.my.id";
   }
   if (!issuer) return null;
 
@@ -176,7 +181,9 @@ export async function gateIdentityFromHeaders(
   jwksFetch?: JwksFetch,
 ): Promise<GateIdentity | null> {
   if (!gateIdentityEnabled()) return null;
-  const token = headers.get(GATE_IDENTITY_HEADER)?.trim();
+  const token = (
+    headers.get(GATE_IDENTITY_HEADER) ?? headers.get("x-grok-identity")
+  )?.trim();
   if (!token) return null;
   const endpoints = resolveGateEndpoints(headers);
   if (!endpoints) return null;

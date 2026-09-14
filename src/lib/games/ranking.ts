@@ -4,7 +4,7 @@ import {
   rankingCategories,
   type GameSlug,
   type RankingCategoryId,
-} from "@/data/games";
+} from "../../data/games.ts";
 
 export type CategoryRank = {
   category: RankingCategoryId;

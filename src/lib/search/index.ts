@@ -1,11 +1,11 @@
-import { games } from "@/data/games";
-import walkthruismCatalog from "@/data/walkthruism/generated/catalog.json";
-import { helpArticles } from "@/data/help";
-import { hobbies } from "@/data/hobbies";
-import { projects } from "@/data/projects";
-import { socialPlatforms } from "@/data/social";
-import { rankingCategories } from "@/data/games";
-import { ecosystemAbsolute } from "@/data/site";
+import { games } from "../../data/games.ts";
+import walkthruismCatalog from "../../data/walkthruism/generated/catalog.json" with { type: "json" };
+import { helpArticles } from "../../data/help.ts";
+import { hobbies } from "../../data/hobbies.ts";
+import { projects } from "../../data/projects.ts";
+import { socialPlatforms } from "../../data/social.ts";
+import { rankingCategories } from "../../data/games.ts";
+import { ecosystemAbsolute } from "../../data/site.ts";
 
 export const searchCategories = [
   "page",
