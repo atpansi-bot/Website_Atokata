@@ -1,0 +1,37 @@
+[
+  {
+    "id": "released",
+    "slug": "released",
+    "name": "Released"
+  },
+  {
+    "id": "early-access",
+    "slug": "early-access",
+    "name": "Early Access"
+  },
+  {
+    "id": "upcoming",
+    "slug": "upcoming",
+    "name": "Upcoming"
+  },
+  {
+    "id": "cancelled",
+    "slug": "cancelled",
+    "name": "Cancelled"
+  },
+  {
+    "id": "discontinued",
+    "slug": "discontinued",
+    "name": "Discontinued"
+  },
+  {
+    "id": "beta",
+    "slug": "beta",
+    "name": "Beta"
+  },
+  {
+    "id": "alpha",
+    "slug": "alpha",
+    "name": "Alpha"
+  }
+]

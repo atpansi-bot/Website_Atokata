@@ -1,10 +1,52 @@
 [
-  { "id": "violence", "slug": "violence", "name": "Violence" },
-  { "id": "gore", "slug": "gore", "name": "Gore" },
-  { "id": "horror", "slug": "horror", "name": "Horror" },
-  { "id": "sexual", "slug": "sexual-themes", "name": "Sexual themes" },
-  { "id": "mature", "slug": "mature-themes", "name": "Mature themes" },
-  { "id": "gambling", "slug": "gambling-mechanics", "name": "Gambling mechanics" },
-  { "id": "language", "slug": "strong-language", "name": "Strong language" },
-  { "id": "other", "slug": "other", "name": "Other" }
+  {
+    "id": "violence",
+    "slug": "violence",
+    "name": "Violence"
+  },
+  {
+    "id": "gore",
+    "slug": "gore",
+    "name": "Gore"
+  },
+  {
+    "id": "horror-themes",
+    "slug": "horror-themes",
+    "name": "Horror themes"
+  },
+  {
+    "id": "sexual-themes",
+    "slug": "sexual-themes",
+    "name": "Sexual themes"
+  },
+  {
+    "id": "mature-themes",
+    "slug": "mature-themes",
+    "name": "Mature themes"
+  },
+  {
+    "id": "gambling-mechanics",
+    "slug": "gambling-mechanics",
+    "name": "Gambling mechanics"
+  },
+  {
+    "id": "strong-language",
+    "slug": "strong-language",
+    "name": "Strong language"
+  },
+  {
+    "id": "substances",
+    "slug": "substances",
+    "name": "Alcohol / substances"
+  },
+  {
+    "id": "discrimination-themes",
+    "slug": "discrimination-themes",
+    "name": "Discrimination themes"
+  },
+  {
+    "id": "other",
+    "slug": "other",
+    "name": "Other content descriptors"
+  }
 ]

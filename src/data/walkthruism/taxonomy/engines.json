@@ -1,0 +1,57 @@
+[
+  {
+    "id": "unreal",
+    "slug": "unreal",
+    "name": "Unreal Engine"
+  },
+  {
+    "id": "unity",
+    "slug": "unity",
+    "name": "Unity"
+  },
+  {
+    "id": "godot",
+    "slug": "godot",
+    "name": "Godot"
+  },
+  {
+    "id": "cryengine",
+    "slug": "cryengine",
+    "name": "CryEngine"
+  },
+  {
+    "id": "source",
+    "slug": "source",
+    "name": "Source / Source 2"
+  },
+  {
+    "id": "id-tech",
+    "slug": "id-tech",
+    "name": "id Tech"
+  },
+  {
+    "id": "frostbite",
+    "slug": "frostbite",
+    "name": "Frostbite"
+  },
+  {
+    "id": "creation",
+    "slug": "creation",
+    "name": "Creation Engine"
+  },
+  {
+    "id": "re-engine",
+    "slug": "re-engine",
+    "name": "RE Engine"
+  },
+  {
+    "id": "proprietary",
+    "slug": "proprietary",
+    "name": "Proprietary"
+  },
+  {
+    "id": "other",
+    "slug": "other",
+    "name": "Other / unspecified"
+  }
+]

@@ -1,0 +1,207 @@
+[
+  {
+    "id": "narrative-driven",
+    "slug": "narrative-driven",
+    "name": "Narrative-driven"
+  },
+  {
+    "id": "story-rich",
+    "slug": "story-rich",
+    "name": "Story-rich"
+  },
+  {
+    "id": "lore-heavy",
+    "slug": "lore-heavy",
+    "name": "Lore-heavy"
+  },
+  {
+    "id": "pixel-art",
+    "slug": "pixel-art",
+    "name": "Pixel art"
+  },
+  {
+    "id": "hand-drawn",
+    "slug": "hand-drawn",
+    "name": "Hand-drawn"
+  },
+  {
+    "id": "stylized",
+    "slug": "stylized",
+    "name": "Stylized visuals"
+  },
+  {
+    "id": "realistic",
+    "slug": "realistic",
+    "name": "Realistic visuals"
+  },
+  {
+    "id": "minimalist",
+    "slug": "minimalist",
+    "name": "Minimalist"
+  },
+  {
+    "id": "atmospheric",
+    "slug": "atmospheric",
+    "name": "Atmospheric"
+  },
+  {
+    "id": "comedy",
+    "slug": "comedy",
+    "name": "Comedy"
+  },
+  {
+    "id": "dark",
+    "slug": "dark",
+    "name": "Dark tone"
+  },
+  {
+    "id": "wholesome",
+    "slug": "wholesome",
+    "name": "Wholesome"
+  },
+  {
+    "id": "competitive",
+    "slug": "competitive",
+    "name": "Competitive"
+  },
+  {
+    "id": "casual",
+    "slug": "casual",
+    "name": "Casual"
+  },
+  {
+    "id": "hardcore",
+    "slug": "hardcore",
+    "name": "Hardcore"
+  },
+  {
+    "id": "accessible",
+    "slug": "accessible",
+    "name": "Accessible"
+  },
+  {
+    "id": "mod-support",
+    "slug": "mod-support",
+    "name": "Mod support"
+  },
+  {
+    "id": "controller-friendly",
+    "slug": "controller-friendly",
+    "name": "Controller-friendly"
+  },
+  {
+    "id": "keyboard-mouse",
+    "slug": "keyboard-mouse",
+    "name": "Keyboard & mouse focused"
+  },
+  {
+    "id": "touch",
+    "slug": "touch",
+    "name": "Touch-friendly"
+  },
+  {
+    "id": "crossplay",
+    "slug": "crossplay",
+    "name": "Cross-play"
+  },
+  {
+    "id": "cross-save",
+    "slug": "cross-save",
+    "name": "Cross-save"
+  },
+  {
+    "id": "offline",
+    "slug": "offline",
+    "name": "Offline capable"
+  },
+  {
+    "id": "always-online",
+    "slug": "always-online",
+    "name": "Always online"
+  },
+  {
+    "id": "procedural",
+    "slug": "procedural",
+    "name": "Procedural generation"
+  },
+  {
+    "id": "handcrafted-levels",
+    "slug": "handcrafted-levels",
+    "name": "Handcrafted levels"
+  },
+  {
+    "id": "seasonal-content",
+    "slug": "seasonal-content",
+    "name": "Seasonal content"
+  },
+  {
+    "id": "live-service",
+    "slug": "live-service",
+    "name": "Live service"
+  },
+  {
+    "id": "single-player-campaign",
+    "slug": "single-player-campaign",
+    "name": "Single-player campaign"
+  },
+  {
+    "id": "pve",
+    "slug": "pve",
+    "name": "PvE"
+  },
+  {
+    "id": "pvp",
+    "slug": "pvp",
+    "name": "PvP"
+  },
+  {
+    "id": "asymmetric",
+    "slug": "asymmetric",
+    "name": "Asymmetric multiplayer"
+  },
+  {
+    "id": "local-multiplayer",
+    "slug": "local-multiplayer",
+    "name": "Local multiplayer"
+  },
+  {
+    "id": "online-multiplayer",
+    "slug": "online-multiplayer",
+    "name": "Online multiplayer"
+  },
+  {
+    "id": "gacha",
+    "slug": "gacha",
+    "name": "Gacha"
+  },
+  {
+    "id": "loot-driven",
+    "slug": "loot-driven",
+    "name": "Loot-driven"
+  },
+  {
+    "id": "build-crafting",
+    "slug": "build-crafting",
+    "name": "Build crafting"
+  },
+  {
+    "id": "base-building",
+    "slug": "base-building",
+    "name": "Base building"
+  },
+  {
+    "id": "crafting",
+    "slug": "crafting",
+    "name": "Crafting"
+  },
+  {
+    "id": "exploration",
+    "slug": "exploration",
+    "name": "Exploration"
+  },
+  {
+    "id": "collection",
+    "slug": "collection",
+    "name": "Collection"
+  }
+]

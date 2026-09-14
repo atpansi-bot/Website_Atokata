@@ -1,0 +1,37 @@
+[
+  {
+    "id": "first-person",
+    "slug": "first-person",
+    "name": "First-person"
+  },
+  {
+    "id": "third-person",
+    "slug": "third-person",
+    "name": "Third-person"
+  },
+  {
+    "id": "top-down",
+    "slug": "top-down",
+    "name": "Top-down"
+  },
+  {
+    "id": "isometric",
+    "slug": "isometric",
+    "name": "Isometric"
+  },
+  {
+    "id": "side-view",
+    "slug": "side-view",
+    "name": "Side-view"
+  },
+  {
+    "id": "fixed-camera",
+    "slug": "fixed-camera",
+    "name": "Fixed camera scenes"
+  },
+  {
+    "id": "mixed",
+    "slug": "mixed",
+    "name": "Mixed perspectives"
+  }
+]

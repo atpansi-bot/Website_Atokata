@@ -1,0 +1,147 @@
+[
+  {
+    "id": "pc",
+    "slug": "pc",
+    "name": "PC",
+    "description": "Windows / desktop PC",
+    "meta": {
+      "family": "computer"
+    }
+  },
+  {
+    "id": "macos",
+    "slug": "macos",
+    "name": "macOS",
+    "meta": {
+      "family": "computer"
+    }
+  },
+  {
+    "id": "linux",
+    "slug": "linux",
+    "name": "Linux",
+    "meta": {
+      "family": "computer"
+    }
+  },
+  {
+    "id": "ps5",
+    "slug": "ps5",
+    "name": "PlayStation 5",
+    "meta": {
+      "family": "playstation"
+    }
+  },
+  {
+    "id": "ps4",
+    "slug": "ps4",
+    "name": "PlayStation 4",
+    "meta": {
+      "family": "playstation"
+    }
+  },
+  {
+    "id": "xbox-series",
+    "slug": "xbox-series",
+    "name": "Xbox Series X|S",
+    "meta": {
+      "family": "xbox"
+    }
+  },
+  {
+    "id": "xbox-one",
+    "slug": "xbox-one",
+    "name": "Xbox One",
+    "meta": {
+      "family": "xbox"
+    }
+  },
+  {
+    "id": "switch",
+    "slug": "switch",
+    "name": "Nintendo Switch",
+    "meta": {
+      "family": "nintendo"
+    }
+  },
+  {
+    "id": "switch-2",
+    "slug": "switch-2",
+    "name": "Nintendo Switch 2",
+    "meta": {
+      "family": "nintendo"
+    }
+  },
+  {
+    "id": "android",
+    "slug": "android",
+    "name": "Android",
+    "meta": {
+      "family": "mobile"
+    }
+  },
+  {
+    "id": "ios",
+    "slug": "ios",
+    "name": "iOS",
+    "meta": {
+      "family": "mobile"
+    }
+  },
+  {
+    "id": "steam-deck",
+    "slug": "steam-deck",
+    "name": "Steam Deck",
+    "meta": {
+      "family": "handheld"
+    }
+  },
+  {
+    "id": "rog-ally",
+    "slug": "rog-ally",
+    "name": "ROG Ally / Windows handheld",
+    "meta": {
+      "family": "handheld"
+    }
+  },
+  {
+    "id": "browser",
+    "slug": "browser",
+    "name": "Browser",
+    "meta": {
+      "family": "web"
+    }
+  },
+  {
+    "id": "cloud",
+    "slug": "cloud",
+    "name": "Cloud streaming",
+    "meta": {
+      "family": "cloud"
+    }
+  },
+  {
+    "id": "vr",
+    "slug": "vr",
+    "name": "VR headsets",
+    "meta": {
+      "family": "vr"
+    }
+  },
+  {
+    "id": "quest",
+    "slug": "quest",
+    "name": "Meta Quest",
+    "meta": {
+      "family": "vr"
+    }
+  },
+  {
+    "id": "psvr2",
+    "slug": "psvr2",
+    "name": "PlayStation VR2",
+    "meta": {
+      "family": "vr"
+    }
+  }
+]

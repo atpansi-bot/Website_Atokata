@@ -1,32 +1,20 @@
-{
-  "adultOnly": [
-    "adult",
-    "pornographic",
-    "pornography",
-    "explicit sexual content",
-    "sexual content",
-    "nsfw",
-    "hentai",
-    "eroge",
-    "nudity-explicit"
-  ],
-  "explicitSexualTags": [
-    "sexual themes",
-    "sexual content",
-    "nudity",
-    "adult only",
-    "pornographic",
-    "hentai",
-    "eroge"
-  ],
-  "mature": [
-    "mature",
-    "mature themes",
-    "violence",
-    "gore",
-    "horror",
-    "strong language",
-    "gambling mechanics"
-  ],
-  "notes": "Classification labels for content mode query filtering — not media payloads."
-}
+[
+  {
+    "id": "safe",
+    "slug": "safe",
+    "name": "Safe",
+    "description": "Default public payload."
+  },
+  {
+    "id": "mature",
+    "slug": "mature",
+    "name": "Mature",
+    "description": "Mature themes within taxonomy."
+  },
+  {
+    "id": "adult",
+    "slug": "adult",
+    "name": "Adult",
+    "description": "Adult classification after age gate — not explicit sexual content platform."
+  }
+]

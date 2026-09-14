@@ -1,10 +1,52 @@
 [
-  { "id": "f2p", "slug": "free-to-play", "name": "Free-to-Play" },
-  { "id": "premium", "slug": "premium", "name": "Premium" },
-  { "id": "subscription", "slug": "subscription", "name": "Subscription" },
-  { "id": "b2p", "slug": "buy-to-play", "name": "Buy-to-Play" },
-  { "id": "trial", "slug": "free-trial", "name": "Free Trial" },
-  { "id": "early-access", "slug": "early-access", "name": "Early Access" },
-  { "id": "dlc", "slug": "dlc-based", "name": "DLC-based" },
-  { "id": "other", "slug": "other", "name": "Other" }
+  {
+    "id": "f2p",
+    "slug": "f2p",
+    "name": "Free-to-Play"
+  },
+  {
+    "id": "premium",
+    "slug": "premium",
+    "name": "Premium"
+  },
+  {
+    "id": "subscription",
+    "slug": "subscription",
+    "name": "Subscription"
+  },
+  {
+    "id": "b2p",
+    "slug": "b2p",
+    "name": "Buy-to-Play"
+  },
+  {
+    "id": "trial",
+    "slug": "trial",
+    "name": "Free Trial"
+  },
+  {
+    "id": "early-access",
+    "slug": "early-access",
+    "name": "Early Access"
+  },
+  {
+    "id": "dlc-based",
+    "slug": "dlc-based",
+    "name": "DLC-based"
+  },
+  {
+    "id": "battle-pass",
+    "slug": "battle-pass",
+    "name": "Battle Pass / Season Pass"
+  },
+  {
+    "id": "cosmetic-mtx",
+    "slug": "cosmetic-mtx",
+    "name": "Cosmetic microtransactions"
+  },
+  {
+    "id": "other",
+    "slug": "other",
+    "name": "Other"
+  }
 ]

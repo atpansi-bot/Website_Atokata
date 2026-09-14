@@ -1,0 +1,187 @@
+[
+  {
+    "id": "co-op",
+    "slug": "co-op",
+    "name": "Co-operative play"
+  },
+  {
+    "id": "drop-in-drop-out",
+    "slug": "drop-in-drop-out",
+    "name": "Drop-in / drop-out"
+  },
+  {
+    "id": "split-screen",
+    "slug": "split-screen",
+    "name": "Split-screen"
+  },
+  {
+    "id": "cloud-saves",
+    "slug": "cloud-saves",
+    "name": "Cloud saves"
+  },
+  {
+    "id": "photo-mode",
+    "slug": "photo-mode",
+    "name": "Photo mode"
+  },
+  {
+    "id": "new-game-plus",
+    "slug": "new-game-plus",
+    "name": "New Game+"
+  },
+  {
+    "id": "difficulty-options",
+    "slug": "difficulty-options",
+    "name": "Difficulty options"
+  },
+  {
+    "id": "assist-options",
+    "slug": "assist-options",
+    "name": "Assist options"
+  },
+  {
+    "id": "permadeath-option",
+    "slug": "permadeath-option",
+    "name": "Permadeath option"
+  },
+  {
+    "id": "shared-world",
+    "slug": "shared-world",
+    "name": "Shared world"
+  },
+  {
+    "id": "instanced",
+    "slug": "instanced",
+    "name": "Instanced content"
+  },
+  {
+    "id": "matchmaking",
+    "slug": "matchmaking",
+    "name": "Matchmaking"
+  },
+  {
+    "id": "ranked-ladder",
+    "slug": "ranked-ladder",
+    "name": "Ranked ladder"
+  },
+  {
+    "id": "spectator",
+    "slug": "spectator",
+    "name": "Spectator mode"
+  },
+  {
+    "id": "replay-system",
+    "slug": "replay-system",
+    "name": "Replay system"
+  },
+  {
+    "id": "level-editor",
+    "slug": "level-editor",
+    "name": "Level editor"
+  },
+  {
+    "id": "ugc",
+    "slug": "ugc",
+    "name": "User-generated content"
+  },
+  {
+    "id": "trading",
+    "slug": "trading",
+    "name": "Player trading"
+  },
+  {
+    "id": "housing",
+    "slug": "housing",
+    "name": "Housing / base"
+  },
+  {
+    "id": "mounts",
+    "slug": "mounts",
+    "name": "Mounts / vehicles"
+  },
+  {
+    "id": "fast-travel",
+    "slug": "fast-travel",
+    "name": "Fast travel"
+  },
+  {
+    "id": "day-night",
+    "slug": "day-night",
+    "name": "Day/night cycle"
+  },
+  {
+    "id": "weather",
+    "slug": "weather",
+    "name": "Dynamic weather"
+  },
+  {
+    "id": "physics-driven",
+    "slug": "physics-driven",
+    "name": "Physics-driven systems"
+  },
+  {
+    "id": "destructible",
+    "slug": "destructible",
+    "name": "Destructible environment"
+  },
+  {
+    "id": "stealth-mechanics",
+    "slug": "stealth-mechanics",
+    "name": "Stealth mechanics"
+  },
+  {
+    "id": "dialogue-choices",
+    "slug": "dialogue-choices",
+    "name": "Dialogue choices"
+  },
+  {
+    "id": "multiple-endings",
+    "slug": "multiple-endings",
+    "name": "Multiple endings"
+  },
+  {
+    "id": "character-creator",
+    "slug": "character-creator",
+    "name": "Character creator"
+  },
+  {
+    "id": "class-system",
+    "slug": "class-system",
+    "name": "Class / job system"
+  },
+  {
+    "id": "skill-tree",
+    "slug": "skill-tree",
+    "name": "Skill tree"
+  },
+  {
+    "id": "inventory-management",
+    "slug": "inventory-management",
+    "name": "Inventory management"
+  },
+  {
+    "id": "durability",
+    "slug": "durability",
+    "name": "Item durability"
+  },
+  {
+    "id": "crafting-system",
+    "slug": "crafting-system",
+    "name": "Crafting system"
+  },
+  {
+    "id": "cooking",
+    "slug": "cooking",
+    "name": "Cooking"
+  },
+  {
+    "id": "fishing",
+    "slug": "fishing",
+    "name": "Fishing"
+  },
+  {
+    "id": "farming",
+    "slug": "farming",
+    "name": "Farming"
+  }
+]

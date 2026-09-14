@@ -1,0 +1,47 @@
+[
+  {
+    "id": "gamepad",
+    "slug": "gamepad",
+    "name": "Gamepad"
+  },
+  {
+    "id": "keyboard-mouse",
+    "slug": "keyboard-mouse",
+    "name": "Keyboard & mouse"
+  },
+  {
+    "id": "touch",
+    "slug": "touch",
+    "name": "Touch"
+  },
+  {
+    "id": "motion",
+    "slug": "motion",
+    "name": "Motion controls"
+  },
+  {
+    "id": "racing-wheel",
+    "slug": "racing-wheel",
+    "name": "Racing wheel"
+  },
+  {
+    "id": "flight-stick",
+    "slug": "flight-stick",
+    "name": "Flight stick"
+  },
+  {
+    "id": "arcade-stick",
+    "slug": "arcade-stick",
+    "name": "Arcade stick"
+  },
+  {
+    "id": "vr-controllers",
+    "slug": "vr-controllers",
+    "name": "VR controllers"
+  },
+  {
+    "id": "adaptive",
+    "slug": "adaptive",
+    "name": "Adaptive / accessibility controllers"
+  }
+]

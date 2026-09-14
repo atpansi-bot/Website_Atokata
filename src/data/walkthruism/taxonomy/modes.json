@@ -1,0 +1,47 @@
+[
+  {
+    "id": "singleplayer",
+    "slug": "singleplayer",
+    "name": "Singleplayer"
+  },
+  {
+    "id": "multiplayer",
+    "slug": "multiplayer",
+    "name": "Multiplayer"
+  },
+  {
+    "id": "coop",
+    "slug": "coop",
+    "name": "Co-op"
+  },
+  {
+    "id": "competitive",
+    "slug": "competitive",
+    "name": "Competitive"
+  },
+  {
+    "id": "online",
+    "slug": "online",
+    "name": "Online"
+  },
+  {
+    "id": "offline",
+    "slug": "offline",
+    "name": "Offline"
+  },
+  {
+    "id": "async",
+    "slug": "async",
+    "name": "Asynchronous multiplayer"
+  },
+  {
+    "id": "hotseat",
+    "slug": "hotseat",
+    "name": "Hot-seat"
+  },
+  {
+    "id": "mmo",
+    "slug": "mmo",
+    "name": "MMO session"
+  }
+]

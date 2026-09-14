@@ -1,0 +1,32 @@
+[
+  {
+    "id": "player-controlled",
+    "slug": "player-controlled",
+    "name": "Player-controlled camera"
+  },
+  {
+    "id": "fixed",
+    "slug": "fixed",
+    "name": "Fixed camera"
+  },
+  {
+    "id": "rail",
+    "slug": "rail",
+    "name": "Rail / scripted camera"
+  },
+  {
+    "id": "cinematic",
+    "slug": "cinematic",
+    "name": "Cinematic camera"
+  },
+  {
+    "id": "over-the-shoulder",
+    "slug": "over-the-shoulder",
+    "name": "Over-the-shoulder"
+  },
+  {
+    "id": "orbital",
+    "slug": "orbital",
+    "name": "Orbital camera"
+  }
+]

@@ -1,0 +1,163 @@
+[
+  {
+    "id": "arpg",
+    "slug": "arpg",
+    "name": "Action RPG",
+    "description": "Combat real-time dalam kerangka RPG.",
+    "parentId": "rpg"
+  },
+  {
+    "id": "crpg",
+    "slug": "crpg",
+    "name": "CRPG",
+    "description": "Tradisi computer RPG barat, party, systemic.",
+    "parentId": "rpg"
+  },
+  {
+    "id": "dungeon-crawler",
+    "slug": "dungeon-crawler",
+    "name": "Dungeon Crawler",
+    "description": "Eksplorasi dungeon, loot.",
+    "parentId": "rpg"
+  },
+  {
+    "id": "immersive-sim",
+    "slug": "immersive-sim",
+    "name": "Immersive Sim",
+    "description": "Systemic tools, multiple solutions.",
+    "parentId": "action"
+  },
+  {
+    "id": "bullet-hell",
+    "slug": "bullet-hell",
+    "name": "Bullet Hell",
+    "description": "Pola proyektil padat.",
+    "parentId": "action"
+  },
+  {
+    "id": "beat-em-up",
+    "slug": "beat-em-up",
+    "name": "Beat 'em Up",
+    "description": "Side/iso brawler.",
+    "parentId": "action"
+  },
+  {
+    "id": "hack-and-slash",
+    "slug": "hack-and-slash",
+    "name": "Hack and Slash",
+    "description": "Combat padat, clear speed.",
+    "parentId": "action"
+  },
+  {
+    "id": "point-and-click",
+    "slug": "point-and-click",
+    "name": "Point and Click",
+    "description": "Adventure klasik pointer.",
+    "parentId": "adventure"
+  },
+  {
+    "id": "walking-sim",
+    "slug": "walking-sim",
+    "name": "Walking Simulator",
+    "description": "Eksplorasi naratif minimal combat.",
+    "parentId": "adventure"
+  },
+  {
+    "id": "4x",
+    "slug": "4x",
+    "name": "4X",
+    "description": "Explore, expand, exploit, exterminate.",
+    "parentId": "strategy"
+  },
+  {
+    "id": "grand-strategy",
+    "slug": "grand-strategy",
+    "name": "Grand Strategy",
+    "description": "Negara/empire skala besar.",
+    "parentId": "strategy"
+  },
+  {
+    "id": "tower-defense",
+    "slug": "tower-defense",
+    "name": "Tower Defense",
+    "description": "Gelombang musuh, penempatan menara.",
+    "parentId": "strategy"
+  },
+  {
+    "id": "auto-battler",
+    "slug": "auto-battler",
+    "name": "Auto Battler",
+    "description": "Susun formasi, combat otomatis.",
+    "parentId": "strategy"
+  },
+  {
+    "id": "life-sim",
+    "slug": "life-sim",
+    "name": "Life Sim",
+    "description": "Kehidupan sehari-hari, relasi.",
+    "parentId": "simulation"
+  },
+  {
+    "id": "vehicle-sim",
+    "slug": "vehicle-sim",
+    "name": "Vehicle Sim",
+    "description": "Simulasi kendaraan.",
+    "parentId": "simulation"
+  },
+  {
+    "id": "farm-sim",
+    "slug": "farm-sim",
+    "name": "Farm Sim",
+    "description": "Pertanian dan siklus musim.",
+    "parentId": "simulation"
+  },
+  {
+    "id": "management-sim",
+    "slug": "management-sim",
+    "name": "Management Sim",
+    "description": "Kelola organisasi/fasilitas.",
+    "parentId": "simulation"
+  },
+  {
+    "id": "survival-horror",
+    "slug": "survival-horror",
+    "name": "Survival Horror",
+    "description": "Resource ketat + horor.",
+    "parentId": "horror"
+  },
+  {
+    "id": "psychological-horror",
+    "slug": "psychological-horror",
+    "name": "Psychological Horror",
+    "description": "Ketegangan psikologis.",
+    "parentId": "horror"
+  },
+  {
+    "id": "soulslike-action",
+    "slug": "soulslike-action",
+    "name": "Soulslike Action",
+    "description": "Posture/stamina-centric action.",
+    "parentId": "soulslike"
+  },
+  {
+    "id": "metroidvania-2d",
+    "slug": "metroidvania-2d",
+    "name": "2D Metroidvania",
+    "description": "Side-view ability-gated.",
+    "parentId": "metroidvania"
+  },
+  {
+    "id": "deckbuilder",
+    "slug": "deckbuilder",
+    "name": "Deckbuilder",
+    "description": "Bangun deck per run/sesi.",
+    "parentId": "card"
+  },
+  {
+    "id": "auto-shooter",
+    "slug": "auto-shooter",
+    "name": "Auto Shooter",
+    "description": "Serangan otomatis, movement skill.",
+    "parentId": "roguelite"
+  }
+]

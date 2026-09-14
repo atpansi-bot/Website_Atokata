@@ -1,0 +1,57 @@
+[
+  {
+    "id": "ray-tracing",
+    "slug": "ray-tracing",
+    "name": "Ray tracing"
+  },
+  {
+    "id": "dlss-fsr",
+    "slug": "dlss-fsr",
+    "name": "Upscaling (DLSS/FSR/XeSS)"
+  },
+  {
+    "id": "vulkan",
+    "slug": "vulkan",
+    "name": "Vulkan"
+  },
+  {
+    "id": "directx12",
+    "slug": "directx12",
+    "name": "DirectX 12"
+  },
+  {
+    "id": "metal",
+    "slug": "metal",
+    "name": "Metal"
+  },
+  {
+    "id": "dedicated-servers",
+    "slug": "dedicated-servers",
+    "name": "Dedicated servers"
+  },
+  {
+    "id": "p2p",
+    "slug": "p2p",
+    "name": "Peer-to-peer networking"
+  },
+  {
+    "id": "rollback-netcode",
+    "slug": "rollback-netcode",
+    "name": "Rollback netcode"
+  },
+  {
+    "id": "server-authoritative",
+    "slug": "server-authoritative",
+    "name": "Server-authoritative"
+  },
+  {
+    "id": "procedural-audio",
+    "slug": "procedural-audio",
+    "name": "Procedural audio"
+  },
+  {
+    "id": "photogrammetry",
+    "slug": "photogrammetry",
+    "name": "Photogrammetry"
+  }
+]

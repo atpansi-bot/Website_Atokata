@@ -1,0 +1,42 @@
+[
+  {
+    "id": "everyone",
+    "slug": "everyone",
+    "name": "Everyone"
+  },
+  {
+    "id": "teen",
+    "slug": "teen",
+    "name": "Teen"
+  },
+  {
+    "id": "mature",
+    "slug": "mature",
+    "name": "Mature"
+  },
+  {
+    "id": "adults-only",
+    "slug": "adults-only",
+    "name": "Adults Only"
+  },
+  {
+    "id": "kids",
+    "slug": "kids",
+    "name": "Kids"
+  },
+  {
+    "id": "family",
+    "slug": "family",
+    "name": "Family"
+  },
+  {
+    "id": "esports",
+    "slug": "esports",
+    "name": "Esports audience"
+  },
+  {
+    "id": "hobbyist",
+    "slug": "hobbyist",
+    "name": "Hobbyist / enthusiast"
+  }
+]

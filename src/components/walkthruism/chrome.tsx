@@ -11,6 +11,7 @@ const nav = [
   { to: "/walkthruism/calculator", label: "Kalkulator" },
   { to: "/walkthruism/updates", label: "Pembaruan" },
   { to: "/walkthruism/releases", label: "Rilis" },
+  { to: "/walkthruism/taxonomy", label: "Taksonomi" },
 ] as const;
 
 export function WalkthruismChrome({ children }: { children: ReactNode }) {
