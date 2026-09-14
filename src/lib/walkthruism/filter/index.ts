@@ -33,3 +33,14 @@ export {
 export type { ActiveFilterChip } from "./chips";
 
 export { filterGamesWithContentMode } from "./with-content-mode";
+
+export {
+  rulesToCriteria,
+  criteriaToRules,
+  rulesToSearchParams,
+  searchParamsToRules,
+  formatRulesSummary,
+  newRule,
+  QUERY_FIELDS,
+} from "./advanced-query";
+export type { QueryRule, QueryField, QueryOperator } from "./advanced-query";

@@ -21,6 +21,7 @@ import {
 } from "@/lib/walkthruism/filter";
 import businessModels from "@/data/walkthruism/taxonomy/business-models.json";
 import { ContentModeControl } from "@/components/walkthruism/content-mode-control";
+import { AdvancedQueryBuilder } from "@/components/walkthruism/advanced-query-builder";
 import {
   type ContentMode,
   getEffectiveMode,
@@ -341,6 +342,32 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
           <option key={g.id} value={g.name} />
         ))}
       </datalist>
+
+      
+      <AdvancedQueryBuilder
+        genres={genres}
+        platforms={platforms}
+        onApply={(c) => {
+          setSearch(c.search ?? "");
+          setTitle(c.title ?? "");
+          setDeveloper(c.developer ?? "");
+          setPublisher(c.publisher ?? "");
+          setStudio(c.studio ?? "");
+          setEngine(c.engine ?? "");
+          setPlatform(c.platform ?? "");
+          setIncludeGenres((c.includeGenres || []).join(", "));
+          setGenreMode(c.genreMode ?? "and");
+          setIncludeTags((c.includeTags || []).join(", "));
+          setTagMode(c.tagMode ?? "and");
+          setExclude((c.exclude || []).join(", "));
+          setYearMin(c.releaseYearMin != null ? String(c.releaseYearMin) : "");
+          setYearMax(c.releaseYearMax != null ? String(c.releaseYearMax) : "");
+          setStatus(c.status?.[0] ?? "");
+          setRatingMin(c.ratingMin != null ? String(c.ratingMin <= 100 && c.ratingMin > 10 ? c.ratingMin / 10 : c.ratingMin) : "");
+          setRatingMax(c.ratingMax != null ? String(c.ratingMax <= 100 && c.ratingMax > 10 ? c.ratingMax / 10 : c.ratingMax) : "");
+          setBusiness((c.businessModels || []).join(", "));
+        }}
+      />
 
       <details className="rounded-xl border border-border p-3">
         <summary className="cursor-pointer text-sm text-muted-foreground">Filter lanjutan</summary>
