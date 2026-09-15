@@ -28,12 +28,13 @@ export default defineEventHandler((event) => {
   // Already prefixed
   if (pathname === prefix || pathname.startsWith(`${prefix}/`)) return;
 
-  // Skip assets / internal
+  // Skip assets / internal / static build files
   if (
     pathname.startsWith("/__") ||
     pathname.startsWith("/api") ||
     pathname.startsWith("/assets") ||
     pathname.startsWith("/_server") ||
+    pathname.startsWith("/_build") ||
     pathname.includes(".")
   ) {
     return;
@@ -44,11 +45,34 @@ export default defineEventHandler((event) => {
       ? prefix
       : `${prefix}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;
 
-  // Rewrite internal path for Nitro / TanStack router
-  if (event.node?.req) {
-    const search = url.search || "";
-    event.node.req.url = `${nextPath}${search}`;
+  const search = url.search || "";
+  const nextPathWithSearch = `${nextPath}${search}`;
+  const fullNextUrl = new URL(nextPathWithSearch, url);
+
+  // Update URL on H3Event so getters (event.path, etc.) compute the rewritten route
+  event.url = fullNextUrl;
+
+  // Rewrite Web Standard Request passed by Nitro to ssrRenderer({ req })
+  if (event.req) {
+    try {
+      event.req = new Request(fullNextUrl.href, event.req);
+    } catch {
+      try {
+        event.req = new Request(fullNextUrl.href, {
+          method: event.req.method,
+          headers: event.req.headers,
+        });
+      } catch {
+        /* ignore */
+      }
+    }
   }
+
+  // Rewrite Node.js req for classic server environments
+  if (event.node?.req) {
+    event.node.req.url = nextPathWithSearch;
+  }
+
   // Also set path on event when available
   try {
     (event as { path?: string }).path = nextPath;
