@@ -2,47 +2,87 @@
   {
     "id": "action",
     "name": "Action",
-    "description": "Refleks, timing, kontrol langsung."
+    "description": "Penekanan pada refleks, timing, dan kontrol langsung."
   },
   {
     "id": "adventure",
     "name": "Adventure",
-    "description": "Eksplorasi, narasi, puzzle."
+    "description": "Eksplorasi, narasi, dan pemecahan masalah."
   },
   {
     "id": "rpg",
     "name": "RPG",
-    "description": "Progression karakter, statistik, quest."
+    "description": "Progresi karakter, build, dan sistem statistik."
   },
   {
-    "id": "jrpg",
-    "name": "JRPG",
-    "description": "Tradisi RPG Jepang, party, turn/ATB."
+    "id": "souls-like",
+    "name": "Souls-like",
+    "description": "Combat teliti, checkpoint ketat, world saling terhubung."
+  },
+  {
+    "id": "metroidvania",
+    "name": "Metroidvania",
+    "description": "Map terkunci ability, backtracking."
   },
   {
     "id": "strategy",
     "name": "Strategy",
-    "description": "Perencanaan, resource, posisi."
+    "description": "Perencanaan, resource, keputusan taktis."
   },
   {
-    "id": "simulation",
-    "name": "Simulation",
-    "description": "Sistem yang meniru aktivitas dunia nyata atau fiksi."
+    "id": "shooter",
+    "name": "Shooter",
+    "description": "Aim, positioning, kontrol tembakan."
   },
   {
-    "id": "sports",
-    "name": "Sports",
-    "description": "Olahraga kompetitif atau arcade."
+    "id": "platformer",
+    "name": "Platformer",
+    "description": "Loncatan, timing, rute presisi."
   },
   {
-    "id": "racing",
-    "name": "Racing",
-    "description": "Balapan kendaraan."
+    "id": "jrpg",
+    "name": "JRPG",
+    "description": "Party, cerita episod, turn-based atau hybrid."
+  },
+  {
+    "id": "open-world",
+    "name": "Open World",
+    "description": "Wilayah luas, kebebasan rute."
+  },
+  {
+    "id": "horror",
+    "name": "Horror",
+    "description": "Ketegangan, resource terbatas, atmosfer ancaman."
   },
   {
     "id": "fighting",
     "name": "Fighting",
-    "description": "Duel, frame data, kombo."
+    "description": "Match-up, frame data, kombo."
+  },
+  {
+    "id": "simulation",
+    "name": "Simulation",
+    "description": "Meniru aktivitas atau manajemen."
+  },
+  {
+    "id": "puzzle",
+    "name": "Puzzle",
+    "description": "Logika dan pola."
+  },
+  {
+    "id": "roguelike",
+    "name": "Roguelike",
+    "description": "Procedural, permadeath, build per-run."
+  },
+  {
+    "id": "mmorpg",
+    "name": "MMORPG",
+    "description": "Massively multiplayer online role-playing."
+  },
+  {
+    "id": "moba",
+    "name": "MOBA",
+    "description": "Multiplayer online battle arena."
   },
   {
     "id": "fps",
@@ -55,59 +95,39 @@
     "description": "Third-person shooter."
   },
   {
-    "id": "moba",
-    "name": "MOBA",
-    "description": "Lane-based team combat."
+    "id": "racing",
+    "name": "Racing",
+    "description": "Kompetisi kendaraan dan trek."
   },
   {
-    "id": "mmorpg",
-    "name": "MMORPG",
-    "description": "RPG massively multiplayer."
-  },
-  {
-    "id": "horror",
-    "name": "Horror",
-    "description": "Ketegangan, ketakutan, survival horror."
+    "id": "sports",
+    "name": "Sports",
+    "description": "Simulasi atau arcade olahraga."
   },
   {
     "id": "survival",
     "name": "Survival",
-    "description": "Resource scarcity, crafting, bertahan hidup."
+    "description": "Resource, crafting, bertahan hidup."
   },
   {
     "id": "sandbox",
     "name": "Sandbox",
-    "description": "Kebebasan sistemik, dunia terbuka longgar."
-  },
-  {
-    "id": "platformer",
-    "name": "Platformer",
-    "description": "Lompatan, level geometry."
-  },
-  {
-    "id": "puzzle",
-    "name": "Puzzle",
-    "description": "Pemecahan masalah sebagai inti."
+    "description": "Kebebasan sistemik."
   },
   {
     "id": "rhythm",
     "name": "Rhythm",
-    "description": "Timing ke beat / musik."
-  },
-  {
-    "id": "roguelike",
-    "name": "Roguelike",
-    "description": "Permadeath, procedural, run-based klasik."
+    "description": "Input tersinkron musik/beat."
   },
   {
     "id": "roguelite",
     "name": "Roguelite",
-    "description": "Run-based dengan meta-progression."
+    "description": "Procedural dengan progres meta."
   },
   {
     "id": "visual-novel",
     "name": "Visual Novel",
-    "description": "Narasi bercabang, teks-centric."
+    "description": "Narasi bercabang, teks dan pilihan."
   },
   {
     "id": "card",
@@ -117,66 +137,46 @@
   {
     "id": "turn-based",
     "name": "Turn-Based",
-    "description": "Giliran diskrit."
+    "description": "Giliran eksplisit."
   },
   {
     "id": "rts",
     "name": "Real-Time Strategy",
-    "description": "Strategy waktu nyata."
+    "description": "Strategi waktu nyata."
   },
   {
     "id": "tactical",
     "name": "Tactical",
-    "description": "Grid/posisi unit, cover, chance-to-hit."
-  },
-  {
-    "id": "metroidvania",
-    "name": "Metroidvania",
-    "description": "Map interconnected, ability-gated."
-  },
-  {
-    "id": "soulslike",
-    "name": "Soulslike",
-    "description": "Stamina/posture, checkpoint ketat, lore tersebar."
+    "description": "Unit grid / positioning."
   },
   {
     "id": "battle-royale",
     "name": "Battle Royale",
-    "description": "Last standing, shrinking zone."
+    "description": "Last-player-standing."
   },
   {
     "id": "extraction",
     "name": "Extraction",
-    "description": "Masuk–ambil–keluar, risiko loadout."
+    "description": "Masuk-ambil-keluar, risiko loadout."
+  },
+  {
+    "id": "survival-horror",
+    "name": "Survival Horror",
+    "description": "Horror dengan kerentanan resource."
   },
   {
     "id": "dating-sim",
     "name": "Dating Sim",
-    "description": "Hubungan, jadwal sosial."
+    "description": "Hubungan dan jadwal sosial."
   },
   {
     "id": "interactive-fiction",
     "name": "Interactive Fiction",
-    "description": "Teks interaktif, choice-driven."
+    "description": "Teks interaktif."
   },
   {
-    "id": "stealth",
-    "name": "Stealth",
-    "description": "Deteksi, infiltrasi."
-  },
-  {
-    "id": "shooter",
-    "name": "Shooter",
-    "description": "Payung senjata api (bila tidak FPS/TPS spesifik)."
-  },
-  {
-    "id": "open-world",
-    "name": "Open World",
-    "description": "Dunia terbuka sebagai struktur utama."
-  },
-  {
-    "id": "idle",
-    "name": "Idle / Incremental",
-    "description": "Progression otomatis, prestige."
+    "id": "gacha",
+    "name": "Gacha",
+    "description": "Progres berbasis pull — hanya jika relevan."
   }
 ]

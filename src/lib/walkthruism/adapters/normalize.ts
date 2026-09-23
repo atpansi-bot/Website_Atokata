@@ -1,4 +1,4 @@
-import type { GameRecord } from "./types";
+import type { GameRecord } from "./types.ts";
 
 export function listField(v: unknown): string[] {
   if (Array.isArray(v)) return v.map(String).map((s) => s.trim()).filter(Boolean);

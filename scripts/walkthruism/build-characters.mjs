@@ -58,6 +58,43 @@ await writeFile(join(outDir, "database.json"), JSON.stringify(database));
 await writeFile(join(publicDir, "database.json"), JSON.stringify(database));
 await writeFile(join(outDir, "characters.json"), JSON.stringify(cleaned, null, 2) + "\n");
 
+// ——— DATA SIZE OPTIMIZATION: SPLIT PER GAME (characters/game-id.json) ———
+const charactersByGame = {};
+for (const c of cleaned) {
+  if (c.gameId) {
+    (charactersByGame[c.gameId] ||= []).push(c);
+  }
+  if (c.gameSlug && c.gameSlug !== c.gameId) {
+    (charactersByGame[c.gameSlug] ||= []).push(c);
+  }
+}
+
+const byGameDir = join(outDir, "by-game");
+await mkdir(byGameDir, { recursive: true });
+
+for (const [gameKey, chars] of Object.entries(charactersByGame)) {
+  const payload = {
+    gameId: chars[0]?.gameId || gameKey,
+    gameSlug: chars[0]?.gameSlug || gameKey,
+    count: chars.length,
+    characters: chars,
+  };
+  await writeFile(join(publicDir, `${gameKey}.json`), JSON.stringify(payload));
+  await writeFile(join(byGameDir, `${gameKey}.json`), JSON.stringify(payload));
+}
+
+const charactersManifest = {
+  totalCount: cleaned.length,
+  gamesCount: Object.keys(charactersByGame).length,
+  games: Object.keys(charactersByGame).map((k) => ({
+    gameIdOrSlug: k,
+    count: charactersByGame[k].length,
+    file: `/walkthruism/data/characters/${k}.json`,
+  })),
+  updatedAt: database.meta.generatedAt,
+};
+await writeFile(join(publicDir, "manifest.json"), JSON.stringify(charactersManifest));
+
 // Ensure empty source exists for editors
 try {
   await readFile(sourcePath, "utf8");

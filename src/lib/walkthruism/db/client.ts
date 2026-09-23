@@ -37,6 +37,36 @@ export function getGameBySlug(slug: string): Game | undefined {
   return db.games.find((g) => g.slug === slug);
 }
 
+/**
+ * Loads game detail from normalized, per-game cached chunk: games/[slug].json
+ */
+export async function fetchGameBySlugAsync(slug: string): Promise<Game | undefined> {
+  try {
+    const { fetchGameDetail } = await import("@/lib/walkthruism/data-loader");
+    const item = await fetchGameDetail<Game>(slug);
+    if (item) return item;
+  } catch {
+    // Fallback to static in-memory db
+  }
+  return getGameBySlug(slug);
+}
+
+/**
+ * Loads games chunk (e.g. 'a-m', 'm-z', '0-9', 'a-z') with caching.
+ */
+export async function fetchGamesChunkAsync(
+  range: "a-m" | "m-z" | "0-9" | "a-z" = "a-z",
+): Promise<Game[]> {
+  try {
+    const { fetchGamesChunk } = await import("@/lib/walkthruism/data-loader");
+    const chunk = await fetchGamesChunk<Game>(range);
+    if (chunk && chunk.length > 0) return chunk;
+  } catch {
+    // Fallback to local list
+  }
+  return listGames();
+}
+
 export function getGameById(id: string): Game | undefined {
   return db.games.find((g) => g.id === id);
 }

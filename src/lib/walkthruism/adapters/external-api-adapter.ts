@@ -1,7 +1,7 @@
-import type { DataSourceAdapter, GameRecord } from "./types";
-import { AdapterUnavailableError, AdapterValidationError } from "./types";
-import { runAdapterLoad } from "./base";
-import { normalizeGameRow, validateGameRows } from "./normalize";
+import type { DataSourceAdapter, GameRecord } from "./types.ts";
+import { AdapterUnavailableError, AdapterValidationError } from "./types.ts";
+import { runAdapterLoad } from "./base.ts";
+import { normalizeGameRow, validateGameRows } from "./normalize.ts";
 
 /**
  * Optional public API enrichment. MUST NOT be the only source for the site.
@@ -10,15 +10,21 @@ import { normalizeGameRow, validateGameRows } from "./normalize";
 export class ExternalApiAdapter implements DataSourceAdapter<GameRecord> {
   readonly kind = "external-api" as const;
   origin: string;
+  private readonly opts: {
+    url?: string;
+    mapResponse?: (json: unknown) => Record<string, unknown>[];
+    timeoutMs?: number;
+  };
 
   constructor(
-    private readonly opts: {
+    opts: {
       url?: string;
       /** Map remote JSON → game-like rows */
       mapResponse?: (json: unknown) => Record<string, unknown>[];
       timeoutMs?: number;
     },
   ) {
+    this.opts = opts;
     this.origin = opts.url ? "external-api" : "external-api:none";
   }
 

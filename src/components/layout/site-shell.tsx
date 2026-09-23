@@ -18,7 +18,6 @@ export function SiteShell({
   variant?: SiteVariant;
 }) {
   const showMobileNav = variant === "main" || variant === "help";
-  const showSearch = variant === "main" || variant === "help";
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
@@ -33,7 +32,7 @@ export function SiteShell({
       <Footer variant={variant} />
       {showMobileNav ? <MobileNav variant={variant} /> : null}
       <BackToTop />
-      {showSearch ? <CommandPalette /> : null}
+      <CommandPalette />
     </div>
   );
 }

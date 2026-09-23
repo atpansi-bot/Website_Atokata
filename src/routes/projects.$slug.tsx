@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { Badge } from "@/components/ui/badge";
 import { getProject, statusLabel } from "@/data/projects";
-import { pageHead } from "@/lib/seo";
+import { createProjectJsonLd, pageHead } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -12,12 +12,34 @@ export const Route = createFileRoute("/projects/$slug")({
     if (!project) throw notFound();
     return { project };
   },
-  head: ({ loaderData }) =>
-    pageHead({
-      title: loaderData?.project.name ?? "Proyek",
-      description: loaderData?.project.description ?? "",
-      path: `/projects/${loaderData?.project.slug ?? ""}`,
-    }),
+  head: ({ loaderData }) => {
+    const project = loaderData?.project;
+    if (!project) {
+      return pageHead({
+        title: "Proyek",
+        description: "Detail proyek ekosistem Atokata.",
+        path: "/projects",
+      });
+    }
+
+    const dynamicTitle = `${project.name} – ${project.category}`;
+    const dynamicDesc = `${project.description} ${project.purpose}`.trim().slice(0, 155);
+
+    return {
+      ...pageHead({
+        title: dynamicTitle,
+        description: dynamicDesc,
+        path: `/projects/${project.slug}`,
+        type: "website",
+      }),
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(createProjectJsonLd(project)),
+        },
+      ],
+    };
+  },
   component: ProjectDetail,
 });
 

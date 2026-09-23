@@ -34,32 +34,51 @@ type Props = {
   initialSearch?: FilterSearchParams;
 };
 
-function toFilterable(d: SearchDocument): FilterableGame {
+function toFilterable(d: Partial<SearchDocument> & Record<string, any>): FilterableGame {
+  const devs = Array.isArray(d.developers)
+    ? d.developers
+    : d.developer
+      ? [String(d.developer)]
+      : [];
+  const pubs = Array.isArray(d.publishers)
+    ? d.publishers
+    : d.publisher
+      ? [String(d.publisher)]
+      : [];
+  const genres = Array.isArray(d.genres) ? d.genres : [];
+  const platforms = Array.isArray(d.platforms) ? d.platforms : [];
+  const tags = Array.isArray(d.tags) ? d.tags : [];
+  const studios = Array.isArray(d.studios) ? d.studios : [];
+  const engines = Array.isArray(d.engines) ? d.engines : [];
+  const languages = Array.isArray(d.languages) ? d.languages : [];
+  const regions = Array.isArray(d.regions) ? d.regions : [];
+  const alt = Array.isArray(d.alternativeTitles) ? d.alternativeTitles : [];
+
   return {
-    id: d.id,
-    slug: d.slug,
-    title: d.title,
-    alternativeTitles: d.alternativeTitles,
-    developers: d.developers,
-    publishers: d.publishers,
-    studios: d.studios,
-    engines: d.engines,
-    genres: d.genres,
-    tags: d.tags,
-    platforms: d.platforms,
-    languages: d.languages,
-    regions: d.regions,
-    description: d.description,
-    releaseYear: d.releaseYear,
-    status: d.status,
-    ratingScore: d.ratingScore,
+    id: d.id || d.slug || "",
+    slug: d.slug || "",
+    title: d.title || "",
+    alternativeTitles: alt,
+    developers: devs,
+    publishers: pubs,
+    studios,
+    engines,
+    genres,
+    tags,
+    platforms,
+    languages,
+    regions,
+    description: d.description || d.summary || "",
+    releaseYear: d.releaseYear ?? (d.year != null ? Number(d.year) : null),
+    status: d.status || "released",
+    ratingScore: d.ratingScore ?? (d.rating?.score ?? d.metacritic ?? null),
     ratingScale: 100,
-    ratingSource: d.ratingScore != null ? "Metacritic" : undefined,
-    haystack: d.haystack,
+    ratingSource: (d.ratingScore != null || d.metacritic != null) ? "Metacritic" : undefined,
+    haystack: d.haystack || "",
     contentVisibility:
       d.contentVisibility ||
       resolveGameVisibility({
-        contentDescriptors: d.tags,
+        contentDescriptors: tags,
       }),
   };
 }
@@ -501,11 +520,11 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
             </span>
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            {[...game.developers, ...game.publishers].filter(Boolean).join(" · ") || "—"}
+            {[...(game.developers || []), ...(game.publishers || [])].filter(Boolean).join(" · ") || "—"}
           </p>
           <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{game.description}</p>
           <p className="mt-2 text-xs text-muted-foreground">
-            {[...game.genres.slice(0, 5), ...game.platforms.slice(0, 3)].join(" · ")}
+            {[...(game.genres || []).slice(0, 5), ...(game.platforms || []).slice(0, 3)].join(" · ")}
           </p>
         </li>
       ))}

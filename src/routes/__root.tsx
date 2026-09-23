@@ -1,6 +1,7 @@
 import { AuthProvider } from "@/lib/auth/provider";
 import { NotFoundComponent } from "@/lib/error-component";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { RouteProgressBar } from "@/components/layout/route-progress-bar";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import appCss from "../styles.css?url";
 
@@ -17,15 +18,26 @@ export const Route = createRootRoute({
         content:
           "Situs personal Atokata: profil, proyek, tautan sosial, minat, preferensi game, dan pusat bantuan.",
       },
+      { property: "og:site_name", content: APP_NAME },
+      { property: "og:locale", content: "id_ID" },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://atokata.my.id" },
       { property: "og:title", content: APP_NAME },
       {
         property: "og:description",
         content:
           "Situs personal Atokata: profil, proyek, tautan sosial, minat, preferensi game, dan pusat bantuan.",
       },
-      { property: "og:type", content: "website" },
       { property: "og:image", content: "/og.jpg" },
-      { name: "theme-color", content: "#0c0d0c" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: APP_NAME },
+      {
+        name: "twitter:description",
+        content:
+          "Situs personal Atokata: profil, proyek, tautan sosial, minat, preferensi game, dan pusat bantuan.",
+      },
+      { name: "twitter:image", content: "/og.jpg" },
+      { name: "theme-color", content: "#faf7f2" },
       { name: "application-name", content: APP_NAME },
     ],
     links: [
@@ -38,7 +50,12 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        children: `(function(){try{var s=localStorage.getItem("theme");var d=s==="dark"||(!s&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}else{document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light";}}catch(e){}})();`,
       },
     ],
   }),
@@ -53,6 +70,7 @@ function RootDocument() {
         <HeadContent />
       </head>
       <body className="bg-background text-foreground">
+        <RouteProgressBar />
         <PreviewHostBridge />
         <AuthProvider>
           <Outlet />

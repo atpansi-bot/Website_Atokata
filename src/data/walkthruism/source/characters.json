@@ -1,4 +1,35 @@
 {
-  "characters": [],
+  "characters": [
+    {
+      "id": "zagreus",
+      "slug": "zagreus",
+      "name": "Zagreus",
+      "gameId": "hades",
+      "gameSlug": "hades",
+      "role": "Prince of the Underworld",
+      "element": "Blood / Styx",
+      "weapon": "Stygius, the Blade of the Underworld",
+      "summary": "Son of Hades who seeks to escape the Underworld with the aid of the Olympian gods."
+    },
+    {
+      "id": "madeline",
+      "slug": "madeline",
+      "name": "Madeline",
+      "gameId": "celeste",
+      "gameSlug": "celeste",
+      "role": "Mountain Climber",
+      "weapon": "Air Dash",
+      "summary": "A determined young woman confronting her anxiety and inner struggles as she climbs Mount Celeste."
+    },
+    {
+      "id": "tarnished",
+      "slug": "tarnished",
+      "name": "Tarnished",
+      "gameId": "elden-ring",
+      "gameSlug": "elden-ring",
+      "role": "Elden Lord Candidate",
+      "summary": "An exile summoned back to the Lands Between to restore the fractured Elden Ring."
+    }
+  ],
   "_note": "Add character rows only for games with hasCharacters / module kind character. Schema is extensible."
 }

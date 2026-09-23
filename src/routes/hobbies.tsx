@@ -20,39 +20,52 @@ function HobbiesPage() {
     <SiteShell>
       <Breadcrumbs items={[{ label: "Beranda", to: "/" }, { label: "Minat" }]} />
       <PageHeader
-        eyebrow="Minat"
-        title="Yang memang diikuti"
-        description="Bukan daftar pencapaian. Hanya hal-hal yang secara rutin ada di waktu saya."
+        eyebrow="Minat & Antusiasme"
+        title="Aktivitas & Ketertarikan"
+        description="Aktivitas rutin yang dijalani dengan antusias: olahraga, touring, membaca, tontonan, dan gaming."
       />
-      <div className="grid gap-6">
+      <div className="grid gap-6 md:grid-cols-2">
         {hobbies.map((hobby) => (
           <article
             key={hobby.slug}
             id={hobby.slug}
-            className="scroll-mt-24 rounded-2xl bg-card p-6 shadow-[var(--shadow-border)]"
+            className="scroll-mt-24 rounded-3xl border-2 border-border/80 bg-card p-6 shadow-xs transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-md flex flex-col justify-between"
           >
-            <p className="text-xs tracking-[0.16em] text-muted-foreground uppercase">{hobby.group}</p>
-            <h2 className="mt-2 font-serif text-3xl">{hobby.title}</h2>
-            <p className="mt-4 max-w-2xl text-muted-foreground">{hobby.body}</p>
-            {hobby.points ? (
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {hobby.points.map((point) => (
-                  <li
-                    key={point}
-                    className="rounded-full bg-secondary px-3 py-1 text-xs text-muted-foreground"
+            <div>
+              <div className="flex items-center justify-between border-b-2 border-dashed border-border pb-3">
+                <span className="rounded-full bg-orange-50 px-3 py-1 text-[11px] font-black text-primary border border-orange-200">
+                  {hobby.group}
+                </span>
+                <span className="text-xs font-bold text-amber-500">★★★★★</span>
+              </div>
+              <h2 className="mt-3 text-2xl font-black text-foreground">{hobby.title}</h2>
+              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{hobby.body}</p>
+            </div>
+
+            <div className="mt-5">
+              {hobby.points ? (
+                <ul className="flex flex-wrap gap-1.5 pt-3 border-t border-dashed border-border">
+                  {hobby.points.map((point) => (
+                    <li
+                      key={point}
+                      className="rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-bold text-foreground shadow-2xs"
+                    >
+                      #{point}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {hobby.slug === "gaming" ? (
+                <div className="mt-4 pt-3 border-t border-border">
+                  <Link
+                    to="/games"
+                    className="inline-flex items-center gap-1 text-xs font-black text-primary hover:underline"
                   >
-                    {point}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {hobby.slug === "gaming" ? (
-              <p className="mt-4 text-sm">
-                <Link to="/games" className="hover:underline">
-                  Buka profil preferensi game
-                </Link>
-              </p>
-            ) : null}
+                    🎮 Buka profil preferensi game ↗
+                  </Link>
+                </div>
+              ) : null}
+            </div>
           </article>
         ))}
       </div>

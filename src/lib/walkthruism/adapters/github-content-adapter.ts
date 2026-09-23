@@ -1,9 +1,9 @@
 import { readFile, readdir, access } from "node:fs/promises";
 import { join } from "node:path";
-import type { DataSourceAdapter, GameRecord } from "./types";
-import { AdapterUnavailableError, AdapterValidationError } from "./types";
-import { runAdapterLoad } from "./base";
-import { normalizeGameRow, validateGameRows } from "./normalize";
+import type { DataSourceAdapter, GameRecord } from "./types.ts";
+import { AdapterUnavailableError, AdapterValidationError } from "./types.ts";
+import { runAdapterLoad } from "./base.ts";
+import { normalizeGameRow, validateGameRows } from "./normalize.ts";
 
 /**
  * Loads structured data from GitHub-tracked paths (JSON and/or CSV under a directory).
@@ -12,11 +12,15 @@ import { normalizeGameRow, validateGameRows } from "./normalize";
 export class GitHubContentAdapter implements DataSourceAdapter<GameRecord> {
   readonly kind = "github-content" as const;
   origin: string;
+  private readonly dir: string;
+  private readonly preferredFile: string;
 
   constructor(
-    private readonly dir: string,
-    private readonly preferredFile = "games.json",
+    dir: string,
+    preferredFile = "games.json",
   ) {
+    this.dir = dir;
+    this.preferredFile = preferredFile;
     this.origin = dir;
   }
 

@@ -366,3 +366,12 @@ export function writeRecentSearch(query: string): string[] {
   }
   return next;
 }
+
+export function clearRecentSearches(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.removeItem(RECENT_KEY);
+  } catch {
+    /* ignore */
+  }
+}

@@ -1,8 +1,8 @@
 import { readFile, readdir, access } from "node:fs/promises";
 import { join } from "node:path";
-import type { DataSourceAdapter } from "./types";
-import { AdapterUnavailableError } from "./types";
-import { runAdapterLoad } from "./base";
+import type { DataSourceAdapter } from "./types.ts";
+import { AdapterUnavailableError } from "./types.ts";
+import { runAdapterLoad } from "./base.ts";
 
 export interface MarkdownDoc {
   slug: string;
@@ -18,8 +18,10 @@ export interface MarkdownDoc {
 export class MarkdownAdapter implements DataSourceAdapter<MarkdownDoc> {
   readonly kind = "markdown" as const;
   origin: string;
+  private readonly dir: string;
 
-  constructor(private readonly dir: string) {
+  constructor(dir: string) {
+    this.dir = dir;
     this.origin = dir;
   }
 

@@ -13,6 +13,52 @@ export type SourceKind =
 
 export type SourceStatus = "ok" | "unavailable" | "partial" | "skipped";
 
+export type FreshnessStatus = "live" | "snapshot-fallback" | "stale" | "unavailable";
+
+export interface FreshnessMetadata {
+  freshness: FreshnessStatus;
+  isSnapshotFallback: boolean;
+  sourceStatus: SourceStatus;
+  snapshotTimestamp?: string | null;
+  lastCheckedAt: string;
+  lastValidatedAt?: string | null;
+  primarySource: SourceKind | string;
+  warning?: string | null;
+  itemCounts?: {
+    games: number;
+    guides?: number;
+    genres?: number;
+    platforms?: number;
+    characters?: number;
+  };
+}
+
+export interface ValidatedSnapshotData<T = GameRecord> {
+  metadata: {
+    version: string;
+    savedAt: string;
+    validatedAt: string;
+    source: SourceKind | string;
+    status: "valid";
+    freshness: FreshnessStatus;
+    isSnapshotFallback: boolean;
+    itemCounts: {
+      games: number;
+      guides?: number;
+      genres?: number;
+      platforms?: number;
+      characters?: number;
+    };
+  };
+  data: {
+    games: T[];
+    guides?: unknown[];
+    genres?: unknown[];
+    platforms?: unknown[];
+    characters?: unknown[];
+  };
+}
+
 export interface AdapterResult<T> {
   status: SourceStatus;
   source: SourceKind;
@@ -51,21 +97,25 @@ export interface GameRecord {
 }
 
 export class AdapterValidationError extends Error {
+  public readonly issues: string[];
   constructor(
     message: string,
-    public readonly issues: string[],
+    issues: string[],
   ) {
     super(message);
     this.name = "AdapterValidationError";
+    this.issues = issues;
   }
 }
 
 export class AdapterUnavailableError extends Error {
+  public readonly kind: SourceKind;
   constructor(
     message: string,
-    public readonly kind: SourceKind,
+    kind: SourceKind,
   ) {
     super(message);
     this.name = "AdapterUnavailableError";
+    this.kind = kind;
   }
 }

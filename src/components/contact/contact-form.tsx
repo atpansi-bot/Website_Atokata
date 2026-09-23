@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from "react";
+import { CheckCircle2, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { toast } from "@/components/ui/toast";
 import { contactCategories, contactProjects, parseContact } from "@/lib/contact/schema";
 import { submitContact } from "@/lib/functions";
 
@@ -15,15 +17,19 @@ export function ContactForm() {
     event.preventDefault();
     setResult(null);
     const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+
     const payload = {
-      name: String(form.get("name") ?? ""),
-      contact: String(form.get("contact") ?? ""),
-      subject: String(form.get("subject") ?? ""),
+      name: String(form.get("name") ?? "").trim(),
+      contact: String(form.get("contact") ?? "").trim(),
+      subject: String(form.get("subject") ?? "").trim(),
       category: String(form.get("category") ?? "umum"),
       project: String(form.get("project") ?? ""),
-      message: String(form.get("message") ?? ""),
+      message: String(form.get("message") ?? "").trim(),
       company: String(form.get("company") ?? ""),
     };
+
+    // Client-side Zod validation
     const local = parseContact(payload);
     if (!local.success) {
       const fields: Record<string, string> = {};
@@ -32,63 +38,103 @@ export function ContactForm() {
         if (typeof key === "string" && !fields[key]) fields[key] = issue.message;
       }
       setFieldErrors(fields);
-      setResult({ ok: false, message: "Periksa isian formulir." });
+      setResult({ ok: false, message: "Periksa kembali isian formulir yang ditandai merah." });
+      toast.error("Formulir Belum Lengkap", {
+        description: "Mohon periksa dan lengkapi kolom yang masih memiliki kesalahan.",
+      });
       return;
     }
+
     setFieldErrors({});
     setPending(true);
+
     try {
       const response = await submitContact({ data: payload });
       if (response.ok) {
+        const successMsg = "Pesan berhasil dikirim. Terima kasih telah menghubungi Atokata!";
         setResult({
           ok: true,
-          message: "Pesan diterima. Terima kasih — saya akan membacanya jika tujuan pengiriman aktif.",
+          message: successMsg,
         });
-        event.currentTarget.reset();
+        toast.success("Pesan Terkirim!", {
+          description: "Pesan Anda telah berhasil diteruskan ke sistem kontak pengelola.",
+        });
+        formElement.reset();
       } else {
+        const errMsg = response.error || "Gagal mengirim pesan.";
         setFieldErrors(response.fields ?? {});
-        setResult({ ok: false, message: response.error });
+        setResult({ ok: false, message: errMsg });
+        toast.error("Gagal Mengirim", {
+          description: errMsg,
+        });
       }
     } catch {
-      setResult({ ok: false, message: "Pengiriman gagal. Coba lagi beberapa saat." });
+      const netMsg = "Pengiriman gagal akibat kendala jaringan. Silakan coba beberapa saat lagi.";
+      setResult({ ok: false, message: netMsg });
+      toast.error("Gagal Menghubungi Server", {
+        description: netMsg,
+      });
     } finally {
       setPending(false);
     }
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid max-w-xl gap-4" noValidate>
+    <form onSubmit={onSubmit} className="grid max-w-xl gap-5" noValidate>
       <div className="grid gap-2">
-        <Label htmlFor="name">Nama</Label>
-        <Input id="name" name="name" autoComplete="name" required />
-        {fieldErrors.name ? <p className="text-sm text-destructive">{fieldErrors.name}</p> : null}
+        <Label htmlFor="name" className="font-bold">
+          Nama <span className="text-destructive">*</span>
+        </Label>
+        <Input
+          id="name"
+          name="name"
+          autoComplete="name"
+          required
+          placeholder="Nama atau nama panggilan Anda"
+          className={fieldErrors.name ? "border-destructive focus-visible:ring-destructive" : ""}
+        />
+        {fieldErrors.name ? <p className="text-xs font-bold text-destructive">{fieldErrors.name}</p> : null}
       </div>
+
       <div className="grid gap-2">
-        <Label htmlFor="contact">Cara dihubungi</Label>
+        <Label htmlFor="contact" className="font-bold">
+          Cara Dihubungi <span className="text-destructive">*</span>
+        </Label>
         <Input
           id="contact"
           name="contact"
-          placeholder="Email, Discord, atau tautan profil"
+          placeholder="Email, Discord (mis. user#1234), atau link profil"
           required
+          className={fieldErrors.contact ? "border-destructive focus-visible:ring-destructive" : ""}
         />
         {fieldErrors.contact ? (
-          <p className="text-sm text-destructive">{fieldErrors.contact}</p>
+          <p className="text-xs font-bold text-destructive">{fieldErrors.contact}</p>
         ) : null}
       </div>
+
       <div className="grid gap-2">
-        <Label htmlFor="subject">Subjek</Label>
-        <Input id="subject" name="subject" required />
+        <Label htmlFor="subject" className="font-bold">
+          Subjek <span className="text-destructive">*</span>
+        </Label>
+        <Input
+          id="subject"
+          name="subject"
+          placeholder="Topik pesan singkat"
+          required
+          className={fieldErrors.subject ? "border-destructive focus-visible:ring-destructive" : ""}
+        />
         {fieldErrors.subject ? (
-          <p className="text-sm text-destructive">{fieldErrors.subject}</p>
+          <p className="text-xs font-bold text-destructive">{fieldErrors.subject}</p>
         ) : null}
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
+
+      <div className="grid gap-3 sm:grid-cols-2">
         <div className="grid gap-2">
-          <Label htmlFor="category">Kategori</Label>
+          <Label htmlFor="category" className="font-bold">Kategori</Label>
           <select
             id="category"
             name="category"
-            className="h-11 rounded-md bg-secondary px-3 text-sm shadow-[var(--shadow-border)]"
+            className="h-11 rounded-lg border border-border bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             defaultValue="umum"
           >
             {contactCategories.map((item) => (
@@ -99,11 +145,11 @@ export function ContactForm() {
           </select>
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="project">Proyek (opsional)</Label>
+          <Label htmlFor="project" className="font-bold">Proyek (opsional)</Label>
           <select
             id="project"
             name="project"
-            className="h-11 rounded-md bg-secondary px-3 text-sm shadow-[var(--shadow-border)]"
+            className="h-11 rounded-lg border border-border bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             defaultValue=""
           >
             {contactProjects.map((item) => (
@@ -114,25 +160,64 @@ export function ContactForm() {
           </select>
         </div>
       </div>
+
       <div className="grid gap-2">
-        <Label htmlFor="message">Pesan</Label>
-        <Textarea id="message" name="message" required />
+        <Label htmlFor="message" className="font-bold">
+          Pesan <span className="text-destructive">*</span>
+        </Label>
+        <Textarea
+          id="message"
+          name="message"
+          rows={5}
+          placeholder="Tuliskan pertanyaan, saran, atau keperluan Anda secara jelas..."
+          required
+          className={fieldErrors.message ? "border-destructive focus-visible:ring-destructive" : ""}
+        />
         {fieldErrors.message ? (
-          <p className="text-sm text-destructive">{fieldErrors.message}</p>
+          <p className="text-xs font-bold text-destructive">{fieldErrors.message}</p>
         ) : null}
       </div>
-      <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+
+      {/* Honeypot anti-spam field hidden from real humans */}
+      <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0 pointer-events-none" aria-hidden="true">
         <Label htmlFor="company">Perusahaan</Label>
         <Input id="company" name="company" tabIndex={-1} autoComplete="off" />
       </div>
+
       {result ? (
-        <p className={result.ok ? "text-sm text-ok" : "text-sm text-destructive"} role="status">
-          {result.message}
-        </p>
+        <div
+          role="status"
+          className={`flex items-start gap-2.5 rounded-xl border p-3.5 text-sm ${
+            result.ok
+              ? "border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-300"
+              : "border-destructive/40 bg-red-50/70 dark:bg-red-950/30 text-destructive dark:text-red-300"
+          }`}
+        >
+          {result.ok ? (
+            <CheckCircle2 className="size-5 shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
+          ) : null}
+          <p className="font-semibold leading-relaxed">{result.message}</p>
+        </div>
       ) : null}
-      <Button type="submit" disabled={pending}>
-        {pending ? "Mengirim…" : "Kirim pesan"}
+
+      <Button
+        type="submit"
+        disabled={pending}
+        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-6 font-bold text-white shadow-xs transition-all hover:bg-primary/90 active:scale-98 disabled:opacity-60"
+      >
+        {pending ? (
+          <>
+            <Loader2 className="size-4 animate-spin" />
+            <span>Mengirim pesan...</span>
+          </>
+        ) : (
+          <>
+            <Send className="size-4" />
+            <span>Kirim pesan</span>
+          </>
+        )}
       </Button>
     </form>
   );
 }
+

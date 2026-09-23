@@ -7,6 +7,11 @@
 import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  saveValidatedSnapshot,
+  loadValidatedSnapshot,
+  writeFreshnessMetadata,
+} from "./snapshot-manager.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const sourceDir = join(root, "src/data/walkthruism/source");
@@ -24,6 +29,9 @@ async function exists(p) {
 const notices = [];
 let games = null;
 let primarySource = "none";
+let isSnapshotFallback = false;
+let snapshotTimestamp = null;
+let sourceStatus = "ok";
 
 async function tryJson(path, label) {
   if (!(await exists(path))) {
@@ -66,13 +74,16 @@ if (!games?.length) {
   if (games?.length) primarySource = "github-json";
 }
 
-// 3) Snapshot
+// 3) Snapshot Fallback
 if (!games?.length) {
-  const cat = await tryJson(join(generatedDir, "catalog.json"), "snapshot");
-  if (cat?.length) {
-    games = cat;
-    primarySource = "snapshot";
-    notices.push("Using valid generated snapshot after upstream failure");
+  const snapshotRes = await loadValidatedSnapshot("upstream sources offline or empty");
+  if (snapshotRes?.games?.length) {
+    games = snapshotRes.games;
+    primarySource = snapshotRes.source;
+    isSnapshotFallback = true;
+    snapshotTimestamp = snapshotRes.freshness.snapshotTimestamp;
+    sourceStatus = "unavailable";
+    notices.push(snapshotRes.freshness.warning);
   }
 }
 
@@ -95,15 +106,38 @@ if (process.env.ENRICH_PUBLIC_API_URL) {
 }
 
 if (!games?.length) {
-  console.error("[load-sources] UNAVAILABLE — no valid data");
+  console.error("[load-sources] UNAVAILABLE — no valid data and no valid snapshot available");
   notices.forEach((n) => console.error("  ·", n));
+  await writeFreshnessMetadata({
+    freshness: "unavailable",
+    isSnapshotFallback: false,
+    sourceStatus: "unavailable",
+    primarySource: "none",
+    lastCheckedAt: new Date().toISOString(),
+    lastValidatedAt: null,
+    snapshotTimestamp: null,
+    itemCounts: { games: 0, guides: 0, genres: 0, platforms: 0, characters: 0 },
+    warning: "All sources unavailable and no valid snapshot found.",
+  });
   process.exit(1);
+}
+
+// When live source was loaded successfully, save last-known-valid snapshot
+if (!isSnapshotFallback && games.length > 0) {
+  await saveValidatedSnapshot({
+    games,
+    source: primarySource,
+  });
 }
 
 const report = {
   primarySource,
   gameCount: games.length,
   enrichmentStatus,
+  isSnapshotFallback,
+  freshness: isSnapshotFallback ? "snapshot-fallback" : "live",
+  snapshotTimestamp,
+  sourceStatus,
   notices,
   fetchedAt: new Date().toISOString(),
 };

@@ -1,7 +1,7 @@
-import type { DataSourceAdapter, GameRecord } from "./types";
-import { AdapterUnavailableError, AdapterValidationError } from "./types";
-import { runAdapterLoad } from "./base";
-import { normalizeGameRow, validateGameRows } from "./normalize";
+import type { DataSourceAdapter, GameRecord } from "./types.ts";
+import { AdapterUnavailableError, AdapterValidationError } from "./types.ts";
+import { runAdapterLoad } from "./base.ts";
+import { normalizeGameRow, validateGameRows } from "./normalize.ts";
 
 /**
  * Google Sheets via published CSV or Apps Script JSON URL.
@@ -11,13 +11,18 @@ import { normalizeGameRow, validateGameRows } from "./normalize";
 export class GoogleSheetsAdapter implements DataSourceAdapter<GameRecord> {
   readonly kind = "google-sheets" as const;
   origin: string;
+  private readonly opts: {
+    csvUrl?: string;
+    jsonUrl?: string;
+  };
 
   constructor(
-    private readonly opts: {
+    opts: {
       csvUrl?: string;
       jsonUrl?: string;
     },
   ) {
+    this.opts = opts;
     this.origin = opts.jsonUrl ? "sheets:json" : opts.csvUrl ? "sheets:csv" : "sheets:none";
   }
 

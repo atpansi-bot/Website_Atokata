@@ -1,5 +1,5 @@
-import type { AdapterResult, DataSourceAdapter, SourceKind } from "./types";
-import { AdapterUnavailableError, AdapterValidationError } from "./types";
+import type { AdapterResult, DataSourceAdapter, SourceKind } from "./types.ts";
+import { AdapterUnavailableError, AdapterValidationError } from "./types.ts";
 
 /** Shared load() with validate → normalize and explicit failure surfacing. */
 export async function runAdapterLoad<T>(

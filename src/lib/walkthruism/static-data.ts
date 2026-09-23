@@ -23,6 +23,11 @@ export async function loadStats(): Promise<{
   genres: number;
   platforms: number;
   generatedAt?: string;
+  freshness?: "live" | "snapshot-fallback" | "stale" | "unavailable";
+  isSnapshotFallback?: boolean;
+  snapshotTimestamp?: string | null;
+  sourceStatus?: string;
+  warning?: string | null;
 }> {
   return data.stats as {
     games: number;
@@ -30,6 +35,11 @@ export async function loadStats(): Promise<{
     genres: number;
     platforms: number;
     generatedAt?: string;
+    freshness?: "live" | "snapshot-fallback" | "stale" | "unavailable";
+    isSnapshotFallback?: boolean;
+    snapshotTimestamp?: string | null;
+    sourceStatus?: string;
+    warning?: string | null;
   };
 }
 

@@ -19,6 +19,21 @@ export function listCharactersForGame(gameSlugOrId: string): Character[] {
   );
 }
 
+/**
+ * High-performance asynchronous split chunk loader.
+ * Loads characters/[game-id].json with multi-tier caching (memory + session) and deduplication.
+ */
+export async function fetchCharactersForGameAsync(gameSlugOrId: string): Promise<Character[]> {
+  try {
+    const { fetchGameCharacters } = await import("@/lib/walkthruism/data-loader");
+    const list = await fetchGameCharacters<Character>(gameSlugOrId);
+    if (list && list.length > 0) return list;
+  } catch {
+    // Fallback to static bundled database
+  }
+  return listCharactersForGame(gameSlugOrId);
+}
+
 export function getCharacter(gameSlug: string, characterSlug: string): Character | undefined {
   return (db.characters || []).find(
     (c) => c.gameSlug === gameSlug && c.slug === characterSlug,

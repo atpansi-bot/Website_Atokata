@@ -16,6 +16,11 @@ import { readFile, writeFile, mkdir, access, readdir } from "node:fs/promises";
 import { parseGuideMarkdown } from "./parse-guide-md.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  saveValidatedSnapshot,
+  loadValidatedSnapshot,
+  writeFreshnessMetadata,
+} from "./snapshot-manager.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const sourceDir = join(root, "src/data/walkthruism/source");
@@ -120,12 +125,41 @@ async function ingest() {
       gamesRaw = parseCsv(await readFile(csvPath, "utf8"));
       stages.source = "github-csv";
     }
+
+    const masterPath = join(root, "src/data/walkthruism/source.json");
+    if ((!gamesRaw || !gamesRaw.length) && (await exists(masterPath))) {
+      const master = await readJson(masterPath);
+      if (Array.isArray(master.games) && master.games.length) {
+        gamesRaw = master.games;
+        stages.source = "master-source";
+      }
+    }
   }
 
+  let isSnapshotFallback = false;
+  let snapshotTimestamp = null;
+  let snapshotWarning = null;
+
   if (!gamesRaw?.length) {
-    console.warn("[pipeline] no games yet — emitting empty catalog (site under construction)");
-    gamesRaw = [];
+    console.warn("[pipeline] primary source unavailable — checking last-known-valid snapshot fallback");
+    const snapshotRes = await loadValidatedSnapshot("pipeline ingest: upstream sources unavailable");
+    if (snapshotRes?.games?.length) {
+      gamesRaw = snapshotRes.games;
+      stages.source = "snapshot-fallback";
+      isSnapshotFallback = true;
+      snapshotTimestamp = snapshotRes.freshness.snapshotTimestamp;
+      snapshotWarning = snapshotRes.freshness.warning;
+      console.log(`[pipeline] Loaded last validated snapshot from ${snapshotTimestamp} (${gamesRaw.length} games)`);
+    } else {
+      console.warn("[pipeline] no games and no valid snapshot — emitting empty catalog (never generating fictional data)");
+      gamesRaw = [];
+      stages.source = "none";
+    }
   }
+
+  stages.isSnapshotFallback = isSnapshotFallback;
+  stages.snapshotTimestamp = snapshotTimestamp;
+  stages.warning = snapshotWarning;
 
   let genres = [];
   let platforms = [];
@@ -133,6 +167,22 @@ async function ingest() {
   if (await exists(join(sourceDir, "genres.json"))) genres = await readJson(join(sourceDir, "genres.json"));
   if (await exists(join(sourceDir, "platforms.json"))) platforms = await readJson(join(sourceDir, "platforms.json"));
   if (await exists(join(sourceDir, "guides.json"))) guides = await readJson(join(sourceDir, "guides.json"));
+
+  if (!guides.length && (await exists(join(publicData, "guides")))) {
+    try {
+      const gEntries = await readdir(join(publicData, "guides"), { withFileTypes: true });
+      for (const ge of gEntries) {
+        if (ge.isFile() && ge.name.endsWith(".json") && ge.name !== "manifest.json") {
+          const parsed = await readJson(join(publicData, "guides", ge.name));
+          if (parsed && parsed.slug && parsed.title) {
+            guides.push(parsed);
+          }
+        }
+      }
+    } catch {
+      // Ignore
+    }
+  }
 
   // Markdown guides from GitHub (structured sections)
   if (await exists(mdGuidesDir)) {
@@ -193,13 +243,26 @@ function validate(gamesRaw) {
 }
 
 // ——— NORMALIZATION ———
-function normalize(gamesRaw) {
+function normalize(gamesRaw, genres = [], platforms = []) {
+  const genreIdMap = new Map((genres || []).map((x) => [x.id, x.name]));
+  const platformIdMap = new Map((platforms || []).map((x) => [x.id, x.name]));
+
   return gamesRaw.map((row) => {
     const year = Number(row.release_year);
     const meta =
       row.metacritic === "" || row.metacritic == null || row.metacritic === undefined
         ? null
         : Number(row.metacritic);
+
+    let rawGenres = row.genres;
+    if ((!rawGenres || (Array.isArray(rawGenres) && !rawGenres.length)) && Array.isArray(row.genre_ids)) {
+      rawGenres = row.genre_ids.map((id) => genreIdMap.get(id) || id);
+    }
+    let rawPlatforms = row.platforms;
+    if ((!rawPlatforms || (Array.isArray(rawPlatforms) && !rawPlatforms.length)) && Array.isArray(row.platform_ids)) {
+      rawPlatforms = row.platform_ids.map((id) => platformIdMap.get(id) || id);
+    }
+
     return {
       id: String(row.id || row.slug).trim(),
       slug: String(row.slug).trim(),
@@ -210,8 +273,8 @@ function normalize(gamesRaw) {
       summary: String(row.summary || "").trim(),
       metacritic: Number.isFinite(meta) ? meta : null,
       series_id: row.series_id ? String(row.series_id) : null,
-      genres: listField(row.genres),
-      platforms: listField(row.platforms),
+      genres: listField(rawGenres),
+      platforms: listField(rawPlatforms),
       status: row.status || "released",
       contentVisibility: row.contentVisibility || "safe",
       capabilities: row.capabilities || undefined,
@@ -226,12 +289,14 @@ function resolveRelations(games, genres, platforms, guides) {
   const gamesBySlug = {};
 
   for (const g of games) {
-    const genreRows = g.genres
-      .map((name) => genreByName.get(String(name).toLowerCase()))
+    const gGenres = g.genres || [];
+    const gPlatforms = g.platforms || [];
+    const genreRows = gGenres
+      .map((name) => genreByName.get(String(name).toLowerCase()) || genres.find((x) => x.id === String(name).toLowerCase()))
       .filter(Boolean)
       .map((x) => ({ id: x.id, name: x.name, description: x.description || "" }));
-    const platformRows = g.platforms
-      .map((name) => platformByName.get(String(name).toLowerCase()))
+    const platformRows = gPlatforms
+      .map((name) => platformByName.get(String(name).toLowerCase()) || platforms.find((x) => x.id === String(name).toLowerCase()))
       .filter(Boolean)
       .map((x) => ({ id: x.id, name: x.name, family: x.family || "" }));
     const relatedGuides = guides
@@ -309,14 +374,48 @@ function resolveRelations(games, genres, platforms, guides) {
 
 // ——— SEARCH INDEX ———
 function buildSearchIndex(games) {
-  return games.map((g) => ({
-    slug: g.slug,
-    title: g.title,
-    year: g.release_year,
-    haystack: [g.title, g.developer, g.publisher, g.summary, ...g.genres, ...g.platforms]
-      .join(" ")
-      .toLowerCase(),
-  }));
+  return games.map((g) => {
+    const devs = g.developer ? [g.developer] : (Array.isArray(g.developers) ? g.developers : []);
+    const pubs = g.publisher ? [g.publisher] : (Array.isArray(g.publishers) ? g.publishers : []);
+    const genres = Array.isArray(g.genres) ? g.genres : [];
+    const platforms = Array.isArray(g.platforms) ? g.platforms : [];
+    const tags = Array.isArray(g.tags) ? g.tags : [];
+    const studios = Array.isArray(g.studios) ? g.studios : [];
+    const engines = Array.isArray(g.engines) ? g.engines : [];
+    const languages = Array.isArray(g.languages) ? g.languages : [];
+    const regions = Array.isArray(g.regions) ? g.regions : [];
+    const alt = Array.isArray(g.alternativeTitles) ? g.alternativeTitles : [];
+    const year = g.release_year ?? g.releaseYear ?? null;
+    const desc = g.summary || g.description || "";
+    const rating = g.metacritic ?? g.ratingScore ?? null;
+
+    return {
+      type: "game",
+      id: g.id || g.slug,
+      slug: g.slug,
+      title: g.title,
+      alternativeTitles: alt,
+      developers: devs,
+      publishers: pubs,
+      studios,
+      engines,
+      genres,
+      tags,
+      platforms,
+      languages,
+      regions,
+      description: desc,
+      releaseYear: year,
+      year: year,
+      status: g.status || "released",
+      ratingScore: rating,
+      contentVisibility: g.contentVisibility || "safe",
+      haystack: [g.title, ...devs, ...pubs, desc, ...genres, ...platforms]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase(),
+    };
+  });
 }
 
 // ——— OPTIONAL PUBLIC API ENRICHMENT (build-time only) ———
@@ -359,6 +458,7 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
     for (const name of g.platforms) (byPlatform[name] ||= []).push(g.slug);
   }
 
+  const isSnapshotFallback = Boolean(stages.isSnapshotFallback);
   const stats = {
     games: games.length,
     guides: guides.length,
@@ -369,6 +469,11 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
     identity: "Global Video Game Database, Guide, Archive & Interactive Analysis Platform",
     pipeline: "ingest→validate→normalize→relations→index→static",
     ingestionSource: stages.source,
+    freshness: isSnapshotFallback ? "snapshot-fallback" : "live",
+    isSnapshotFallback,
+    snapshotTimestamp: stages.snapshotTimestamp || null,
+    sourceStatus: isSnapshotFallback ? "unavailable" : "ok",
+    warning: stages.warning || null,
   };
 
   const catalog = {
@@ -433,7 +538,136 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
     await writeFile(join(publicData, "chunks", `search-${letter}.json`), JSON.stringify(items));
   }
 
-  console.log(`[pipeline:emit] catalog + public data OK source=${stages.source}`);
+  // ——— DATA SIZE OPTIMIZATION: GAMES CHUNKING & SPLITTING ———
+  const gamesDir = join(publicData, "games");
+  await mkdir(gamesDir, { recursive: true });
+
+  // 1. Normalized individual game files (per-game payload)
+  for (const g of games) {
+    const detail = gamesBySlug[g.slug] || g;
+    await writeFile(join(gamesDir, `${g.slug}.json`), JSON.stringify(detail));
+    if (g.id && g.id !== g.slug) {
+      await writeFile(join(gamesDir, `${g.id}.json`), JSON.stringify(detail));
+    }
+  }
+
+  // 2. Chunks: a-m.json, m-z.json, 0-9.json, a-z.json
+  const chunkAM = [];
+  const chunkMZ = [];
+  const chunkNum = [];
+
+  for (const g of games) {
+    const ch = (g.slug[0] || g.title[0] || "").toLowerCase();
+    if (ch >= "a" && ch <= "l") {
+      chunkAM.push(g);
+    } else if (ch >= "m" && ch <= "z") {
+      chunkMZ.push(g);
+    } else {
+      chunkNum.push(g);
+    }
+  }
+
+  await writeFile(join(gamesDir, "a-m.json"), JSON.stringify(chunkAM));
+  await writeFile(join(gamesDir, "m-z.json"), JSON.stringify(chunkMZ));
+  await writeFile(join(gamesDir, "0-9.json"), JSON.stringify(chunkNum));
+  await writeFile(join(gamesDir, "a-z.json"), JSON.stringify(games));
+
+  const gamesManifest = {
+    total: games.length,
+    chunks: {
+      "a-m": { count: chunkAM.length, file: "/walkthruism/data/games/a-m.json", range: "a-m" },
+      "m-z": { count: chunkMZ.length, file: "/walkthruism/data/games/m-z.json", range: "m-z" },
+      "0-9": { count: chunkNum.length, file: "/walkthruism/data/games/0-9.json", range: "0-9" },
+      "a-z": { count: games.length, file: "/walkthruism/data/games/a-z.json", range: "a-z" },
+    },
+    updatedAt: stats.generatedAt,
+  };
+  await writeFile(join(gamesDir, "manifest.json"), JSON.stringify(gamesManifest));
+
+  // ——— DATA SIZE OPTIMIZATION: GUIDES SPLITTING PER GAME (guides/game-id/...) ———
+  const guidesDir = join(publicData, "guides");
+  await mkdir(guidesDir, { recursive: true });
+
+  const guidesByGameMap = {};
+  for (const guide of guides) {
+    const fullGuide = guidesBySlug[guide.slug] || guide;
+    const gameSlug = guide.gameSlug || guide.game?.slug || "";
+    const gameId = guide.game_id || guide.gameId || gameSlug;
+
+    // Direct guide file for fast lookup: guides/[guide-slug].json
+    await writeFile(join(guidesDir, `${guide.slug}.json`), JSON.stringify(fullGuide));
+
+    if (gameId) {
+      (guidesByGameMap[gameId] ||= []).push(fullGuide);
+    }
+    if (gameSlug && gameSlug !== gameId) {
+      (guidesByGameMap[gameSlug] ||= []).push(fullGuide);
+    }
+  }
+
+  // Write guides/game-id/index.json and guides/game-id/[guide-slug].json
+  for (const [targetGame, gameGuides] of Object.entries(guidesByGameMap)) {
+    const targetDir = join(guidesDir, targetGame);
+    await mkdir(targetDir, { recursive: true });
+    // Write index summary for that game
+    const summaries = gameGuides.map((g) => ({
+      id: g.id || g.slug,
+      slug: g.slug,
+      title: g.title,
+      summary: g.summary,
+      difficulty: g.difficulty || "normal",
+      content_kind: g.content_kind || "guide",
+      sectionsCount: Array.isArray(g.sections) ? g.sections.length : 0,
+    }));
+    await writeFile(join(targetDir, "index.json"), JSON.stringify(summaries));
+
+    // Write full guide file inside game directory: guides/game-id/[guide-slug].json
+    for (const g of gameGuides) {
+      await writeFile(join(targetDir, `${g.slug}.json`), JSON.stringify(g));
+    }
+  }
+
+  const guidesManifest = {
+    total: guides.length,
+    gamesCount: Object.keys(guidesByGameMap).length,
+    games: Object.keys(guidesByGameMap),
+    updatedAt: stats.generatedAt,
+  };
+  await writeFile(join(guidesDir, "manifest.json"), JSON.stringify(guidesManifest));
+
+  // Snapshot & Freshness Management:
+  // If games are valid and not a fallback, save as last-known-valid snapshot.
+  // If serving snapshot fallback, ensure freshness metadata is written with snapshotTimestamp and warning.
+  if (!isSnapshotFallback && games.length > 0) {
+    await saveValidatedSnapshot({
+      games,
+      guides,
+      genres,
+      platforms,
+      source: stages.source,
+      stages,
+    });
+  } else if (isSnapshotFallback) {
+    await writeFreshnessMetadata({
+      freshness: "snapshot-fallback",
+      isSnapshotFallback: true,
+      sourceStatus: "unavailable",
+      primarySource: "snapshot",
+      lastCheckedAt: new Date().toISOString(),
+      lastValidatedAt: stats.snapshotTimestamp || stats.generatedAt,
+      snapshotTimestamp: stats.snapshotTimestamp || stats.generatedAt,
+      itemCounts: {
+        games: games.length,
+        guides: guides.length,
+        genres: genres.length,
+        platforms: platforms.length,
+        characters: 0,
+      },
+      warning: stats.warning || "Serving last validated dataset snapshot due to source unavailability.",
+    });
+  }
+
+  console.log(`[pipeline:emit] catalog + public data OK source=${stages.source} freshness=${stats.freshness}`);
   return stats;
 }
 
@@ -441,8 +675,8 @@ async function main() {
   console.log("[pipeline] Jamstack hybrid — build-time only");
   const { gamesRaw, genres, platforms, guides, stages } = await ingest();
   validate(gamesRaw);
-  let games = normalize(gamesRaw);
-  games = await optionalEnrichment(games);
+  const enrichedRaw = await optionalEnrichment(gamesRaw);
+  let games = normalize(enrichedRaw, genres, platforms);
   const { gamesBySlug, guidesBySlug } = resolveRelations(games, genres, platforms, guides);
   const searchIndex = buildSearchIndex(games);
   console.log(`[pipeline:index] ${searchIndex.length} search docs`);

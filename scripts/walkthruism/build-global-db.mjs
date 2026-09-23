@@ -246,6 +246,43 @@ for (const key of files) {
 
 await writeFile(join(outDir, "database.json"), JSON.stringify(database));
 await writeFile(join(publicDb, "database.json"), JSON.stringify(database));
+
+// ——— DATA SIZE OPTIMIZATION: CHUNK GAMES IN DB ———
+const dbGamesDir = join(publicDb, "games");
+await mkdir(dbGamesDir, { recursive: true });
+
+const dbChunkAM = [];
+const dbChunkMZ = [];
+const dbChunkNum = [];
+
+for (const g of games) {
+  const ch = (g.slug[0] || g.title[0] || "").toLowerCase();
+  if (ch >= "a" && ch <= "l") {
+    dbChunkAM.push(g);
+  } else if (ch >= "m" && ch <= "z") {
+    dbChunkMZ.push(g);
+  } else {
+    dbChunkNum.push(g);
+  }
+  await writeFile(join(dbGamesDir, `${g.slug}.json`), JSON.stringify(g));
+}
+
+await writeFile(join(dbGamesDir, "a-m.json"), JSON.stringify(dbChunkAM));
+await writeFile(join(dbGamesDir, "m-z.json"), JSON.stringify(dbChunkMZ));
+await writeFile(join(dbGamesDir, "0-9.json"), JSON.stringify(dbChunkNum));
+await writeFile(join(dbGamesDir, "a-z.json"), JSON.stringify(games));
+
+const dbGamesManifest = {
+  total: games.length,
+  chunks: {
+    "a-m": { count: dbChunkAM.length, file: "/walkthruism/data/db/games/a-m.json", range: "a-m" },
+    "m-z": { count: dbChunkMZ.length, file: "/walkthruism/data/db/games/m-z.json", range: "m-z" },
+    "0-9": { count: dbChunkNum.length, file: "/walkthruism/data/db/games/0-9.json", range: "0-9" },
+    "a-z": { count: games.length, file: "/walkthruism/data/db/games/a-z.json", range: "a-z" },
+  },
+  updatedAt: database.meta.generatedAt,
+};
+await writeFile(join(dbGamesDir, "manifest.json"), JSON.stringify(dbGamesManifest));
 await writeFile(
   join(outDir, "index.ts"),
   `/* generated — do not edit */

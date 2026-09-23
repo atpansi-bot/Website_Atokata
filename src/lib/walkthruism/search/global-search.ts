@@ -133,13 +133,13 @@ export function searchGames(
   if (filters.genre) {
     const g = filters.genre.toLowerCase();
     list = list.filter((d) =>
-      d.genres.some((x) => x.toLowerCase() === g || x.toLowerCase().includes(g)),
+      (d.genres || []).some((x) => x.toLowerCase() === g || x.toLowerCase().includes(g)),
     );
   }
   if (filters.platform) {
     const p = filters.platform.toLowerCase();
     list = list.filter((d) =>
-      d.platforms.some((x) => x.toLowerCase() === p || x.toLowerCase().includes(p)),
+      (d.platforms || []).some((x) => x.toLowerCase() === p || x.toLowerCase().includes(p)),
     );
   }
 

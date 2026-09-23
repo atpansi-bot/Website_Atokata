@@ -1,8 +1,8 @@
 import { readFile } from "node:fs/promises";
-import type { DataSourceAdapter, GameRecord } from "./types";
-import { AdapterUnavailableError, AdapterValidationError } from "./types";
-import { runAdapterLoad } from "./base";
-import { listField, normalizeGameRow, validateGameRows } from "./normalize";
+import type { DataSourceAdapter, GameRecord } from "./types.ts";
+import { AdapterUnavailableError, AdapterValidationError } from "./types.ts";
+import { runAdapterLoad } from "./base.ts";
+import { listField, normalizeGameRow, validateGameRows } from "./normalize.ts";
 
 /**
  * Reads committed JSON from the repo (primary production source).
@@ -10,8 +10,10 @@ import { listField, normalizeGameRow, validateGameRows } from "./normalize";
 export class JsonAdapter implements DataSourceAdapter<GameRecord> {
   readonly kind = "json" as const;
   origin: string;
+  private readonly filePath: string;
 
-  constructor(private readonly filePath: string) {
+  constructor(filePath: string) {
+    this.filePath = filePath;
     this.origin = filePath;
   }
 

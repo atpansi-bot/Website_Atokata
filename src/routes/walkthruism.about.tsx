@@ -1,6 +1,7 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/seo";
 import { wtListGenres, wtStats } from "@/lib/walkthruism/functions";
+import { ShieldCheck, AlertTriangle, Clock } from "lucide-react";
 
 export const Route = createFileRoute("/walkthruism/about")({
   loader: async () => {
@@ -63,6 +64,42 @@ function AboutPage() {
           </div>
         ))}
       </dl>
+
+      {/* Freshness & Snapshot Metadata Indicator */}
+      <div className="mt-6 rounded-2xl border border-border/60 bg-card/60 p-4 backdrop-blur-sm">
+        <div className="flex items-center gap-2">
+          {stats.isSnapshotFallback ? (
+            <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0" />
+          ) : (
+            <ShieldCheck className="h-4 w-4 text-emerald-500 shrink-0" />
+          )}
+          <span className="text-sm font-medium text-foreground">
+            Status Dataset:{" "}
+            {stats.isSnapshotFallback
+              ? "Snapshot Fallback (Sumber Offline)"
+              : "Live Dataset (Tervalidasi)"}
+          </span>
+        </div>
+        <p className="mt-1.5 text-xs text-muted-foreground">
+          {stats.isSnapshotFallback ? (
+            <span>
+              Sumber upstream sedang tidak dapat dijangkau. Platform menggunakan snapshot dataset
+              tervalidasi terakhir (
+              {stats.snapshotTimestamp ? new Date(stats.snapshotTimestamp).toLocaleString("id-ID") : "tersimpan"}
+              ). Tidak menghasilkan data fiktif.
+            </span>
+          ) : (
+            <span>
+              Dataset aktif tervalidasi. Snapshot integritas tersimpan untuk toleransi offline.
+              {stats.generatedAt && (
+                <span className="inline-flex items-center gap-1 ml-1">
+                  <Clock className="h-3 w-3 inline" /> {new Date(stats.generatedAt).toLocaleString("id-ID")}
+                </span>
+              )}
+            </span>
+          )}
+        </p>
+      </div>
 
       <section className="mt-12">
         <h2 className="font-serif text-2xl">Taxonomy saat ini ({genres.length})</h2>

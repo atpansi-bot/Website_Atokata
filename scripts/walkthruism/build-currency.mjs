@@ -39,6 +39,43 @@ await mkdir(publicDir, { recursive: true });
 await writeFile(join(outDir, "database.json"), JSON.stringify(database));
 await writeFile(join(publicDir, "database.json"), JSON.stringify(database));
 
+// ——— DATA SIZE OPTIMIZATION: SPLIT PER GAME (currency/game-id.json) ———
+const currencyByGame = {};
+for (const p of cleaned) {
+  if (p.gameId) {
+    (currencyByGame[p.gameId] ||= []).push(p);
+  }
+  if (p.gameSlug && p.gameSlug !== p.gameId) {
+    (currencyByGame[p.gameSlug] ||= []).push(p);
+  }
+}
+
+const byGameDir = join(outDir, "by-game");
+await mkdir(byGameDir, { recursive: true });
+
+for (const [gameKey, items] of Object.entries(currencyByGame)) {
+  const payload = {
+    gameId: items[0]?.gameId || gameKey,
+    gameSlug: items[0]?.gameSlug || gameKey,
+    count: items.length,
+    profiles: items,
+  };
+  await writeFile(join(publicDir, `${gameKey}.json`), JSON.stringify(payload));
+  await writeFile(join(byGameDir, `${gameKey}.json`), JSON.stringify(payload));
+}
+
+const currencyManifest = {
+  totalCount: cleaned.length,
+  gamesCount: Object.keys(currencyByGame).length,
+  games: Object.keys(currencyByGame).map((k) => ({
+    gameIdOrSlug: k,
+    count: currencyByGame[k].length,
+    file: `/walkthruism/data/currency/${k}.json`,
+  })),
+  updatedAt: database.meta.generatedAt,
+};
+await writeFile(join(publicDir, "manifest.json"), JSON.stringify(currencyManifest));
+
 try {
   await readFile(sourcePath, "utf8");
 } catch {
