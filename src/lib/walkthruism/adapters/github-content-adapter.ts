@@ -1,6 +1,6 @@
 import { readFile, readdir, access } from "node:fs/promises";
 import { join } from "node:path";
-import type { DataSourceAdapter, GameRecord } from "./types.ts";
+import type { DataSourceAdapter, GameRecord, AdapterResult } from "./types.ts";
 import { AdapterUnavailableError, AdapterValidationError } from "./types.ts";
 import { runAdapterLoad } from "./base.ts";
 import { normalizeGameRow, validateGameRows } from "./normalize.ts";
@@ -104,7 +104,7 @@ export class GitHubContentAdapter implements DataSourceAdapter<GameRecord> {
     return data.map((row) => normalizeGameRow(row as unknown as Record<string, unknown>));
   }
 
-  load() {
+  load(): Promise<AdapterResult<GameRecord>> {
     return runAdapterLoad(this);
   }
 }

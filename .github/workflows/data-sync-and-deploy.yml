@@ -1,0 +1,84 @@
+name: Data Synchronization, Security Scan & Deployment Pipeline
+
+on:
+  # 1. Triggered automatically via Secure Webhook from Google Apps Script / CMS
+  repository_dispatch:
+    types: [sheets-sync, cms-update]
+
+  # 2. Manual trigger from GitHub Actions tab
+  workflow_dispatch:
+    inputs:
+      force_fetch:
+        description: "Force fetch from upstream Google Sheets"
+        required: false
+        default: "true"
+
+  # 3. Scheduled periodic background synchronization (Daily at 02:00 UTC)
+  schedule:
+    - cron: "0 2 * * *"
+
+  # 4. Standard CI trigger on main branch push
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: data-sync-pipeline
+  cancel-in-progress: false
+
+jobs:
+  build-and-verify:
+    name: Build, Validate & Security Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Install pnpm & Node.js
+        uses: pnpm/action-setup@v3
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "pnpm"
+
+      - name: 3. Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: 4. Data Fetch (Google Sheets / Source Catalog)
+        env:
+          SHEETS_GAMES_JSON_URL: ${{ secrets.SHEETS_GAMES_JSON_URL }}
+          SHEETS_GAMES_CSV_URL: ${{ secrets.SHEETS_GAMES_CSV_URL }}
+        run: pnpm data:fetch
+
+      - name: 5. Data Validation (Integrity & Schema Checks)
+        run: pnpm data:validate
+
+      - name: 6. Data Normalization
+        run: pnpm data:normalize
+
+      - name: 7. Relational Cross-Resolution
+        run: pnpm data:resolve
+
+      - name: 8. Search Index Generation & Dataset Chunking
+        run: pnpm data:index
+
+      - name: 9. Unit & Integration Tests
+        run: pnpm test
+
+      - name: 10. Application Build
+        run: pnpm build
+
+      - name: 11. Automated Secret Leak Scanner (Pre-deployment Gate)
+        run: pnpm security:scan
+
+      - name: 12. Commit Updated Datasets (if triggered by sheets-sync)
+        if: github.event_name == 'repository_dispatch' || github.event_name == 'schedule'
+        run: |
+          git config --global user.name "walkthruism-pipeline[bot]"
+          git config --global user.email "bot@walkthruism.local"
+          git add src/data/walkthruism/ public/walkthruism/data/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(data): automated google sheets sync [skip ci]" && git push)

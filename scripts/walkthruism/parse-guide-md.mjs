@@ -160,7 +160,10 @@ export function parseGuideMarkdown(raw, fallbackSlug) {
     for (const s of meta.sources) sources.push(typeof s === "string" ? { label: s } : s);
   }
 
+  const date = meta.updated_at || meta.updatedAt || structured.lastUpdated || "";
+
   return {
+    id: meta.id || meta.slug || fallbackSlug,
     slug: meta.slug || fallbackSlug,
     title,
     summary: structured.summary || "",
@@ -169,8 +172,10 @@ export function parseGuideMarkdown(raw, fallbackSlug) {
     category: meta.category || meta.content_kind || "guide",
     tags: Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : [],
     gameSlug: meta.gameSlug || meta.game || "",
+    game_id: meta.game_id || meta.gameSlug || meta.game || "",
     gameTitle: meta.gameTitle || "",
-    updatedAt: structured.lastUpdated || meta.updatedAt || "",
+    updated_at: date,
+    updatedAt: date,
     sections,
     relatedGames: asLinks(meta.relatedGames),
     relatedCharacters: asLinks(meta.relatedCharacters),

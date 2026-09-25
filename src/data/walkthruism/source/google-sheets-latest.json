@@ -1,0 +1,43 @@
+{
+  "metadata": {
+    "syncedAt": "2026-09-25T15:14:15.446Z",
+    "spreadsheetId": "sheet-test-id",
+    "spreadsheetName": "Walkthruism CMS",
+    "tabCounts": {
+      "games": 1,
+      "characters": 1
+    }
+  },
+  "data": {
+    "games": [
+      {
+        "id": "hades",
+        "slug": "hades",
+        "title": "Hades",
+        "release_year": 2020,
+        "developer": "Supergiant Games",
+        "publisher": "Supergiant Games",
+        "summary": "",
+        "metacritic": null,
+        "series_id": null,
+        "genres": [
+          "Rogue-like",
+          "Action"
+        ],
+        "platforms": [
+          "PC",
+          "Switch"
+        ],
+        "status": "released",
+        "contentVisibility": "safe"
+      }
+    ],
+    "characters": [
+      {
+        "Name": "Zagreus",
+        "Slug": "zagreus",
+        "Game Slug": "hades"
+      }
+    ]
+  }
+}

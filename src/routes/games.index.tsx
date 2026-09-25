@@ -7,7 +7,12 @@ import { pageHead } from "@/lib/seo";
 import { ecosystemAbsolute } from "@/data/site";
 
 export const Route = createFileRoute("/games/")({
-  validateSearch: (s: Record<string, unknown>) => ({
+  validateSearch: (s: Record<string, unknown>): {
+    q?: string;
+    genre?: string;
+    platform?: string;
+    sort?: string;
+  } => ({
     q: typeof s.q === "string" ? s.q : undefined,
     genre: typeof s.genre === "string" ? s.genre : undefined,
     platform: typeof s.platform === "string" ? s.platform : undefined,

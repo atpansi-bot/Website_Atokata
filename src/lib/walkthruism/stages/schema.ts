@@ -47,7 +47,7 @@ export const StageSchema = z.object({
   unlockConditions: z.array(z.string()).optional(),
   relatedGuideSlugs: z.array(z.string()).optional(),
 
-  extensions: z.record(z.unknown()).optional(),
+  extensions: z.record(z.string(), z.unknown()).optional(),
   updatedAt: z.string().optional(),
 });
 
@@ -59,6 +59,6 @@ export const StageDatabaseSchema = z.object({
     count: z.number(),
   }),
   stages: z.array(StageSchema),
-  byGame: z.record(z.array(z.string())),
+  byGame: z.record(z.string(), z.array(z.string())),
 });
 export type StageDatabase = z.infer<typeof StageDatabaseSchema>;

@@ -174,9 +174,13 @@ for (const lg of legacyGames) {
   }
 }
 
+const sourceUpdatedAt = catalog.stats?.sourceUpdatedAt || catalog.meta?.sourceUpdatedAt || catalog.stats?.generatedAt || new Date().toISOString();
+const now = new Date().toISOString();
+
 const database = {
   meta: {
-    generatedAt: new Date().toISOString(),
+    generatedAt: now,
+    sourceUpdatedAt,
     datasetVersion: `global-db-${games.length}g`,
     identity: "Walkthruism Global Game Database",
     entityCounts: {
@@ -274,6 +278,9 @@ await writeFile(join(dbGamesDir, "a-z.json"), JSON.stringify(games));
 
 const dbGamesManifest = {
   total: games.length,
+  generatedAt: database.meta.generatedAt,
+  sourceUpdatedAt: database.meta.sourceUpdatedAt,
+  datasetVersion: database.meta.datasetVersion,
   chunks: {
     "a-m": { count: dbChunkAM.length, file: "/walkthruism/data/db/games/a-m.json", range: "a-m" },
     "m-z": { count: dbChunkMZ.length, file: "/walkthruism/data/db/games/m-z.json", range: "m-z" },

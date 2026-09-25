@@ -1,6 +1,6 @@
 import { readFile, readdir, access } from "node:fs/promises";
 import { join } from "node:path";
-import type { DataSourceAdapter } from "./types.ts";
+import type { DataSourceAdapter, AdapterResult } from "./types.ts";
 import { AdapterUnavailableError } from "./types.ts";
 import { runAdapterLoad } from "./base.ts";
 
@@ -65,7 +65,7 @@ export class MarkdownAdapter implements DataSourceAdapter<MarkdownDoc> {
     }));
   }
 
-  load() {
+  load(): Promise<AdapterResult<MarkdownDoc>> {
     return runAdapterLoad(this, { allowEmpty: true });
   }
 }

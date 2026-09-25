@@ -3,7 +3,7 @@
  * Character/kit database — only from source JSON.
  * Empty is valid. Never invent characters for games without data.
  */
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -42,9 +42,18 @@ for (const c of cleaned) {
   (byGame[c.gameSlug] ||= []).push(c.slug);
 }
 
+let sourceUpdatedAt = new Date().toISOString();
+try {
+  const s = await stat(sourcePath);
+  sourceUpdatedAt = s.mtime.toISOString();
+} catch {}
+
+const now = new Date().toISOString();
 const database = {
   meta: {
-    generatedAt: new Date().toISOString(),
+    generatedAt: now,
+    sourceUpdatedAt,
+    datasetVersion: `characters-${cleaned.length}c`,
     count: cleaned.length,
     identity: "Walkthruism Character / Kit Database",
   },

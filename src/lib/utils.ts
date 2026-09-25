@@ -5,17 +5,18 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatDate(iso: string, locale = "id-ID"): string {
+export function formatDate(iso: string, locale = "id-ID", timeZone = "UTC"): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
   return new Intl.DateTimeFormat(locale, {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone,
   }).format(date);
 }
 
-export function formatDateTime(iso: string, locale = "id-ID"): string {
+export function formatDateTime(iso: string, locale = "id-ID", timeZone = "UTC"): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
   return new Intl.DateTimeFormat(locale, {
@@ -24,6 +25,7 @@ export function formatDateTime(iso: string, locale = "id-ID"): string {
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
+    timeZone,
   }).format(date);
 }
 

@@ -6,16 +6,16 @@ import { cn } from "@/lib/utils";
 /** Nav uses app paths; host-aware history shows short URLs on the subdomain. */
 const nav = [
   { to: "/walkthruism", label: "Beranda", exact: true },
-  { to: "/walkthruism/games", label: "Cari" },
-  { to: "/walkthruism/guides", label: "Panduan" },
-  { to: "/walkthruism/calculator", label: "Kalkulator" },
-  { to: "/walkthruism/updates", label: "Pembaruan" },
-  { to: "/walkthruism/releases", label: "Rilis" },
-  { to: "/walkthruism/taxonomy", label: "Taksonomi" },
-  { to: "/walkthruism/engines", label: "Engine" },
-  { to: "/walkthruism/publishers", label: "Publisher" },
-  { to: "/walkthruism/developers", label: "Developer" },
-  { to: "/walkthruism/platforms", label: "Platform" },
+  { to: "/walkthruism/games", label: "Cari", exact: false },
+  { to: "/walkthruism/guides", label: "Panduan", exact: false },
+  { to: "/walkthruism/calculator", label: "Kalkulator", exact: false },
+  { to: "/walkthruism/updates", label: "Pembaruan", exact: false },
+  { to: "/walkthruism/releases", label: "Rilis", exact: false },
+  { to: "/walkthruism/taxonomy", label: "Taksonomi", exact: false },
+  { to: "/walkthruism/engines", label: "Engine", exact: false },
+  { to: "/walkthruism/publishers", label: "Publisher", exact: false },
+  { to: "/walkthruism/developers", label: "Developer", exact: false },
+  { to: "/walkthruism/platforms", label: "Platform", exact: false },
 ] as const;
 
 export function WalkthruismChrome({ children }: { children: ReactNode }) {

@@ -19,6 +19,7 @@ import type {
   WtGuideDetail,
   WtPlatform,
   WtSearchFilters,
+  WtStats,
 } from "./types";
 
 export async function listGenres(): Promise<WtGenre[]> {
@@ -81,17 +82,6 @@ export async function gamesByPlatform(platformId: string): Promise<WtGameListIte
   return searchGames({ platform: platformId, sort: "title" });
 }
 
-export async function stats(): Promise<{
-  games: number;
-  guides: number;
-  genres: number;
-  platforms: number;
-}> {
-  const s = await loadStats();
-  return {
-    games: s.games,
-    guides: s.guides,
-    genres: s.genres,
-    platforms: s.platforms,
-  };
+export async function stats(): Promise<WtStats> {
+  return loadStats();
 }

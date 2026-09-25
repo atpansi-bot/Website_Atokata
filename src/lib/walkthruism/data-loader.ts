@@ -313,6 +313,9 @@ export function getCacheStats() {
 // ——— SNAPSHOT & FRESHNESS METADATA ———
 
 export interface FreshnessMetadata {
+  generatedAt?: string;
+  sourceUpdatedAt?: string;
+  datasetVersion?: string;
   freshness: "live" | "snapshot-fallback" | "stale" | "unavailable";
   isSnapshotFallback: boolean;
   sourceStatus: "ok" | "unavailable" | "partial" | "skipped";

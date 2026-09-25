@@ -108,12 +108,16 @@ if (process.env.ENRICH_PUBLIC_API_URL) {
 if (!games?.length) {
   console.error("[load-sources] UNAVAILABLE — no valid data and no valid snapshot available");
   notices.forEach((n) => console.error("  ·", n));
+  const now = new Date().toISOString();
   await writeFreshnessMetadata({
+    generatedAt: now,
+    sourceUpdatedAt: now,
+    datasetVersion: "jamstack-0g",
     freshness: "unavailable",
     isSnapshotFallback: false,
     sourceStatus: "unavailable",
     primarySource: "none",
-    lastCheckedAt: new Date().toISOString(),
+    lastCheckedAt: now,
     lastValidatedAt: null,
     snapshotTimestamp: null,
     itemCounts: { games: 0, guides: 0, genres: 0, platforms: 0, characters: 0 },
@@ -122,15 +126,24 @@ if (!games?.length) {
   process.exit(1);
 }
 
+const now = new Date().toISOString();
+
 // When live source was loaded successfully, save last-known-valid snapshot
 if (!isSnapshotFallback && games.length > 0) {
   await saveValidatedSnapshot({
     games,
     source: primarySource,
+    stages: {
+      sourceUpdatedAt: now,
+      datasetVersion: `jamstack-${games.length}g`,
+    },
   });
 }
 
 const report = {
+  generatedAt: now,
+  sourceUpdatedAt: now,
+  datasetVersion: `jamstack-${games.length}g`,
   primarySource,
   gameCount: games.length,
   enrichmentStatus,
@@ -139,7 +152,7 @@ const report = {
   snapshotTimestamp,
   sourceStatus,
   notices,
-  fetchedAt: new Date().toISOString(),
+  fetchedAt: now,
 };
 
 await mkdir(generatedDir, { recursive: true });

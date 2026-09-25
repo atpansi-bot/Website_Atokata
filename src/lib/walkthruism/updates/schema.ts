@@ -43,7 +43,7 @@ export const PatchSchema = z.object({
   sources: z
     .array(z.object({ label: z.string(), href: z.string().optional() }))
     .optional(),
-  extensions: z.record(z.unknown()).optional(),
+  extensions: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type Patch = z.infer<typeof PatchSchema>;
@@ -55,6 +55,6 @@ export const PatchDatabaseSchema = z.object({
     count: z.number(),
   }),
   patches: z.array(PatchSchema),
-  byGame: z.record(z.array(z.string())),
+  byGame: z.record(z.string(), z.array(z.string())),
 });
 export type PatchDatabase = z.infer<typeof PatchDatabaseSchema>;

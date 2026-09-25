@@ -120,3 +120,32 @@ export type WtSearchFilters = {
   yearMax?: number;
   sort?: "title" | "year" | "metacritic";
 };
+
+export interface WtFreshnessInfo {
+  generatedAt?: string;
+  sourceUpdatedAt?: string;
+  datasetVersion?: string;
+  freshness?: "live" | "snapshot-fallback" | "stale" | "unavailable";
+  isSnapshotFallback?: boolean;
+  snapshotTimestamp?: string | null;
+  sourceStatus?: string;
+  warning?: string | null;
+  primarySource?: string;
+  ingestionSource?: string;
+  itemCounts?: {
+    games?: number;
+    guides?: number;
+    genres?: number;
+    platforms?: number;
+    characters?: number;
+  };
+}
+
+export interface WtStats extends WtFreshnessInfo {
+  games: number;
+  guides: number;
+  genres: number;
+  platforms: number;
+  identity?: string;
+  pipeline?: string;
+}

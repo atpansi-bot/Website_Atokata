@@ -361,10 +361,23 @@ async function main() {
     })),
   ];
 
+  let sourceUpdatedAt = new Date().toISOString();
+  try {
+    const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
+    if (catalog?.stats?.sourceUpdatedAt) sourceUpdatedAt = catalog.stats.sourceUpdatedAt;
+    else if (catalog?.meta?.sourceUpdatedAt) sourceUpdatedAt = catalog.meta.sourceUpdatedAt;
+    else if (catalog?.stats?.generatedAt) sourceUpdatedAt = catalog.stats.generatedAt;
+  } catch {}
+
+  const now = new Date().toISOString();
+  const datasetVersion = `search-index-${gamesIndex.length}g`;
+
   const globalPayload = {
     type: "global",
     version: 1,
-    generatedAt: new Date().toISOString(),
+    generatedAt: now,
+    sourceUpdatedAt,
+    datasetVersion,
     count: globalEntries.length,
     /** Full global list only if small; otherwise client uses per-type indexes */
     documents: globalEntries.length <= CHUNK_THRESHOLD ? globalEntries : [],
@@ -399,7 +412,15 @@ async function main() {
   };
   await writeFile(join(outSearch, "global-index.json"), JSON.stringify(globalPayload, null, 2));
   await writeFile(join(publicSearch, "global-index.json"), JSON.stringify(globalPayload));
-  await writeFile(join(publicSearch, "manifest.json"), JSON.stringify(globalPayload.indexes));
+  await writeFile(
+    join(publicSearch, "manifest.json"),
+    JSON.stringify({
+      generatedAt: now,
+      sourceUpdatedAt,
+      datasetVersion,
+      indexes: globalPayload.indexes,
+    }),
+  );
 
   // fuse options stay committed
   console.log(

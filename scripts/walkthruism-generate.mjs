@@ -182,12 +182,22 @@ function derived(norm) {
       (byPlatform[pl.id] ??= []).push(game.slug);
     }
   }
+  const now = new Date().toISOString();
+  let sourceUpdatedAt = now;
+  for (const g of norm.guides) {
+    if (g.updated_at && Date.parse(g.updated_at) > Date.parse(sourceUpdatedAt)) {
+      sourceUpdatedAt = g.updated_at;
+    }
+  }
+
   const stats = {
     games: norm.games.length,
     guides: norm.guides.length,
     genres: norm.genres.length,
     platforms: norm.platforms.length,
-    generatedAt: new Date().toISOString(),
+    generatedAt: now,
+    sourceUpdatedAt,
+    datasetVersion: `jamstack-${norm.games.length}g`,
   };
   return { byGenre, byPlatform, stats };
 }

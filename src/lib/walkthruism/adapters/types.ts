@@ -16,6 +16,9 @@ export type SourceStatus = "ok" | "unavailable" | "partial" | "skipped";
 export type FreshnessStatus = "live" | "snapshot-fallback" | "stale" | "unavailable";
 
 export interface FreshnessMetadata {
+  generatedAt?: string;
+  sourceUpdatedAt?: string;
+  datasetVersion?: string;
   freshness: FreshnessStatus;
   isSnapshotFallback: boolean;
   sourceStatus: SourceStatus;
@@ -35,6 +38,9 @@ export interface FreshnessMetadata {
 
 export interface ValidatedSnapshotData<T = GameRecord> {
   metadata: {
+    generatedAt?: string;
+    sourceUpdatedAt?: string;
+    datasetVersion?: string;
     version: string;
     savedAt: string;
     validatedAt: string;

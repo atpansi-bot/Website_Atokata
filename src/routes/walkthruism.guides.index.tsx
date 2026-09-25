@@ -3,7 +3,7 @@ import { pageHead } from "@/lib/seo";
 import { buildActivityLog } from "@/data/walkthruism/activity-log";
 
 export const Route = createFileRoute("/walkthruism/guides/")({
-  validateSearch: (s: Record<string, unknown>) => ({
+  validateSearch: (s: Record<string, unknown>): { kind?: string } => ({
     kind: typeof s.kind === "string" ? s.kind : undefined,
   }),
   loaderDeps: ({ search }) => search,

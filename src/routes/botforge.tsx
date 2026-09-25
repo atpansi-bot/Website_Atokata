@@ -4,13 +4,14 @@ import { Badge } from "@/components/ui/badge";
 import { getProject, statusLabel } from "@/data/projects";
 import { createProjectJsonLd, pageHead } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
+import { useI18n } from "@/lib/i18n";
 
 const project = getProject("botforge")!;
 
 export const Route = createFileRoute("/botforge")({
   head: () => ({
     ...pageHead({
-      title: "Botforge – Bengkel & Manajemen Bot Terverifikasi",
+      title: "Botforge – Projects",
       description: `${project.description} ${project.purpose}`.trim().slice(0, 155),
       path: "/botforge",
       type: "website",
@@ -26,88 +27,86 @@ export const Route = createFileRoute("/botforge")({
 });
 
 function BotforgeSite() {
+  const { t } = useI18n();
+
   return (
     <SiteShell variant="botforge">
-      {/* Botforge Shindan Header Card */}
-      <div className="relative overflow-hidden rounded-3xl border-3 border-[#1e2025] bg-card p-6 shadow-[5px_6px_0px_#1e2025] md:p-8 bg-shindan-lavender-grid">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-border pb-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-100 px-3 py-1 text-xs font-black text-purple-800 border border-purple-300">
-            <span>⚙️</span> BOT ARCHITECTURE DIAGNOSIS
+      {/* Botforge Header Card */}
+      <div className="relative overflow-hidden rounded-3xl border-2 border-border/90 bg-card p-6 shadow-sm md:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 dark:bg-purple-950/40 px-3 py-1 text-xs font-bold text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+            {t.botforge.title}
           </span>
           <Badge tone="ok">{statusLabel[project.status]}</Badge>
         </div>
 
         <div className="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <p className="text-xs font-black tracking-widest text-purple-600 uppercase">
-              Proyek Resmi Atokata
-            </p>
-            <h1 className="mt-1 text-3xl font-black text-foreground sm:text-5xl">
+            <h1 className="text-3xl font-black text-foreground sm:text-5xl">
               {project.name}
             </h1>
-            <div className="mt-2 inline-block rounded-xl bg-purple-600 px-3.5 py-1 text-xs font-black text-white shadow-xs">
-              実用ボット開発＆自動化アーキテクチャ
-            </div>
+            <p className="mt-2 text-sm font-semibold text-purple-600 dark:text-purple-400">
+              {t.botforge.subtitle}
+            </p>
+            <p className="mt-4 max-w-2xl text-xs leading-relaxed text-muted-foreground">
+              {t.botforge.desc}
+            </p>
           </div>
-          <div className="rounded-2xl border-2 border-border bg-white p-4 text-xs shadow-xs md:max-w-xs">
-            <span className="font-black text-foreground uppercase tracking-wider text-[10px]">
-              Status Pengembangan
+          <div className="rounded-2xl border border-border/80 bg-background/60 p-4 text-xs shadow-2xs md:max-w-xs">
+            <span className="font-bold text-foreground uppercase tracking-wider text-[10px]">
+              {t.botforge.conditionTitle}
             </span>
             <p className="mt-1 text-muted-foreground leading-relaxed">
-              {project.developmentState}
+              {t.botforge.conditionDesc}
             </p>
           </div>
         </div>
 
-        <p className="mt-4 max-w-2xl text-xs leading-relaxed text-muted-foreground">
-          {project.longDescription}
-        </p>
-
-        {/* Shindan Stat Grid */}
+        {/* Clean Spec Grid */}
         <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          <div className="rounded-xl border border-purple-200 bg-white p-3 text-center">
-            <span className="text-[11px] font-bold text-muted-foreground">Otomatisasi</span>
-            <p className="mt-1 text-sm font-black text-purple-600">★★★★★</p>
+          <div className="rounded-xl border border-border/80 bg-background/60 p-3 text-center">
+            <span className="text-[11px] font-semibold text-muted-foreground">Type</span>
+            <p className="mt-1 font-mono text-sm font-bold text-purple-600 dark:text-purple-400">Webhooks &amp; Bots</p>
           </div>
-          <div className="rounded-xl border border-purple-200 bg-white p-3 text-center">
-            <span className="text-[11px] font-bold text-muted-foreground">Stabilitas</span>
-            <p className="mt-1 text-sm font-black text-purple-600">★★★★★</p>
+          <div className="rounded-xl border border-border/80 bg-background/60 p-3 text-center">
+            <span className="text-[11px] font-semibold text-muted-foreground">Runtime</span>
+            <p className="mt-1 font-mono text-sm font-bold text-purple-600 dark:text-purple-400">Node.js</p>
           </div>
-          <div className="rounded-xl border border-purple-200 bg-white p-3 text-center">
-            <span className="text-[11px] font-bold text-muted-foreground">Keamanan API</span>
-            <p className="mt-1 text-sm font-black text-purple-600">★★★★★</p>
+          <div className="rounded-xl border border-border/80 bg-background/60 p-3 text-center">
+            <span className="text-[11px] font-semibold text-muted-foreground">Status</span>
+            <p className="mt-1 font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400">{t.common.online}</p>
           </div>
-          <div className="rounded-xl border border-purple-200 bg-white p-3 text-center">
-            <span className="text-[11px] font-bold text-muted-foreground">Pembaruan</span>
-            <p className="mt-1 text-sm font-black text-purple-600">◎ Aktif</p>
+          <div className="rounded-xl border border-border/80 bg-background/60 p-3 text-center">
+            <span className="text-[11px] font-semibold text-muted-foreground">Updates</span>
+            <p className="mt-1 font-mono text-sm font-bold text-purple-600 dark:text-purple-400">Continuous</p>
           </div>
         </div>
       </div>
 
       {/* Detail Cards */}
       <section className="mt-8 grid gap-4 md:grid-cols-3">
-        <article className="rounded-2xl border-2 border-border bg-card p-5 shadow-xs">
-          <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-[10px] font-black text-orange-700 border border-orange-200">
-            TUJUAN
+        <article className="rounded-2xl border-2 border-border/80 bg-card p-5 shadow-xs">
+          <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-bold text-foreground">
+            {t.botforge.targetTitle}
           </span>
-          <h2 className="mt-2 text-lg font-black text-foreground">Target Utama</h2>
-          <div className="shindan-dashed-divider-dark my-2.5" />
-          <p className="text-xs leading-relaxed text-muted-foreground">{project.purpose}</p>
+          <h2 className="mt-2 text-base font-bold text-foreground">{t.botforge.targetTitle}</h2>
+          <div className="my-2.5 h-px bg-border/80" />
+          <p className="text-xs leading-relaxed text-muted-foreground">{t.botforge.targetDesc}</p>
         </article>
-        <article className="rounded-2xl border-2 border-border bg-card p-5 shadow-xs">
-          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-black text-emerald-700 border border-emerald-200">
-            STATUS
+        <article className="rounded-2xl border-2 border-border/80 bg-card p-5 shadow-xs">
+          <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-bold text-foreground">
+            {t.botforge.conditionTitle}
           </span>
-          <h2 className="mt-2 text-lg font-black text-foreground">Kondisi Saat Ini</h2>
-          <div className="shindan-dashed-divider-dark my-2.5" />
-          <p className="text-xs leading-relaxed text-muted-foreground">{project.developmentState}</p>
+          <h2 className="mt-2 text-base font-bold text-foreground">{t.botforge.conditionTitle}</h2>
+          <div className="my-2.5 h-px bg-border/80" />
+          <p className="text-xs leading-relaxed text-muted-foreground">{t.botforge.conditionDesc}</p>
         </article>
-        <article className="rounded-2xl border-2 border-border bg-card p-5 shadow-xs">
-          <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[10px] font-black text-blue-700 border border-blue-200">
-            LOG RILIS
+        <article className="rounded-2xl border-2 border-border/80 bg-card p-5 shadow-xs">
+          <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-bold text-foreground">
+            LOG
           </span>
-          <h2 className="mt-2 text-lg font-black text-foreground">Catatan Terkini</h2>
-          <div className="shindan-dashed-divider-dark my-2.5" />
+          <h2 className="mt-2 text-base font-bold text-foreground">Latest Update</h2>
+          <div className="my-2.5 h-px bg-border/80" />
           <p className="text-xs leading-relaxed text-muted-foreground">
             {formatDate(project.lastUpdate)}. {project.lastUpdateNote}
           </p>
@@ -115,32 +114,17 @@ function BotforgeSite() {
       </section>
 
       {/* Catalog Section */}
-      <section className="mt-8 rounded-3xl border-2 border-border bg-card p-6 shadow-xs">
-        <div className="flex items-center justify-between border-b-2 border-dashed border-border pb-3">
-          <h2 className="text-xl font-black text-foreground">Katalog Bot Terdaftar</h2>
-          <span className="rounded-full bg-secondary px-3 py-0.5 text-xs font-bold text-muted-foreground">
-            0 Bot Fiktif
-          </span>
+      <section className="mt-8 rounded-3xl border-2 border-border/80 bg-card p-6 shadow-xs">
+        <div className="flex items-center justify-between border-b border-border/70 pb-3">
+          <h2 className="text-lg font-bold text-foreground">{t.botforge.catalogTitle}</h2>
+          <span className="text-xs text-muted-foreground">{project.category}</span>
         </div>
-        <div className="mt-4 rounded-2xl border border-dashed border-border bg-muted/20 p-6 text-center">
-          <p className="text-sm font-bold text-foreground">Belum ada bot publik fiktif.</p>
-          <p className="mt-1 text-xs text-muted-foreground max-w-md mx-auto">
-            Semua bot yang akan dipublikasikan di rumah ini harus melewati pengujian stabilitas nyata sebelum didaftarkan.
+        <div className="mt-6 rounded-2xl border border-dashed border-border/80 bg-background/40 p-8 text-center text-xs text-muted-foreground">
+          <p className="max-w-md mx-auto leading-relaxed">
+            {t.botforge.noBotsYet}
           </p>
         </div>
       </section>
-
-      <p className="mt-8 flex flex-wrap gap-2 text-xs font-bold">
-        <a href="https://help.atokata.my.id/projects" className="rounded-full border border-border bg-white px-4 py-2 shadow-2xs hover:bg-secondary" rel="noopener">
-          Bantuan proyek ↗
-        </a>
-        <a href="https://help.atokata.my.id/contact" className="rounded-full border border-border bg-white px-4 py-2 shadow-2xs hover:bg-secondary" rel="noopener">
-          Hubungi kami ↗
-        </a>
-        <a href="https://atokata.my.id" className="rounded-full border border-border bg-white px-4 py-2 shadow-2xs hover:bg-secondary" rel="noopener">
-          Kembali ke Atokata ↗
-        </a>
-      </p>
     </SiteShell>
   );
 }

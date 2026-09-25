@@ -64,6 +64,9 @@ export async function saveLastValidSnapshot(
   const now = new Date().toISOString();
   const payload = {
     metadata: {
+      generatedAt: now,
+      sourceUpdatedAt: now,
+      datasetVersion: `jamstack-${games.length}g`,
       version: "1.0.0",
       savedAt: now,
       validatedAt: now,
@@ -202,7 +205,14 @@ export async function resolveGameSources(root: string): Promise<OrchestratorRepo
     notices.push(markdown.message);
   }
 
+  const now = new Date().toISOString();
+  const sourceUpdatedAt = isSnapshotFallback ? (snapshotTimestamp || now) : now;
+  const datasetVersion = `jamstack-${primary.data.length}g`;
+
   const freshness: FreshnessMetadata = {
+    generatedAt: now,
+    sourceUpdatedAt,
+    datasetVersion,
     freshness: isSnapshotFallback
       ? "snapshot-fallback"
       : primary.status === "ok"
@@ -211,8 +221,8 @@ export async function resolveGameSources(root: string): Promise<OrchestratorRepo
     isSnapshotFallback,
     sourceStatus: isSnapshotFallback ? "unavailable" : primary.status,
     primarySource: primary.source,
-    lastCheckedAt: new Date().toISOString(),
-    lastValidatedAt: isSnapshotFallback ? snapshotTimestamp : new Date().toISOString(),
+    lastCheckedAt: now,
+    lastValidatedAt: isSnapshotFallback ? snapshotTimestamp : now,
     snapshotTimestamp,
     warning: snapshotWarning,
     itemCounts: {

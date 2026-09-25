@@ -1,5 +1,5 @@
-import type { GameModule, UniversalEntity, UniversalEntityKind } from "./schema";
-import { isUniversalEntityKind } from "./entity-kinds";
+import type { GameModule, UniversalEntity } from "./schema";
+import { isUniversalEntityKind, type UniversalEntityKind } from "./entity-kinds";
 
 /**
  * Example module profiles (documentation + defaults).

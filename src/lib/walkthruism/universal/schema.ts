@@ -17,7 +17,7 @@ export const UniversalEntitySchema = z.object({
   name: z.string().min(1),
   summary: z.string().optional(),
   /** Free-form attributes for that entity kind only */
-  attributes: z.record(z.unknown()).optional(),
+  attributes: z.record(z.string(), z.unknown()).optional(),
   /** Links to other entity ids (same or other kinds) */
   relations: z
     .array(

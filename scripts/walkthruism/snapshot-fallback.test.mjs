@@ -93,6 +93,12 @@ test("Snapshot Manager - saveValidatedSnapshot saves valid snapshot and freshnes
   assert.equal(freshness.freshness, "live");
   assert.equal(freshness.isSnapshotFallback, false);
   assert.equal(freshness.sourceStatus, "ok");
+  assert.ok(freshness.generatedAt, "freshness must contain generatedAt");
+  assert.ok(freshness.sourceUpdatedAt, "freshness must contain sourceUpdatedAt");
+  assert.ok(freshness.datasetVersion, "freshness must contain datasetVersion");
+  assert.ok(parsed.metadata.generatedAt, "snapshot metadata must contain generatedAt");
+  assert.ok(parsed.metadata.sourceUpdatedAt, "snapshot metadata must contain sourceUpdatedAt");
+  assert.ok(parsed.metadata.datasetVersion, "snapshot metadata must contain datasetVersion");
 });
 
 test("Snapshot Manager - saveValidatedSnapshot rejects empty or fake/invalid games", async () => {
@@ -149,4 +155,21 @@ test("Snapshot Manager - writeFreshnessMetadata correctly persists status", asyn
   assert.equal(readMeta.freshness, "snapshot-fallback");
   assert.equal(readMeta.isSnapshotFallback, true);
   assert.equal(readMeta.warning, "Simulated offline condition");
+  assert.ok(readMeta.generatedAt, "readMeta must have generatedAt");
+  assert.ok(readMeta.sourceUpdatedAt, "readMeta must have sourceUpdatedAt");
+  assert.ok(readMeta.datasetVersion, "readMeta must have datasetVersion");
+});
+
+test("Data Freshness - static datasets persist generatedAt, sourceUpdatedAt, and datasetVersion", async () => {
+  const statsPath = join(root, "public/walkthruism/data/stats.json");
+  const stats = JSON.parse(await readFile(statsPath, "utf8"));
+  assert.ok(stats.generatedAt, "stats.json must contain generatedAt");
+  assert.ok(stats.sourceUpdatedAt, "stats.json must contain sourceUpdatedAt");
+  assert.ok(stats.datasetVersion, "stats.json must contain datasetVersion");
+
+  const freshnessPath = join(root, "public/walkthruism/data/freshness.json");
+  const freshness = JSON.parse(await readFile(freshnessPath, "utf8"));
+  assert.ok(freshness.generatedAt, "freshness.json must contain generatedAt");
+  assert.ok(freshness.sourceUpdatedAt, "freshness.json must contain sourceUpdatedAt");
+  assert.ok(freshness.datasetVersion, "freshness.json must contain datasetVersion");
 });

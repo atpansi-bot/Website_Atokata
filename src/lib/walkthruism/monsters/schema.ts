@@ -5,14 +5,14 @@ import { z } from "zod";
  * Multi-phase bosses store real per-phase rows, not a single HP blob.
  */
 
-export const ResistanceMapSchema = z.record(z.number());
+export const ResistanceMapSchema = z.record(z.string(), z.number());
 
 export const MonsterPhaseSchema = z.object({
   id: z.string().min(1),
   index: z.number().int().min(1),
   name: z.string().optional(),
   hp: z.number().optional(),
-  defenses: z.record(z.number()).optional(),
+  defenses: z.record(z.string(), z.number()).optional(),
   resistances: ResistanceMapSchema.optional(),
   weaknesses: z.array(z.string()).optional(),
   mechanics: z.array(z.string()).optional(),
@@ -26,7 +26,7 @@ export const MonsterPhaseSchema = z.object({
   parry: z.string().optional(),
   dodge: z.string().optional(),
   behavior: z.string().optional(),
-  attributes: z.record(z.unknown()).optional(),
+  attributes: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type MonsterPhase = z.infer<typeof MonsterPhaseSchema>;
@@ -51,7 +51,7 @@ export const MonsterSchema = z.object({
 
   /** Aggregate / phase-1 defaults when single-phase */
   hp: z.number().optional(),
-  defenses: z.record(z.number()).optional(),
+  defenses: z.record(z.string(), z.number()).optional(),
   resistances: ResistanceMapSchema.optional(),
   weaknesses: z.array(z.string()).optional(),
   mechanics: z.array(z.string()).optional(),
@@ -71,7 +71,7 @@ export const MonsterSchema = z.object({
   phases: z.array(MonsterPhaseSchema).optional(),
 
   summary: z.string().optional(),
-  extensions: z.record(z.unknown()).optional(),
+  extensions: z.record(z.string(), z.unknown()).optional(),
   updatedAt: z.string().optional(),
 });
 
@@ -83,6 +83,6 @@ export const MonsterDatabaseSchema = z.object({
     count: z.number(),
   }),
   monsters: z.array(MonsterSchema),
-  byGame: z.record(z.array(z.string())),
+  byGame: z.record(z.string(), z.array(z.string())),
 });
 export type MonsterDatabase = z.infer<typeof MonsterDatabaseSchema>;

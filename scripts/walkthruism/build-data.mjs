@@ -332,12 +332,21 @@ async function main() {
     for (const name of g.platforms) (byPlatform[name] ||= []).push(g.slug);
   }
 
+  let sourceUpdatedAt = new Date().toISOString();
+  try {
+    const s = await readFile(join(root, "src/data/walkthruism/source.json"), "utf8");
+    const parsed = JSON.parse(s);
+    if (parsed?.meta?.sourceUpdatedAt) sourceUpdatedAt = parsed.meta.sourceUpdatedAt;
+  } catch {}
+
+  const now = new Date().toISOString();
   const stats = {
     games: gamesList.length,
     guides: guidesList.length,
     genres: genres.length,
     platforms: platforms.length,
-    generatedAt: new Date().toISOString(),
+    generatedAt: now,
+    sourceUpdatedAt,
     datasetVersion: `2026.09.11-static-${gamesList.length}g`,
     identity: "Global Video Game Database, Guide, Archive & Interactive Analysis Platform",
     pipeline: "source→validate→normalize→relations→index→static",
@@ -384,6 +393,9 @@ async function main() {
 
   const gamesManifest = {
     total: gamesList.length,
+    generatedAt: stats.generatedAt,
+    sourceUpdatedAt: stats.sourceUpdatedAt,
+    datasetVersion: stats.datasetVersion,
     chunks: {
       "a-m": { count: chunkAM.length, file: "/walkthruism/data/games/a-m.json", range: "a-m" },
       "m-z": { count: chunkMZ.length, file: "/walkthruism/data/games/m-z.json", range: "m-z" },
@@ -437,12 +449,20 @@ async function main() {
     total: guidesList.length,
     gamesCount: Object.keys(guidesByGameMap).length,
     games: Object.keys(guidesByGameMap),
+    generatedAt: stats.generatedAt,
+    sourceUpdatedAt: stats.sourceUpdatedAt,
+    datasetVersion: stats.datasetVersion,
     updatedAt: stats.generatedAt,
   };
   await writeFile(join(guidesDir, "manifest.json"), JSON.stringify(guidesManifest));
 
   // Bundled catalog for serverless (no runtime disk read)
   const catalog = {
+    meta: {
+      generatedAt: stats.generatedAt,
+      sourceUpdatedAt: stats.sourceUpdatedAt,
+      datasetVersion: stats.datasetVersion,
+    },
     stats,
     genres,
     platforms,

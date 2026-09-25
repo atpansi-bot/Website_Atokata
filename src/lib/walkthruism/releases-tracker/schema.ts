@@ -58,7 +58,7 @@ export const ReleaseEntrySchema = z.object({
   sources: z
     .array(z.object({ label: z.string(), href: z.string().optional() }))
     .optional(),
-  extensions: z.record(z.unknown()).optional(),
+  extensions: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type ReleaseEntry = z.infer<typeof ReleaseEntrySchema>;
@@ -69,6 +69,6 @@ export const ReleaseTrackerDatabaseSchema = z.object({
     count: z.number(),
   }),
   releases: z.array(ReleaseEntrySchema),
-  byGame: z.record(z.array(z.string())),
+  byGame: z.record(z.string(), z.array(z.string())),
 });
 export type ReleaseTrackerDatabase = z.infer<typeof ReleaseTrackerDatabaseSchema>;

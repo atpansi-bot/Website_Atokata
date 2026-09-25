@@ -18,7 +18,7 @@ export const CharacterAbilitySchema = z.object({
   name: z.string(),
   type: z.string().optional(), // skill | talent | passive | burst | …
   description: z.string().optional(),
-  attributes: z.record(z.unknown()).optional(),
+  attributes: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const CharacterMaterialSchema = z.object({
@@ -72,7 +72,7 @@ export const CharacterSchema = z.object({
   relatedCharacterIds: z.array(z.string()).optional(),
 
   /** Escape hatch for game-specific kit fields */
-  extensions: z.record(z.unknown()).optional(),
+  extensions: z.record(z.string(), z.unknown()).optional(),
   updatedAt: z.string().optional(),
 });
 
@@ -85,6 +85,6 @@ export const CharacterDatabaseSchema = z.object({
     count: z.number(),
   }),
   characters: z.array(CharacterSchema),
-  byGame: z.record(z.array(z.string())),
+  byGame: z.record(z.string(), z.array(z.string())),
 });
 export type CharacterDatabase = z.infer<typeof CharacterDatabaseSchema>;

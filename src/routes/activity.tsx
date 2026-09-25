@@ -66,7 +66,7 @@ function ActivityPage() {
                     <p className="text-sm text-muted-foreground">{item.detail}</p>
                   ) : null}
                   {item.at ? (
-                    <p className="text-xs text-muted-foreground tabular-nums">
+                    <p className="text-xs text-muted-foreground tabular-nums" suppressHydrationWarning>
                       {formatDateTime(item.at)}
                     </p>
                   ) : null}

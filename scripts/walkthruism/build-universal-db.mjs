@@ -58,9 +58,19 @@ try {
   /* empty is valid */
 }
 
+let sourceUpdatedAt = new Date().toISOString();
+try {
+  const cat = JSON.parse(await readFile(join(root, "src/data/walkthruism/generated/catalog.json"), "utf8"));
+  if (cat.stats?.sourceUpdatedAt) sourceUpdatedAt = cat.stats.sourceUpdatedAt;
+  else if (cat.meta?.sourceUpdatedAt) sourceUpdatedAt = cat.meta.sourceUpdatedAt;
+} catch {}
+
+const now = new Date().toISOString();
 const database = {
   meta: {
-    generatedAt: new Date().toISOString(),
+    generatedAt: now,
+    sourceUpdatedAt,
+    datasetVersion: `universal-db-${modules.length}m`,
     identity: "Walkthruism Universal Entity Database",
     moduleCount: modules.length,
     entityCount: entities.length,

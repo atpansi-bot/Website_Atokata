@@ -12,7 +12,7 @@
  *
  * On external failure: use snapshot / mark unavailable — never invent rows.
  */
-import { readFile, writeFile, mkdir, access, readdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, access, readdir, stat } from "node:fs/promises";
 import { parseGuideMarkdown } from "./parse-guide-md.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +21,7 @@ import {
   loadValidatedSnapshot,
   writeFreshnessMetadata,
 } from "./snapshot-manager.mjs";
+import { validateDataIntegrity } from "./validate-data-integrity.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const sourceDir = join(root, "src/data/walkthruism/source");
@@ -208,12 +209,62 @@ async function ingest() {
     }
   }
 
+  let sourceUpdatedAt = null;
+  const sourceCandidates = [
+    join(sourceDir, "games.json"),
+    join(sourceDir, "games.csv"),
+    join(sourceDir, "guides.json"),
+    join(sourceDir, "genres.json"),
+    join(sourceDir, "platforms.json"),
+    join(root, "src/data/walkthruism/source.json"),
+  ];
+
+  for (const p of sourceCandidates) {
+    if (await exists(p)) {
+      try {
+        const s = await stat(p);
+        const mtimeIso = s.mtime.toISOString();
+        if (!sourceUpdatedAt || Date.parse(mtimeIso) > Date.parse(sourceUpdatedAt)) {
+          sourceUpdatedAt = mtimeIso;
+        }
+      } catch {}
+    }
+  }
+
+  for (const g of gamesRaw || []) {
+    const u = g.updated_at || g.updatedAt || g.modifiedAt;
+    if (u) {
+      const ms = Date.parse(u);
+      if (!isNaN(ms) && (!sourceUpdatedAt || ms > Date.parse(sourceUpdatedAt))) {
+        sourceUpdatedAt = new Date(ms).toISOString();
+      }
+    }
+  }
+  for (const g of guides || []) {
+    const u = g.updated_at || g.updatedAt || g.modifiedAt;
+    if (u) {
+      const ms = Date.parse(u);
+      if (!isNaN(ms) && (!sourceUpdatedAt || ms > Date.parse(sourceUpdatedAt))) {
+        sourceUpdatedAt = new Date(ms).toISOString();
+      }
+    }
+  }
+
+  if (isSnapshotFallback && snapshotTimestamp) {
+    sourceUpdatedAt = snapshotTimestamp;
+  }
+  if (!sourceUpdatedAt) {
+    sourceUpdatedAt = new Date().toISOString();
+  }
+  stages.sourceUpdatedAt = sourceUpdatedAt;
+  stages.datasetVersion = `jamstack-${gamesRaw ? gamesRaw.length : 0}g`;
+
   return { gamesRaw, genres, platforms, guides, stages };
 
 }
 
 // ——— VALIDATION ———
-function validate(gamesRaw) {
+async function validate(gamesRaw, genres = [], platforms = [], guides = []) {
   const seenId = new Set();
   const seenSlug = new Set();
   const errors = [];
@@ -234,12 +285,32 @@ function validate(gamesRaw) {
       errors.push(`${ctx} (${slug}): invalid release_year`);
     }
   });
+
+  // Comprehensive Data Integrity check (IDs, slugs, foreign keys, enums, dates, ratings, platforms, formulas, orphans)
+  const report = await validateDataIntegrity({
+    games: gamesRaw,
+    genres,
+    platforms,
+    guides,
+  });
+
+  if (!report.valid) {
+    console.error(`[pipeline:validate] ❌ Data integrity failure (${report.issueCount} violations):`);
+    for (const issue of report.issues.slice(0, 15)) {
+      console.error(`  · [${issue.checkType.toUpperCase()}] ${issue.entity}:${issue.id} -> ${issue.message}`);
+    }
+    if (report.issues.length > 15) {
+      console.error(`  · ... and ${report.issues.length - 15} more violations`);
+    }
+    fail(`data integrity validation failed (${report.issueCount} issues across datasets)`);
+  }
+
   if (errors.length) {
     errors.slice(0, 20).forEach((e) => console.error("  ", e));
     if (errors.length > 20) console.error(`  … +${errors.length - 20} more`);
     fail(`validation failed (${errors.length} issues)`);
   }
-  console.log(`[pipeline:validate] OK ${gamesRaw.length} games`);
+  console.log(`[pipeline:validate] OK ${gamesRaw.length} games (data integrity passed)`);
 }
 
 // ——— NORMALIZATION ———
@@ -459,13 +530,18 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
   }
 
   const isSnapshotFallback = Boolean(stages.isSnapshotFallback);
+  const now = new Date().toISOString();
+  const sourceUpdatedAt = stages.sourceUpdatedAt || stages.snapshotTimestamp || now;
+  const datasetVersion = stages.datasetVersion || `jamstack-${games.length}g`;
+
   const stats = {
     games: games.length,
     guides: guides.length,
     genres: genres.length,
     platforms: platforms.length,
-    generatedAt: new Date().toISOString(),
-    datasetVersion: `jamstack-${games.length}g`,
+    generatedAt: now,
+    sourceUpdatedAt,
+    datasetVersion,
     identity: "Global Video Game Database, Guide, Archive & Interactive Analysis Platform",
     pipeline: "ingest→validate→normalize→relations→index→static",
     ingestionSource: stages.source,
@@ -477,6 +553,11 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
   };
 
   const catalog = {
+    meta: {
+      generatedAt: stats.generatedAt,
+      sourceUpdatedAt: stats.sourceUpdatedAt,
+      datasetVersion: stats.datasetVersion,
+    },
     stats,
     genres,
     platforms,
@@ -512,8 +593,10 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
   await mkdir(searchDir, { recursive: true });
   const fusePack = {
     meta: {
-      documentCount: searchIndex.length,
       generatedAt: stats.generatedAt,
+      sourceUpdatedAt: stats.sourceUpdatedAt,
+      datasetVersion: stats.datasetVersion,
+      documentCount: searchIndex.length,
       visibility: "safe",
     },
     documents: searchIndex,
@@ -574,6 +657,9 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
 
   const gamesManifest = {
     total: games.length,
+    generatedAt: stats.generatedAt,
+    sourceUpdatedAt: stats.sourceUpdatedAt,
+    datasetVersion: stats.datasetVersion,
     chunks: {
       "a-m": { count: chunkAM.length, file: "/walkthruism/data/games/a-m.json", range: "a-m" },
       "m-z": { count: chunkMZ.length, file: "/walkthruism/data/games/m-z.json", range: "m-z" },
@@ -631,6 +717,9 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
     total: guides.length,
     gamesCount: Object.keys(guidesByGameMap).length,
     games: Object.keys(guidesByGameMap),
+    generatedAt: stats.generatedAt,
+    sourceUpdatedAt: stats.sourceUpdatedAt,
+    datasetVersion: stats.datasetVersion,
     updatedAt: stats.generatedAt,
   };
   await writeFile(join(guidesDir, "manifest.json"), JSON.stringify(guidesManifest));
@@ -645,10 +734,17 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
       genres,
       platforms,
       source: stages.source,
-      stages,
+      stages: {
+        ...stages,
+        sourceUpdatedAt: stats.sourceUpdatedAt,
+        datasetVersion: stats.datasetVersion,
+      },
     });
   } else if (isSnapshotFallback) {
     await writeFreshnessMetadata({
+      generatedAt: now,
+      sourceUpdatedAt: stats.sourceUpdatedAt,
+      datasetVersion: stats.datasetVersion,
       freshness: "snapshot-fallback",
       isSnapshotFallback: true,
       sourceStatus: "unavailable",
@@ -674,7 +770,7 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
 async function main() {
   console.log("[pipeline] Jamstack hybrid — build-time only");
   const { gamesRaw, genres, platforms, guides, stages } = await ingest();
-  validate(gamesRaw);
+  await validate(gamesRaw, genres, platforms, guides);
   const enrichedRaw = await optionalEnrichment(gamesRaw);
   let games = normalize(enrichedRaw, genres, platforms);
   const { gamesBySlug, guidesBySlug } = resolveRelations(games, genres, platforms, guides);

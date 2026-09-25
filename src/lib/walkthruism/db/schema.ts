@@ -51,6 +51,8 @@ export const GameSchema = z.object({
   publisherIds: z.array(EntityId).default([]),
   studioIds: z.array(EntityId).optional(),
   engineIds: z.array(EntityId).optional(),
+  franchiseId: EntityId.optional(),
+  seriesId: EntityId.optional(),
 
   genreIds: z.array(EntityId).default([]),
   tagIds: z.array(EntityId).default([]),
@@ -80,7 +82,7 @@ export const GameSchema = z.object({
   adultContent: AdultContentMetadataSchema.optional(),
 
   /** Sparse extension bag — per-game only, never required globally */
-  extensions: z.record(z.unknown()).optional(),
+  extensions: z.record(z.string(), z.unknown()).optional(),
 });
 export type Game = z.infer<typeof GameSchema>;
 

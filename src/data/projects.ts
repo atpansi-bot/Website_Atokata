@@ -22,36 +22,34 @@ export const projects: Project[] = [
   {
     slug: "walkthruism",
     name: "Walkthruism",
-    description:
-      "Global Video Game Database, Guide, Archive & Interactive Analysis Platform. Taxonomy dan atribut polimorfik lintas genre.",
+    description: "Katalog dan panduan game yang rapi, simpel, dan enak dibaca.",
     longDescription:
-      "Walkthruism adalah Global Video Game Database, Guide, Archive & Interactive Analysis Platform. Basis data dan taxonomy-nya menampung video game dari seluruh dunia lintas genre — bukan portal khusus gacha, RPG, anime, atau mobile. Atribut per judul bersifat polimorfik dan hanya diisi jika relevan.",
-    purpose:
-      "Menyimpan, menghubungkan, dan menyajikan data game, panduan, arsip, serta analisis tanpa memaksa satu template genre ke semua judul.",
-    category: "Knowledge platform",
+      "Walkthruism adalah tempat mengumpulkan data, catatan, dan panduan bermain game lintas genre. Dibuat agar mudah dicari dan dibaca kapan saja tanpa ribet.",
+    purpose: "Mencatat informasi game dan panduan praktis yang mudah dipahami.",
+    category: "Game Catalog",
     status: "active",
-    developmentState: "Katalog global dan skema atribut extensible aktif di walkthruism.atokata.my.id.",
+    developmentState: "Katalog dan panduan game aktif dirawat di walkthruism.atokata.my.id.",
     technology: ["Web", "Postgres"],
     href: "/walkthruism",
     subdomain: "https://walkthruism.atokata.my.id",
     lastUpdate: "2026-09-11",
-    lastUpdateNote: "Identitas produk global database + skema polimorfik.",
+    lastUpdateNote: "Pembaruan katalog dan panduan game.",
   },
   {
     slug: "botforge",
     name: "Botforge",
-    description: "Bengkel untuk merancang, merakit, dan merawat bot.",
+    description: "Bengkel bot sederhana untuk kebutuhan komunitas dan sehari-hari.",
     longDescription:
-      "Botforge adalah tempat kerja Atokata untuk bot: perancangan, perawatan, dan dokumentasi pemakaian. Rumah publiknya menjelaskan tujuan proyek dan status pengerjaan. Daftar bot hanya ditampilkan jika memang ada entri yang siap dipublikasikan.",
-    purpose: "Mengelola bot yang dipakai, bukan kumpulan eksperimen yang tidak dilanjutkan.",
-    category: "Perkakas",
+      "Botforge adalah ruang kerja untuk merancang dan merawat bot yang benar-benar dipakai. Dibuat fokus pada fungsi nyata tanpa kerumitan yang berlebihan.",
+    purpose: "Membuat bot praktis yang membantu pekerjaan sehari-hari.",
+    category: "Tools",
     status: "active",
     developmentState: "Aktif dikembangkan sebagai situs proyek terpisah.",
     technology: ["Web"],
     href: "/botforge",
     subdomain: "https://botforge.atokata.my.id",
     lastUpdate: "2026-09-10",
-    lastUpdateNote: "Tanggal publikasi rumah proyek di ekosistem Atokata.",
+    lastUpdateNote: "Pembaruan berkala bengkel bot.",
   },
 ];
 

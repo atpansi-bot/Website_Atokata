@@ -1,14 +1,29 @@
 {
   "metadata": {
+    "generatedAt": "2026-09-25T15:30:21.316Z",
+    "sourceUpdatedAt": "2026-09-25T15:29:42.991Z",
+    "datasetVersion": "jamstack-65g",
     "version": "1.0.0",
-    "savedAt": "2026-09-23T11:05:53.730Z",
-    "validatedAt": "2026-09-23T11:05:53.730Z",
-    "source": "github-content",
+    "savedAt": "2026-09-25T15:30:21.316Z",
+    "validatedAt": "2026-09-25T15:30:21.316Z",
+    "source": "github-json",
+    "stages": {
+      "source": "github-json",
+      "isSnapshotFallback": false,
+      "snapshotTimestamp": null,
+      "warning": null,
+      "sourceUpdatedAt": "2026-09-25T15:29:42.991Z",
+      "datasetVersion": "jamstack-65g"
+    },
     "status": "valid",
     "freshness": "live",
     "isSnapshotFallback": false,
     "itemCounts": {
-      "games": 65
+      "games": 65,
+      "guides": 9,
+      "genres": 36,
+      "platforms": 10,
+      "characters": 0
     }
   },
   "data": {
@@ -1495,6 +1510,487 @@
         "status": "released",
         "contentVisibility": "safe"
       }
-    ]
+    ],
+    "guides": [
+      {
+        "id": "er-limgrave",
+        "slug": "elden-ring-limgrave-opening",
+        "game_id": "elden-ring",
+        "title": "Limgrave: pembukaan dan orientasi",
+        "summary": "Urutan aman memahami Sites of Grace, Stealth, dan rute ke Stormveil.",
+        "difficulty": "normal",
+        "updated_at": "2026-09-01",
+        "sections": [
+          {
+            "position": 1,
+            "heading": "Setelah Chapel of Anticipation",
+            "body": "Ikuti jejak ke Stranded Graveyard. Beli crafting kit dari Kalé di Church of Elleh bila perlu torch dan consumable dasar."
+          },
+          {
+            "position": 2,
+            "heading": "Orientasi map",
+            "body": "Buka map di Grace pertama Limgrave. Gatefront Grace memberi akses Torrent setelah Tree Sentinel atau mengitarinya."
+          },
+          {
+            "position": 3,
+            "heading": "Menuju Stormveil",
+            "body": "Margit menjaga pintu. Senjata +3 dan 1–2 flask upgrade dari seeds Limgrave mempermudah fight."
+          }
+        ]
+      },
+      {
+        "id": "hk-fc",
+        "slug": "hollow-knight-forgotten-crossroads",
+        "game_id": "hollow-knight",
+        "title": "Forgotten Crossroads: peta dan ability awal",
+        "summary": "Rute Mothwing Cloak dan Vengeful Spirit serta bench penting.",
+        "difficulty": "normal",
+        "updated_at": "2026-08-15",
+        "sections": [
+          {
+            "position": 1,
+            "heading": "Masuk dari King's Pass",
+            "body": "Turun ke Crossroads, bench area tengah. Vengeful Spirit di Ancestral Mound setelah Elder Baldur."
+          },
+          {
+            "position": 2,
+            "heading": "Mothwing Cloak",
+            "body": "Greenpath setelah False Knight. Rute barat daya Crossroads ke Greenpath untuk dash horizontal."
+          }
+        ]
+      },
+      {
+        "id": "cel-1",
+        "slug": "celeste-forsaken-city",
+        "game_id": "celeste",
+        "title": "Forsaken City: mekanik dash",
+        "summary": "Dash, coyote time, dan checkpoint tanpa mengandalkan assist mode.",
+        "difficulty": "easy",
+        "updated_at": "2026-07-20",
+        "sections": [
+          {
+            "position": 1,
+            "heading": "Dasar gerakan",
+            "body": "Lari, loncat, dash satu kali di udara. Dash mengisi ulang saat tanah atau crystal hijau."
+          },
+          {
+            "position": 2,
+            "heading": "Strawberry dan Cassette",
+            "body": "Strawberry opsional. Cassette membuka B-Side; selesaikan A-Side dulu jika baru belajar."
+          }
+        ]
+      },
+      {
+        "id": "botw-gp",
+        "slug": "botw-great-plateau",
+        "game_id": "botw",
+        "title": "Great Plateau: empat shrine pembuka",
+        "summary": "Magnesis, Bomb, Stasis, Cryonis dan glider sebelum meninggalkan Plateau.",
+        "difficulty": "easy",
+        "updated_at": "2026-06-10",
+        "sections": [
+          {
+            "position": 1,
+            "heading": "Empat shrine",
+            "body": "Selesaikan empat shrine Plateau, kumpulkan Spirit Orb, tukar di Goddess Statue untuk Heart atau Stamina."
+          },
+          {
+            "position": 2,
+            "heading": "Glider",
+            "body": "Setelah empat orb, King memberi Paraglider. Jangan tinggalkan Plateau tanpa glider."
+          }
+        ]
+      },
+      {
+        "id": "p5r-1",
+        "slug": "persona-5-royal-kamoshida",
+        "game_id": "persona-5-royal",
+        "title": "Palace Kamoshida: kalender dan weakness",
+        "summary": "Jadwal school/afternoon dan kapan secure the treasure.",
+        "difficulty": "normal",
+        "updated_at": "2026-05-22",
+        "sections": [
+          {
+            "position": 1,
+            "heading": "Deadline",
+            "body": "Palace harus selesai sebelum hari kalender. Sisakan hari untuk calling card lalu secure treasure."
+          },
+          {
+            "position": 2,
+            "heading": "Weakness",
+            "body": "Gunakan elemen dan gun untuk technical down lalu All-Out Attack."
+          }
+        ]
+      },
+      {
+        "id": "hades-1",
+        "slug": "hades-first-clear-route",
+        "game_id": "hades",
+        "title": "Escape pertama: god boon dan mirror",
+        "summary": "Prioritas Mirror of Night dan pola boss regional.",
+        "difficulty": "normal",
+        "updated_at": "2026-04-18",
+        "sections": [
+          {
+            "position": 1,
+            "heading": "Mirror",
+            "body": "Shadow atau Fierce Presence. Death Defiance mempercepat learning boss."
+          },
+          {
+            "position": 2,
+            "heading": "Boon priority",
+            "body": "Artemis crit atau Athena deflect stabil untuk clear awal."
+          }
+        ]
+      },
+      {
+        "id": "re4-1",
+        "slug": "re4-remake-village",
+        "game_id": "re4-remake",
+        "title": "Village: resource dan knife",
+        "summary": "Parry knife, ammo, dan Merchant sebelum church key.",
+        "difficulty": "normal",
+        "updated_at": "2026-03-30",
+        "sections": [
+          {
+            "position": 1,
+            "heading": "Knife parry",
+            "body": "Parry chainsaw dan grab dengan timing knife. Hemat handgun ammo."
+          },
+          {
+            "position": 2,
+            "heading": "Merchant",
+            "body": "Spinel untuk upgrade capacity/power. Herbal mix green+red efisien."
+          }
+        ]
+      },
+      {
+        "id": "sts-1",
+        "slug": "slay-the-spire-ironclad-act-1",
+        "game_id": "slay-the-spire",
+        "title": "Ironclad Act 1: deck thinning",
+        "summary": "Kapan membuang Strike/Defend dan pathing elite.",
+        "difficulty": "normal",
+        "updated_at": "2026-02-14",
+        "sections": [
+          {
+            "position": 1,
+            "heading": "Deck size",
+            "body": "Remove starter Strike/Defend di shop atau events bila memungkinkan."
+          },
+          {
+            "position": 2,
+            "heading": "Pathing",
+            "body": "Satu elite Act 1 wajar jika HP di atas setengah. Rest setelah elite sebelum boss."
+          }
+        ]
+      },
+      {
+        "id": "hades-escape-fundamentals",
+        "slug": "hades-escape-fundamentals",
+        "title": "Hades — dasar escape run",
+        "summary": "Panduan singkat untuk run escape pertama: prioritas Mirror, pola bilik, dan pengelolaan death defiance.",
+        "difficulty": "beginner",
+        "content_kind": "fundamentals",
+        "category": "fundamentals",
+        "tags": [
+          "combat",
+          "mirror",
+          "beginner"
+        ],
+        "gameSlug": "hades",
+        "game_id": "hades",
+        "gameTitle": "Hades",
+        "updated_at": "2026-09-12",
+        "updatedAt": "2026-09-12",
+        "sections": [
+          {
+            "position": 1,
+            "heading": "Requirements",
+            "body": "- Hades (PC / console / Switch)\n- Progress awal hingga Mirror of Night terbuka\n- Senjata apa pun; Stygius paling aman untuk pemula"
+          },
+          {
+            "position": 2,
+            "heading": "Preparation",
+            "body": "1. Buka Mirror of Night; ambil node kesehatan dan dash recovery.\n2. Jangan menghabiskan seluruh Darkness pada damage node mahal di awal.\n3. Siapkan satu pola gerakan: dash-strike, lalu baca telegrap boss."
+          },
+          {
+            "position": 3,
+            "heading": "Steps",
+            "body": "1. **Tartarus** — fokus bertahan; ambil boon yang memperkuat serangan dasar.\n2. **Asphodel** — waspadai magma; prioritaskan mobility boon.\n3. **Elysium** — lawan armored; siapkan cast atau special yang aman.\n4. **Temple of Styx** — clear tunnel sesuai kenyamanan, bukan kecepatan.\n5. **Hades** — pelajari phase; jangan greed serangan saat skull telegrap."
+          },
+          {
+            "position": 4,
+            "heading": "Tips",
+            "body": "- Death Defiance lebih berharga daripada damage kecil di run awal.\n- God boon yang konsisten mengalahkan sinergi setengah matang.\n- Keep dash charges untuk menghindari AoE, bukan hanya untuk damage."
+          },
+          {
+            "position": 5,
+            "heading": "Warnings",
+            "body": "- Jangan memaksakan challenge heat tinggi sebelum mirror inti terisi.\n- Mengabaikan defensif boon di Asphodel sering mengakhiri run."
+          },
+          {
+            "position": 6,
+            "heading": "Related Content",
+            "body": "- Game: Hades (`hades`)\n- Guide JSON: `hades-first-clear-route`"
+          }
+        ],
+        "relatedGames": [
+          {
+            "slug": "hades"
+          }
+        ],
+        "relatedCharacters": [],
+        "relatedBosses": [],
+        "relatedStages": [],
+        "relatedWeapons": [],
+        "sources": [
+          {
+            "label": "Supergiant Games — Hades",
+            "href": "https://www.supergiantgames.com/games/hades/"
+          },
+          {
+            "label": "Walkthruism community notes"
+          }
+        ],
+        "bodyMarkdown": true,
+        "markdownPath": "walkthruism/content/guides/hades-escape-fundamentals.md"
+      }
+    ],
+    "genres": [
+      {
+        "id": "action",
+        "name": "Action",
+        "description": "Penekanan pada refleks, timing, dan kontrol langsung."
+      },
+      {
+        "id": "adventure",
+        "name": "Adventure",
+        "description": "Eksplorasi, narasi, dan pemecahan masalah."
+      },
+      {
+        "id": "rpg",
+        "name": "RPG",
+        "description": "Progresi karakter, build, dan sistem statistik."
+      },
+      {
+        "id": "souls-like",
+        "name": "Souls-like",
+        "description": "Combat teliti, checkpoint ketat, world saling terhubung."
+      },
+      {
+        "id": "metroidvania",
+        "name": "Metroidvania",
+        "description": "Map terkunci ability, backtracking."
+      },
+      {
+        "id": "strategy",
+        "name": "Strategy",
+        "description": "Perencanaan, resource, keputusan taktis."
+      },
+      {
+        "id": "shooter",
+        "name": "Shooter",
+        "description": "Aim, positioning, kontrol tembakan."
+      },
+      {
+        "id": "platformer",
+        "name": "Platformer",
+        "description": "Loncatan, timing, rute presisi."
+      },
+      {
+        "id": "jrpg",
+        "name": "JRPG",
+        "description": "Party, cerita episod, turn-based atau hybrid."
+      },
+      {
+        "id": "open-world",
+        "name": "Open World",
+        "description": "Wilayah luas, kebebasan rute."
+      },
+      {
+        "id": "horror",
+        "name": "Horror",
+        "description": "Ketegangan, resource terbatas, atmosfer ancaman."
+      },
+      {
+        "id": "fighting",
+        "name": "Fighting",
+        "description": "Match-up, frame data, kombo."
+      },
+      {
+        "id": "simulation",
+        "name": "Simulation",
+        "description": "Meniru aktivitas atau manajemen."
+      },
+      {
+        "id": "puzzle",
+        "name": "Puzzle",
+        "description": "Logika dan pola."
+      },
+      {
+        "id": "roguelike",
+        "name": "Roguelike",
+        "description": "Procedural, permadeath, build per-run."
+      },
+      {
+        "id": "mmorpg",
+        "name": "MMORPG",
+        "description": "Massively multiplayer online role-playing."
+      },
+      {
+        "id": "moba",
+        "name": "MOBA",
+        "description": "Multiplayer online battle arena."
+      },
+      {
+        "id": "fps",
+        "name": "FPS",
+        "description": "First-person shooter."
+      },
+      {
+        "id": "tps",
+        "name": "TPS",
+        "description": "Third-person shooter."
+      },
+      {
+        "id": "racing",
+        "name": "Racing",
+        "description": "Kompetisi kendaraan dan trek."
+      },
+      {
+        "id": "sports",
+        "name": "Sports",
+        "description": "Simulasi atau arcade olahraga."
+      },
+      {
+        "id": "survival",
+        "name": "Survival",
+        "description": "Resource, crafting, bertahan hidup."
+      },
+      {
+        "id": "sandbox",
+        "name": "Sandbox",
+        "description": "Kebebasan sistemik."
+      },
+      {
+        "id": "rhythm",
+        "name": "Rhythm",
+        "description": "Input tersinkron musik/beat."
+      },
+      {
+        "id": "roguelite",
+        "name": "Roguelite",
+        "description": "Procedural dengan progres meta."
+      },
+      {
+        "id": "visual-novel",
+        "name": "Visual Novel",
+        "description": "Narasi bercabang, teks dan pilihan."
+      },
+      {
+        "id": "card",
+        "name": "Card Game",
+        "description": "Deck, hand, TCG/CCG digital."
+      },
+      {
+        "id": "turn-based",
+        "name": "Turn-Based",
+        "description": "Giliran eksplisit."
+      },
+      {
+        "id": "rts",
+        "name": "Real-Time Strategy",
+        "description": "Strategi waktu nyata."
+      },
+      {
+        "id": "tactical",
+        "name": "Tactical",
+        "description": "Unit grid / positioning."
+      },
+      {
+        "id": "battle-royale",
+        "name": "Battle Royale",
+        "description": "Last-player-standing."
+      },
+      {
+        "id": "extraction",
+        "name": "Extraction",
+        "description": "Masuk-ambil-keluar, risiko loadout."
+      },
+      {
+        "id": "survival-horror",
+        "name": "Survival Horror",
+        "description": "Horror dengan kerentanan resource."
+      },
+      {
+        "id": "dating-sim",
+        "name": "Dating Sim",
+        "description": "Hubungan dan jadwal sosial."
+      },
+      {
+        "id": "interactive-fiction",
+        "name": "Interactive Fiction",
+        "description": "Teks interaktif."
+      },
+      {
+        "id": "gacha",
+        "name": "Gacha",
+        "description": "Progres berbasis pull — hanya jika relevan."
+      }
+    ],
+    "platforms": [
+      {
+        "id": "pc",
+        "name": "PC",
+        "family": "Computer"
+      },
+      {
+        "id": "ps5",
+        "name": "PlayStation 5",
+        "family": "PlayStation"
+      },
+      {
+        "id": "ps4",
+        "name": "PlayStation 4",
+        "family": "PlayStation"
+      },
+      {
+        "id": "xbox-series",
+        "name": "Xbox Series X|S",
+        "family": "Xbox"
+      },
+      {
+        "id": "xbox-one",
+        "name": "Xbox One",
+        "family": "Xbox"
+      },
+      {
+        "id": "switch",
+        "name": "Nintendo Switch",
+        "family": "Nintendo"
+      },
+      {
+        "id": "switch-2",
+        "name": "Nintendo Switch 2",
+        "family": "Nintendo"
+      },
+      {
+        "id": "mobile",
+        "name": "Mobile",
+        "family": "Mobile"
+      },
+      {
+        "id": "ps3",
+        "name": "PlayStation 3",
+        "family": "PlayStation"
+      },
+      {
+        "id": "wii-u",
+        "name": "Wii U",
+        "family": "Nintendo"
+      }
+    ],
+    "characters": []
   }
 }

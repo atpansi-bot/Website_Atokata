@@ -8,13 +8,12 @@ function parseList(raw: unknown, role: OrgRole): Org[] {
   if (!Array.isArray(raw)) return [];
   const out: Org[] = [];
   for (const row of raw) {
-    const base = row && typeof row === "object" ? { role, ...(row as object) } : null;
-    if (!base) continue;
+    if (!row || typeof row !== "object") continue;
+    const rawObj = row as Record<string, unknown>;
+    const base = { role, ...rawObj };
     const p = orgSchema.safeParse({
       ...base,
-      aliases: Array.isArray((base as { aliases?: unknown }).aliases)
-        ? (base as { aliases: string[] }).aliases
-        : [],
+      aliases: Array.isArray(rawObj.aliases) ? rawObj.aliases : [],
     });
     if (p.success) out.push(p.data);
   }

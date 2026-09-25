@@ -10,6 +10,7 @@ import type {
   WtGuideDetail,
   WtPlatform,
   WtSearchFilters,
+  WtStats,
 } from "./types";
 import { applyContentModeFilter, type ContentMode } from "@/lib/walkthruism/content-mode";
 
@@ -17,30 +18,8 @@ type Catalog = typeof catalog;
 
 const data = catalog as Catalog;
 
-export async function loadStats(): Promise<{
-  games: number;
-  guides: number;
-  genres: number;
-  platforms: number;
-  generatedAt?: string;
-  freshness?: "live" | "snapshot-fallback" | "stale" | "unavailable";
-  isSnapshotFallback?: boolean;
-  snapshotTimestamp?: string | null;
-  sourceStatus?: string;
-  warning?: string | null;
-}> {
-  return data.stats as {
-    games: number;
-    guides: number;
-    genres: number;
-    platforms: number;
-    generatedAt?: string;
-    freshness?: "live" | "snapshot-fallback" | "stale" | "unavailable";
-    isSnapshotFallback?: boolean;
-    snapshotTimestamp?: string | null;
-    sourceStatus?: string;
-    warning?: string | null;
-  };
+export async function loadStats(): Promise<WtStats> {
+  return data.stats as WtStats;
 }
 
 export async function loadGenres(): Promise<WtGenre[]> {

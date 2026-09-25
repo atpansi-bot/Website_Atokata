@@ -1,94 +1,111 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import {
-  botforgeNav,
-  helpNav,
-  mainNav,
   siteConfig,
   subdomains,
-  walkthruismNav,
   type SiteVariant,
 } from "@/data/site";
 import { useUiStore } from "@/lib/ui-store";
+import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { cn } from "@/lib/utils";
 
 type NavItem = { to: string; label: string };
 
-function navFor(variant: SiteVariant): NavItem[] {
-  switch (variant) {
-    case "help":
-      return [...helpNav];
-    case "walkthruism":
-      return [...walkthruismNav];
-    case "botforge":
-      return [...botforgeNav];
-    default:
-      return [...mainNav];
-  }
-}
-
-function brandFor(variant: SiteVariant): { label: string; to: string; aria: string } {
-  switch (variant) {
-    case "help":
-      return {
-        label: subdomains.help.brand,
-        to: "/help",
-        aria: "Help Center Atokata, kembali ke beranda bantuan",
-      };
-    case "walkthruism":
-      return {
-        label: subdomains.walkthruism.brand,
-        to: "/walkthruism",
-        aria: "Walkthruism, kembali ke beranda proyek",
-      };
-    case "botforge":
-      return {
-        label: subdomains.botforge.brand,
-        to: "/botforge",
-        aria: "Botforge, kembali ke beranda proyek",
-      };
-    default:
-      return {
-        label: siteConfig.name,
-        to: "/",
-        aria: "Atokata, kembali ke beranda",
-      };
-  }
-}
-
-function subtitleFor(variant: SiteVariant): string {
-  switch (variant) {
-    case "help":
-      return "お困りですか？問題解決＆サポート";
-    case "walkthruism":
-      return "全世界ゲーム大図鑑＆アーカイブ";
-    case "botforge":
-      return "実用ボット開発＆プロジェクト";
-    default:
-      return "クリエイター＆ポートフォリオ診断";
-  }
-}
-
 export function Header({ variant = "main" }: { variant?: SiteVariant }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const setSearchOpen = useUiStore((s) => s.setSearchOpen);
-  const brand = brandFor(variant);
-  const subtitle = subtitleFor(variant);
-  const items = navFor(variant);
-  const showMainSearch = true;
+  const { t } = useI18n();
+
+  const brand = (() => {
+    switch (variant) {
+      case "help":
+        return {
+          label: subdomains.help.brand,
+          to: "/help",
+          aria: `${subdomains.help.brand} - Help`,
+        };
+      case "walkthruism":
+        return {
+          label: subdomains.walkthruism.brand,
+          to: "/walkthruism",
+          aria: `${subdomains.walkthruism.brand} - Archive`,
+        };
+      case "botforge":
+        return {
+          label: subdomains.botforge.brand,
+          to: "/botforge",
+          aria: `${subdomains.botforge.brand} - Bots`,
+        };
+      default:
+        return {
+          label: siteConfig.name,
+          to: "/",
+          aria: `${siteConfig.name} - Home`,
+        };
+    }
+  })();
+
+  const subtitle = (() => {
+    switch (variant) {
+      case "help":
+        return t.help.subtitle;
+      case "walkthruism":
+        return t.walkthruism.subtitle;
+      case "botforge":
+        return t.botforge.subtitle;
+      default:
+        return t.home.tagline;
+    }
+  })();
+
+  const items: NavItem[] = (() => {
+    switch (variant) {
+      case "help":
+        return [
+          { to: "/help", label: t.nav.home },
+          { to: "/help/faq", label: t.nav.faq },
+          { to: "/help/troubleshooting", label: t.nav.troubleshooting },
+          { to: "/help/projects", label: t.nav.projects },
+          { to: "/help/status", label: t.nav.status },
+          { to: "/help/contact", label: t.nav.contact },
+        ];
+      case "walkthruism":
+        return [
+          { to: "/walkthruism", label: t.nav.home },
+          { to: "/walkthruism/games", label: t.common.searchPrompt },
+          { to: "/walkthruism/guides", label: t.walkthruism.guidesButton },
+        ];
+      case "botforge":
+        return [{ to: "/botforge", label: t.nav.home }];
+      default:
+        return [
+          { to: "/profile", label: t.nav.profile },
+          { to: "/projects", label: t.nav.projects },
+          { to: "/social", label: t.nav.social },
+          { to: "/hobbies", label: t.nav.hobbies },
+          { to: "/games", label: t.nav.games },
+          { to: "/activity", label: t.nav.activity },
+        ];
+    }
+  })();
 
   return (
     <header className="sticky top-0 z-30 border-b-2 border-border/80 bg-background/95 backdrop-blur-md">
-      {/* Shindan Top Ticker / Header Strip */}
-      <div className="border-b border-border/60 bg-gradient-to-r from-orange-50 via-pink-50 to-purple-50 px-4 py-1.5 text-center text-xs font-bold text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="rounded bg-primary px-1.5 py-0.5 text-[10px] font-black text-white">診断</span>
-          <span className="text-foreground">{brand.label}</span>
-          <span className="text-muted-foreground/60">|</span>
-          <span>{subtitle}</span>
-          <span className="hidden text-orange-500 sm:inline">✨ 100% ONLINE</span>
+      {/* Clean Top Ticker Strip */}
+      <div className="border-b border-border/60 bg-secondary/40 px-4 py-1.5 text-center text-xs font-medium text-muted-foreground">
+        <span className="inline-flex items-center gap-2">
+          <span className="rounded bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
+            {brand.label}
+          </span>
+          <span className="text-muted-foreground/40">|</span>
+          <span className="truncate max-w-[280px] sm:max-w-none">{subtitle}</span>
+          <span className="hidden sm:inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
+            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            {t.common.online}
+          </span>
         </span>
       </div>
 
@@ -98,7 +115,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
           className="flex items-center gap-2 text-xl font-black tracking-tight text-foreground transition-transform hover:scale-105"
           aria-label={brand.aria}
         >
-          <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-sm font-black text-white shadow-sm">
+          <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-sm font-black text-white shadow-xs">
             A
           </span>
           <span className="bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent">
@@ -113,14 +130,14 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
             </span>
             <a
               href={siteConfig.canonicalUrl}
-              className="rounded-full border border-border bg-white px-2.5 py-1 text-xs font-semibold text-foreground shadow-xs hover:bg-secondary"
+              className="rounded-full border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground shadow-2xs hover:bg-secondary"
             >
-              Hub utama ↗
+              {t.nav.mainHub} ↗
             </a>
           </span>
         ) : null}
 
-        <nav className="ml-4 hidden items-center gap-1.5 lg:flex" aria-label="Utama">
+        <nav className="ml-4 hidden items-center gap-1.5 lg:flex" aria-label="Main Navigation">
           {items.map((item) => {
             const active =
               item.to === "/" || item.to === "/help" || item.to === "/walkthruism" || item.to === "/botforge"
@@ -133,7 +150,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
                 className={cn(
                   "rounded-full px-3.5 py-1.5 text-xs font-bold transition-all duration-150",
                   active
-                    ? "bg-primary text-white shadow-sm"
+                    ? "bg-primary text-white shadow-xs"
                     : "text-muted-foreground hover:bg-secondary hover:text-foreground",
                 )}
                 aria-current={active ? "page" : undefined}
@@ -145,38 +162,37 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          {showMainSearch ? (
-            <>
-              <Button
-                variant="outline"
-                className="hidden min-w-44 justify-between rounded-full border-border/80 bg-card text-muted-foreground shadow-xs hover:border-primary/50 md:inline-flex"
-                onClick={() => setSearchOpen(true)}
-                aria-keyshortcuts="/ Control+K"
-              >
-                <span className="flex items-center gap-2">
-                  <Search className="size-4 text-primary" />
-                  <span className="text-xs font-medium">Cari sesuatu...</span>
-                </span>
-                <span className="flex items-center gap-1">
-                  <kbd className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground">
-                    /
-                  </kbd>
-                  <kbd className="hidden lg:inline-block rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground">
-                    ⌘K
-                  </kbd>
-                </span>
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                className="rounded-full bg-card md:hidden"
-                onClick={() => setSearchOpen(true)}
-                aria-label="Buka pencarian"
-              >
-                <Search className="size-4" />
-              </Button>
-            </>
-          ) : null}
+          <Button
+            variant="outline"
+            className="hidden min-w-44 justify-between rounded-full border-border/80 bg-card text-muted-foreground shadow-2xs hover:border-primary/50 md:inline-flex"
+            onClick={() => setSearchOpen(true)}
+            aria-keyshortcuts="/ Control+K"
+          >
+            <span className="flex items-center gap-2">
+              <Search className="size-4 text-primary" />
+              <span className="text-xs font-medium">{t.common.searchPlaceholder}</span>
+            </span>
+            <span className="flex items-center gap-1">
+              <kbd className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground">
+                /
+              </kbd>
+              <kbd className="hidden lg:inline-block rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground">
+                Ctrl+K
+              </kbd>
+            </span>
+          </Button>
+
+          <Button
+            variant="outline"
+            size="icon"
+            className="rounded-full bg-card md:hidden"
+            onClick={() => setSearchOpen(true)}
+            aria-label={t.common.searchPrompt}
+          >
+            <Search className="size-4" />
+          </Button>
+
+          <LanguageSwitcher />
           <ThemeToggle />
         </div>
       </div>

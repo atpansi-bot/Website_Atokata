@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, stat } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -38,9 +38,18 @@ for (const m of cleaned) {
   (byGame[m.gameSlug] ||= []).push(m.slug);
 }
 
+let sourceUpdatedAt = new Date().toISOString();
+try {
+  const s = await stat(sourcePath);
+  sourceUpdatedAt = s.mtime.toISOString();
+} catch {}
+
+const now = new Date().toISOString();
 const database = {
   meta: {
-    generatedAt: new Date().toISOString(),
+    generatedAt: now,
+    sourceUpdatedAt,
+    datasetVersion: `monsters-${cleaned.length}m`,
     count: cleaned.length,
     identity: "Walkthruism Monster / Boss Archive",
   },

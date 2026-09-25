@@ -57,7 +57,13 @@ export async function saveValidatedSnapshot({
   }
 
   const now = new Date().toISOString();
+  const sourceUpdatedAt = stages.sourceUpdatedAt || stages.sourceModifiedAt || now;
+  const datasetVersion = stages.datasetVersion || `jamstack-${games.length}g`;
+
   const metadata = {
+    generatedAt: now,
+    sourceUpdatedAt,
+    datasetVersion,
     version: "1.0.0",
     savedAt: now,
     validatedAt: now,
@@ -97,6 +103,9 @@ export async function saveValidatedSnapshot({
 
   // Freshness metadata marker
   const freshnessMeta = {
+    generatedAt: now,
+    sourceUpdatedAt,
+    datasetVersion,
     freshness: "live",
     isSnapshotFallback: false,
     sourceStatus: "ok",
@@ -140,7 +149,12 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
       if (Array.isArray(games) && games.length > 0) {
         const savedAt = parsed.metadata?.savedAt || parsed.savedAt || new Date().toISOString();
         const now = new Date().toISOString();
+        const sourceUpdatedAt = parsed.metadata?.sourceUpdatedAt || parsed.sourceUpdatedAt || savedAt;
+        const datasetVersion = parsed.metadata?.datasetVersion || parsed.datasetVersion || `snapshot-${games.length}g`;
         const freshness = {
+          generatedAt: now,
+          sourceUpdatedAt,
+          datasetVersion,
           freshness: "snapshot-fallback",
           isSnapshotFallback: true,
           sourceStatus: "unavailable",
@@ -184,6 +198,9 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
       if (Array.isArray(parsed.games) && parsed.games.length > 0) {
         const now = new Date().toISOString();
         const freshness = {
+          generatedAt: now,
+          sourceUpdatedAt: now,
+          datasetVersion: `snapshot-seed-${parsed.games.length}g`,
           freshness: "snapshot-fallback",
           isSnapshotFallback: true,
           sourceStatus: "unavailable",
@@ -208,7 +225,7 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
           genres: parsed.genres || [],
           platforms: parsed.platforms || [],
           characters: [],
-          metadata: { savedAt: now, source: "source-seed" },
+          metadata: { generatedAt: now, sourceUpdatedAt: now, datasetVersion: `snapshot-seed-${parsed.games.length}g`, savedAt: now, source: "source-seed" },
           freshness,
         };
       }
@@ -225,14 +242,20 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed.games) && parsed.games.length > 0) {
         const now = new Date().toISOString();
+        const savedAt = parsed.stats?.generatedAt || now;
+        const sourceUpdatedAt = parsed.stats?.sourceUpdatedAt || parsed.meta?.sourceUpdatedAt || savedAt;
+        const datasetVersion = parsed.stats?.datasetVersion || parsed.meta?.datasetVersion || `snapshot-catalog-${parsed.games.length}g`;
         const freshness = {
+          generatedAt: now,
+          sourceUpdatedAt,
+          datasetVersion,
           freshness: "snapshot-fallback",
           isSnapshotFallback: true,
           sourceStatus: "unavailable",
           primarySource: "snapshot-catalog",
           lastCheckedAt: now,
-          lastValidatedAt: parsed.stats?.generatedAt || now,
-          snapshotTimestamp: parsed.stats?.generatedAt || now,
+          lastValidatedAt: savedAt,
+          snapshotTimestamp: savedAt,
           itemCounts: {
             games: parsed.games.length,
             guides: (parsed.guides || []).length,
@@ -250,7 +273,7 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
           genres: parsed.genres || [],
           platforms: parsed.platforms || [],
           characters: [],
-          metadata: { savedAt: parsed.stats?.generatedAt || now, source: "catalog" },
+          metadata: { generatedAt: now, sourceUpdatedAt, datasetVersion, savedAt, source: "catalog" },
           freshness,
         };
       }
@@ -266,8 +289,15 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
  * Write freshness metadata to disk.
  */
 export async function writeFreshnessMetadata(freshness) {
+  const now = new Date().toISOString();
+  const payload = {
+    generatedAt: freshness.generatedAt || now,
+    sourceUpdatedAt: freshness.sourceUpdatedAt || freshness.lastValidatedAt || freshness.snapshotTimestamp || now,
+    datasetVersion: freshness.datasetVersion || (freshness.itemCounts?.games ? `jamstack-${freshness.itemCounts.games}g` : "v1.0.0"),
+    ...freshness,
+  };
   await mkdir(publicDataDir, { recursive: true });
   await mkdir(generatedDir, { recursive: true });
-  await writeFile(FRESHNESS_FILE, JSON.stringify(freshness, null, 2), "utf8");
-  await writeFile(STATUS_FILE, JSON.stringify(freshness, null, 2), "utf8");
+  await writeFile(FRESHNESS_FILE, JSON.stringify(payload, null, 2), "utf8");
+  await writeFile(STATUS_FILE, JSON.stringify(payload, null, 2), "utf8");
 }

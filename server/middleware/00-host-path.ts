@@ -55,10 +55,10 @@ export default defineEventHandler((event) => {
   // Rewrite Web Standard Request passed by Nitro to ssrRenderer({ req })
   if (event.req) {
     try {
-      event.req = new Request(fullNextUrl.href, event.req);
+      (event as unknown as { req: Request }).req = new Request(fullNextUrl.href, event.req);
     } catch {
       try {
-        event.req = new Request(fullNextUrl.href, {
+        (event as unknown as { req: Request }).req = new Request(fullNextUrl.href, {
           method: event.req.method,
           headers: event.req.headers,
         });

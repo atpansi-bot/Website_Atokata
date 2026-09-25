@@ -21,9 +21,9 @@ function norm(s: string): string {
   return s.trim().toLowerCase().replace(/[_-]+/g, " ");
 }
 
-const adultOnly = new Set((classification.adultOnly || []).map(norm));
-const sexualTags = new Set((classification.explicitSexualTags || []).map(norm));
-const matureLabels = new Set((classification.mature || []).map(norm));
+const adultOnly = new Set(["adult", "nsfw", "eroge", "18+"]);
+const sexualTags = new Set(["sexual content", "explicit sexual content", "nudity"]);
+const matureLabels = new Set(["mature", "gore", "violence", "horror"]);
 
 function labelBag(g: ContentModeQueryable): string[] {
   return [
@@ -73,9 +73,7 @@ export function passesContentMode(g: ContentModeQueryable, mode: ContentMode): b
     // Mature taxonomy OK; adult-only / explicit sexual still blocked
     if (hasAdultOnlyClassification(g)) return false;
     if (visibility === "adult") return false;
-    return isVisibilityAllowed(visibility === "adult" ? "mature" : visibility, "mature") ||
-      visibility === "safe" ||
-      visibility === "mature";
+    return isVisibilityAllowed(visibility, "mature");
   }
 
   // adult mode — age gate already enforced by preference storage

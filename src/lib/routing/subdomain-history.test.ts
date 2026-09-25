@@ -75,7 +75,7 @@ describe("Subdomain path mapping", () => {
       const suffix = browserUrl.slice(cut);
       const appHref = browserPathToAppPath(pathname, hostname) + suffix;
 
-      const parsed = parseHref(appHref, null);
+      const parsed = parseHref(appHref, undefined);
       assert.equal(parsed.pathname, "/help/faq");
       assert.equal(parsed.search, "?category=general");
       assert.equal(parsed.hash, "#top");
@@ -84,14 +84,14 @@ describe("Subdomain path mapping", () => {
     it("parses mapped /help/status location correctly", () => {
       const hostname = "help.atokata.my.id";
       const appHref = browserPathToAppPath("/status", hostname);
-      const parsed = parseHref(appHref, null);
+      const parsed = parseHref(appHref, undefined);
       assert.equal(parsed.pathname, "/help/status");
     });
 
     it("parses mapped /help/contact location correctly", () => {
       const hostname = "help.atokata.my.id";
       const appHref = browserPathToAppPath("/contact", hostname);
-      const parsed = parseHref(appHref, null);
+      const parsed = parseHref(appHref, undefined);
       assert.equal(parsed.pathname, "/help/contact");
     });
   });

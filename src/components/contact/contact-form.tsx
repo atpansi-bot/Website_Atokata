@@ -7,11 +7,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { contactCategories, contactProjects, parseContact } from "@/lib/contact/schema";
 import { submitContact } from "@/lib/functions";
+import { useI18n } from "@/lib/i18n";
 
 export function ContactForm() {
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const { t } = useI18n();
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,9 +40,10 @@ export function ContactForm() {
         if (typeof key === "string" && !fields[key]) fields[key] = issue.message;
       }
       setFieldErrors(fields);
-      setResult({ ok: false, message: "Periksa kembali isian formulir yang ditandai merah." });
-      toast.error("Formulir Belum Lengkap", {
-        description: "Mohon periksa dan lengkapi kolom yang masih memiliki kesalahan.",
+      const invalidMsg = "Please check required fields.";
+      setResult({ ok: false, message: invalidMsg });
+      toast.error("Form incomplete", {
+        description: invalidMsg,
       });
       return;
     }
@@ -51,27 +54,27 @@ export function ContactForm() {
     try {
       const response = await submitContact({ data: payload });
       if (response.ok) {
-        const successMsg = "Pesan berhasil dikirim. Terima kasih telah menghubungi Atokata!";
+        const successMsg = t.contact.successToast;
         setResult({
           ok: true,
           message: successMsg,
         });
-        toast.success("Pesan Terkirim!", {
-          description: "Pesan Anda telah berhasil diteruskan ke sistem kontak pengelola.",
+        toast.success("Sent!", {
+          description: successMsg,
         });
         formElement.reset();
       } else {
-        const errMsg = response.error || "Gagal mengirim pesan.";
+        const errMsg = response.error || t.contact.errorToast;
         setFieldErrors(response.fields ?? {});
         setResult({ ok: false, message: errMsg });
-        toast.error("Gagal Mengirim", {
+        toast.error("Failed to send", {
           description: errMsg,
         });
       }
     } catch {
-      const netMsg = "Pengiriman gagal akibat kendala jaringan. Silakan coba beberapa saat lagi.";
+      const netMsg = t.contact.errorToast;
       setResult({ ok: false, message: netMsg });
-      toast.error("Gagal Menghubungi Server", {
+      toast.error("Connection Error", {
         description: netMsg,
       });
     } finally {
@@ -83,14 +86,14 @@ export function ContactForm() {
     <form onSubmit={onSubmit} className="grid max-w-xl gap-5" noValidate>
       <div className="grid gap-2">
         <Label htmlFor="name" className="font-bold">
-          Nama <span className="text-destructive">*</span>
+          {t.contact.nameLabel} <span className="text-destructive">*</span>
         </Label>
         <Input
           id="name"
           name="name"
           autoComplete="name"
           required
-          placeholder="Nama atau nama panggilan Anda"
+          placeholder="Name"
           className={fieldErrors.name ? "border-destructive focus-visible:ring-destructive" : ""}
         />
         {fieldErrors.name ? <p className="text-xs font-bold text-destructive">{fieldErrors.name}</p> : null}
@@ -98,12 +101,12 @@ export function ContactForm() {
 
       <div className="grid gap-2">
         <Label htmlFor="contact" className="font-bold">
-          Cara Dihubungi <span className="text-destructive">*</span>
+          Email / Discord / Telegram <span className="text-destructive">*</span>
         </Label>
         <Input
           id="contact"
           name="contact"
-          placeholder="Email, Discord (mis. user#1234), atau link profil"
+          placeholder="name@example.com / @username"
           required
           className={fieldErrors.contact ? "border-destructive focus-visible:ring-destructive" : ""}
         />
@@ -114,12 +117,12 @@ export function ContactForm() {
 
       <div className="grid gap-2">
         <Label htmlFor="subject" className="font-bold">
-          Subjek <span className="text-destructive">*</span>
+          {t.contact.subjectLabel} <span className="text-destructive">*</span>
         </Label>
         <Input
           id="subject"
           name="subject"
-          placeholder="Topik pesan singkat"
+          placeholder="Subject"
           required
           className={fieldErrors.subject ? "border-destructive focus-visible:ring-destructive" : ""}
         />
@@ -130,7 +133,7 @@ export function ContactForm() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="grid gap-2">
-          <Label htmlFor="category" className="font-bold">Kategori</Label>
+          <Label htmlFor="category" className="font-bold">Category</Label>
           <select
             id="category"
             name="category"
@@ -145,7 +148,7 @@ export function ContactForm() {
           </select>
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="project" className="font-bold">Proyek (opsional)</Label>
+          <Label htmlFor="project" className="font-bold">Project</Label>
           <select
             id="project"
             name="project"
@@ -163,13 +166,13 @@ export function ContactForm() {
 
       <div className="grid gap-2">
         <Label htmlFor="message" className="font-bold">
-          Pesan <span className="text-destructive">*</span>
+          {t.contact.messageLabel} <span className="text-destructive">*</span>
         </Label>
         <Textarea
           id="message"
           name="message"
           rows={5}
-          placeholder="Tuliskan pertanyaan, saran, atau keperluan Anda secara jelas..."
+          placeholder="Write your message here..."
           required
           className={fieldErrors.message ? "border-destructive focus-visible:ring-destructive" : ""}
         />
@@ -180,7 +183,7 @@ export function ContactForm() {
 
       {/* Honeypot anti-spam field hidden from real humans */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0 pointer-events-none" aria-hidden="true">
-        <Label htmlFor="company">Perusahaan</Label>
+        <Label htmlFor="company">Company</Label>
         <Input id="company" name="company" tabIndex={-1} autoComplete="off" />
       </div>
 
@@ -208,16 +211,15 @@ export function ContactForm() {
         {pending ? (
           <>
             <Loader2 className="size-4 animate-spin" />
-            <span>Mengirim pesan...</span>
+            <span>{t.contact.sending}</span>
           </>
         ) : (
           <>
             <Send className="size-4" />
-            <span>Kirim pesan</span>
+            <span>{t.contact.sendButton}</span>
           </>
         )}
       </Button>
     </form>
   );
 }
-
