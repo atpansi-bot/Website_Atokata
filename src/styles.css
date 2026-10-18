@@ -540,3 +540,52 @@
 @media (prefers-reduced-motion: reduce) {
   .home-button, .home-project-card, .home-card-arrow, .home-social-arrow { transition: none; }
 }
+
+
+/* Keep utility color tokens aligned with semantic design tokens */
+@layer base {
+  :root {
+    --color-background: #f7f7f4;
+    --color-foreground: #20211f;
+    --color-card: #ffffff;
+    --color-card-foreground: #20211f;
+    --color-popover: #ffffff;
+    --color-popover-foreground: #20211f;
+    --color-primary: #b44930;
+    --color-primary-foreground: #ffffff;
+    --color-secondary: #eeeee8;
+    --color-secondary-foreground: #30312d;
+    --color-muted: #eeeee9;
+    --color-muted-foreground: #686a63;
+    --color-accent: #f5e9e4;
+    --color-accent-foreground: #8f3826;
+    --color-destructive: #c24135;
+    --color-border: #deded6;
+    --color-input: #d2d2c9;
+    --color-ring: #b44930;
+    --color-paper: #f7f7f4;
+    --color-ink: #20211f;
+  }
+  .dark {
+    --color-background: #151614;
+    --color-foreground: #eeeee8;
+    --color-card: #1d1e1b;
+    --color-card-foreground: #eeeee8;
+    --color-popover: #1d1e1b;
+    --color-popover-foreground: #eeeee8;
+    --color-primary: #e17a5d;
+    --color-primary-foreground: #171512;
+    --color-secondary: #292a25;
+    --color-secondary-foreground: #e2e1d9;
+    --color-muted: #292a25;
+    --color-muted-foreground: #a5a69c;
+    --color-accent: #38251f;
+    --color-accent-foreground: #f0a18a;
+    --color-destructive: #f87171;
+    --color-border: #34352f;
+    --color-input: #44453e;
+    --color-ring: #e17a5d;
+    --color-paper: #151614;
+    --color-ink: #eeeee8;
+  }
+}
