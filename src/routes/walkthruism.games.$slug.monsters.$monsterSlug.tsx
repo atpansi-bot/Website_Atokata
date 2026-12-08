@@ -71,7 +71,7 @@ export const Route = createFileRoute("/walkthruism/games/$slug/monsters/$monster
         ? `${loaderData.monster.name} — ${loaderData.game.title}`
         : "Monster",
       description:
-        loaderData?.monster.notes ||
+        loaderData?.monster.summary ||
         `Encounter overview, drops, and weaknesses for ${loaderData?.monster.name ?? "Boss"} in ${loaderData?.game.title ?? "Game"}.`,
       path: `/walkthruism/games/${loaderData?.game.slug ?? ""}/monsters/${loaderData?.monster.slug ?? ""}`,
     }),
@@ -131,8 +131,8 @@ function MonsterDetail() {
           {game.title}
           {m.hp ? ` · ${m.hp.toLocaleString("en-US")} HP` : ""}
         </p>
-        {m.notes ? (
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">{m.notes}</p>
+        {m.summary ? (
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">{m.summary}</p>
         ) : null}
       </div>
 

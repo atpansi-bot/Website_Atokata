@@ -18,7 +18,7 @@ import charDb from "../../data/walkthruism/characters/database.json" with { type
 import monsterDb from "../../data/walkthruism/monsters/database.json" with { type: "json" };
 import { listAllGuides, getGuide as getGuideSummary, type GuideSummary } from "../walkthruism/guides.ts";
 
-const db = database as {
+const db = database as unknown as {
   games: Array<{
     id: string;
     slug: string;
@@ -168,7 +168,10 @@ export function getResolvedGame(slug: string): ResolvedGameEntity | null {
     genres,
     status: wt?.status || "released",
     summary,
-    rating: main?.scores?.gameplay ? { score: Math.round(main.scores.gameplay * 10) } : undefined,
+    rating: (() => {
+      const s = (main as unknown as { scores?: { gameplay?: number } } | undefined)?.scores?.gameplay;
+      return typeof s === "number" ? { score: Math.round(s * 10) } : undefined;
+    })(),
     relatedGames,
     guides,
     updates,

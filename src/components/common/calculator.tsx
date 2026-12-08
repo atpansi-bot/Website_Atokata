@@ -162,13 +162,13 @@ export function Calculator({
           metrics: result.metrics.map((m) => ({
             label: m.label,
             value: m.value,
-            unit: m.unit,
-            status: m.status,
+            unit: (m as { unit?: string }).unit ?? m.subtext,
+            status: (m as { status?: "good" | "neutral" | "bad" }).status,
           })),
           factors: (result.factors || []).map((f) => ({
             label: f.label,
-            impact: f.impact,
-            description: f.description,
+            impact: (f as { impact?: string | number }).impact ?? f.value,
+            description: (f as { description?: string }).description,
           })),
           recommendation: result.warnings?.join(" • "),
         }}

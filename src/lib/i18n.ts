@@ -2082,6 +2082,15 @@ export function useI18n() {
 }
 
 /** Resolve dataset prose cleanly: Indonesian for "id", English default for "en"/"jv"/"ja". */
-export function resolveLocalized<T>(lang: Language, enValue: T, idValue: T): T {
-  return lang === "id" ? idValue : enValue;
+export function resolveLocalized<T>(
+  lang: Language,
+  enValue: T,
+  idValue: T,
+  jvValue?: T,
+  jaValue?: T,
+): T {
+  if (lang === "id") return idValue;
+  if (lang === "jv") return jvValue ?? enValue;
+  if (lang === "ja") return jaValue ?? enValue;
+  return enValue;
 }

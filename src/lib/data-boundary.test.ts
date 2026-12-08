@@ -19,10 +19,11 @@ test("Client Data Boundary - Safe content passes through with private keys strip
   };
 
   const output = enforceClientDataBoundary(input);
-  assert.equal(output.slug, "stellar-blade");
-  assert.equal((output as typeof input).secret, undefined);
-  assert.equal((output as typeof input).rawEmail, undefined);
-  assert.equal(output.summary, "Action adventure game.");
+  const unlockedOutput = output as unknown as typeof input;
+  assert.equal(unlockedOutput.slug, "stellar-blade");
+  assert.equal(unlockedOutput.secret, undefined);
+  assert.equal(unlockedOutput.rawEmail, undefined);
+  assert.equal(unlockedOutput.summary, "Action adventure game.");
 });
 
 test("Client Data Boundary - Adult content without gate strips sensitive fields", () => {
@@ -37,11 +38,11 @@ test("Client Data Boundary - Adult content without gate strips sensitive fields"
     description: "Full unredacted sensitive story content.",
   };
 
-  const gated = enforceClientDataBoundary(adultGame, { isAdultGatePassed: false });
+  const gated = enforceClientDataBoundary(adultGame, { isAdultGatePassed: false }) as GatedAdultGamePlaceholder & Partial<typeof adultGame>;
   assert.equal(gated.requiresGate, true);
-  assert.equal((gated as GatedAdultGamePlaceholder).safeNotice.includes("18+"), true);
-  assert.equal((gated as typeof adultGame).description, undefined);
-  assert.equal((gated as typeof adultGame).contentDescriptors, undefined);
+  assert.equal(gated.safeNotice.includes("18+"), true);
+  assert.equal(gated.description, undefined);
+  assert.equal(gated.contentDescriptors, undefined);
   assert.equal(gated.slug, "mature-chronicles");
 });
 

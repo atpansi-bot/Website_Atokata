@@ -81,7 +81,7 @@ function ComparePage() {
         type: t,
         a: pair.a,
         b: pair.b,
-      },
+      } as never,
     });
   };
 
@@ -91,7 +91,7 @@ function ComparePage() {
         type: activeType,
         a: newA,
         b: entityB,
-      },
+      } as never,
     });
   };
 
@@ -101,7 +101,7 @@ function ComparePage() {
         type: activeType,
         a: entityA,
         b: newB,
-      },
+      } as never,
     });
   };
 
@@ -111,7 +111,7 @@ function ComparePage() {
         type: activeType,
         a: entityB,
         b: entityA,
-      },
+      } as never,
     });
   };
 

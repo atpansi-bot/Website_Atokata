@@ -270,7 +270,7 @@ export function applyFilterDefinitions<T extends DatasetItem>(
       if (def.id === "search" && typeof val === "string") {
         const query = val.toLowerCase().trim();
         const titleMatch = (item.title || item.name || "").toLowerCase().includes(query);
-        const descMatch = (item.description || item.summary || "").toLowerCase().includes(query);
+        const descMatch = String(item.description || item.summary || "").toLowerCase().includes(query);
         const devMatch = Array.isArray(item.developers)
           ? item.developers.some((d) => d.toLowerCase().includes(query))
           : typeof item.developer === "string" && item.developer.toLowerCase().includes(query);
