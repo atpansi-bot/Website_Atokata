@@ -1,31 +1,33 @@
-/**
- * Preferensi & ranking game di hub Atokata.
- * Daftar sengaja KOSONG selama situs masih dalam pengerjaan.
- * Tambahkan judul satu per satu lewat entri di `games` + `rankings`.
- */
+import type { Language } from "@/lib/i18n";
 
 export const rankingCategories = [
   {
     id: "gameplay",
     name: "Gameplay & Mechanics",
     short: "Gameplay",
-    description: "Rasa kontrol, sistem, dan bagaimana permainan dimainkan dari menit ke menit.",
+    shortId: "Gameplay",
+    description: "Minute-to-minute feel, systems depth, and responsive control.",
+    descriptionId: "Rasa kontrol, kedalaman sistem, dan pengalaman bermain menit ke menit.",
     priority: 1,
     weight: 6,
   },
   {
     id: "story",
     name: "Storytelling",
-    short: "Cerita",
-    description: "Narasi, karakter, dan cara cerita disampaikan di dalam permainan.",
+    short: "Story",
+    shortId: "Cerita",
+    description: "Narrative pacing, character writing, and how the world communicates.",
+    descriptionId: "Alur cerita, penulisan karakter, dan cara dunia menyampaikan maknanya.",
     priority: 2,
     weight: 5,
   },
   {
     id: "graphics",
     name: "Graphics & Art Direction",
-    short: "Visual",
-    description: "Arah seni, kejelasan visual, dan keputusan artistik — bukan hanya ketajaman gambar.",
+    short: "Visuals",
+    shortId: "Visual",
+    description: "Cohesive art direction and readability—not raw polygon count.",
+    descriptionId: "Arah seni, keterbacaan visual, dan keputusan artistik—bukan sekadar resolusi.",
     priority: 3,
     weight: 4,
   },
@@ -33,7 +35,9 @@ export const rankingCategories = [
     id: "sound",
     name: "Sound Design & OST",
     short: "Audio",
-    description: "Musik, efek, dan bagaimana suara menopang suasana serta umpan balik.",
+    shortId: "Audio",
+    description: "Music, ambient textures, and audio cues supporting gameplay feedback.",
+    descriptionId: "Musik, suasana suara, dan isyarat audio yang menopang umpan balik permainan.",
     priority: 4,
     weight: 3,
   },
@@ -41,15 +45,19 @@ export const rankingCategories = [
     id: "replay",
     name: "Replay Value & Content",
     short: "Replay",
-    description: "Alasan untuk kembali, volume konten, dan ruang untuk bermain ulang.",
+    shortId: "Replay",
+    description: "Reasons to return, build variety, and lasting structure.",
+    descriptionId: "Alasan untuk kembali, variasi build, dan daya tahan struktur permainan.",
     priority: 5,
     weight: 2,
   },
   {
     id: "performance",
     name: "Performance & Technical Quality",
-    short: "Teknis",
-    description: "Stabilitas, kejelasan sistem, dan mutu teknis yang terasa saat dimainkan.",
+    short: "Technical",
+    shortId: "Teknis",
+    description: "Frame stability, crisp systems, and technical restraint.",
+    descriptionId: "Stabilitas performa, kejelasan antarmuka, dan kualitas eksekusi teknis.",
     priority: 6,
     weight: 1,
   },
@@ -59,7 +67,6 @@ export type RankingCategoryId = (typeof rankingCategories)[number]["id"];
 
 export const categoryOrder: RankingCategoryId[] = rankingCategories.map((c) => c.id);
 
-
 export type Game = {
   slug: GameSlug;
   title: string;
@@ -67,6 +74,7 @@ export type Game = {
   year: number;
   platforms: string[];
   note: string;
+  noteEn: string;
   summary?: string;
 };
 
@@ -77,7 +85,8 @@ export const games: Game[] = [
     studio: "FromSoftware",
     year: 2022,
     platforms: ["PC", "PlayStation 5", "PlayStation 4", "Xbox Series X|S", "Xbox One"],
-    note: "Action RPG open world dengan combat teliti, eksplorasi bebas, dan lore tersebar.",
+    note: "Action RPG open world dengan pertarungan cermat, eksplorasi bebas, dan fragmen cerita tersirat.",
+    noteEn: "Open-world action RPG driven by deliberate combat, unguided exploration, and environmental lore.",
   },
   {
     slug: "persona-5-royal",
@@ -85,7 +94,8 @@ export const games: Game[] = [
     studio: "Atlus",
     year: 2019,
     platforms: ["PC", "PlayStation 4", "PlayStation 5", "Xbox Series X|S", "Nintendo Switch"],
-    note: "JRPG kalender dengan dungeon dan social links.",
+    note: "JRPG berbasis kalender yang memadukan manajemen waktu harian dan dungeon taktis.",
+    noteEn: "Calendar-driven JRPG balancing daily time management with structured turn-based dungeons.",
   },
   {
     slug: "expedition-33",
@@ -93,7 +103,8 @@ export const games: Game[] = [
     studio: "Sandfall Interactive",
     year: 2025,
     platforms: ["PC", "PlayStation 5", "Xbox Series X|S"],
-    note: "Turn-based RPG dengan arah seni painterly dan timing dalam combat.",
+    note: "Turn-based RPG dengan arah seni painterly dan penekanan timing di dalam pertarungan.",
+    noteEn: "Turn-based RPG pairing painterly direction with active timing windows in combat.",
   },
   {
     slug: "hades",
@@ -101,7 +112,8 @@ export const games: Game[] = [
     studio: "Supergiant Games",
     year: 2020,
     platforms: ["PC", "PlayStation 4", "PlayStation 5", "Xbox Series X|S", "Nintendo Switch"],
-    note: "Roguelike action di Underworld dengan build per-run dan narasi berlapis.",
+    note: "Roguelike aksi di Underworld dengan variasi build per sesi dan dialog berlapis.",
+    noteEn: "Fast-paced roguelike with distinct per-run builds and reactive character dialogue.",
   },
   {
     slug: "celeste",
@@ -109,7 +121,8 @@ export const games: Game[] = [
     studio: "Maddy Makes Games",
     year: 2018,
     platforms: ["PC", "PlayStation 4", "Xbox One", "Nintendo Switch"],
-    note: "Precision platformer tentang pendakian Gunung Celeste.",
+    note: "Platformer presisi tentang pendakian Gunung Celeste dengan kurva belajar yang adil.",
+    noteEn: "Precision platformer built around tight movement physics and fair room-by-room mastery.",
   },
   {
     slug: "hollow-knight",
@@ -117,7 +130,8 @@ export const games: Game[] = [
     studio: "Team Cherry",
     year: 2017,
     platforms: ["PC", "PlayStation 4", "Xbox One", "Nintendo Switch"],
-    note: "Metroidvania 2D di Hallownest dengan combat presisi dan map padat.",
+    note: "Metroidvania 2D di Hallownest dengan pertarungan presisi dan peta yang saling terhubung.",
+    noteEn: "2D metroidvania set across interconnected ruins with crisp combat and quiet atmosphere.",
   },
   {
     slug: "balatro",
@@ -125,7 +139,8 @@ export const games: Game[] = [
     studio: "LocalThunk",
     year: 2024,
     platforms: ["PC", "PlayStation 5", "Xbox Series X|S", "Nintendo Switch", "Mobile"],
-    note: "Rogue deckbuilder poker-like dengan jokers.",
+    note: "Deckbuilder roguelike berbasis poker dengan sinergi kartu joker.",
+    noteEn: "Poker-inspired deckbuilder centered on compounding joker synergies and clean math.",
   },
   {
     slug: "disco-elysium",
@@ -133,7 +148,8 @@ export const games: Game[] = [
     studio: "ZA/UM",
     year: 2019,
     platforms: ["PC", "PlayStation 4", "PlayStation 5", "Xbox Series X|S", "Nintendo Switch"],
-    note: "RPG dialog dan skill check di Martinaise.",
+    note: "RPG berbasis dialog dan pemeriksaan keterampilan di distrik Martinaise.",
+    noteEn: "Dialogue-led detective RPG where internal skills shape every conversation in Martinaise.",
   },
   {
     slug: "outer-wilds",
@@ -141,7 +157,8 @@ export const games: Game[] = [
     studio: "Mobius Digital",
     year: 2019,
     platforms: ["PC", "PlayStation 4", "PlayStation 5", "Xbox One", "Xbox Series X|S", "Nintendo Switch"],
-    note: "Eksplorasi tata surya dalam time-loop 22 menit.",
+    note: "Eksplorasi tata surya dalam siklus waktu 22 menit yang digerakkan rasa ingin tahu.",
+    noteEn: "Curiosity-driven exploration of a miniature solar system locked in a 22-minute loop.",
   },
 ];
 
@@ -215,6 +232,24 @@ export const rankings: Record<RankingCategoryId, GameSlug[]> = {
     "expedition-33",
   ],
 };
+
+export function localizeGame(game: Game, lang: Language) {
+  return {
+    ...game,
+    displayNote: lang === "id" ? game.note : game.noteEn,
+  };
+}
+
+export function localizeCategory(
+  category: (typeof rankingCategories)[number],
+  lang: Language,
+) {
+  return {
+    ...category,
+    displayShort: lang === "id" ? category.shortId : category.short,
+    displayDescription: lang === "id" ? category.descriptionId : category.description,
+  };
+}
 
 export function getGame(slug: string) {
   return games.find((g) => g.slug === slug);

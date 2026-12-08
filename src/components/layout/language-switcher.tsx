@@ -1,7 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Globe, Check } from "lucide-react";
 import { useI18n, type Language } from "@/lib/i18n";
-import { Button } from "@/components/ui/button";
 
 export function LanguageSwitcher() {
   const { lang, setLang, languages } = useI18n();
@@ -26,23 +25,21 @@ export function LanguageSwitcher() {
 
   return (
     <div className="relative inline-block text-left" ref={containerRef}>
-      <Button
-        variant="outline"
-        size="sm"
+      <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex h-9 items-center gap-1.5 rounded-full border-border/80 bg-card px-2.5 text-xs font-semibold text-foreground shadow-xs hover:border-primary/50"
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 text-xs font-medium text-foreground transition-colors hover:border-foreground/35 hover:bg-secondary/60"
         aria-label={`Change language, current is ${activeOption.label}`}
         aria-expanded={open}
       >
-        <Globe className="size-3.5 text-muted-foreground" />
-        <span className="uppercase text-[11px] font-bold tracking-wider">{activeOption.code}</span>
-      </Button>
+        <Globe className="size-3.5 text-muted-foreground" aria-hidden="true" />
+        <span className="font-mono text-[11px] font-medium uppercase tracking-wider">{activeOption.code}</span>
+      </button>
 
       {open && (
-        <div className="absolute right-0 z-50 mt-1.5 w-44 origin-top-right rounded-2xl border-2 border-border/80 bg-card p-1.5 shadow-lg backdrop-blur-md animate-in fade-in zoom-in-95 duration-100">
-          <div className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-            Pilih Bahasa / Language
+        <div className="absolute right-0 z-50 mt-2 w-44 origin-top-right rounded-lg border border-border bg-popover p-1 shadow-md">
+          <div className="px-2 py-1 font-mono text-[10px] text-muted-foreground">
+            Bahasa / Language
           </div>
           <div className="space-y-0.5">
             {languages.map((item) => {
@@ -55,19 +52,19 @@ export function LanguageSwitcher() {
                     setLang(item.code as Language);
                     setOpen(false);
                   }}
-                  className={`flex w-full items-center justify-between rounded-xl px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                  className={`flex min-h-9 w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
                     isSelected
-                      ? "bg-primary text-white"
-                      : "text-foreground hover:bg-secondary hover:text-foreground"
+                      ? "bg-secondary text-primary font-semibold"
+                      : "text-foreground hover:bg-secondary"
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono font-bold uppercase opacity-80">
+                    <span className="font-mono text-[10px] uppercase text-muted-foreground">
                       {item.code}
                     </span>
                     <span>{item.nativeLabel}</span>
                   </div>
-                  {isSelected ? <Check className="size-3.5 stroke-[2.5]" /> : null}
+                  {isSelected ? <Check className="size-3.5 text-primary" /> : null}
                 </button>
               );
             })}

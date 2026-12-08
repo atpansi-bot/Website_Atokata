@@ -5,10 +5,25 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatDate(iso: string, locale = "id-ID", timeZone = "UTC"): string {
+export function resolveIntlLocale(locale = "en-US"): string {
+  switch (locale) {
+    case "en":
+      return "en-US";
+    case "id":
+      return "id-ID";
+    case "jv":
+      return "id-ID";
+    case "ja":
+      return "ja-JP";
+    default:
+      return locale;
+  }
+}
+
+export function formatDate(iso: string, locale = "en-US", timeZone = "UTC"): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(resolveIntlLocale(locale), {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -16,10 +31,10 @@ export function formatDate(iso: string, locale = "id-ID", timeZone = "UTC"): str
   }).format(date);
 }
 
-export function formatDateTime(iso: string, locale = "id-ID", timeZone = "UTC"): string {
+export function formatDateTime(iso: string, locale = "en-US", timeZone = "UTC"): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
-  return new Intl.DateTimeFormat(locale, {
+  return new Intl.DateTimeFormat(resolveIntlLocale(locale), {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -29,12 +44,12 @@ export function formatDateTime(iso: string, locale = "id-ID", timeZone = "UTC"):
   }).format(date);
 }
 
-export function relativeTime(iso: string, locale = "id-ID"): string {
+export function relativeTime(iso: string, locale = "en-US"): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
   const diff = date.getTime() - Date.now();
   const abs = Math.abs(diff);
-  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+  const rtf = new Intl.RelativeTimeFormat(resolveIntlLocale(locale), { numeric: "auto" });
   const minute = 60_000;
   const hour = 60 * minute;
   const day = 24 * hour;
@@ -44,7 +59,7 @@ export function relativeTime(iso: string, locale = "id-ID"): string {
   return formatDate(iso, locale);
 }
 
-export function externalRel(url: string): { rel: string; target: string } {
+export function externalRel(_url: string): { rel: string; target: string } {
   return { rel: "noopener noreferrer", target: "_blank" };
 }
 

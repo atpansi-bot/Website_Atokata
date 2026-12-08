@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { Input } from "@/components/ui/input";
 import { searchCategories, searchItems, writeRecentSearch, type SearchCategory } from "@/lib/search";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -18,27 +19,17 @@ export const Route = createFileRoute("/search")({
   validateSearch: searchSchema,
   head: () =>
     pageHead({
-      title: "Pencarian",
-      description: "Cari halaman, proyek, profil sosial, minat, game, dan bantuan.",
+      title: "Search",
+      description: "Search across pages, projects, social profiles, hobbies, games, and help notes.",
       path: "/search",
     }),
   component: SearchPage,
 });
 
-const labels: Record<SearchCategory | "all", string> = {
-  all: "Semua",
-  page: "Halaman",
-  project: "Proyek",
-  social: "Sosial",
-  hobby: "Minat",
-  game: "Game",
-  help: "Bantuan",
-  faq: "FAQ",
-};
-
 function SearchPage() {
   const initial = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
+  const { t } = useI18n();
   const [query, setQuery] = useState(initial.q ?? "");
   const [category, setCategory] = useState<SearchCategory | "all">(initial.category ?? "all");
   const results = useMemo(
@@ -46,7 +37,17 @@ function SearchPage() {
     [query, category],
   );
 
-  // Keep ?q= in the URL so refresh / back does not wipe results
+  const labels: Record<SearchCategory | "all", string> = {
+    all: t.common.all,
+    page: t.common.page,
+    project: t.common.project,
+    social: t.nav.social,
+    hobby: t.nav.hobbies,
+    game: t.nav.games,
+    help: t.nav.help,
+    faq: t.nav.faq,
+  };
+
   useEffect(() => {
     const q = query.trim();
     void navigate({
@@ -61,11 +62,11 @@ function SearchPage() {
 
   return (
     <SiteShell>
-      <Breadcrumbs items={[{ label: "Beranda", to: "/" }, { label: "Pencarian" }]} />
+      <Breadcrumbs items={[{ label: t.nav.home, to: "/" }, { label: t.nav.search }]} />
       <PageHeader
-        eyebrow="Cari"
-        title="Indeks situs"
-        description="Pencarian berjalan di peramban. Mendukung kecocokan sebagian dan salah ketik ringan."
+        eyebrow={t.common.searchPrompt}
+        title={t.common.searchPrompt}
+        description={t.common.searchPlaceholder}
       />
       <form
         className="grid gap-3"
@@ -78,7 +79,7 @@ function SearchPage() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="GitHub, Elden Ring, Walkthruism, Botforge…"
-          aria-label="Kata kunci"
+          aria-label={t.common.searchPrompt}
         />
         <div className="flex flex-wrap gap-2">
           {(["all", ...searchCategories] as const).map((item) => (
@@ -87,8 +88,10 @@ function SearchPage() {
               type="button"
               onClick={() => setCategory(item)}
               className={cn(
-                "min-h-10 rounded-full px-3 text-sm",
-                category === item ? "bg-primary text-primary-foreground" : "bg-secondary",
+                "min-h-10 rounded-lg border px-3 text-xs font-medium transition-colors",
+                category === item
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground",
               )}
             >
               {labels[item]}
@@ -98,8 +101,8 @@ function SearchPage() {
       </form>
       <ul className="mt-8 grid gap-2">
         {query && results.length === 0 ? (
-          <li className="rounded-2xl bg-card px-4 py-8 text-sm text-muted-foreground shadow-[var(--shadow-border)]">
-            Tidak ada hasil. Coba kata yang lebih pendek.
+          <li className="rounded-xl border border-border bg-card px-4 py-8 text-sm text-muted-foreground">
+            {t.common.noResults}
           </li>
         ) : (
           results.map((item) => (
@@ -107,11 +110,11 @@ function SearchPage() {
               <Link
                 to={item.href}
                 onClick={() => query.trim() && writeRecentSearch(query.trim())}
-                className="block rounded-2xl bg-card px-4 py-3 shadow-[var(--shadow-border)]"
+                className="block rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:border-primary/50"
               >
-                <p className="text-xs text-muted-foreground">{labels[item.category]}</p>
-                <p className="text-foreground">{item.title}</p>
-                <p className="text-sm text-muted-foreground">{item.description}</p>
+                <p className="font-mono text-[11px] text-muted-foreground">{labels[item.category]}</p>
+                <p className="mt-0.5 text-sm font-semibold text-foreground">{item.title}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{item.description}</p>
               </Link>
             </li>
           ))

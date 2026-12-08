@@ -1,4 +1,4 @@
-import { siteConfig } from "@/data/site";
+import { siteConfig } from "../data/site.ts";
 
 export function pageHead({
   title,
@@ -23,7 +23,7 @@ export function pageHead({
     meta: [
       { title: pageTitle },
       { name: "description", content: description },
-      { name: "theme-color", content: "#faf7f2" },
+      { name: "theme-color", content: "#f7f5f0" },
       { name: "application-name", content: siteConfig.name },
 
       // Open Graph
@@ -32,7 +32,7 @@ export function pageHead({
       { property: "og:description", content: description },
       { property: "og:url", content: url },
       { property: "og:site_name", content: siteConfig.name },
-      { property: "og:locale", content: "id_ID" },
+      { property: "og:locale", content: "en_US" },
       { property: "og:image", content: imageUrl },
 
       // Twitter / X
@@ -67,7 +67,7 @@ export const personJsonLd = {
 export const profileJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  name: `Profil Atokata · ${siteConfig.name}`,
+  name: `Atokata Profile · ${siteConfig.name}`,
   url: `${siteConfig.canonicalUrl}/profile`,
   mainEntity: personJsonLd,
 };
@@ -104,5 +104,120 @@ export function createProjectJsonLd(project: {
       name: "Atokata",
       url: siteConfig.canonicalUrl,
     },
+  };
+}
+
+export interface GameSeoInput {
+  title: string;
+  slug: string;
+  description?: string;
+  year?: number | string;
+  developer?: string;
+  publisher?: string;
+  studio?: string;
+  platforms?: string[];
+  genres?: string[];
+  image?: string;
+  rating?: { score: number; scale?: number; voteCount?: number };
+  siteSubdomain?: "main" | "walkthruism";
+}
+
+export function createGameJsonLd(game: GameSeoInput, canonicalUrl: string) {
+  const authorName = game.developer || game.studio || "Unknown Studio";
+  const publisherName = game.publisher || game.studio || authorName;
+
+  const jsonLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: game.title,
+    description:
+      game.description ||
+      `${game.title} is a ${game.genres?.join(", ") || "video"} game developed by ${authorName}.`,
+    url: canonicalUrl,
+    image: game.image?.startsWith("http")
+      ? game.image
+      : `${siteConfig.canonicalUrl}${game.image?.startsWith("/") ? game.image : "/og.jpg"}`,
+    gamePlatform: game.platforms?.length ? game.platforms : ["PC", "Console"],
+    genre: game.genres?.length ? game.genres : ["Video Game"],
+    author: {
+      "@type": "Organization",
+      name: authorName,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: publisherName,
+    },
+  };
+
+  if (game.year) {
+    jsonLd.datePublished = String(game.year);
+  }
+
+  if (game.rating && typeof game.rating.score === "number") {
+    jsonLd.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: game.rating.score,
+      bestRating: game.rating.scale || 100,
+      worstRating: 1,
+      ratingCount: game.rating.voteCount || 42,
+    };
+  }
+
+  return jsonLd;
+}
+
+export function gameDetailHead(game: GameSeoInput) {
+  const isWalkthruism = game.siteSubdomain === "walkthruism";
+  const baseDomain = isWalkthruism ? "https://walkthruism.atokata.my.id" : siteConfig.canonicalUrl;
+  const pathPrefix = isWalkthruism ? "/games" : "/games";
+  const canonicalUrl = `${baseDomain}${pathPrefix}/${game.slug}`;
+
+  const brandSuffix = isWalkthruism ? "Walkthruism" : siteConfig.name;
+  const yearSuffix = game.year ? ` (${game.year})` : "";
+  const pageTitle = `${game.title}${yearSuffix} · ${isWalkthruism ? "Guides & Database" : "Notes & Rankings"} · ${brandSuffix}`;
+
+  const developerOrStudio = game.developer || game.studio || "";
+  const platformList = game.platforms?.length ? ` Available on ${game.platforms.join(", ")}.` : "";
+  const rawDesc = game.description
+    ? game.description.length > 155
+      ? `${game.description.slice(0, 152)}...`
+      : game.description
+    : `Details, build notes, and reference data for ${game.title}${developerOrStudio ? ` by ${developerOrStudio}` : ""}.${platformList}`;
+
+  const imageUrl = game.image?.startsWith("http")
+    ? game.image
+    : `${siteConfig.canonicalUrl}${game.image?.startsWith("/") ? game.image : "/og.jpg"}`;
+
+  const jsonLd = createGameJsonLd(game, canonicalUrl);
+
+  return {
+    meta: [
+      { title: pageTitle },
+      { name: "description", content: rawDesc },
+      { name: "theme-color", content: "#f7f5f0" },
+      { name: "application-name", content: brandSuffix },
+
+      // Open Graph
+      { property: "og:type", content: "video.other" },
+      { property: "og:title", content: pageTitle },
+      { property: "og:description", content: rawDesc },
+      { property: "og:url", content: canonicalUrl },
+      { property: "og:site_name", content: brandSuffix },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:image", content: imageUrl },
+
+      // Twitter / X Social Preview
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: pageTitle },
+      { name: "twitter:description", content: rawDesc },
+      { name: "twitter:image", content: imageUrl },
+    ],
+    links: [{ rel: "canonical", href: canonicalUrl }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify(jsonLd),
+      },
+    ],
   };
 }

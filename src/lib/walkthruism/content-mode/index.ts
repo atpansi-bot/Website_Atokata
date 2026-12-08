@@ -7,6 +7,7 @@ export {
   setContentModeMature,
   setContentModeAdultConfirmed,
   clearAdultAccess,
+  setClientContentMode,
   getEffectiveMode,
 } from "./storage";
 export {

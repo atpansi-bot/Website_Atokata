@@ -1,4 +1,5 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { getPlatformWithGames } from "@/lib/walkthruism/platforms";
 import catalog from "@/data/walkthruism/generated/catalog.json";
@@ -28,53 +29,55 @@ export const Route = createFileRoute("/walkthruism/platforms/$slug")({
 
 function PlatformDetail() {
   const { platform, games } = Route.useLoaderData();
+  const { t } = useI18n();
+
   return (
     <>
-      <p className="text-xs text-muted-foreground">
+      <p className="font-mono text-xs text-muted-foreground">
         <Link to="/walkthruism/platforms" className="hover:underline">
-          Platforms
+          {t.nav.platforms}
         </Link>
         {" / "}
-        {platform.name}
+        <span className="text-foreground">{platform.name}</span>
       </p>
-      <h1 className="mt-2 font-serif text-4xl">{platform.name}</h1>
-      <p className="mt-2 text-sm text-muted-foreground capitalize">Family: {platform.family}</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">{platform.name}</h1>
+      <p className="mt-2 font-mono text-xs text-muted-foreground capitalize">{platform.family}</p>
       {platform.description ? (
-        <p className="mt-2 text-muted-foreground">{platform.description}</p>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">{platform.description}</p>
       ) : null}
 
-      <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+      <dl className="mt-8 grid gap-4 rounded-xl border border-border bg-card p-5 sm:grid-cols-2">
         <div>
-          <dt className="text-xs text-muted-foreground">ID</dt>
-          <dd className="font-mono text-sm">{platform.id}</dd>
+          <dt className="font-mono text-xs text-muted-foreground">ID</dt>
+          <dd className="mt-1 font-mono text-sm text-foreground">{platform.id}</dd>
         </div>
         {platform.manufacturer ? (
           <div>
-            <dt className="text-xs text-muted-foreground">Manufacturer</dt>
-            <dd className="text-sm">{platform.manufacturer}</dd>
+            <dt className="font-mono text-xs text-muted-foreground">{t.walkthruism.developerLabel}</dt>
+            <dd className="mt-1 text-sm text-foreground">{platform.manufacturer}</dd>
           </div>
         ) : null}
       </dl>
 
       <section className="mt-10">
-        <h2 className="font-serif text-2xl">Game di katalog</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <h2 className="text-lg font-bold tracking-tight text-foreground">{t.walkthruism.gamesInCatalog}</h2>
+        <p className="mt-1.5 text-sm text-muted-foreground">
           {games.length === 0
-            ? "Belum ada judul untuk platform ini."
-            : `${games.length} judul.`}
+            ? t.walkthruism.noTitlesForItem
+            : `${games.length} ${t.walkthruism.titlesUnit}.`}
         </p>
         <ul className="mt-4 space-y-2">
           {games.map((g) => (
-            <li key={g.slug}>
+            <li key={g.slug} className="rounded-lg border border-border bg-card px-4 py-2.5 text-sm">
               <Link
                 to="/walkthruism/games/$slug"
                 params={{ slug: g.slug }}
-                className="hover:underline"
+                className="font-medium text-foreground hover:text-primary hover:underline"
               >
                 {g.title}
               </Link>
               {g.release_year ? (
-                <span className="text-sm text-muted-foreground"> · {g.release_year}</span>
+                <span className="font-mono text-xs text-muted-foreground"> · {g.release_year}</span>
               ) : null}
             </li>
           ))}
@@ -82,9 +85,9 @@ function PlatformDetail() {
         <Link
           to="/walkthruism/games"
           search={{ platform: platform.id } as never}
-          className="mt-6 inline-block rounded-full bg-primary px-4 py-2 text-sm text-primary-foreground"
+          className="mt-6 inline-flex min-h-10 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground hover:opacity-90"
         >
-          /games?platform={platform.id}
+          {t.walkthruism.filterGames} ↗
         </Link>
       </section>
     </>

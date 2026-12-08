@@ -4,6 +4,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { RankingBoard } from "@/components/games/ranking-board";
 import { rankingCategories } from "@/data/games";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 
 const categoryIds = ["overall", ...rankingCategories.map((item) => item.id)] as const;
@@ -19,8 +20,8 @@ export const Route = createFileRoute("/games/rankings")({
   validateSearch: searchSchema,
   head: () =>
     pageHead({
-      title: "Ranking game",
-      description: "Peringkat per kategori, penyaringan, dan perbandingan dua judul.",
+      title: "Game Rankings",
+      description: "Category rankings, filtering, and side-by-side comparison across two titles.",
       path: "/games/rankings",
     }),
   component: RankingsPage,
@@ -28,19 +29,20 @@ export const Route = createFileRoute("/games/rankings")({
 
 function RankingsPage() {
   const search = Route.useSearch();
+  const { t } = useI18n();
   return (
     <>
       <Breadcrumbs
         items={[
-          { label: "Beranda", to: "/" },
-          { label: "Game", to: "/games" },
-          { label: "Ranking" },
+          { label: t.nav.home, to: "/" },
+          { label: t.nav.games, to: "/games" },
+          { label: t.games.rankingsEyebrow },
         ]}
       />
       <PageHeader
-        eyebrow="Ranking"
-        title="Urutan yang tersimpan"
-        description="Filter, urutan, dan perbandingan membaca dataset yang sama. Grafik hanya menampilkan peringkat itu, bukan angka acak."
+        eyebrow={t.games.rankingsEyebrow}
+        title={t.games.rankingsTitle}
+        description={t.games.rankingsDesc}
       />
       <RankingBoard
         initialCategory={search.category ?? "overall"}

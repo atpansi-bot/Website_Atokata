@@ -26,7 +26,7 @@ export function SiteShell({
       <SkipLink />
       <ScrollProgress />
       <Header variant={variant} />
-      <main id="main" className="page-enter mx-auto w-full max-w-6xl px-4 py-8 md:px-6 md:py-12">
+      <main id="main" className="page-enter mx-auto w-full max-w-6xl px-5 py-10 md:px-8 md:py-14">
         {children}
       </main>
       <Footer variant={variant} />

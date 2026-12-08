@@ -9,6 +9,7 @@ import {
   type QueryOperator,
 } from "@/lib/walkthruism/filter/advanced-query";
 import type { FilterCriteria } from "@/lib/walkthruism/filter";
+import { resolveLocalized, useI18n } from "@/lib/i18n";
 
 type Props = {
   genres: { id: string; name: string }[];
@@ -20,6 +21,7 @@ type Props = {
 const inputClass = "h-9 w-full rounded-md bg-secondary px-2 text-sm";
 
 export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply }: Props) {
+  const { lang } = useI18n();
   const [rules, setRules] = useState<QueryRule[]>(() =>
     initialRules?.length
       ? initialRules
@@ -56,11 +58,19 @@ export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply 
   }, []);
 
   return (
-    <div className="space-y-4 rounded-2xl border border-border bg-card/30 p-4">
+    <div className="space-y-4 rounded-xl border border-border bg-card p-4">
       <div>
-        <h2 className="font-serif text-xl">Query builder</h2>
+        <h2 className="text-base font-bold text-foreground">
+          {resolveLocalized(lang, "Query builder", "Pembuat kueri", "Gawe kueri", "クエリビルダー")}
+        </h2>
         <p className="mt-1 text-xs text-muted-foreground">
-          Susun kondisi AND. Operator NOT meniadakan tag/genre. Hasil diproses engine filter yang sama.
+          {resolveLocalized(
+            lang,
+            "Combine AND conditions. NOT negates a tag or genre using the same filter engine.",
+            "Susun kondisi AND. Operator NOT meniadakan tag atau genre dengan engine filter yang sama.",
+            "Gabungna syarat AND. Operator NOT ngilangi tag utawa genre nganggo mesin filter sing padha.",
+            "AND条件を組み合わせます。NOT演算子は同じフィルターエンジンでタグやジャンルを除外します。",
+          )}
         </p>
       </div>
 
@@ -149,7 +159,7 @@ export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply 
                         ? "2020"
                         : rule.field === "tag"
                           ? "Open World"
-                          : "nilai"
+                          : resolveLocalized(lang, "value", "nilai", "nilai", "値")
                   }
                 />
               )}
@@ -158,7 +168,7 @@ export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply 
                 className="text-xs text-muted-foreground hover:text-foreground"
                 onClick={() => remove(rule.id)}
               >
-                Hapus
+                {resolveLocalized(lang, "Remove", "Hapus", "Busak", "削除")}
               </button>
             </li>
           );
@@ -177,23 +187,23 @@ export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply 
         <button
           type="button"
           onClick={add}
-          className="rounded-full bg-secondary px-3 py-1.5 text-xs"
+          className="rounded-lg border border-border bg-secondary px-3 py-1.5 text-xs hover:bg-muted"
         >
-          + Kondisi
+          {resolveLocalized(lang, "+ Condition", "+ Kondisi", "+ Syarat", "+ 条件を追加")}
         </button>
         <button
           type="button"
           onClick={clear}
-          className="rounded-full bg-secondary px-3 py-1.5 text-xs"
+          className="rounded-lg border border-border bg-secondary px-3 py-1.5 text-xs hover:bg-muted"
         >
           Reset
         </button>
         <button
           type="button"
           onClick={apply}
-          className="rounded-full bg-primary px-4 py-1.5 text-xs text-primary-foreground"
+          className="rounded-lg bg-foreground px-4 py-1.5 text-xs font-medium text-background hover:opacity-90"
         >
-          Terapkan query
+          {resolveLocalized(lang, "Apply query", "Terapkan query", "Terapna query", "クエリを適用")}
         </button>
       </div>
     </div>

@@ -27,6 +27,8 @@ import {
   getEffectiveMode,
   resolveGameVisibility,
 } from "@/lib/walkthruism/content-mode";
+import { usePagination } from "@/lib/pagination";
+import { PaginationBar } from "@/components/common/pagination-bar";
 
 type Props = {
   genres: { id: string; name: string }[];
@@ -265,8 +267,8 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
               onClick={() => setActivePreset(on ? null : p.id)}
               className={
                 on
-                  ? "rounded-full bg-primary px-3 py-1.5 text-xs text-primary-foreground"
-                  : "rounded-full bg-secondary px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground"
+                  ? "rounded-lg border border-foreground bg-foreground px-3 py-1.5 text-xs font-medium text-background"
+                  : "rounded-lg border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground"
               }
               aria-pressed={on}
             >
@@ -282,7 +284,7 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
           className={`${inputClass} mt-1`}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Judul, studio, genre…"
+          placeholder="Title, studio, genre…"
           type="search"
         />
       </label>
@@ -290,7 +292,7 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
       <label className="block text-xs text-muted-foreground">
         Platform
         <select className={`${inputClass} mt-1`} value={platform} onChange={(e) => setPlatform(e.target.value)}>
-          <option value="">Semua</option>
+          <option value="">All</option>
           {platforms.map((p) => (
             <option key={p.id} value={p.name}>
               {p.name}
@@ -389,7 +391,7 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
       />
 
       <details className="rounded-xl border border-border p-3">
-        <summary className="cursor-pointer text-sm text-muted-foreground">Filter lanjutan</summary>
+        <summary className="cursor-pointer text-sm text-muted-foreground">Advanced filters</summary>
         <div className="mt-3 grid gap-2">
           <input className={inputClass} placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)} />
           <input
@@ -481,8 +483,8 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
           key={chip.id}
           type="button"
           onClick={() => onRemoveChip(chip)}
-          className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1 text-xs hover:bg-secondary"
-          aria-label={`Hapus filter ${chip.label}`}
+          className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1 text-xs hover:bg-secondary"
+          aria-label={`Remove filter ${chip.label}`}
         >
           <span>{chip.label}</span>
           <span aria-hidden className="text-muted-foreground">
@@ -494,7 +496,7 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
         <button
           type="button"
           onClick={onClearAll}
-          className="rounded-full px-3 py-1 text-xs text-muted-foreground underline hover:text-foreground"
+          className="rounded-lg px-2.5 py-1 text-xs text-muted-foreground underline hover:text-foreground"
         >
           Clear All
         </button>
@@ -502,40 +504,44 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
     </div>
   );
 
+  const pagination = usePagination(results, 24);
+
   const resultsList = (
-    <ul className="space-y-3">
-      {results.map((game) => (
-        <li key={game.id} className="rounded-2xl bg-card p-5 shadow-[var(--shadow-border)]">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <Link
-              to="/walkthruism/games/$slug"
-              params={{ slug: game.slug }}
-              className="font-serif text-2xl hover:underline"
-            >
-              {game.title}
-            </Link>
-            <span className="text-sm tabular-nums text-muted-foreground">
-              {game.releaseYear ?? "—"}
-              {game.ratingScore != null ? ` · ${game.ratingScore}` : ""}
-            </span>
-          </div>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {[...(game.developers || []), ...(game.publishers || [])].filter(Boolean).join(" · ") || "—"}
-          </p>
-          <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{game.description}</p>
-          <p className="mt-2 text-xs text-muted-foreground">
-            {[...(game.genres || []).slice(0, 5), ...(game.platforms || []).slice(0, 3)].join(" · ")}
-          </p>
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-6">
+      <ul className="space-y-3">
+        {pagination.paginatedItems.map((game) => (
+          <li key={game.id} className="rounded-xl border border-border bg-card p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <Link
+                to="/walkthruism/games/$slug"
+                params={{ slug: game.slug }}
+                className="text-xl font-bold tracking-tight text-foreground hover:underline"
+              >
+                {game.title}
+              </Link>
+              <span className="text-sm tabular-nums text-muted-foreground">
+                {game.releaseYear ?? "—"}
+                {game.ratingScore != null ? ` · ${game.ratingScore}` : ""}
+              </span>
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {[...(game.developers || []), ...(game.publishers || [])].filter(Boolean).join(" · ") || "—"}
+            </p>
+            <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{game.description}</p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              {[...(game.genres || []).slice(0, 5), ...(game.platforms || []).slice(0, 3)].join(" · ")}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <PaginationBar pagination={pagination} />
+    </div>
   );
 
   return (
     <div>
       <p className="text-sm text-muted-foreground">
-        {meta.documentCount} judul dalam hasil
-        {new Date(meta.generatedAt).toLocaleString("id-ID")}
+        {meta.documentCount} titles indexed · {new Date(meta.generatedAt).toLocaleString("en-US")}
       </p>
 
       <div className="mt-4">
@@ -567,18 +573,18 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
         {formatGamesFound(results.length)}
         <span className="text-muted-foreground/80">
           {" "}
-          · dari {new Intl.NumberFormat("en-US").format(all.length)} di indeks
+          · of {new Intl.NumberFormat("en-US").format(all.length)} indexed
         </span>
       </p>
 
       {/* Desktop: sidebar + results */}
       <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(240px,280px)_1fr]">
         <aside className="hidden lg:block">
-          <div className="sticky top-4 rounded-2xl border border-border bg-card/40 p-4">{filterForm}</div>
+          <div className="sticky top-4 rounded-xl border border-border bg-card p-4">{filterForm}</div>
         </aside>
         <div>
           {results.length === 0 ? (
-            <p className="text-sm text-muted-foreground">Tidak ada hasil untuk kombinasi filter ini.</p>
+            <p className="text-sm text-muted-foreground">No titles match this filter combination.</p>
           ) : (
             resultsList
           )}
@@ -591,7 +597,7 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
           <button
             type="button"
             className="absolute inset-0 bg-black/50"
-            aria-label="Tutup filter"
+            aria-label="Close filters"
             onClick={() => setDrawerOpen(false)}
           />
           <div className="absolute inset-y-0 left-0 flex w-[min(100%,20rem)] flex-col bg-background shadow-xl">
@@ -621,7 +627,7 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
           <button
             type="button"
             className="absolute inset-0 bg-black/50"
-            aria-label="Tutup sort"
+            aria-label="Close sort"
             onClick={() => setSortSheetOpen(false)}
           />
           <div className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-background p-4 shadow-xl">

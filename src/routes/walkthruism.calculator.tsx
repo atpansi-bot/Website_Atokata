@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { listCalculatorGames } from "@/lib/walkthruism/formula/calculator-modules";
 
@@ -13,9 +14,9 @@ export const Route = createFileRoute("/walkthruism/calculator")({
   loader: () => ({ games: listCalculatorGames() }),
   head: () =>
     pageHead({
-      title: "Damage calculator",
+      title: "Damage Calculator",
       description:
-        "Kalkulator damage Walkthruism — hanya game dengan calculation module; hasil dari calculation engine.",
+        "Walkthruism damage calculator driven strictly by per-title calculation modules and verified formulas.",
       path: "/walkthruism/calculator",
     }),
   component: CalculatorPage,
@@ -23,25 +24,27 @@ export const Route = createFileRoute("/walkthruism/calculator")({
 
 function CalculatorPage() {
   const { games } = Route.useLoaderData();
+  const { t } = useI18n();
 
   return (
     <article>
-      <h1 className="font-serif text-4xl">Damage calculator</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-        Hanya game yang mempunyai calculation module. Output dihitung oleh{" "}
-        Hasil dihitung dari data dan rumus judul yang dipilih.
+      <h1 className="text-3xl font-bold tracking-tight text-foreground">
+        {t.walkthruism.calculatorTitle}
+      </h1>
+      <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
+        {t.walkthruism.calculatorDesc}
       </p>
-      <p className="mt-2 text-xs text-muted-foreground">
-        <Link to="/walkthruism/games" className="hover:underline">
-          Katalog game
+      <p className="mt-3 font-mono text-xs text-muted-foreground">
+        <Link to="/walkthruism/games" className="text-primary hover:underline">
+          {t.walkthruism.searchButton} ↗
         </Link>
       </p>
       <div className="mt-8">
         <Suspense
           fallback={
-            <div className="flex h-48 items-center justify-center rounded-xl border border-border/50 bg-card/40">
-              <span className="text-sm text-muted-foreground animate-pulse">
-                Memuat kalkulator…
+            <div className="flex h-48 items-center justify-center rounded-xl border border-border bg-card">
+              <span className="text-sm text-muted-foreground">
+                {t.walkthruism.calculatorLoading}
               </span>
             </div>
           }

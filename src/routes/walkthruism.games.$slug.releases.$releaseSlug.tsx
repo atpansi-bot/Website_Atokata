@@ -1,5 +1,6 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { getGameBySlug } from "@/lib/walkthruism/db/client";
 import { getRelease, deriveStatus } from "@/lib/walkthruism/releases-tracker";
@@ -25,11 +26,12 @@ export const Route = createFileRoute("/walkthruism/games/$slug/releases/$release
 
 function ReleaseDetail() {
   const { game, release: r } = Route.useLoaderData();
+  const { t } = useI18n();
   const status = deriveStatus(r);
 
   return (
     <article>
-      <p className="text-xs text-muted-foreground">
+      <p className="font-mono text-xs text-muted-foreground">
         <Link to="/walkthruism/games/$slug" params={{ slug: game.slug }} className="hover:underline">
           {game.title}
         </Link>
@@ -39,46 +41,48 @@ function ReleaseDetail() {
           params={{ slug: game.slug }}
           className="hover:underline"
         >
-          Releases
+          {t.nav.releases}
         </Link>
       </p>
-      <h1 className="mt-2 font-serif text-5xl">{r.title}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl">{r.title}</h1>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">
         {[r.kind, r.version, status].filter(Boolean).join(" · ")}
       </p>
-      {r.summary ? <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{r.summary}</p> : null}
+      {r.summary ? (
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">{r.summary}</p>
+      ) : null}
 
-      <Section title="Schedule">
-        <dl className="grid gap-2 text-sm sm:grid-cols-2">
+      <Section title={t.walkthruism.scheduleHeading}>
+        <dl className="grid gap-3 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-muted-foreground">Start</dt>
-            <dd>{r.start || "—"}</dd>
+            <dt className="font-mono text-xs text-muted-foreground">Start</dt>
+            <dd className="font-mono">{r.start || "—"}</dd>
           </div>
           <div>
-            <dt className="text-muted-foreground">End</dt>
-            <dd>{r.end || "—"}</dd>
+            <dt className="font-mono text-xs text-muted-foreground">End</dt>
+            <dd className="font-mono">{r.end || "—"}</dd>
           </div>
           {r.seasonLabel ? (
             <div>
-              <dt className="text-muted-foreground">Season</dt>
+              <dt className="font-mono text-xs text-muted-foreground">Season</dt>
               <dd>{r.seasonLabel}</dd>
             </div>
           ) : null}
           {r.phase != null ? (
             <div>
-              <dt className="text-muted-foreground">Phase</dt>
-              <dd>{r.phase}</dd>
+              <dt className="font-mono text-xs text-muted-foreground">Phase</dt>
+              <dd className="font-mono">{r.phase}</dd>
             </div>
           ) : null}
           {r.banner ? (
             <div>
-              <dt className="text-muted-foreground">Banner</dt>
+              <dt className="font-mono text-xs text-muted-foreground">Banner</dt>
               <dd>{r.banner}</dd>
             </div>
           ) : null}
           {r.isRerun != null ? (
             <div>
-              <dt className="text-muted-foreground">Rerun</dt>
+              <dt className="font-mono text-xs text-muted-foreground">Rerun</dt>
               <dd>{r.isRerun ? "yes" : "no"}</dd>
             </div>
           ) : null}
@@ -86,16 +90,16 @@ function ReleaseDetail() {
       </Section>
 
       {r.characterSlugs?.length ? (
-        <Section title="Characters">
+        <Section title={t.walkthruism.charactersLabel}>
           <ul className="space-y-1 text-sm">
             {r.characterSlugs.map((c) => (
               <li key={c}>
                 <Link
                   to="/walkthruism/games/$slug/characters/$characterSlug"
                   params={{ slug: game.slug, characterSlug: c }}
-                  className="hover:underline"
+                  className="text-primary hover:underline"
                 >
-                  {c}
+                  {c} →
                 </Link>
               </li>
             ))}
@@ -104,19 +108,24 @@ function ReleaseDetail() {
       ) : null}
 
       {r.weaponSlugs?.length ? (
-        <Section title="Weapons">
-          <p className="text-sm">{r.weaponSlugs.join(", ")}</p>
+        <Section title={t.walkthruism.weaponsLabel}>
+          <p className="text-sm text-muted-foreground">{r.weaponSlugs.join(", ")}</p>
         </Section>
       ) : null}
 
       {r.sources?.length ? (
-        <Section title="Sources">
+        <Section title={t.walkthruism.referenceSources}>
           <ul className="space-y-1 text-sm">
             {r.sources.map((s, i) => (
               <li key={i}>
                 {s.href ? (
-                  <a href={s.href} className="hover:underline" rel="noopener noreferrer" target="_blank">
-                    {s.label}
+                  <a
+                    href={s.href}
+                    className="text-primary hover:underline"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {s.label} ↗
                   </a>
                 ) : (
                   s.label
@@ -132,8 +141,8 @@ function ReleaseDetail() {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-8 rounded-2xl bg-card p-5 shadow-[var(--shadow-border)]">
-      <h2 className="font-serif text-2xl">{title}</h2>
+    <section className="mt-6 rounded-xl border border-border bg-card p-5">
+      <h2 className="text-base font-bold tracking-tight text-foreground">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
   );

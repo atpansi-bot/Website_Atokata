@@ -1,18 +1,20 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { hobbies } from "@/data/hobbies";
+import { PageHeader } from "@/components/layout/page-header";
+import { hobbies, localizeHobby } from "@/data/hobbies";
 import { profile } from "@/data/profile";
-import { projects, statusLabel } from "@/data/projects";
-import { socialPlatforms } from "@/data/social";
+import { localizeProject, projects } from "@/data/projects";
+import { localizeSocialPlatform, socialPlatforms } from "@/data/social";
 import { pageHead, profileJsonLd } from "@/lib/seo";
 import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
     ...pageHead({
-      title: "Atokata – Profile",
-      description: `${profile.identity}. ${profile.statement}`.slice(0, 155),
+      title: "Profile",
+      description: `${profile.identity} ${profile.statement}`.slice(0, 155),
       path: "/profile",
       type: "profile",
     }),
@@ -27,140 +29,131 @@ export const Route = createFileRoute("/profile")({
 });
 
 function ProfilePage() {
-  const { t } = useI18n();
+  const { lang, t } = useI18n();
+  const localizedProjects = projects.map((p) => localizeProject(p, lang));
 
   return (
     <SiteShell>
       <Breadcrumbs items={[{ label: t.nav.home, to: "/" }, { label: t.nav.profile }]} />
+      <PageHeader
+        eyebrow={`${t.profile.handle} · ${t.home.introBadge}`}
+        title="Atokata"
+        description={t.profile.bio}
+      />
 
-      {/* Profile Hero Card */}
-      <div className="relative overflow-hidden rounded-3xl border-2 border-border/90 bg-card p-6 shadow-sm md:p-8">
-        <div className="relative z-10">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-              {t.nav.profile}
-            </span>
-            <span className="text-xs font-medium text-muted-foreground">
-              {t.profile.handle}
-            </span>
-          </div>
-
-          <div className="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div>
-              <h1 className="text-3xl font-black text-foreground sm:text-5xl">
-                Atokata
-              </h1>
-              <p className="mt-2 text-sm font-semibold text-primary">
-                {t.home.introBadge}
-              </p>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                {t.profile.bio}
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-border/80 bg-background/60 p-4 text-xs shadow-2xs md:max-w-xs">
-              <span className="font-bold text-foreground uppercase tracking-wider text-[10px]">
-                {t.profile.presenceTitle}
-              </span>
-              <p className="mt-1 text-muted-foreground leading-relaxed">
-                {t.profile.presenceDesc}
-              </p>
-            </div>
-          </div>
-
-          {/* Clean Metrics Grid */}
-          <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div className="rounded-xl border border-border/80 bg-background/60 p-3 text-center">
-              <span className="text-[11px] font-semibold text-muted-foreground">Projects</span>
-              <p className="mt-1 font-mono text-base font-bold text-primary">2 Active</p>
-            </div>
-            <div className="rounded-xl border border-border/80 bg-background/60 p-3 text-center">
-              <span className="text-[11px] font-semibold text-muted-foreground">Focus</span>
-              <p className="mt-1 font-mono text-base font-bold text-primary">Web &amp; Bots</p>
-            </div>
-            <div className="rounded-xl border border-border/80 bg-background/60 p-3 text-center">
-              <span className="text-[11px] font-semibold text-muted-foreground">Status</span>
-              <p className="mt-1 font-mono text-base font-bold text-emerald-600 dark:text-emerald-400">Available</p>
-            </div>
-            <div className="rounded-xl border border-border/80 bg-background/60 p-3 text-center">
-              <span className="text-[11px] font-semibold text-muted-foreground">Location</span>
-              <p className="mt-1 font-mono text-base font-bold text-foreground">Internet</p>
-            </div>
-          </div>
+      {/* Profile Overview Metrics */}
+      <dl className="grid grid-cols-2 gap-4 border-b border-border pb-10 sm:grid-cols-4">
+        <div className="rounded-xl border border-border bg-card p-4">
+          <dt className="font-mono text-[11px] text-muted-foreground">
+            {t.profile.projectsMetricLabel}
+          </dt>
+          <dd className="mt-1.5 font-mono text-base font-bold text-foreground tabular-nums">
+            {localizedProjects.length} {t.profile.activeSuffix}
+          </dd>
         </div>
-      </div>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <dt className="font-mono text-[11px] text-muted-foreground">
+            {t.profile.focusMetricLabel}
+          </dt>
+          <dd className="mt-1.5 font-mono text-base font-bold text-foreground">
+            {t.profile.focusMetricValue}
+          </dd>
+        </div>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <dt className="font-mono text-[11px] text-muted-foreground">
+            {t.profile.presenceMetricLabel}
+          </dt>
+          <dd className="mt-1.5 font-mono text-base font-bold text-foreground">
+            {t.profile.presenceTitle}
+          </dd>
+        </div>
+        <div className="rounded-xl border border-border bg-card p-4">
+          <dt className="font-mono text-[11px] text-muted-foreground">
+            {t.profile.domainMetricLabel}
+          </dt>
+          <dd className="mt-1.5 font-mono text-base font-bold text-primary">
+            atokata.my.id
+          </dd>
+        </div>
+      </dl>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1.3fr_0.7fr]">
-        <article className="space-y-6">
-          {/* Statement Card */}
-          <div className="rounded-2xl border-2 border-border/80 bg-card p-6 shadow-xs">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-              <span className="size-2 rounded-full bg-primary" />
-              {t.profile.statementTitle}
-            </h2>
-            <div className="my-3 h-px bg-border/80" />
-            <p className="text-sm leading-relaxed text-muted-foreground">{t.profile.statementText}</p>
-          </div>
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1.3fr_0.7fr]">
+        <article className="space-y-10">
+          {/* Working Philosophy */}
+          <section className="rounded-xl border border-border bg-card p-6">
+            <h2 className="text-base font-bold text-foreground">{t.profile.statementTitle}</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              {t.profile.statementText}
+            </p>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              {t.profile.presenceDesc}
+            </p>
+          </section>
 
           {/* Core Projects */}
-          <div className="rounded-2xl border-2 border-border/80 bg-card p-6 shadow-xs">
-            <h2 className="text-base font-bold text-foreground flex items-center gap-2">
-              <span className="size-2 rounded-full bg-sky-500" />
-              {t.profile.workingOnTitle}
-            </h2>
-            <div className="my-3 h-px bg-border/80" />
-            <ul className="grid gap-3.5">
-              <li className="rounded-xl border border-border/80 bg-background/60 p-4 shadow-2xs transition-all hover:border-primary/50">
+          <section>
+            <div className="flex items-baseline justify-between border-b border-border pb-3">
+              <h2 className="text-base font-bold text-foreground">{t.profile.workingOnTitle}</h2>
+              <Link to="/projects" className="font-mono text-xs text-primary hover:underline">
+                {t.profile.breakdownLink} ↗
+              </Link>
+            </div>
+            <ul className="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
+              <li className="p-5">
                 <Link
                   to="/walkthruism"
-                  className="font-bold text-foreground hover:text-primary flex items-center justify-between"
+                  className="flex items-center justify-between text-sm font-bold text-foreground hover:text-primary transition-colors"
                 >
                   <span>Walkthruism</span>
-                  <span className="text-xs text-primary font-bold">{t.common.viewDetails} ↗</span>
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-primary">
+                    {t.common.viewDetails}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </span>
                 </Link>
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                   {t.walkthruism.desc}
                 </p>
               </li>
-              <li className="rounded-xl border border-border/80 bg-background/60 p-4 shadow-2xs transition-all hover:border-primary/50">
+              <li className="p-5">
                 <Link
                   to="/botforge"
-                  className="font-bold text-foreground hover:text-primary flex items-center justify-between"
+                  className="flex items-center justify-between text-sm font-bold text-foreground hover:text-primary transition-colors"
                 >
                   <span>Botforge</span>
-                  <span className="text-xs text-primary font-bold">{t.common.viewDetails} ↗</span>
+                  <span className="inline-flex items-center gap-1 font-mono text-xs text-primary">
+                    {t.common.viewDetails}
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </span>
                 </Link>
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                   {t.botforge.desc}
                 </p>
               </li>
             </ul>
-          </div>
+          </section>
         </article>
 
-        <aside className="space-y-6">
+        <aside className="space-y-8">
           {/* Projects Summary */}
-          <section className="rounded-2xl border-2 border-border/80 bg-card p-5 shadow-xs">
-            <h2 className="text-sm font-bold text-foreground flex items-center justify-between">
-              <span>{t.nav.projects}</span>
-              <span className="text-xs font-normal text-muted-foreground">{projects.length}</span>
-            </h2>
-            <div className="my-3 h-px bg-border/80" />
-            <ul className="space-y-2 text-xs font-semibold">
-              {projects.map((project) => (
-                <li
-                  key={project.slug}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-border/60 bg-background/60 p-2.5"
-                >
+          <section className="rounded-xl border border-border bg-card p-5">
+            <div className="flex items-baseline justify-between border-b border-border/80 pb-3">
+              <h2 className="text-sm font-bold text-foreground">{t.nav.projects}</h2>
+              <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                {localizedProjects.length}
+              </span>
+            </div>
+            <ul className="mt-3 divide-y divide-border/60 text-xs">
+              {localizedProjects.map((project) => (
+                <li key={project.slug} className="flex items-center justify-between gap-3 py-2.5">
                   <Link
                     to="/projects/$slug"
                     params={{ slug: project.slug }}
-                    className="hover:text-primary transition-colors"
+                    className="font-medium text-foreground hover:text-primary transition-colors"
                   >
                     {project.name}
                   </Link>
-                  <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 text-[10px] text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-200 dark:border-emerald-800">
-                    {statusLabel[project.status]}
+                  <span className="font-mono text-[11px] text-emerald-700 dark:text-emerald-400">
+                    {project.statusText}
                   </span>
                 </li>
               ))}
@@ -168,44 +161,55 @@ function ProfilePage() {
           </section>
 
           {/* Hobbies */}
-          <section className="rounded-2xl border-2 border-border/80 bg-card p-5 shadow-xs">
-            <h2 className="text-sm font-bold text-foreground">
-              {t.profile.hobbiesTitle}
-            </h2>
-            <div className="my-3 h-px bg-border/80" />
-            <div className="flex flex-wrap gap-1.5">
-              {hobbies.map((hobby) => (
-                <Link
-                  key={hobby.slug}
-                  to="/hobbies"
-                  hash={hobby.slug}
-                  className="rounded-full border border-border/80 bg-background/60 px-3 py-1 text-xs font-medium text-foreground shadow-2xs hover:border-primary/50 hover:bg-secondary transition-all"
-                >
-                  {hobby.title}
-                </Link>
-              ))}
+          <section className="rounded-xl border border-border bg-card p-5">
+            <div className="flex items-baseline justify-between border-b border-border/80 pb-3">
+              <h2 className="text-sm font-bold text-foreground">{t.profile.hobbiesTitle}</h2>
+              <Link to="/hobbies" className="font-mono text-[11px] text-primary hover:underline">
+                {t.profile.allHobbiesLink} ↗
+              </Link>
             </div>
+            <ul className="mt-3 space-y-2 text-xs">
+              {hobbies.map((rawHobby) => {
+                const hobby = localizeHobby(rawHobby, lang);
+                return (
+                  <li key={hobby.slug}>
+                    <Link
+                      to="/hobbies"
+                      hash={hobby.slug}
+                      className="flex items-baseline justify-between text-foreground/90 hover:text-primary transition-colors"
+                    >
+                      <span className="font-medium">{hobby.displayTitle}</span>
+                      <span className="font-mono text-[11px] text-muted-foreground">→</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
 
           {/* Social Links */}
-          <section className="rounded-2xl border-2 border-border/80 bg-card p-5 shadow-xs">
-            <h2 className="text-sm font-bold text-foreground">
+          <section className="rounded-xl border border-border bg-card p-5">
+            <h2 className="border-b border-border/80 pb-3 text-sm font-bold text-foreground">
               {t.home.socialLinks}
             </h2>
-            <div className="my-3 h-px bg-border/80" />
-            <ul className="space-y-1.5 text-xs font-semibold">
-              {socialPlatforms.map((platform) => (
-                <li key={platform.id}>
-                  <Link
-                    to="/social/$platform"
-                    params={{ platform: platform.id }}
-                    className="flex items-center justify-between rounded-lg p-2 hover:bg-secondary transition-colors"
-                  >
-                    <span>{platform.name}</span>
-                    <span className="text-[11px] font-normal text-muted-foreground">{platform.identity}</span>
-                  </Link>
-                </li>
-              ))}
+            <ul className="mt-3 divide-y divide-border/60 text-xs">
+              {socialPlatforms.map((rawPlatform) => {
+                const platform = localizeSocialPlatform(rawPlatform, lang);
+                return (
+                  <li key={platform.id}>
+                    <Link
+                      to="/social/$platform"
+                      params={{ platform: platform.id }}
+                      className="flex items-center justify-between py-2 hover:text-primary transition-colors"
+                    >
+                      <span className="font-medium text-foreground">{platform.name}</span>
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        {platform.displayIdentity}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </section>
         </aside>

@@ -57,6 +57,16 @@ export function clearAdultAccess(): void {
   writeContentModePreference({ mode: "safe" });
 }
 
+export function setClientContentMode(mode: ContentMode): void {
+  if (mode === "safe") {
+    setContentModeSafe();
+  } else if (mode === "mature") {
+    setContentModeMature();
+  } else if (mode === "adult") {
+    setContentModeAdultConfirmed();
+  }
+}
+
 export function getEffectiveMode(): ContentMode {
   return readContentModePreference().mode;
 }

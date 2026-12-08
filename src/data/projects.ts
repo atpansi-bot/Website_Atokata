@@ -1,65 +1,312 @@
+import type { Language } from "@/lib/i18n";
+import type { MakerContextNote } from "@/data/gallery";
+
 export const projectStatuses = ["planned", "active", "maintenance", "paused", "archived"] as const;
 
 export type ProjectStatus = (typeof projectStatuses)[number];
+
+export type ProjectArchitectureLayer = {
+  layer: string;
+  choice: string;
+  rationale: string;
+};
+
+export type ProjectExperiment = {
+  title: string;
+  kind: "Tool" | "Modul" | "Eksperimen";
+  summary: string;
+  href?: string;
+};
 
 export type Project = {
   slug: "walkthruism" | "botforge";
   name: string;
   description: string;
+  descriptionEn: string;
   longDescription: string;
+  longDescriptionEn: string;
   purpose: string;
+  purposeEn: string;
+  contextNote: MakerContextNote;
+  contextNoteEn: MakerContextNote;
   category: string;
   status: ProjectStatus;
   developmentState: string;
+  developmentStateEn: string;
   technology: string[];
   href: string;
   subdomain: string;
   lastUpdate: string;
   lastUpdateNote: string;
+  lastUpdateNoteEn: string;
+  architectureNotes: string[];
+  architectureNotesEn: string[];
+  stackDetails: ProjectArchitectureLayer[];
+  stackDetailsEn: ProjectArchitectureLayer[];
+  experiments: ProjectExperiment[];
+  experimentsEn: ProjectExperiment[];
 };
 
 export const projects: Project[] = [
   {
     slug: "walkthruism",
     name: "Walkthruism",
-    description: "Katalog dan panduan game yang rapi, simpel, dan enak dibaca.",
+    description: "Katalog dan panduan game yang rapi, terstruktur, dan mudah dibaca.",
+    descriptionEn: "A clean, versioned game catalog and guide archive built for quick verification.",
     longDescription:
-      "Walkthruism adalah tempat mengumpulkan data, catatan, dan panduan bermain game lintas genre. Dibuat agar mudah dicari dan dibaca kapan saja tanpa ribet.",
-    purpose: "Mencatat informasi game dan panduan praktis yang mudah dipahami.",
+      "Walkthruism mengumpulkan data, catatan build, dan panduan bermain lintas genre. Disusun agar informasi mudah dicari, diverifikasi, dan dibaca tanpa gangguan visual.",
+    longDescriptionEn:
+      "Walkthruism collects game data, build notes, and cross-genre walkthroughs in one place. Every entry is structured so details remain easy to look up, verify, and read without visual noise.",
+    purpose: "Mencatat informasi game dan panduan praktis yang jelas serta dapat ditelusuri sumbernya.",
+    purposeEn: "Keep game data and practical guides organized with transparent version and source tracking.",
+    contextNote: {
+      why: "Dibuat karena wiki game sering menimbun angka statistik sederhana di balik iklan dan suntingan komunitas yang saling bertentangan.",
+      challenge: "Merancang satu skema data yang mampu menampung atribut RPG, frame data, hingga bos aksi tanpa terasa dipaksakan.",
+      favorite: "Pencarian lokal instan yang tersinkron langsung dengan URL sehingga satu tautan langsung membuka build yang persis sama.",
+    },
+    contextNoteEn: {
+      why: "Built because game wikis often bury straightforward stat lookups under ad clutter and conflicting community edits.",
+      challenge: "Designing one polymorphic data model that handles RPG gear, fighting frame notes, and boss guides cleanly.",
+      favorite: "Instant local filtering tied directly to URL parameters so sharing one link opens the exact same build view.",
+    },
     category: "Game Catalog",
     status: "active",
-    developmentState: "Katalog dan panduan game aktif dirawat di walkthruism.atokata.my.id.",
-    technology: ["Web", "Postgres"],
+    developmentState: "Katalog dan panduan aktif dirawat di walkthruism.atokata.my.id.",
+    developmentStateEn: "Actively maintained as a standalone catalog at walkthruism.atokata.my.id.",
+    technology: ["TypeScript", "TanStack Start", "Postgres", "Static JSON"],
     href: "/walkthruism",
     subdomain: "https://walkthruism.atokata.my.id",
     lastUpdate: "2026-09-11",
-    lastUpdateNote: "Pembaruan katalog dan panduan game.",
+    lastUpdateNote: "Pembaruan katalog, filter berbasis skema, dan sistem atribusi sumber data.",
+    lastUpdateNoteEn: "Catalog expansion, schema-driven filters, and dataset source attribution updates.",
+    architectureNotes: [
+      "Dataset utama dipisahkan menjadi berkas JSON deterministik per versi agar CDN melakukan caching tanpa kueri database di setiap kunjungan.",
+      "Antarmuka filter dihasilkan langsung dari definisi skema FilterDefinition sesuai kapabilitas masing-masing game.",
+      "Ekspor ringkasan build, karakter, dan tabel perbandingan dirender di peramban lewat HTML5 Canvas tanpa unggahan ke server.",
+    ],
+    architectureNotesEn: [
+      "Primary catalog data splits into deterministic versioned JSON bundles so the CDN caches reads without database queries per page view.",
+      "Filter panels derive dynamically from FilterDefinition schemas tailored to each title's actual mechanics.",
+      "Character summaries, builds, and comparison exports render client-side via HTML5 Canvas with zero server uploads.",
+    ],
+    stackDetails: [
+      {
+        layer: "Routing & SSR",
+        choice: "TanStack Start + Nitro",
+        rationale: "Mendukung prerender halaman statis serta pemetaan host sub-domain secara konsisten.",
+      },
+      {
+        layer: "Pencarian & Filter",
+        choice: "Schema FilterDefinition + Fuse.js",
+        rationale: "Menjaga pencocokan lokal yang instan dan tetap sinkron dengan parameter URL.",
+      },
+      {
+        layer: "Versi & Atribusi",
+        choice: "Deterministic Versioning (2026.09.x)",
+        rationale: "Setiap entri eksternal mencatat lisensi, pemegang hak cipta, dan tingkat kepercayaan data.",
+      },
+    ],
+    stackDetailsEn: [
+      {
+        layer: "Routing & SSR",
+        choice: "TanStack Start + Nitro",
+        rationale: "Prerenders static catalog views while keeping subdomain host mapping clean and predictable.",
+      },
+      {
+        layer: "Search & Filtering",
+        choice: "Schema FilterDefinition + Fuse.js",
+        rationale: "Keeps local fuzzy search instant while reflecting active filters directly in URL parameters.",
+      },
+      {
+        layer: "Versioning & Attribution",
+        choice: "Deterministic Versioning (2026.09.x)",
+        rationale: "Records source URLs, license notices, copyright holders, and confidence ratings per external entry.",
+      },
+    ],
+    experiments: [
+      {
+        title: "Dynamic Entity Compare",
+        kind: "Tool",
+        summary: "Pembanding Game vs Game, Character vs Character, dan Weapon vs Weapon berbasis tipe entitas.",
+        href: "/compare",
+      },
+      {
+        title: "Damage & Build Calculator",
+        kind: "Modul",
+        summary: "Kalkulator statistik dan simulasi konfigurasi build dengan penyimpanan URL state.",
+        href: "/walkthruism/calculator",
+      },
+      {
+        title: "Client-Side Canvas Exporter",
+        kind: "Eksperimen",
+        summary: "Generator kartu ringkasan dan perbandingan resolusi tinggi langsung di peramban.",
+      },
+    ],
+    experimentsEn: [
+      {
+        title: "Dynamic Entity Compare",
+        kind: "Tool",
+        summary: "Entity-aware side-by-side comparison for games, characters, and weapons.",
+        href: "/compare",
+      },
+      {
+        title: "Damage & Build Calculator",
+        kind: "Modul",
+        summary: "Stat calculator and build simulator with shareable URL-backed state.",
+        href: "/walkthruism/calculator",
+      },
+      {
+        title: "Client-Side Canvas Exporter",
+        kind: "Eksperimen",
+        summary: "High-resolution summary and comparison card renderer running strictly in the browser.",
+      },
+    ],
   },
   {
     slug: "botforge",
     name: "Botforge",
-    description: "Bengkel bot sederhana untuk kebutuhan komunitas dan sehari-hari.",
+    description: "Bengkel bot sederhana untuk kebutuhan komunitas dan otomatisasi ringan.",
+    descriptionEn: "A quiet workshop for small, dependable bots serving everyday community tasks.",
     longDescription:
-      "Botforge adalah ruang kerja untuk merancang dan merawat bot yang benar-benar dipakai. Dibuat fokus pada fungsi nyata tanpa kerumitan yang berlebihan.",
-    purpose: "Membuat bot praktis yang membantu pekerjaan sehari-hari.",
-    category: "Tools",
+      "Botforge adalah ruang kerja untuk merancang dan merawat bot yang benar-benar dipakai. Fokusnya pada keandalan fungsi harian tanpa lapisan kerumitan yang tidak perlu.",
+    longDescriptionEn:
+      "Botforge is where small, single-purpose bots are built and kept running. Each tool focuses on one dependable task without unnecessary moving parts.",
+    purpose: "Membangun bot praktis yang membantu tugas komunitas dan alur kerja harian.",
+    purposeEn: "Build practical bots that solve daily community and notification tasks cleanly.",
+    contextNote: {
+      why: "Dimulai untuk mengotomatiskan pengingat dan notifikasi komunitas kecil tanpa membangun dasbor bot raksasa yang melelahkan dirawat.",
+      challenge: "Menjaga setiap worker webhook tetap terpisah agar gangguan di satu jalur tidak menjatuhkan perintah lain.",
+      favorite: "Lapisan sanitasi payload ringkas yang langsung membersihkan pesan mentah sebelum dikirim ke kanal Discord.",
+    },
+    contextNoteEn: {
+      why: "Started to automate repetitive community alerts without turning a light helper into a heavy dashboard to babysit.",
+      challenge: "Keeping each webhook worker isolated so an upstream glitch in one channel never tangles the rest.",
+      favorite: "The compact sanitizer pass that drops malformed payload noise before anything reaches a live room.",
+    },
+    category: "Tools & Automation",
     status: "active",
-    developmentState: "Aktif dikembangkan sebagai situs proyek terpisah.",
-    technology: ["Web"],
+    developmentState: "Aktif dirawat sebagai proyek terpisah di dalam ekosistem.",
+    developmentStateEn: "Actively maintained as a standalone project site.",
+    technology: ["TypeScript", "Node.js", "Webhooks"],
     href: "/botforge",
     subdomain: "https://botforge.atokata.my.id",
     lastUpdate: "2026-09-10",
-    lastUpdateNote: "Pembaruan berkala bengkel bot.",
+    lastUpdateNote: "Pembaruan berkala bengkel bot dan utilitas webhook.",
+    lastUpdateNoteEn: "Routine maintenance on webhook handlers and small community utilities.",
+    architectureNotes: [
+      "Setiap bot berjalan sebagai pekerja kecil yang independen dengan satu batas tanggung jawab agar mudah dipantau dan diperbaiki.",
+      "Konfigurasi perintah komunitas dipisahkan dari logika eksekusi inti supaya perubahan aturan tidak menyentuh kode utama.",
+      "Mengutamakan penanganan webhook dan penjadwalan deterministik dengan jejak log yang ringkas.",
+    ],
+    architectureNotesEn: [
+      "Each bot runs as an independent worker with a single clear responsibility so issues stay isolated and easy to inspect.",
+      "Community command rules are separated from core execution handlers so policy tweaks never require rewriting core code.",
+      "Prefers webhook dispatch and deterministic schedules paired with concise diagnostic logs.",
+    ],
+    stackDetails: [
+      {
+        layer: "Runtime",
+        choice: "Node.js + TypeScript",
+        rationale: "Eksekusi ringan dengan pengetikan ketat untuk menjaga keandalan payload webhook.",
+      },
+      {
+        layer: "Integrasi",
+        choice: "REST Webhooks & Slash Commands",
+        rationale: "Mengurangi beban koneksi persisten untuk pengingat dan notifikasi berkala.",
+      },
+    ],
+    stackDetailsEn: [
+      {
+        layer: "Runtime",
+        choice: "Node.js + TypeScript",
+        rationale: "Lightweight runtime with strict typing around incoming webhook payloads.",
+      },
+      {
+        layer: "Integration",
+        choice: "REST Webhooks & Slash Commands",
+        rationale: "Avoids unnecessary persistent socket overhead for scheduled alerts and digests.",
+      },
+    ],
+    experiments: [
+      {
+        title: "Webhook Payload Sanitizer",
+        kind: "Tool",
+        summary: "Utilitas kecil untuk memvalidasi dan merapikan format pesan sebelum diteruskan ke kanal komunitas.",
+      },
+      {
+        title: "Schedule Digest Runner",
+        kind: "Eksperimen",
+        summary: "Penjadwal ringkasan aktivitas harian berbasis antrean statis tanpa ketergantungan kompleks.",
+      },
+    ],
+    experimentsEn: [
+      {
+        title: "Webhook Payload Sanitizer",
+        kind: "Tool",
+        summary: "Small validation pass that cleans incoming payloads before routing to community channels.",
+      },
+      {
+        title: "Schedule Digest Runner",
+        kind: "Eksperimen",
+        summary: "Static-queue daily digest scheduler with minimal external dependencies.",
+      },
+    ],
   },
 ];
 
 export const statusLabel: Record<ProjectStatus, string> = {
-  planned: "Direncanakan",
-  active: "Aktif",
-  maintenance: "Pemeliharaan",
-  paused: "Dijeda",
-  archived: "Arsip",
+  planned: "Planned",
+  active: "Active",
+  maintenance: "Maintenance",
+  paused: "Paused",
+  archived: "Archived",
 };
+
+const statusLabelByLang: Record<Language, Record<ProjectStatus, string>> = {
+  en: statusLabel,
+  id: {
+    planned: "Direncanakan",
+    active: "Aktif",
+    maintenance: "Pemeliharaan",
+    paused: "Dijeda",
+    archived: "Arsip",
+  },
+  jv: {
+    planned: "Rencana",
+    active: "Aktif",
+    maintenance: "Pangopènan",
+    paused: "Dijeda",
+    archived: "Arsip",
+  },
+  ja: {
+    planned: "計画中",
+    active: "稼働中",
+    maintenance: "保守中",
+    paused: "一時停止",
+    archived: "アーカイブ",
+  },
+};
+
+export function getProjectStatusLabel(status: ProjectStatus, lang: Language): string {
+  return statusLabelByLang[lang]?.[status] ?? statusLabel[status];
+}
+
+export function localizeProject(project: Project, lang: Language) {
+  const isId = lang === "id";
+  return {
+    ...project,
+    statusText: getProjectStatusLabel(project.status, lang),
+    displayDescription: isId ? project.description : project.descriptionEn,
+    displayLongDescription: isId ? project.longDescription : project.longDescriptionEn,
+    displayPurpose: isId ? project.purpose : project.purposeEn,
+    displayContextNote: isId ? project.contextNote : project.contextNoteEn,
+    displayDevelopmentState: isId ? project.developmentState : project.developmentStateEn,
+    displayLastUpdateNote: isId ? project.lastUpdateNote : project.lastUpdateNoteEn,
+    displayArchitectureNotes: isId ? project.architectureNotes : project.architectureNotesEn,
+    displayStackDetails: isId ? project.stackDetails : project.stackDetailsEn,
+    displayExperiments: isId ? project.experiments : project.experimentsEn,
+  };
+}
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

@@ -1,4 +1,5 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { getGameBySlug } from "@/lib/walkthruism/db/client";
 import {
@@ -28,39 +29,43 @@ export const Route = createFileRoute("/walkthruism/games/$slug/currency")({
 
 function CurrencyPage() {
   const { game, show, profile } = Route.useLoaderData();
+  const { t } = useI18n();
 
   if (!show || !profile) {
     return (
       <article>
-        <p className="text-xs text-muted-foreground">
+        <p className="font-mono text-xs text-muted-foreground">
           <Link to="/walkthruism/games/$slug" params={{ slug: game.slug }} className="hover:underline">
             {game.title}
           </Link>
         </p>
-        <h1 className="mt-2 font-serif text-4xl">Currency</h1>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Modul currency/gacha tidak aktif untuk judul ini (non-gacha atau belum ada profile +
-          capability hasCurrency/hasBanners).
-        </p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
+          {t.walkthruism.currencyLabel}
+        </h1>
+        <p className="mt-3 text-sm text-muted-foreground">{t.walkthruism.moduleNotEnabledCurrency}</p>
       </article>
     );
   }
 
   return (
     <article>
-      <p className="text-xs text-muted-foreground">
+      <p className="font-mono text-xs text-muted-foreground">
         <Link to="/walkthruism/games/$slug" params={{ slug: game.slug }} className="hover:underline">
           {game.title}
         </Link>
       </p>
-      <h1 className="mt-2 font-serif text-4xl">Currency — {profile.currencyName}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">
-        Semua angka dari dataset profile. {profile.currencyPerPull} {profile.currencyName} = 1 pull.
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
+        {t.walkthruism.currencyLabel} — {profile.currencyName}
+      </h1>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">
+        {profile.currencyPerPull} {profile.currencyName} = 1 pull
       </p>
 
-      <section className="mt-8 rounded-2xl bg-card p-5 shadow-[var(--shadow-border)]">
-        <h2 className="font-serif text-2xl">Income sources</h2>
-        <ul className="mt-3 space-y-1 text-sm">
+      <section className="mt-8 rounded-xl border border-border bg-card p-5">
+        <h2 className="text-lg font-bold tracking-tight text-foreground">
+          {t.walkthruism.incomeSourcesHeading}
+        </h2>
+        <ul className="mt-3 space-y-1.5 text-sm">
           {(
             [
               ["daily", profile.daily],
@@ -76,23 +81,25 @@ function CurrencyPage() {
           ).map(([k, v]) =>
             v ? (
               <li key={k}>
-                <span className="text-muted-foreground">{k}:</span> {v.amount}
+                <span className="font-mono text-xs text-muted-foreground">{k}:</span>{" "}
+                <span className="font-mono font-medium">{v.amount}</span>
                 {v.note ? ` — ${v.note}` : ""}
               </li>
             ) : null,
           )}
         </ul>
         {profile.versionPeriod ? (
-          <p className="mt-3 text-sm text-muted-foreground">
-            Version period: {profile.versionPeriod.amount} over{" "}
-            {profile.versionPeriod.days ?? "?"} days
+          <p className="mt-3 font-mono text-xs text-muted-foreground">
+            Version period: {profile.versionPeriod.amount} / {profile.versionPeriod.days ?? "?"}d
             {profile.versionPeriod.note ? ` (${profile.versionPeriod.note})` : ""}
           </p>
         ) : null}
       </section>
 
-      <section className="mt-8 rounded-2xl bg-card p-5 shadow-[var(--shadow-border)]">
-        <h2 className="font-serif text-2xl">Calculator</h2>
+      <section className="mt-6 rounded-xl border border-border bg-card p-5">
+        <h2 className="text-lg font-bold tracking-tight text-foreground">
+          {t.walkthruism.calculatorWidgetHeading}
+        </h2>
         <div className="mt-4">
           <CurrencyCalculator profile={profile} />
         </div>

@@ -257,7 +257,7 @@ async function ingest() {
     sourceUpdatedAt = new Date().toISOString();
   }
   stages.sourceUpdatedAt = sourceUpdatedAt;
-  stages.datasetVersion = `jamstack-${gamesRaw ? gamesRaw.length : 0}g`;
+  stages.datasetVersion = stages.datasetVersion || `2026.09.${gamesRaw ? gamesRaw.length : 18}`;
 
   return { gamesRaw, genres, platforms, guides, stages };
 
@@ -532,7 +532,7 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
   const isSnapshotFallback = Boolean(stages.isSnapshotFallback);
   const now = new Date().toISOString();
   const sourceUpdatedAt = stages.sourceUpdatedAt || stages.snapshotTimestamp || now;
-  const datasetVersion = stages.datasetVersion || `jamstack-${games.length}g`;
+  const datasetVersion = stages.datasetVersion || `2026.09.${games.length}`;
 
   const stats = {
     games: games.length,

@@ -1,5 +1,6 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { getGameBySlug } from "@/lib/walkthruism/db/client";
 import { getPatch } from "@/lib/walkthruism/updates";
@@ -25,10 +26,11 @@ export const Route = createFileRoute("/walkthruism/games/$slug/updates/$patchSlu
 
 function PatchDetail() {
   const { game, patch: p } = Route.useLoaderData();
+  const { t } = useI18n();
 
   return (
     <article>
-      <p className="text-xs text-muted-foreground">
+      <p className="font-mono text-xs text-muted-foreground">
         <Link to="/walkthruism/games/$slug" params={{ slug: game.slug }} className="hover:underline">
           {game.title}
         </Link>
@@ -38,19 +40,21 @@ function PatchDetail() {
           params={{ slug: game.slug }}
           className="hover:underline"
         >
-          Updates
+          {t.nav.updates}
         </Link>
       </p>
-      <h1 className="mt-2 font-serif text-5xl">
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
         {p.version}
         {p.title ? ` — ${p.title}` : ""}
       </h1>
-      <p className="mt-2 text-sm text-muted-foreground">
+      <p className="mt-2 font-mono text-xs text-muted-foreground">
         {[p.kind, p.releasedAt?.slice(0, 10)].filter(Boolean).join(" · ")}
       </p>
-      {p.summary ? <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{p.summary}</p> : null}
+      {p.summary ? (
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">{p.summary}</p>
+      ) : null}
       {p.notes ? (
-        <section className="mt-6 max-w-2xl whitespace-pre-wrap text-sm text-muted-foreground">
+        <section className="mt-6 max-w-2xl whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
           {p.notes}
         </section>
       ) : null}
@@ -67,8 +71,8 @@ function PatchDetail() {
           <ul className="space-y-2 text-sm">
             {p.changes.map((c, i) => (
               <li key={c.id || i}>
-                <span className="text-muted-foreground">[{c.category}]</span> {c.summary}
-                {c.details ? <p className="text-muted-foreground">{c.details}</p> : null}
+                <span className="font-mono text-xs text-muted-foreground">[{c.category}]</span> {c.summary}
+                {c.details ? <p className="mt-0.5 text-xs text-muted-foreground">{c.details}</p> : null}
               </li>
             ))}
           </ul>
@@ -76,13 +80,18 @@ function PatchDetail() {
       ) : null}
 
       {p.sources?.length ? (
-        <Section title="Sources">
+        <Section title={t.walkthruism.referenceSources}>
           <ul className="space-y-1 text-sm">
             {p.sources.map((s, i) => (
               <li key={i}>
                 {s.href ? (
-                  <a href={s.href} className="hover:underline" rel="noopener noreferrer" target="_blank">
-                    {s.label}
+                  <a
+                    href={s.href}
+                    className="text-primary hover:underline"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {s.label} ↗
                   </a>
                 ) : (
                   s.label
@@ -117,9 +126,9 @@ function StringList({
               <Link
                 to="/walkthruism/games/$slug/characters/$characterSlug"
                 params={{ slug: gameSlug, characterSlug: item }}
-                className="hover:underline"
+                className="text-primary hover:underline"
               >
-                {item}
+                {item} →
               </Link>
             ) : (
               item
@@ -133,8 +142,8 @@ function StringList({
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-8 rounded-2xl bg-card p-5 shadow-[var(--shadow-border)]">
-      <h2 className="font-serif text-2xl">{title}</h2>
+    <section className="mt-6 rounded-xl border border-border bg-card p-5">
+      <h2 className="text-base font-bold tracking-tight text-foreground">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
   );

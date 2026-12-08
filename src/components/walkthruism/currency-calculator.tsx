@@ -3,10 +3,12 @@ import {
   calculateCurrency,
   type GameCurrencyProfile,
 } from "@/lib/walkthruism/currency";
+import { resolveLocalized, useI18n } from "@/lib/i18n";
 
 type Props = { profile: GameCurrencyProfile };
 
 export function CurrencyCalculator({ profile }: Props) {
+  const { lang } = useI18n();
   const [mode, setMode] = useState<"7" | "14" | "30" | "custom" | "version">("30");
   const [customDays, setCustomDays] = useState("21");
 
@@ -36,7 +38,11 @@ export function CurrencyCalculator({ profile }: Props) {
           <button
             key={id}
             type="button"
-            className={`rounded-full px-3 py-1.5 text-sm ${mode === id ? "bg-secondary text-foreground" : "text-muted-foreground"}`}
+            className={`rounded-lg border px-3 py-1.5 text-sm transition-colors ${
+              mode === id
+                ? "border-foreground bg-foreground text-background font-medium"
+                : "border-border bg-card text-muted-foreground hover:text-foreground"
+            }`}
             onClick={() => setMode(id)}
           >
             {label}
@@ -56,7 +62,13 @@ export function CurrencyCalculator({ profile }: Props) {
       ) : null}
       {mode === "version" && !profile.versionPeriod ? (
         <p className="text-sm text-muted-foreground">
-          Dataset belum punya versionPeriod untuk game ini — hasil memakai fallback hari.
+          {resolveLocalized(
+            lang,
+            "No version period configured for this game — showing daily fallback.",
+            "Dataset belum punya periode versi untuk game ini — memakai fallback hari.",
+            "Durung ana periode versi kanggo game iki — nganggo fallback dina.",
+            "このゲームのバージョン期間が未設定のため、日割りフォールバックを表示しています。",
+          )}
         </p>
       ) : null}
 
@@ -75,7 +87,7 @@ export function CurrencyCalculator({ profile }: Props) {
       </div>
 
       <div>
-        <h3 className="font-serif text-xl">Breakdown</h3>
+        <h3 className="text-base font-bold text-foreground">Breakdown</h3>
         <ul className="mt-2 space-y-1 text-sm text-muted-foreground">
           {Object.entries(result.breakdown).map(([k, v]) =>
             v ? (
@@ -92,7 +104,7 @@ export function CurrencyCalculator({ profile }: Props) {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-secondary/40 px-4 py-3">
+    <div className="rounded-xl border border-border bg-card px-4 py-3">
       <p className="text-xs text-muted-foreground">{label}</p>
       <p className="mt-1 font-medium tabular-nums">{value}</p>
     </div>

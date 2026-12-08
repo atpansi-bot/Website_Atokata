@@ -51,7 +51,9 @@ interface QuickTarget {
     | "troubleshooting"
     | "status"
     | "contact"
-    | "game";
+    | "game"
+    | "hobby"
+    | "social";
   badge: string;
   keywords: string[];
 }
@@ -69,12 +71,42 @@ const QUICK_TARGETS: QuickTarget[] = [
     keywords: ["profil", "profile", "tentang", "about", "bio", "atokata"],
   },
   {
+    id: "nav-gallery",
+    title: "Visual Gallery",
+    description: "Line illustrations, sketches, and quiet pixel art studies.",
+    href: "/gallery",
+    category: "profile",
+    iconType: "hobby",
+    badge: "Gallery",
+    keywords: ["galeri", "gallery", "ilustrasi", "pixel art", "sketsa", "gambar", "seni"],
+  },
+  {
+    id: "nav-lab",
+    title: "Lab & Experiments",
+    description: "Standalone utilities, WIP sketches, and informal scratch notes.",
+    href: "/lab",
+    category: "project",
+    iconType: "project",
+    badge: "Lab",
+    keywords: ["lab", "experiment", "eksperimen", "sketsa", "scratchpad", "prototype"],
+  },
+  {
+    id: "nav-logbook",
+    title: "Logbook & Field Notes",
+    description: "Solo trip notes, coding experiment logs, and visual archive notes.",
+    href: "/logbook",
+    category: "profile",
+    iconType: "profile",
+    badge: "Logbook",
+    keywords: ["logbook", "field notes", "catatan", "perjalanan", "eksperimen", "arsip"],
+  },
+  {
     id: "nav-social",
     title: "Social Links",
     description: "Where to find me across GitHub, Discord, and other channels.",
     href: "/social",
     category: "profile",
-    iconType: "profile",
+    iconType: "social",
     badge: "Social",
     keywords: ["sosial", "social", "github", "discord", "link", "kontak"],
   },

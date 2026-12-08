@@ -11,15 +11,15 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold tracking-wide border transition-transform duration-100",
-        tone === "default" && "bg-secondary text-secondary-foreground border-border/80",
-        tone === "ok" && "bg-emerald-50 text-emerald-700 border-emerald-300",
-        tone === "warn" && "bg-amber-50 text-amber-800 border-amber-300",
-        tone === "muted" && "bg-muted/70 text-muted-foreground border-border",
-        tone === "coral" && "bg-rose-50 text-rose-700 border-rose-200",
-        tone === "blue" && "bg-sky-50 text-sky-700 border-sky-200",
-        tone === "lavender" && "bg-purple-50 text-purple-700 border-purple-200",
-        tone === "pink" && "bg-pink-50 text-pink-700 border-pink-200",
+        "inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-[11px] font-medium tracking-tight border whitespace-nowrap shrink-0",
+        tone === "default" && "bg-secondary text-secondary-foreground border-border",
+        tone === "ok" && "bg-emerald-50/70 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70",
+        tone === "warn" && "bg-amber-50/70 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/70",
+        tone === "muted" && "bg-muted text-muted-foreground border-border",
+        tone === "coral" && "bg-accent text-accent-foreground border-primary/25",
+        tone === "blue" && "bg-slate-100 text-slate-800 border-slate-300 dark:bg-slate-800/60 dark:text-slate-200 dark:border-slate-700",
+        tone === "lavender" && "bg-secondary text-secondary-foreground border-border",
+        tone === "pink" && "bg-accent text-accent-foreground border-primary/25",
         className,
       )}
       {...props}

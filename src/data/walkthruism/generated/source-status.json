@@ -1,1 +1,19 @@
-{"generatedAt":"2026-09-25T15:30:21.316Z","sourceUpdatedAt":"2026-09-25T15:29:42.991Z","datasetVersion":"jamstack-65g","freshness":"live","isSnapshotFallback":false,"sourceStatus":"ok","primarySource":"github-json","lastCheckedAt":"2026-09-25T15:30:21.316Z","lastValidatedAt":"2026-09-25T15:30:21.316Z","snapshotTimestamp":"2026-09-25T15:30:21.316Z","itemCounts":{"games":65,"guides":9,"genres":36,"platforms":10,"characters":0},"warning":null,"stages":{"source":"github-json","isSnapshotFallback":false,"snapshotTimestamp":null,"warning":null,"sourceUpdatedAt":"2026-09-25T15:29:42.991Z","datasetVersion":"jamstack-65g"}}
+{
+  "generatedAt": "2026-12-05T06:17:17.851Z",
+  "sourceUpdatedAt": "2026-09-15T00:00:00.000Z",
+  "datasetVersion": "2026.09.10",
+  "freshness": "snapshot-fallback",
+  "isSnapshotFallback": true,
+  "sourceStatus": "unavailable",
+  "primarySource": "snapshot",
+  "lastCheckedAt": "2026-12-05T06:17:17.851Z",
+  "snapshotTimestamp": "2026-09-15T00:00:00.000Z",
+  "itemCounts": {
+    "games": 10,
+    "guides": 5,
+    "genres": 4,
+    "platforms": 3,
+    "characters": 2
+  },
+  "warning": "Simulated offline condition"
+}

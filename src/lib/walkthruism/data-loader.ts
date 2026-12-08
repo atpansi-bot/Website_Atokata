@@ -8,6 +8,8 @@
  * - Compressed payload handling
  */
 
+import { DATASET_VERSION } from "../attribution/versioning.ts";
+
 interface CacheEntry<T> {
   data: T;
   timestamp: number;
@@ -21,6 +23,16 @@ const DEFAULT_STORAGE_TTL_MS = 60 * 60 * 1000; // 1 hour
 
 function isBrowser(): boolean {
   return typeof window !== "undefined";
+}
+
+/**
+ * Appends the active deterministic dataset version as a query parameter
+ * to guarantee optimal CDN caching and avoid unnecessary database requests.
+ */
+export function withDatasetVersion(url: string, version: string = DATASET_VERSION): string {
+  if (!url || url.includes("?v=") || url.includes("&v=")) return url;
+  const separator = url.includes("?") ? "&" : "?";
+  return `${url}${separator}v=${encodeURIComponent(version)}`;
 }
 
 function getSessionItem<T>(key: string): T | null {
@@ -54,10 +66,11 @@ function setSessionItem<T>(key: string, data: T): void {
  */
 export async function fetchCachedJson<T>(
   url: string,
-  options?: { ttlMs?: number; skipStorage?: boolean },
+  options?: { ttlMs?: number; skipStorage?: boolean; versioned?: boolean },
 ): Promise<T> {
+  const finalUrl = options?.versioned ? withDatasetVersion(url) : url;
   const ttl = options?.ttlMs ?? DEFAULT_MEMORY_TTL_MS;
-  const cacheKey = url;
+  const cacheKey = finalUrl;
 
   // 1. In-memory check
   const mem = MEMORY_CACHE.get(cacheKey);

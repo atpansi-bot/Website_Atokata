@@ -1,14 +1,15 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
-import { faqs, helpCategories } from "@/data/help";
+import { faqs, helpCategories, localizeHelpCategory } from "@/data/help";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/help/faq")({
   head: () => ({
     ...pageHead({
       title: "FAQ",
-      description: "Pertanyaan yang sering muncul tentang situs Atokata.",
+      description: "Common questions about the Atokata site and ecosystem.",
       path: "/help/faq",
     }),
     scripts: [
@@ -30,30 +31,41 @@ export const Route = createFileRoute("/help/faq")({
 });
 
 function FaqPage() {
+  const { lang, t } = useI18n();
+  const isId = lang === "id";
+
   return (
     <>
       <Breadcrumbs
         items={[
-          { label: "Hub Atokata", href: "https://atokata.my.id" },
-          { label: "Bantuan", to: "/help" },
-          { label: "FAQ" },
+          { label: t.nav.mainHub, href: "https://atokata.my.id" },
+          { label: t.nav.help, to: "/help" },
+          { label: t.nav.faq },
         ]}
       />
-      <PageHeader eyebrow="FAQ" title="Pertanyaan yang sering muncul" />
-      {helpCategories.map((category) => {
+      <PageHeader
+        eyebrow={t.nav.faq}
+        title={isId ? "Pertanyaan yang Sering Muncul" : "Frequently Asked Questions"}
+      />
+      {helpCategories.map((rawCategory) => {
+        const category = localizeHelpCategory(rawCategory, lang);
         const items = faqs.filter((faq) => faq.category === category.id);
         if (items.length === 0) return null;
         return (
           <section key={category.id} className="mb-10">
-            <h2 className="font-serif text-2xl">{category.name}</h2>
+            <h2 className="text-xl font-bold text-foreground">{category.displayName}</h2>
             <dl className="mt-4 grid gap-4">
               {items.map((faq) => (
-                <div key={faq.id} className="rounded-2xl bg-card p-5 shadow-[var(--shadow-border)]">
-                  <dt className="text-foreground">{faq.question}</dt>
-                  <dd className="mt-2 text-sm text-muted-foreground">{faq.answer}</dd>
-                  <p className="mt-2 text-sm">
-                    <Link to="/help/$slug" params={{ slug: faq.id }} className="hover:underline">
-                      Baca selengkapnya
+                <div key={faq.id} className="rounded-xl border border-border bg-card p-5">
+                  <dt className="font-semibold text-foreground">
+                    {isId ? faq.questionId : faq.question}
+                  </dt>
+                  <dd className="mt-2 text-sm text-muted-foreground">
+                    {isId ? faq.answerId : faq.answer}
+                  </dd>
+                  <p className="mt-3 font-mono text-xs">
+                    <Link to="/help/$slug" params={{ slug: faq.id }} className="text-primary hover:underline">
+                      {t.common.readMore} →
                     </Link>
                   </p>
                 </div>

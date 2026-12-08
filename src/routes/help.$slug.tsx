@@ -1,7 +1,8 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
-import { getHelpArticle, helpCategories } from "@/data/help";
+import { getHelpArticle, helpCategories, localizeHelpArticle, localizeHelpCategory } from "@/data/help";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/help/$slug")({
@@ -12,34 +13,42 @@ export const Route = createFileRoute("/help/$slug")({
   },
   head: ({ loaderData }) =>
     pageHead({
-      title: loaderData?.article.title ?? "Bantuan",
-      description: loaderData?.article.summary ?? "",
+      title: loaderData?.article.titleEn ?? "Help",
+      description: loaderData?.article.summaryEn ?? "",
       path: `/help/${loaderData?.article.slug ?? ""}`,
     }),
   component: HelpArticlePage,
 });
 
 function HelpArticlePage() {
-  const { article } = Route.useLoaderData();
-  const category = helpCategories.find((item) => item.id === article.category);
+  const { article: rawArticle } = Route.useLoaderData();
+  const { lang, t } = useI18n();
+  const article = localizeHelpArticle(rawArticle, lang);
+  const rawCategory = helpCategories.find((item) => item.id === article.category);
+  const category = rawCategory ? localizeHelpCategory(rawCategory, lang) : undefined;
+
   return (
     <>
       <Breadcrumbs
         items={[
-          { label: "Hub Atokata", href: "https://atokata.my.id" },
-          { label: "Bantuan", to: "/help" },
-          { label: article.title },
+          { label: t.nav.mainHub, href: "https://atokata.my.id" },
+          { label: t.nav.help, to: "/help" },
+          { label: article.displayTitle },
         ]}
       />
-      <PageHeader eyebrow={category?.name ?? "Bantuan"} title={article.title} description={article.summary} />
-      <article className="max-w-2xl space-y-4 text-muted-foreground">
-        {article.body.map((paragraph) => (
+      <PageHeader
+        eyebrow={category?.displayName ?? t.nav.help}
+        title={article.displayTitle}
+        description={article.displaySummary}
+      />
+      <article className="max-w-prose space-y-4 text-sm leading-relaxed text-muted-foreground">
+        {article.displayBody.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </article>
-      <p className="mt-8 text-sm">
-        <Link to="/help/faq" className="hover:underline">
-          Kembali ke FAQ
+      <p className="mt-8 font-mono text-xs">
+        <Link to="/help/faq" className="text-primary hover:underline">
+          ← {t.nav.faq}
         </Link>
       </p>
     </>

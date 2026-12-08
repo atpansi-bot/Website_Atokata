@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { listGenres, listPlatforms } from "@/lib/walkthruism/db/client";
 import { validateFilterSearch } from "@/lib/walkthruism/filter";
@@ -18,9 +19,9 @@ export const Route = createFileRoute("/walkthruism/games/")({
   }),
   head: () =>
     pageHead({
-      title: "Cari game",
+      title: "Browse Games",
       description:
-        "Pencarian & filter global Walkthruism dengan AND/OR/NOT dan URL yang dapat di-bookmark.",
+        "Walkthruism global game search and schema-driven filter with shareable URL parameters.",
       path: "/walkthruism/games",
     }),
   component: GamesSearchPage,
@@ -29,16 +30,19 @@ export const Route = createFileRoute("/walkthruism/games/")({
 function GamesSearchPage() {
   const { genres, platforms } = Route.useLoaderData();
   const search = Route.useSearch();
+  const { t } = useI18n();
 
   return (
     <>
-      <h1 className="font-serif text-4xl">Cari game</h1>
+      <h1 className="text-3xl font-bold tracking-tight text-foreground">
+        {t.walkthruism.searchPageTitle}
+      </h1>
       <div className="mt-6">
         <Suspense
           fallback={
-            <div className="flex h-48 items-center justify-center rounded-xl border border-border/50 bg-card/40">
-              <span className="text-sm text-muted-foreground animate-pulse">
-                Memuat pencarian game…
+            <div className="flex h-48 items-center justify-center rounded-xl border border-border bg-card">
+              <span className="text-sm text-muted-foreground">
+                {t.walkthruism.searchPageLoading}
               </span>
             </div>
           }

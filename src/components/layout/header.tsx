@@ -1,13 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Search } from "lucide-react";
-import {
-  siteConfig,
-  subdomains,
-  type SiteVariant,
-} from "@/data/site";
+import { siteConfig, subdomains, type SiteVariant } from "@/data/site";
 import { useUiStore } from "@/lib/ui-store";
 import { useI18n } from "@/lib/i18n";
-import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { cn } from "@/lib/utils";
@@ -48,19 +43,6 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
     }
   })();
 
-  const subtitle = (() => {
-    switch (variant) {
-      case "help":
-        return t.help.subtitle;
-      case "walkthruism":
-        return t.walkthruism.subtitle;
-      case "botforge":
-        return t.botforge.subtitle;
-      default:
-        return t.home.tagline;
-    }
-  })();
-
   const items: NavItem[] = (() => {
     switch (variant) {
       case "help":
@@ -69,75 +51,53 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
           { to: "/help/faq", label: t.nav.faq },
           { to: "/help/troubleshooting", label: t.nav.troubleshooting },
           { to: "/help/projects", label: t.nav.projects },
-          { to: "/help/status", label: t.nav.status },
           { to: "/help/contact", label: t.nav.contact },
         ];
       case "walkthruism":
         return [
           { to: "/walkthruism", label: t.nav.home },
-          { to: "/walkthruism/games", label: t.common.searchPrompt },
+          { to: "/walkthruism/games", label: t.nav.search },
           { to: "/walkthruism/guides", label: t.walkthruism.guidesButton },
+          { to: "/walkthruism/calculator", label: t.nav.calculator },
+          { to: "/walkthruism/taxonomy", label: t.nav.taxonomy },
         ];
       case "botforge":
         return [{ to: "/botforge", label: t.nav.home }];
       default:
         return [
           { to: "/profile", label: t.nav.profile },
+          { to: "/gallery", label: t.nav.gallery },
           { to: "/projects", label: t.nav.projects },
-          { to: "/social", label: t.nav.social },
-          { to: "/hobbies", label: t.nav.hobbies },
+          { to: "/logbook", label: t.nav.logbook },
           { to: "/games", label: t.nav.games },
-          { to: "/activity", label: t.nav.activity },
         ];
     }
   })();
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-border/80 bg-background/95 backdrop-blur-md">
-      {/* Clean Top Ticker Strip */}
-      <div className="border-b border-border/60 bg-secondary/40 px-4 py-1.5 text-center text-xs font-medium text-muted-foreground">
-        <span className="inline-flex items-center gap-2">
-          <span className="rounded bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary">
+    <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xs">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 md:px-8">
+        {/* Zone 1: Single-line Wordmark */}
+        <div className="flex items-baseline gap-3 shrink-0">
+          <Link
+            to={brand.to}
+            className="text-base font-bold tracking-tight text-foreground transition-colors hover:text-primary whitespace-nowrap shrink-0"
+            aria-label={brand.aria}
+          >
             {brand.label}
-          </span>
-          <span className="text-muted-foreground/40">|</span>
-          <span className="truncate max-w-[280px] sm:max-w-none">{subtitle}</span>
-          <span className="hidden sm:inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-bold">
-            <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            {t.common.online}
-          </span>
-        </span>
-      </div>
-
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 md:px-6">
-        <Link
-          to={brand.to}
-          className="flex items-center gap-2 text-xl font-black tracking-tight text-foreground transition-transform hover:scale-105"
-          aria-label={brand.aria}
-        >
-          <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-sm font-black text-white shadow-xs">
-            A
-          </span>
-          <span className="bg-gradient-to-r from-foreground to-primary bg-clip-text text-transparent">
-            {brand.label}
-          </span>
-        </Link>
-
-        {variant !== "main" ? (
-          <span className="hidden items-center gap-1.5 text-xs text-muted-foreground sm:inline-flex">
-            <span className="rounded-full bg-secondary px-2 py-0.5 font-bold uppercase tracking-wider text-[10px]">
-              Atokata
-            </span>
+          </Link>
+          {variant !== "main" ? (
             <a
               href={siteConfig.canonicalUrl}
-              className="rounded-full border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground shadow-2xs hover:bg-secondary"
+              className="hidden sm:inline-block font-mono text-xs text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap shrink-0"
             >
-              {t.nav.mainHub} ↗
+              / {t.nav.mainHub}
             </a>
-          </span>
-        ) : null}
+          ) : null}
+        </div>
 
-        <nav className="ml-4 hidden items-center gap-1.5 lg:flex" aria-label="Main Navigation">
+        {/* Zone 2: Clean Single-Line Text Navigation */}
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main Navigation">
           {items.map((item) => {
             const active =
               item.to === "/" || item.to === "/help" || item.to === "/walkthruism" || item.to === "/botforge"
@@ -148,10 +108,10 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
                 key={item.to}
                 to={item.to}
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 text-xs font-bold transition-all duration-150",
+                  "relative py-1 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0",
                   active
-                    ? "bg-primary text-white shadow-xs"
-                    : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                    ? "text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:bg-primary"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
                 aria-current={active ? "page" : undefined}
               >
@@ -161,36 +121,21 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
-          <Button
-            variant="outline"
-            className="hidden min-w-44 justify-between rounded-full border-border/80 bg-card text-muted-foreground shadow-2xs hover:border-primary/50 md:inline-flex"
+        {/* Zone 3: Minimal Utility Controls */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
             onClick={() => setSearchOpen(true)}
             aria-keyshortcuts="/ Control+K"
-          >
-            <span className="flex items-center gap-2">
-              <Search className="size-4 text-primary" />
-              <span className="text-xs font-medium">{t.common.searchPlaceholder}</span>
-            </span>
-            <span className="flex items-center gap-1">
-              <kbd className="rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground">
-                /
-              </kbd>
-              <kbd className="hidden lg:inline-block rounded bg-secondary px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground">
-                Ctrl+K
-              </kbd>
-            </span>
-          </Button>
-
-          <Button
-            variant="outline"
-            size="icon"
-            className="rounded-full bg-card md:hidden"
-            onClick={() => setSearchOpen(true)}
             aria-label={t.common.searchPrompt}
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-card px-3 text-xs text-muted-foreground transition-colors hover:border-foreground/35 hover:text-foreground whitespace-nowrap shrink-0"
           >
-            <Search className="size-4" />
-          </Button>
+            <Search className="size-3.5 shrink-0" aria-hidden="true" />
+            <span className="hidden md:inline font-medium">{t.common.searchPrompt}</span>
+            <kbd className="hidden lg:inline-block font-mono text-[10px] text-muted-foreground/80">
+              /
+            </kbd>
+          </button>
 
           <LanguageSwitcher />
           <ThemeToggle />

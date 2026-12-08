@@ -1,14 +1,14 @@
 export const siteConfig = {
   name: "Atokata",
-  tagline: "Profil digital untuk proyek, komunitas, dan minat yang sedang dikerjakan.",
+  tagline: "Projects, field notes, and quiet visual studies.",
   description:
-    "Situs personal Atokata: profil, direktori proyek, tautan sosial, minat, preferensi game, dan pusat bantuan.",
+    "Personal site of Atokata: projects, field notes, visual gallery, game rankings, and direct documentation.",
   canonicalHost: "atokata.my.id",
   canonicalUrl: "https://atokata.my.id",
-  locale: "id-ID",
-  language: "id",
+  locale: "en-US",
+  language: "en",
   emailDestinationNote:
-    "Pesan dikirim ke tujuan yang dikonfigurasi di server. Alamat pribadi tidak dipublikasikan.",
+    "Messages forward to configured server endpoints. Private addresses are never exposed.",
   copyrightStart: 2026,
 } as const;
 
@@ -25,14 +25,14 @@ export const subdomains = {
     url: "https://botforge.atokata.my.id",
     path: "/botforge",
     brand: "Botforge",
-    tagline: "Bengkel bot yang benar-benar dipakai.",
+    tagline: "Small bots maintained for everyday community tasks.",
   },
   help: {
     host: "help.atokata.my.id",
     url: "https://help.atokata.my.id",
     path: "/help",
     brand: "Help",
-    tagline: "Bantuan, dokumentasi, dan dukungan Atokata.",
+    tagline: "Guides, service status, and direct contact for Atokata.",
   },
 } as const;
 
@@ -66,13 +66,6 @@ export function detectSiteFromPath(pathname: string): SiteVariant {
   return "main";
 }
 
-
-/**
- * Browser URL on a subdomain uses short paths (`help.atokata.my.id/faq`).
- * The route tree still uses prefixed paths (`/help/faq`). These helpers
- * map between them so the client router matches the same pages SSR saw
- * after Vercel host rewrites.
- */
 export function browserPathToAppPath(pathname: string, hostname: string): string {
   const host = hostname.toLowerCase().split(":")[0] ?? "";
   const path = !pathname || pathname === "" ? "/" : pathname;
@@ -116,12 +109,6 @@ export function sitePath(site: EcosystemSite, path = ""): string {
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-/**
- * Cross-site link into the ecosystem.
- * - Production (atokata.my.id / *.atokata.my.id): always absolute subdomain
- *   e.g. help.atokata.my.id — never atokata.my.id/help
- * - Preview / local only: in-app path so the sandbox stays usable without DNS
- */
 export function ecosystemHref(site: EcosystemSite, path = "", hostname?: string): string {
   const suffix = !path || path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   if (hostname) {
@@ -131,15 +118,12 @@ export function ecosystemHref(site: EcosystemSite, path = "", hostname?: string)
       host === `www.${siteConfig.canonicalHost}` ||
       host.endsWith(`.${siteConfig.canonicalHost}`);
     if (!onAtokata) {
-      // Preview / localhost / sandbox
       return sitePath(site, path);
     }
   }
-  // Default and production: real subdomain URL
   return `https://${subdomains[site].host}${suffix}`;
 }
 
-/** Absolute URL for a site (always subdomain form). */
 export function ecosystemAbsolute(site: EcosystemSite, path = ""): string {
   const suffix = !path || path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   return `https://${subdomains[site].host}${suffix}`;
@@ -150,16 +134,11 @@ export function isAnyEcosystemHost(hostname: string): boolean {
   return (Object.values(subdomains) as { host: string }[]).some((s) => s.host === host);
 }
 
-/** Absolute URL on the main hub (atokata.my.id). */
 export function mainSiteAbsolute(path = "/"): string {
   if (!path || path === "/") return siteConfig.canonicalUrl;
   return `${siteConfig.canonicalUrl}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-/**
- * When the visitor is on a project/help subdomain, main-hub paths must open
- * atokata.my.id — never stay on help.atokata.my.id/games etc.
- */
 export function mainSiteHref(path = "/", hostname?: string): string {
   const normalized = !path || path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
   if (hostname && isAnyEcosystemHost(hostname)) {
@@ -171,10 +150,6 @@ export function mainSiteHref(path = "/", hostname?: string): string {
   return mainSiteAbsolute(normalized);
 }
 
-/**
- * Resolve any in-app href to the correct host.
- * Prevents help.atokata.my.id/games and atokata.my.id/help.
- */
 export function resolveNavHref(href: string, hostname?: string): string {
   if (href.startsWith("http://") || href.startsWith("https://")) return href;
 
@@ -199,7 +174,6 @@ export function resolveNavHref(href: string, hostname?: string): string {
     if (href.startsWith("/botforge")) {
       return ecosystemAbsolute("botforge", href.slice("/botforge".length) || "/");
     }
-    // Main hub paths (and anything else not belonging to this subdomain)
     return mainSiteAbsolute(href === "/" ? "/" : href);
   }
 
@@ -215,45 +189,49 @@ export function resolveNavHref(href: string, hostname?: string): string {
 }
 
 export const mainNav = [
-  { to: "/profile", label: "Profil" },
-  { to: "/projects", label: "Proyek" },
-  { to: "/social", label: "Sosial" },
-  { to: "/hobbies", label: "Minat" },
-  { to: "/games", label: "Game" },
-  { to: "/activity", label: "Aktivitas" },
+  { to: "/profile", label: "Profile" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/projects", label: "Projects" },
+  { to: "/logbook", label: "Logbook" },
+  { to: "/social", label: "Social" },
+  { to: "/hobbies", label: "Hobbies" },
+  { to: "/games", label: "Games" },
+  { to: "/activity", label: "Activity" },
 ] as const;
 
 /** Help site navigation — only real routes that exist. */
 export const helpNav = [
-  { to: "/help", label: "Beranda" },
+  { to: "/help", label: "Home" },
   { to: "/help/faq", label: "FAQ" },
-  { to: "/help/troubleshooting", label: "Pemecahan masalah" },
-  { to: "/help/projects", label: "Proyek" },
+  { to: "/help/troubleshooting", label: "Troubleshooting" },
+  { to: "/help/projects", label: "Projects" },
   { to: "/help/status", label: "Status" },
-  { to: "/help/contact", label: "Kontak" },
+  { to: "/help/contact", label: "Contact" },
 ] as const;
 
 /** Project site navigation — only real content pages (no fake sections). */
 export const walkthruismNav = [
-  { to: "/walkthruism", label: "Beranda" },
-  { to: "/walkthruism/games", label: "Cari" },
-  { to: "/walkthruism/guides", label: "Panduan" },
+  { to: "/walkthruism", label: "Home" },
+  { to: "/walkthruism/games", label: "Browse" },
+  { to: "/walkthruism/guides", label: "Guides" },
+  { to: "/walkthruism/calculator", label: "Calculator" },
+  { to: "/walkthruism/taxonomy", label: "Taxonomy" },
 ] as const;
 
-export const botforgeNav = [{ to: "/botforge", label: "Beranda" }] as const;
+export const botforgeNav = [{ to: "/botforge", label: "Home" }] as const;
 
 export const mobileNav = [
-  { to: "/", label: "Beranda", icon: "home" },
-  { to: "/projects", label: "Proyek", icon: "projects" },
-  { to: "/social", label: "Sosial", icon: "social" },
-  { to: "/games", label: "Game", icon: "games" },
-  { to: "/help", label: "Bantuan", icon: "help" },
+  { to: "/", label: "Home", icon: "home" },
+  { to: "/gallery", label: "Gallery", icon: "gallery" },
+  { to: "/logbook", label: "Logbook", icon: "logbook" },
+  { to: "/projects", label: "Projects", icon: "projects" },
+  { to: "/games", label: "Games", icon: "games" },
 ] as const;
 
 export const helpMobileNav = [
-  { to: "/help", label: "Beranda", icon: "home" },
+  { to: "/help", label: "Home", icon: "home" },
   { to: "/help/faq", label: "FAQ", icon: "faq" },
-  { to: "/help/search", label: "Cari", icon: "search" },
+  { to: "/help/search", label: "Search", icon: "search" },
   { to: "/help/status", label: "Status", icon: "status" },
-  { to: "/help/contact", label: "Kontak", icon: "contact" },
+  { to: "/help/contact", label: "Contact", icon: "contact" },
 ] as const;

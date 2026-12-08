@@ -1,28 +1,106 @@
-import { Moon, Sun } from "lucide-react";
-import { useTheme } from "@/lib/theme";
-import { Button } from "@/components/ui/button";
+import { useState, useRef, useEffect } from "react";
+import { Moon, Sun, Monitor, Check } from "lucide-react";
+import { useTheme, type Theme } from "@/lib/theme";
 
-export function ThemeToggle({ className }: { className?: string }) {
-  const { isDark, toggleTheme, mounted } = useTheme();
+interface ThemeToggleProps {
+  className?: string;
+}
+
+export function ThemeToggle({ className = "" }: ThemeToggleProps) {
+  const { theme, resolvedTheme, setTheme, mounted } = useTheme();
+  const [open, setOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+    if (open) {
+      window.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => window.removeEventListener("mousedown", handleClickOutside);
+  }, [open]);
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape" && open) {
+        setOpen(false);
+      }
+    }
+    if (open) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
+  const options: Array<{ id: Theme; label: string; icon: typeof Sun }> = [
+    { id: "system", label: "Sistem", icon: Monitor },
+    { id: "light", label: "Terang", icon: Sun },
+    { id: "dark", label: "Gelap", icon: Moon },
+  ];
+
+  const currentIcon = () => {
+    if (!mounted) return <span className="size-4 opacity-0" />;
+    if (theme === "system") return <Monitor className="size-4 text-muted-foreground" />;
+    if (theme === "dark") return <Moon className="size-4 text-primary" />;
+    return <Sun className="size-4 text-primary" />;
+  };
+
+  const currentLabel = () => {
+    if (theme === "system") return `Sistem (${resolvedTheme})`;
+    if (theme === "dark") return "Gelap";
+    return "Terang";
+  };
 
   return (
-    <Button
-      variant="outline"
-      size="icon"
-      onClick={toggleTheme}
-      className={`relative size-9 rounded-full border-border/80 bg-card text-foreground shadow-xs transition-colors hover:border-primary hover:bg-secondary ${className ?? ""}`}
-      title={mounted ? (isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap") : "Ganti tema"}
-      aria-label={mounted ? (isDark ? "Ganti ke mode terang" : "Ganti ke mode gelap") : "Ganti tema"}
-    >
-      {mounted ? (
-        isDark ? (
-          <Sun className="size-4 text-amber-400 transition-transform hover:rotate-45" />
-        ) : (
-          <Moon className="size-4 text-slate-700 transition-transform hover:-rotate-12" />
-        )
-      ) : (
-        <span className="size-4 opacity-0" />
+    <div ref={containerRef} className="relative inline-block">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        aria-label={`Pilih tema tampilan, saat ini: ${currentLabel()}`}
+        title={`Tema: ${currentLabel()}`}
+        className={`inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:border-foreground/35 hover:bg-secondary/60 focus-visible:ring-2 focus-visible:ring-ring ${className}`}
+      >
+        {currentIcon()}
+      </button>
+
+      {open && (
+        <div
+          role="listbox"
+          aria-label="Pilihan Tema"
+          className="absolute right-0 top-full z-50 mt-2 w-40 rounded-lg border border-border bg-popover p-1 shadow-md"
+        >
+          {options.map((opt) => {
+            const Icon = opt.icon;
+            const isSelected = theme === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                onClick={() => {
+                  setTheme(opt.id);
+                  setOpen(false);
+                }}
+                className={`flex min-h-10 w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-secondary ${
+                  isSelected ? "bg-secondary text-primary font-semibold" : "text-foreground"
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <Icon className={`size-3.5 ${isSelected ? "text-primary" : "text-muted-foreground"}`} />
+                  <span>{opt.label}</span>
+                </div>
+                {isSelected && <Check className="size-3.5 text-primary" />}
+              </button>
+            );
+          })}
+        </div>
       )}
-    </Button>
+    </div>
   );
 }

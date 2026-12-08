@@ -1,8 +1,10 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { rankingCategories, games } from "@/data/games";
 import { overallRanking } from "@/lib/games/ranking";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { ecosystemAbsolute } from "@/data/site";
 
@@ -20,8 +22,8 @@ export const Route = createFileRoute("/games/")({
   }),
   head: () =>
     pageHead({
-      title: "Game",
-      description: "Preferensi game Atokata: enam kategori penilaian dan ranking yang tersimpan sebagai dataset.",
+      title: "Games",
+      description: "Atokata game preferences: six weighted evaluation categories stored as a static dataset.",
       path: "/games",
     }),
   component: GamesIndex,
@@ -30,6 +32,7 @@ export const Route = createFileRoute("/games/")({
 function GamesIndex() {
   const overall = overallRanking();
   const search = Route.useSearch();
+  const { lang, t } = useI18n();
   const wantsCatalog = Boolean(search.q || search.genre || search.platform);
   const catalogUrl = (() => {
     const p = new URLSearchParams();
@@ -43,105 +46,104 @@ function GamesIndex() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Beranda", to: "/" }, { label: "Game" }]} />
+      <Breadcrumbs items={[{ label: t.nav.home, to: "/" }, { label: t.nav.games }]} />
       <PageHeader
-        eyebrow="Gaming"
-        title="Preferensi, bukan daftar favorit"
-        description="Sembilan judul dinilai di enam kategori. Gameplay lebih diutamakan daripada mutu teknis."
+        eyebrow={t.games.eyebrow}
+        title={t.games.title}
+        description={t.games.description}
       />
+
       {wantsCatalog ? (
-        <div className="mb-6 rounded-2xl border border-border bg-card p-4 text-sm shadow-[var(--shadow-border)]">
-          <p>
-            Parameter pencarian katalog (<code className="text-xs">q</code>, genre, platform) mengarah ke{" "}
-            <strong>Walkthruism</strong>, database game global — bukan ranking pribadi di halaman ini.
+        <div className="mb-8 rounded-xl border border-border bg-card p-5 text-sm">
+          <p className="text-muted-foreground">
+            {lang === "id"
+              ? "Parameter pencarian katalog (q, genre, platform) mengarah ke Walkthruism sebagai database game global, bukan ranking pribadi di halaman ini."
+              : "Catalog search filters (q, genre, platform) belong to the Walkthruism global database rather than personal rankings here."}
           </p>
           <p className="mt-2">
-            <a href={catalogUrl} className="font-medium text-primary underline">
-              Buka hasil di Walkthruism
+            <a href={catalogUrl} className="font-mono text-xs font-medium text-primary hover:underline">
+              {t.games.walkthruismCatalogButton} ↗
             </a>
           </p>
         </div>
-      ) : (
-        <p className="mb-4 text-sm text-muted-foreground">
-          Cari di database global:{" "}
-          <a href={ecosystemAbsolute("walkthruism", "/games")} className="underline">
-            walkthruism.atokata.my.id/games
-          </a>
-        </p>
-      )}
-      <div className="flex flex-wrap gap-2">
-        <Link to="/games/rankings" className="rounded-full bg-primary px-5 py-2 text-xs font-bold text-white shadow-xs hover:opacity-90 active:scale-95">
-          ★ Ranking Lengkap
+      ) : null}
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        <Link
+          to="/games/rankings"
+          className="inline-flex min-h-10 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground hover:opacity-90"
+        >
+          {t.games.rankingsButton}
         </Link>
-        <Link to="/games/preferences" className="rounded-full border border-border bg-white px-5 py-2 text-xs font-bold text-foreground shadow-2xs hover:bg-secondary active:scale-95">
-          ◎ Preferensi Matriks
+        <Link
+          to="/games/preferences"
+          className="inline-flex min-h-10 items-center rounded-lg border border-border bg-card px-4 text-xs font-medium text-foreground hover:bg-secondary"
+        >
+          {t.games.preferencesButton}
         </Link>
-        <Link to="/games/categories" className="rounded-full border border-border bg-white px-5 py-2 text-xs font-bold text-foreground shadow-2xs hover:bg-secondary active:scale-95">
-          ✦ 6 Kategori Penilaian
+        <Link
+          to="/games/categories"
+          className="inline-flex min-h-10 items-center rounded-lg border border-border bg-card px-4 text-xs font-medium text-foreground hover:bg-secondary"
+        >
+          {t.games.categoriesButton}
         </Link>
         <a
           href={ecosystemAbsolute("walkthruism", "/games")}
-          className="rounded-full border border-sky-300 bg-sky-50 px-5 py-2 text-xs font-bold text-sky-900 shadow-2xs hover:bg-sky-100 active:scale-95"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-secondary px-4 text-xs font-medium text-secondary-foreground hover:border-foreground/30"
         >
-          🎮 Katalog Global Walkthruism ↗
+          <span>{t.games.walkthruismCatalogButton}</span>
+          <ArrowUpRight className="size-3.5" aria-hidden="true" />
         </a>
       </div>
 
-      <div className="mt-8 rounded-3xl border-3 border-[#1e2025] bg-card p-6 shadow-[4px_5px_0px_#1e2025]">
-        <div className="flex items-center justify-between border-b-2 border-dashed border-border pb-3">
+      <section className="mt-10 rounded-xl border border-border bg-card p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-4">
           <div>
-            <span className="text-[10px] font-black uppercase tracking-wider text-primary">
-              BORDA WEIGHTED LEADERBOARD
-            </span>
-            <h2 className="text-xl font-black text-foreground">Hasil Ranking Game Keseluruhan</h2>
+            <p className="font-mono text-[11px] text-muted-foreground">
+              {t.games.leaderboardEyebrow}
+            </p>
+            <h2 className="mt-1 text-xl font-bold text-foreground">
+              {t.games.leaderboardTitle}
+            </h2>
           </div>
-          <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-black text-amber-900 border border-amber-200">
-            {games.length} Judul Dinilai
+          <span className="font-mono text-xs text-muted-foreground tabular-nums">
+            {t.games.ratedCount.replace("{count}", String(games.length))}
           </span>
         </div>
 
-        <ol className="mt-4 space-y-2.5">
-          {overall.map((game, index) => {
-            const isTop3 = index < 3;
-            const medal = index === 0 ? "🥇 #1" : index === 1 ? "🥈 #2" : index === 2 ? "🥉 #3" : `#${index + 1}`;
-            return (
-              <li
-                key={game.slug}
-                className={`flex items-center justify-between gap-3 rounded-2xl border-2 p-3.5 transition-all hover:border-primary/60 ${
-                  isTop3 ? "border-amber-300 bg-amber-50/40 shadow-xs" : "border-border/80 bg-white"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span className={`rounded-xl px-2.5 py-1 text-xs font-black ${
-                    index === 0 ? "bg-amber-400 text-amber-950" : index === 1 ? "bg-slate-200 text-slate-800" : index === 2 ? "bg-amber-100 text-amber-900" : "bg-muted text-muted-foreground"
-                  }`}>
-                    {medal}
-                  </span>
-                  <Link
-                    to="/games/$slug"
-                    params={{ slug: game.slug }}
-                    className="font-bold text-foreground hover:text-primary transition-colors text-sm"
-                  >
-                    {game.title}
-                  </Link>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="rounded-full bg-white px-3 py-1 font-mono text-xs font-black text-foreground border border-border shadow-2xs">
-                    {game.total} pt
-                  </span>
-                </div>
-              </li>
-            );
-          })}
+        <ol className="mt-2 divide-y divide-border/70">
+          {overall.map((game, index) => (
+            <li key={game.slug} className="flex items-center justify-between gap-4 py-3.5">
+              <div className="flex items-center gap-4 min-w-0">
+                <span
+                  className={`font-mono text-xs tabular-nums shrink-0 ${
+                    index < 3 ? "font-bold text-primary" : "text-muted-foreground"
+                  }`}
+                >
+                  #{String(index + 1).padStart(2, "0")}
+                </span>
+                <Link
+                  to="/games/$slug"
+                  params={{ slug: game.slug }}
+                  className="truncate text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                >
+                  {game.title}
+                </Link>
+              </div>
+              <span className="font-mono text-xs font-medium text-foreground tabular-nums shrink-0">
+                {game.total} pt
+              </span>
+            </li>
+          ))}
         </ol>
 
-        <div className="mt-5 rounded-2xl border border-border/80 bg-muted/30 p-4 text-xs">
-          <p className="font-bold text-foreground">💡 Metode Penilaian Borda:</p>
-          <p className="mt-1 text-muted-foreground leading-relaxed">
-            Skor dihitung dari akumulasi posisi peringkat preferensi terbobot pada {rankingCategories.length} kategori utama (Gameplay, Cerita, Suasana, Visual, Musik, dan Retensi).
+        <div className="mt-6 border-t border-border pt-4 text-xs text-muted-foreground">
+          <p className="font-mono text-[11px] font-medium text-foreground">{t.games.bordaHeading}</p>
+          <p className="mt-1 leading-relaxed">
+            {t.games.bordaBody.replace("{count}", String(rankingCategories.length))}
           </p>
         </div>
-      </div>
+      </section>
     </>
   );
 }

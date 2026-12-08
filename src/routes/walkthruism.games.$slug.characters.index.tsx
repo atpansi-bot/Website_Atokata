@@ -1,4 +1,5 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { getGameBySlug } from "@/lib/walkthruism/db/client";
 import { listCharactersIfCapable } from "@/lib/walkthruism/characters";
@@ -32,49 +33,51 @@ export const Route = createFileRoute("/walkthruism/games/$slug/characters/")({
 
 function CharactersIndex() {
   const { game, characters, capable } = Route.useLoaderData();
+  const { t } = useI18n();
 
   if (!capable) {
     return (
       <article>
-        <p className="text-xs text-muted-foreground">
+        <p className="font-mono text-xs text-muted-foreground">
           <Link to="/walkthruism/games/$slug" params={{ slug: game.slug }} className="hover:underline">
             {game.title}
           </Link>
         </p>
-        <h1 className="mt-2 font-serif text-4xl">Characters</h1>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Judul ini tidak mengaktifkan sistem karakter. Tidak ada roster kosong yang ditampilkan sebagai
-          fitur.
-        </p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
+          {t.walkthruism.charactersLabel}
+        </h1>
+        <p className="mt-3 text-sm text-muted-foreground">{t.walkthruism.moduleNotEnabledChars}</p>
       </article>
     );
   }
 
   return (
     <article>
-      <p className="text-xs text-muted-foreground">
+      <p className="font-mono text-xs text-muted-foreground">
         <Link to="/walkthruism/games/$slug" params={{ slug: game.slug }} className="hover:underline">
           {game.title}
         </Link>
       </p>
-      <h1 className="mt-2 font-serif text-4xl">Characters</h1>
-      <p className="mt-2 text-sm text-muted-foreground">{characters.length} kit dalam dataset.</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
+        {t.walkthruism.charactersLabel}
+      </h1>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">
+        {characters.length} {t.walkthruism.kitsCount}
+      </p>
       {characters.length === 0 ? (
-        <p className="mt-6 text-sm text-muted-foreground">
-          Modul karakter aktif, tetapi belum ada baris data di source/characters.json.
-        </p>
+        <p className="mt-6 text-sm text-muted-foreground">{t.walkthruism.noTitlesForItem}</p>
       ) : (
         <ul className="mt-6 space-y-3">
           {characters.map((c) => (
-            <li key={c.id} className="rounded-2xl bg-card p-5 shadow-[var(--shadow-border)]">
+            <li key={c.id} className="rounded-xl border border-border bg-card p-5">
               <Link
                 to="/walkthruism/games/$slug/characters/$characterSlug"
                 params={{ slug: game.slug, characterSlug: c.slug }}
-                className="font-serif text-2xl hover:underline"
+                className="text-lg font-bold text-foreground hover:text-primary hover:underline"
               >
                 {c.name}
               </Link>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-1 font-mono text-xs text-muted-foreground">
                 {[c.rarity != null ? `Rarity ${c.rarity}` : null, c.element, c.weapon, c.class, c.role]
                   .filter(Boolean)
                   .join(" · ")}

@@ -1,60 +1,115 @@
+import type { Language } from "@/lib/i18n";
+
 export type Hobby = {
   slug: string;
   title: string;
+  titleEn: string;
   group: string;
+  groupEn: string;
   summary: string;
+  summaryEn: string;
   body: string;
+  bodyEn: string;
   points?: string[];
+  pointsEn?: string[];
 };
 
 export const hobbies: Hobby[] = [
   {
     slug: "berenang",
     title: "Berenang",
+    titleEn: "Swimming",
     group: "Olahraga & aktivitas fisik",
+    groupEn: "Physical routine",
     summary: "Aktivitas rutin untuk menjaga tubuh tetap bergerak.",
-    body: "Berenang dipakai untuk menjaga kesehatan fisik, stamina, dan fleksibilitas. Bukan program latihan yang dipamerkan — hanya kebiasaan yang memang dijalani.",
+    summaryEn: "A steady routine to keep stamina and joints moving.",
+    body: "Berenang dilakukan secara rutin untuk menjaga stamina, pernapasan, dan kelenturan tubuh. Bukan program latihan yang dikejar angkanya—hanya kebiasaan yang tetap dijalani.",
+    bodyEn:
+      "Regular laps to maintain stamina, breathing, and flexibility. Not a quantified training block—just a quiet habit kept up week to week.",
   },
   {
     slug: "touring",
-    title: "Motor touring & solo travel",
+    title: "Touring motor & perjalanan solo",
+    titleEn: "Motorcycle touring & solo travel",
     group: "Otomotif & kemandirian",
-    summary: "Perjalanan sendiri, dengan motor, tanpa rombongan.",
-    body: "Touring solo adalah cara berpindah yang dipilih: sendiri, dengan tanggung jawab penuh pada kendaraan dan rute. Yang dicari bukan pencapaian, melainkan ruang untuk fokus dan menempuh jarak.",
+    groupEn: "Roads & solitude",
+    summary: "Perjalanan sendiri dengan motor, tanpa rombongan.",
+    summaryEn: "Riding alone on two wheels without a convoy schedule.",
+    body: "Perjalanan solo dipilih karena ritmenya jelas: sendiri, bertanggung jawab penuh pada motor dan rute yang diambil. Tujuannya bukan mengejar jarak, melainkan ruang tenang untuk memperhatikan jalan dan berhenti saat ada sesuatu yang menarik.",
+    bodyEn:
+      "Solo touring sets an unhurried pace: one bike, full responsibility for route and machine, and no group schedule. The point is never mileage—it is having room to pay attention to light, terrain, and unexpected stops.",
     points: [
       "perjalanan sendiri",
       "kemandirian",
       "fokus",
       "eksplorasi",
-      "solitude",
-      "melepas tekanan",
-      "menikmati perjalanan",
+      "keheningan",
+      "melepas penat",
+      "ritme perjalanan",
+    ],
+    pointsEn: [
+      "solo routes",
+      "self-reliance",
+      "quiet focus",
+      "unplanned stops",
+      "observation",
+      "clearing headspace",
+      "steady pace",
     ],
   },
   {
     slug: "membaca",
     title: "Membaca",
+    titleEn: "Reading",
     group: "Literasi & pop culture",
+    groupEn: "Books & comics",
     summary: "Novel, manga, manhwa, dan manhua.",
-    body: "Membaca di sini mencakup novel dan komik dari beberapa wilayah: manga, manhwa, dan manhua. Minat ini bagian dari literasi sekaligus pop culture, bukan daftar bacaan yang harus diselesaikan.",
+    summaryEn: "Novels, manga, manhwa, and manhua.",
+    body: "Bacaan mencakup novel dan komik dari beberapa wilayah: manga, manhwa, serta manhua. Minat ini diikuti sesuai ketertarikan cerita, bukan sebagai daftar target yang harus diselesaikan.",
+    bodyEn:
+      "Covers prose novels alongside manga, manhwa, and manhua. Read for pacing, atmosphere, and visual storytelling rather than chasing a yearly reading quota.",
     points: ["novel", "manga", "manhwa", "manhua"],
+    pointsEn: ["novels", "manga", "manhwa", "manhua"],
   },
   {
     slug: "audio-visual",
     title: "Film, YouTube, anime",
+    titleEn: "Film, YouTube, and anime",
     group: "Hiburan audio-visual & komunitas",
-    summary: "Tontonan, event, dan komunitas di sekitarnya.",
-    body: "Film, YouTube, dan anime adalah hiburan yang diikuti secara teratur. Event anime, komunitas, merchandise, dan atmosfer acaranya termasuk ke dalamnya — bukan hanya daftar judul.",
-    points: ["film", "YouTube", "anime", "event anime", "komunitas", "merchandise", "atmosfer event"],
+    groupEn: "Screen & events",
+    summary: "Tontonan, acara komunitas, dan atmosfernya.",
+    summaryEn: "Films, long-form video essays, anime, and convention floors.",
+    body: "Film, YouTube, dan anime diikuti sebagai ruang istirahat yang teratur. Sesekali menghadiri acara komunitas dan melihat bagaimana kreator maupun penggemar berkumpul di satu tempat.",
+    bodyEn:
+      "Films, documentary essays, and anime followed at an easy pace—including the atmosphere of local events and creator booths when time permits.",
+    points: ["film", "YouTube", "anime", "event", "komunitas", "merchandise"],
+    pointsEn: ["film", "YouTube", "anime", "events", "community", "print merch"],
   },
   {
     slug: "gaming",
     title: "Gaming",
+    titleEn: "Games",
     group: "Permainan",
-    summary: "Salah satu minat utama, dengan preferensi yang disusun per kategori.",
-    body: "Game bukan daftar favorit semata. Ada penilaian terpisah untuk mekanik, cerita, arah seni, suara, kualitas teknis, dan nilai untuk dimainkan ulang. Rinciannya ada di halaman Game.",
+    groupEn: "Interactive systems",
+    summary: "Salah satu minat utama dengan penilaian per kategori.",
+    summaryEn: "A primary interest tracked across six separate evaluation axes.",
+    body: "Permainan tidak diurutkan berdasarkan selera sesaat. Ada catatan terpisah untuk mekanik, cerita, arah visual, audio, stabilitas teknis, dan nilai ulang. Rinciannya tersusun di halaman Game.",
+    bodyEn:
+      "Games are evaluated across separate dimensions—mechanics, writing, art direction, sound, replay value, and technical stability. The full ranking dataset lives on the Games page.",
   },
 ];
+
+export function localizeHobby(hobby: Hobby, lang: Language) {
+  const isId = lang === "id";
+  return {
+    ...hobby,
+    displayTitle: isId ? hobby.title : hobby.titleEn,
+    displayGroup: isId ? hobby.group : hobby.groupEn,
+    displaySummary: isId ? hobby.summary : hobby.summaryEn,
+    displayBody: isId ? hobby.body : hobby.bodyEn,
+    displayPoints: isId ? hobby.points : hobby.pointsEn,
+  };
+}
 
 export function getHobby(slug: string): Hobby | undefined {
   return hobbies.find((hobby) => hobby.slug === slug);

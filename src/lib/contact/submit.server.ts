@@ -1,4 +1,5 @@
 import { parseContact, type ContactInput } from "./schema.ts";
+import { sanitizeInputString } from "../security/api-security.server.ts";
 
 type RateBucket = { timestamps: number[] };
 
@@ -56,7 +57,13 @@ export async function handleContact(request: Request, raw: unknown): Promise<Con
     return { ok: false, error: "Periksa isian formulir.", fields };
   }
 
-  const data = parsed.data;
+  const data: ContactInput = {
+    ...parsed.data,
+    name: sanitizeInputString(parsed.data.name),
+    contact: sanitizeInputString(parsed.data.contact),
+    subject: sanitizeInputString(parsed.data.subject),
+    message: sanitizeInputString(parsed.data.message),
+  };
   if (data.company) {
     return { ok: true, id: "ignored", forwarded: false };
   }

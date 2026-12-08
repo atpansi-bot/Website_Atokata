@@ -2,72 +2,78 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
-import { hobbies } from "@/data/hobbies";
+import { hobbies, localizeHobby } from "@/data/hobbies";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/hobbies")({
   head: () =>
     pageHead({
-      title: "Minat",
-      description: "Olahraga, touring, membaca, tontonan, dan gaming.",
+      title: "Hobbies & Routine",
+      description: "Swimming, solo motorcycle rides, reading, films, drawing, and games.",
       path: "/hobbies",
     }),
   component: HobbiesPage,
 });
 
 function HobbiesPage() {
+  const { lang, t } = useI18n();
+
   return (
     <SiteShell>
-      <Breadcrumbs items={[{ label: "Beranda", to: "/" }, { label: "Minat" }]} />
+      <Breadcrumbs items={[{ label: t.nav.home, to: "/" }, { label: t.nav.hobbies }]} />
       <PageHeader
-        eyebrow="Minat & Antusiasme"
-        title="Aktivitas & Ketertarikan"
-        description="Aktivitas rutin yang dijalani dengan antusias: olahraga, touring, membaca, tontonan, dan gaming."
+        eyebrow={t.hobbies.eyebrow}
+        title={t.hobbies.title}
+        description={t.hobbies.description}
       />
-      <div className="grid gap-6 md:grid-cols-2">
-        {hobbies.map((hobby) => (
-          <article
-            key={hobby.slug}
-            id={hobby.slug}
-            className="scroll-mt-24 rounded-3xl border-2 border-border/80 bg-card p-6 shadow-xs transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-md flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-center justify-between border-b-2 border-dashed border-border pb-3">
-                <span className="rounded-full bg-orange-50 px-3 py-1 text-[11px] font-black text-primary border border-orange-200">
-                  {hobby.group}
-                </span>
-                <span className="text-xs font-bold text-amber-500">★★★★★</span>
-              </div>
-              <h2 className="mt-3 text-2xl font-black text-foreground">{hobby.title}</h2>
-              <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{hobby.body}</p>
-            </div>
 
-            <div className="mt-5">
-              {hobby.points ? (
-                <ul className="flex flex-wrap gap-1.5 pt-3 border-t border-dashed border-border">
-                  {hobby.points.map((point) => (
-                    <li
-                      key={point}
-                      className="rounded-full border border-border bg-white px-2.5 py-1 text-[11px] font-bold text-foreground shadow-2xs"
+      <div className="grid gap-6 md:grid-cols-2">
+        {hobbies.map((rawHobby, idx) => {
+          const hobby = localizeHobby(rawHobby, lang);
+          return (
+            <article
+              key={hobby.slug}
+              id={hobby.slug}
+              className="flex scroll-mt-24 flex-col justify-between rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary/50"
+            >
+              <div>
+                <div className="flex items-baseline justify-between gap-2 border-b border-border/80 pb-3">
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    {hobby.displayGroup}
+                  </span>
+                  <span className="font-mono text-[11px] text-muted-foreground tabular-nums">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <h2 className="mt-4 text-xl font-bold tracking-tight text-foreground">
+                  {hobby.displayTitle}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                  {hobby.displayBody}
+                </p>
+              </div>
+
+              {(hobby.displayPoints && hobby.displayPoints.length > 0) || hobby.slug === "gaming" ? (
+                <div className="mt-6 border-t border-border/70 pt-4">
+                  {hobby.displayPoints ? (
+                    <p className="font-mono text-[11px] leading-relaxed text-muted-foreground">
+                      {hobby.displayPoints.join(" · ")}
+                    </p>
+                  ) : null}
+                  {hobby.slug === "gaming" ? (
+                    <Link
+                      to="/games"
+                      className="inline-flex items-center gap-1 font-mono text-xs font-medium text-primary hover:underline"
                     >
-                      #{point}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              {hobby.slug === "gaming" ? (
-                <div className="mt-4 pt-3 border-t border-border">
-                  <Link
-                    to="/games"
-                    className="inline-flex items-center gap-1 text-xs font-black text-primary hover:underline"
-                  >
-                    🎮 Buka profil preferensi game ↗
-                  </Link>
+                      {t.hobbies.openGameProfile} ↗
+                    </Link>
+                  ) : null}
                 </div>
               ) : null}
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </SiteShell>
   );

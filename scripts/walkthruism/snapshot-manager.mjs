@@ -58,7 +58,7 @@ export async function saveValidatedSnapshot({
 
   const now = new Date().toISOString();
   const sourceUpdatedAt = stages.sourceUpdatedAt || stages.sourceModifiedAt || now;
-  const datasetVersion = stages.datasetVersion || `jamstack-${games.length}g`;
+  const datasetVersion = stages.datasetVersion || `2026.09.${games.length}`;
 
   const metadata = {
     generatedAt: now,
@@ -293,7 +293,7 @@ export async function writeFreshnessMetadata(freshness) {
   const payload = {
     generatedAt: freshness.generatedAt || now,
     sourceUpdatedAt: freshness.sourceUpdatedAt || freshness.lastValidatedAt || freshness.snapshotTimestamp || now,
-    datasetVersion: freshness.datasetVersion || (freshness.itemCounts?.games ? `jamstack-${freshness.itemCounts.games}g` : "v1.0.0"),
+    datasetVersion: freshness.datasetVersion || (freshness.itemCounts?.games ? `2026.09.${freshness.itemCounts.games}` : "2026.09.18"),
     ...freshness,
   };
   await mkdir(publicDataDir, { recursive: true });

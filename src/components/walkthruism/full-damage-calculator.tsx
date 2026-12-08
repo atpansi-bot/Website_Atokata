@@ -173,9 +173,8 @@ export function FullDamageCalculator({ games }: Props) {
   if (!games.length) {
     return (
       <p className="text-sm text-muted-foreground">
-        Belum ada judul yang mendukung kalkulator kerusakan.{" "}
-        <code className="text-xs">katalog</code> atau set{" "}
-        <code className="text-xs">hasDamageCalculator</code> pada game.
+        No titles currently support the damage calculator. Add{" "}
+        <code className="text-xs">hasDamageCalculator</code> on a catalog game to enable it.
       </p>
     );
   }
@@ -252,7 +251,7 @@ export function FullDamageCalculator({ games }: Props) {
             className={`${inputClass} mt-1`}
             value={weaponName}
             onChange={(e) => setWeaponName(e.target.value)}
-            placeholder={character?.weapon || "Nama weapon"}
+            placeholder={character?.weapon || "Weapon name"}
           />
         </label>
         <label className="text-xs text-muted-foreground">
@@ -339,8 +338,8 @@ export function FullDamageCalculator({ games }: Props) {
       </label>
 
       {result ? (
-        <div className="rounded-2xl border border-border bg-card p-5">
-          <h2 className="font-serif text-2xl">Hasil (engine: {result.engineId})</h2>
+        <div className="rounded-xl border border-border bg-card p-5">
+          <h2 className="text-lg font-bold tracking-tight text-foreground">Results (engine: {result.engineId})</h2>
           <div className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
             <p>
               Expected:{" "}
@@ -372,15 +371,15 @@ export function FullDamageCalculator({ games }: Props) {
             className="mt-4 h-10 rounded-md bg-secondary px-4 text-sm"
             onClick={saveCompare}
           >
-            Simpan ke compare
+            Save to compare
           </button>
         </div>
       ) : null}
 
       {compare.length > 0 ? (
-        <div className="rounded-2xl border border-border p-5">
+        <div className="rounded-xl border border-border bg-card p-5">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-2xl">Compare</h2>
+            <h2 className="text-lg font-bold tracking-tight text-foreground">Compare</h2>
             <button type="button" className="text-xs underline" onClick={() => setCompare([])}>
               Clear
             </button>

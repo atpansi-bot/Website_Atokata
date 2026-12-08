@@ -1,5 +1,5 @@
 import { AuthProvider } from "@/lib/auth/provider";
-import { NotFoundComponent } from "@/lib/error-component";
+import { AppErrorComponent, NotFoundComponent } from "@/lib/error-component";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { RouteProgressBar } from "@/components/layout/route-progress-bar";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
@@ -16,17 +16,17 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Situs personal Atokata: profil, proyek, tautan sosial, minat, preferensi game, dan pusat bantuan.",
+          "Personal site of Atokata: projects, field notes, visual gallery, game rankings, and direct documentation.",
       },
       { property: "og:site_name", content: APP_NAME },
-      { property: "og:locale", content: "id_ID" },
+      { property: "og:locale", content: "en_US" },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://atokata.my.id" },
       { property: "og:title", content: APP_NAME },
       {
         property: "og:description",
         content:
-          "Situs personal Atokata: profil, proyek, tautan sosial, minat, preferensi game, dan pusat bantuan.",
+          "Personal site of Atokata: projects, field notes, visual gallery, game rankings, and direct documentation.",
       },
       { property: "og:image", content: "/og.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -34,10 +34,10 @@ export const Route = createRootRoute({
       {
         name: "twitter:description",
         content:
-          "Situs personal Atokata: profil, proyek, tautan sosial, minat, preferensi game, dan pusat bantuan.",
+          "Personal site of Atokata: projects, field notes, visual gallery, game rankings, and direct documentation.",
       },
       { name: "twitter:image", content: "/og.jpg" },
-      { name: "theme-color", content: "#faf7f2" },
+      { name: "theme-color", content: "#f7f5f0" },
       { name: "application-name", content: APP_NAME },
     ],
     links: [
@@ -47,10 +47,10 @@ export const Route = createRootRoute({
       { rel: "dns-prefetch", href: "https://fonts.googleapis.com" },
       { rel: "dns-prefetch", href: "https://fonts.gstatic.com" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com" , crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
       },
     ],
     scripts: [
@@ -59,13 +59,14 @@ export const Route = createRootRoute({
       },
     ],
   }),
+  errorComponent: AppErrorComponent,
   notFoundComponent: NotFoundComponent,
   component: RootDocument,
 });
 
 function RootDocument() {
   return (
-    <html lang="id" className="antialiased" suppressHydrationWarning>
+    <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>

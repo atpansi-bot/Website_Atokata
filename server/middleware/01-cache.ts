@@ -19,12 +19,22 @@ export default defineEventHandler((event) => {
   }
 
   // Cache headers for static walkthruism data JSON files
-  if (pathname.startsWith("/walkthruism/data/")) {
-    setResponseHeader(
-      event,
-      "cache-control",
-      "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000",
-    );
+  if (pathname.startsWith("/walkthruism/data/") || pathname.startsWith("/data/")) {
+    const hasVersion = url.searchParams.has("v");
+    if (hasVersion) {
+      // Versioned JSON datasets can be immutably cached at CDN & browser
+      setResponseHeader(
+        event,
+        "cache-control",
+        "public, max-age=31536000, immutable",
+      );
+    } else {
+      setResponseHeader(
+        event,
+        "cache-control",
+        "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000",
+      );
+    }
     return;
   }
 

@@ -1,9 +1,10 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { getGameBySlug } from "@/lib/walkthruism/db/client";
-import { getMonster, gameHasMonsterArchive } from "@/lib/walkthruism/monsters";
-import type { MonsterPhase } from "@/lib/walkthruism/monsters";
+import { getMonster, gameHasMonsterArchive, listMonstersForGame } from "@/lib/walkthruism/monsters";
+import { gameModuleRegistry } from "@/lib/walkthruism/modules/game-module";
+import { listGuidesForGame } from "@/lib/walkthruism/guides";
 
 export const Route = createFileRoute("/walkthruism/games/$slug/monsters/$monsterSlug")({
   loader: ({ params }) => {
@@ -12,202 +13,317 @@ export const Route = createFileRoute("/walkthruism/games/$slug/monsters/$monster
     const explicit = (game.extensions as { capabilities?: import("@/lib/walkthruism/types").WtGameCapabilities })
       ?.capabilities;
     if (!gameHasMonsterArchive(game.slug, explicit)) throw notFound();
-    const monster = getMonster(params.slug, params.monsterSlug);
+
+    let monster = getMonster(params.slug, params.monsterSlug);
+    const gameMod = gameModuleRegistry.get(params.slug);
+
+    if (!monster && gameMod?.entities?.bosses) {
+      const match = gameMod.entities.bosses.find(
+        (b) => b.slug === params.monsterSlug || b.id === params.monsterSlug,
+      );
+      if (match) {
+        monster = {
+          id: match.id,
+          slug: match.slug,
+          name: match.name,
+          gameId: game.id,
+          gameSlug: game.slug,
+          type: "boss",
+          category: match.category,
+          mechanics: match.mechanics,
+          weaknesses: match.weaknesses,
+          drops: match.drops,
+        } as any;
+      }
+    }
+
     if (!monster) throw notFound();
-    return { game, monster };
+
+    const allMonsters = listMonstersForGame(params.slug);
+    const currentIndex = allMonsters.findIndex((m) => m.slug === monster?.slug);
+    const prevMonster = currentIndex > 0 ? allMonsters[currentIndex - 1] : null;
+    const nextMonster = currentIndex < allMonsters.length - 1 ? allMonsters[currentIndex + 1] : null;
+
+    const moduleBoss = gameMod?.entities?.bosses?.find((b) => b.slug === monster?.slug);
+    const stages = moduleBoss?.stages || [];
+    const counterCharacters =
+      moduleBoss?.counterCharacters ||
+      (gameMod?.entities?.characters?.length
+        ? [{ slug: gameMod.entities.characters[0]!.slug, name: gameMod.entities.characters[0]!.name }]
+        : []);
+
+    const allGuides = listGuidesForGame(params.slug);
+    const relatedGuides = allGuides.slice(0, 3);
+
+    return {
+      game,
+      monster,
+      prevMonster,
+      nextMonster,
+      stages,
+      counterCharacters,
+      relatedGuides,
+    };
   },
   head: ({ loaderData }) =>
     pageHead({
       title: loaderData?.monster
         ? `${loaderData.monster.name} — ${loaderData.game.title}`
         : "Monster",
-      description: loaderData?.monster.summary ?? "",
+      description:
+        loaderData?.monster.notes ||
+        `Encounter overview, drops, and weaknesses for ${loaderData?.monster.name ?? "Boss"} in ${loaderData?.game.title ?? "Game"}.`,
       path: `/walkthruism/games/${loaderData?.game.slug ?? ""}/monsters/${loaderData?.monster.slug ?? ""}`,
     }),
   component: MonsterDetail,
 });
 
 function MonsterDetail() {
-  const { game, monster: m } = Route.useLoaderData();
+  const {
+    game,
+    monster: m,
+    prevMonster,
+    nextMonster,
+    stages,
+    counterCharacters,
+    relatedGuides,
+  } = Route.useLoaderData();
+  const { t } = useI18n();
+
   const phases = m.phases?.length
     ? [...m.phases].sort((a, b) => a.index - b.index)
     : null;
 
   return (
-    <article>
-      <p className="text-xs text-muted-foreground">
-        <Link to="/walkthruism/games/$slug" params={{ slug: game.slug }} className="hover:underline">
-          {game.title}
-        </Link>
-        {" / "}
-        <Link
-          to="/walkthruism/games/$slug/monsters"
-          params={{ slug: game.slug }}
-          className="hover:underline"
-        >
-          Monsters
-        </Link>
-      </p>
-      <h1 className="mt-2 font-serif text-5xl">{m.name}</h1>
-      <p className="mt-2 text-muted-foreground">
-        {[m.type, m.category].filter(Boolean).join(" · ")}
-      </p>
-      {m.summary ? <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{m.summary}</p> : null}
+    <article className="space-y-8">
+      <nav aria-label="Breadcrumb" className="font-mono text-xs text-muted-foreground">
+        <ol className="flex flex-wrap items-center gap-1.5">
+          <li>
+            <Link to="/" className="hover:underline">{t.nav.home}</Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link to="/walkthruism" className="hover:underline">{t.walkthruism.title}</Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link to="/walkthruism/games/$slug" params={{ slug: game.slug }} className="hover:underline">
+              {game.title}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link to="/walkthruism/games/$slug/monsters" params={{ slug: game.slug }} className="hover:underline">
+              {t.walkthruism.monstersLabel}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li className="font-medium text-foreground">{m.name}</li>
+        </ol>
+      </nav>
 
-      {!phases ? (
-        <Section title="Stats">
-          <StatBlock
-            hp={m.hp}
-            defenses={m.defenses}
-            resistances={m.resistances}
-            weaknesses={m.weaknesses}
-            mechanics={m.mechanics}
-            stagger={m.stagger}
-            parry={m.parry}
-            dodge={m.dodge}
-          />
-        </Section>
-      ) : (
-        <div className="mt-8 space-y-6">
-          <h2 className="font-serif text-2xl">Phases</h2>
-          <p className="text-xs text-muted-foreground">
-            Setiap phase memakai data sendiri (HP, resist, mechanics, behavior).
-          </p>
-          {phases.map((p) => (
-            <PhaseCard key={p.id || p.index} phase={p} />
-          ))}
-        </div>
-      )}
+      <div>
+        <span className="font-mono text-xs font-semibold tracking-wider text-destructive uppercase">
+          {[m.type, m.category].filter(Boolean).join(" · ") || "Boss Encounter"}
+        </span>
+        <h1 className="mt-1.5 text-3xl font-bold tracking-tight text-foreground md:text-4xl">{m.name}</h1>
+        <p className="mt-2 font-mono text-xs text-muted-foreground">
+          {game.title}
+          {m.hp ? ` · ${m.hp.toLocaleString("en-US")} HP` : ""}
+        </p>
+        {m.notes ? (
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">{m.notes}</p>
+        ) : null}
+      </div>
+
+      <section className="rounded-xl border border-border bg-card p-6">
+        <h2 className="text-lg font-bold tracking-tight text-foreground">{t.walkthruism.mechanicsHeading}</h2>
+        {m.mechanics?.length ? (
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-foreground">
+            {m.mechanics.map((mech: string, idx: number) => (
+              <li key={idx} className="leading-relaxed">{mech}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-2 text-sm text-muted-foreground">—</p>
+        )}
+
+        {phases ? (
+          <div className="mt-6 space-y-3">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {t.walkthruism.multiPhaseHeading}
+            </h3>
+            {phases.map((p) => (
+              <div key={p.id} className="rounded-lg border border-border bg-background p-4">
+                <div className="flex items-center justify-between">
+                  <h4 className="text-sm font-bold text-foreground">
+                    Phase {p.index}: {p.name || `#${p.index}`}
+                  </h4>
+                  {p.hp ? (
+                    <span className="font-mono text-xs font-semibold tabular-nums">
+                      {p.hp.toLocaleString("en-US")} HP
+                    </span>
+                  ) : null}
+                </div>
+                {p.mechanics?.length ? (
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-muted-foreground">
+                    {p.mechanics.map((pm, pidx) => (
+                      <li key={pidx}>{pm}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        ) : null}
+
+        {m.weaknesses?.length ? (
+          <div className="mt-6 border-t border-border pt-4">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              {t.walkthruism.weaknessesHeading}
+            </h3>
+            <p className="mt-2 font-mono text-xs font-medium text-destructive">
+              {m.weaknesses.join(" · ")}
+            </p>
+          </div>
+        ) : null}
+      </section>
+
+      {stages.length > 0 ? (
+        <section className="rounded-xl border border-border bg-card p-6">
+          <h2 className="text-lg font-bold tracking-tight text-foreground">
+            {t.walkthruism.encounterLocationsHeading}
+          </h2>
+          <p className="mt-1 text-xs text-muted-foreground">{t.walkthruism.encounterLocationsDesc}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            {stages.map((st: any) => (
+              <div key={st.id} className="rounded-lg border border-border bg-background p-3.5">
+                <p className="text-sm font-bold text-foreground">{st.name}</p>
+                <Link
+                  to="/walkthruism/games/$slug/stages"
+                  params={{ slug: game.slug }}
+                  className="mt-1 inline-block font-mono text-xs text-primary hover:underline"
+                >
+                  {t.walkthruism.viewStageMap} →
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {m.drops?.length ? (
-        <Section title="Drops">
-          <ul className="space-y-1 text-sm">
-            {m.drops.map((d, i) => (
-              <li key={d.id || `${d.name}-${i}`}>
-                {d.name}
-                {d.rate != null ? ` · ${d.rate}` : ""}
-                {d.quantity ? ` · ${d.quantity}` : ""}
-                {d.phaseIndex != null ? (
-                  <span className="text-muted-foreground"> (phase {d.phaseIndex})</span>
+        <section className="rounded-xl border border-border bg-card p-6">
+          <h2 className="text-lg font-bold tracking-tight text-foreground">{t.walkthruism.dropsHeading}</h2>
+          <ul className="mt-4 divide-y divide-border text-sm">
+            {m.drops.map((d: any, idx: number) => (
+              <li key={idx} className="flex items-center justify-between py-2.5">
+                <div>
+                  <span className="font-medium text-foreground">{d.name}</span>
+                  {d.quantity ? <span className="font-mono text-xs text-muted-foreground"> ×{d.quantity}</span> : null}
+                </div>
+                {d.rate ? (
+                  <span className="rounded-md border border-border bg-background px-2 py-0.5 font-mono text-xs text-primary">
+                    {d.rate}
+                  </span>
                 ) : null}
               </li>
             ))}
           </ul>
-        </Section>
+        </section>
       ) : null}
+
+      {counterCharacters.length > 0 ? (
+        <section className="rounded-xl border border-border bg-card p-6">
+          <h2 className="text-lg font-bold tracking-tight text-foreground">
+            {t.walkthruism.recommendedCountersHeading}
+          </h2>
+          <p className="mt-1 text-xs text-muted-foreground">{t.walkthruism.recommendedCountersDesc}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {counterCharacters.map((c: any) => (
+              <Link
+                key={c.slug}
+                to="/walkthruism/games/$slug/characters/$characterSlug"
+                params={{ slug: game.slug, characterSlug: c.slug }}
+                className="rounded-lg border border-border bg-background px-3 py-2 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+              >
+                {c.name} →
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {relatedGuides.length > 0 ? (
+        <section className="rounded-xl border border-border bg-card p-6">
+          <h2 className="text-lg font-bold tracking-tight text-foreground">{t.walkthruism.guidesHeading}</h2>
+          <ul className="mt-3 space-y-2 text-sm">
+            {relatedGuides.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  to="/walkthruism/guides/$slug"
+                  params={{ slug: g.slug }}
+                  className="font-medium text-primary hover:underline"
+                >
+                  {g.title} →
+                </Link>
+                {g.summary ? <p className="mt-0.5 text-xs text-muted-foreground">{g.summary}</p> : null}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <nav aria-label="Boss navigation" className="border-t border-border pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          {prevMonster ? (
+            <Link
+              to="/walkthruism/games/$slug/monsters/$monsterSlug"
+              params={{ slug: game.slug, monsterSlug: prevMonster.slug }}
+              className="group flex flex-col text-left text-sm"
+            >
+              <span className="font-mono text-xs text-muted-foreground group-hover:underline">
+                ← {t.walkthruism.prevBoss}
+              </span>
+              <span className="font-medium text-foreground">{prevMonster.name}</span>
+            </Link>
+          ) : (
+            <div />
+          )}
+
+          <div className="flex gap-2">
+            <Link
+              to="/walkthruism/games/$slug/monsters"
+              params={{ slug: game.slug }}
+              className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-secondary"
+            >
+              {t.walkthruism.allBossesBtn}
+            </Link>
+            <Link
+              to="/walkthruism/games/$slug"
+              params={{ slug: game.slug }}
+              className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:bg-secondary"
+            >
+              {game.title}
+            </Link>
+          </div>
+
+          {nextMonster ? (
+            <Link
+              to="/walkthruism/games/$slug/monsters/$monsterSlug"
+              params={{ slug: game.slug, monsterSlug: nextMonster.slug }}
+              className="group flex flex-col text-right text-sm"
+            >
+              <span className="font-mono text-xs text-muted-foreground group-hover:underline">
+                {t.walkthruism.nextBoss} →
+              </span>
+              <span className="font-medium text-foreground">{nextMonster.name}</span>
+            </Link>
+          ) : (
+            <div />
+          )}
+        </div>
+      </nav>
     </article>
-  );
-}
-
-function PhaseCard({ phase: p }: { phase: MonsterPhase }) {
-  return (
-    <section className="rounded-2xl bg-card p-5 shadow-[var(--shadow-border)]">
-      <h3 className="font-serif text-xl">
-        Phase {p.index}
-        {p.name ? ` — ${p.name}` : ""}
-      </h3>
-      {p.behavior ? <p className="mt-2 text-sm text-muted-foreground">{p.behavior}</p> : null}
-      <div className="mt-3">
-        <StatBlock
-          hp={p.hp}
-          defenses={p.defenses}
-          resistances={p.resistances}
-          weaknesses={p.weaknesses}
-          mechanics={p.mechanics}
-          stagger={p.stagger}
-          parry={p.parry}
-          dodge={p.dodge}
-        />
-      </div>
-    </section>
-  );
-}
-
-function StatBlock(props: {
-  hp?: number;
-  defenses?: Record<string, number>;
-  resistances?: Record<string, number>;
-  weaknesses?: string[];
-  mechanics?: string[];
-  stagger?: { threshold?: number; window?: string; notes?: string };
-  parry?: string;
-  dodge?: string;
-}) {
-  return (
-    <dl className="grid gap-2 text-sm sm:grid-cols-2">
-      {props.hp != null ? (
-        <div>
-          <dt className="text-muted-foreground">HP</dt>
-          <dd className="tabular-nums">{props.hp}</dd>
-        </div>
-      ) : null}
-      {props.defenses && Object.keys(props.defenses).length ? (
-        <div>
-          <dt className="text-muted-foreground">Defenses</dt>
-          <dd>
-            {Object.entries(props.defenses)
-              .map(([k, v]) => `${k}: ${v}`)
-              .join(", ")}
-          </dd>
-        </div>
-      ) : null}
-      {props.resistances && Object.keys(props.resistances).length ? (
-        <div>
-          <dt className="text-muted-foreground">Resistances</dt>
-          <dd>
-            {Object.entries(props.resistances)
-              .map(([k, v]) => `${k}: ${v}`)
-              .join(", ")}
-          </dd>
-        </div>
-      ) : null}
-      {props.weaknesses?.length ? (
-        <div>
-          <dt className="text-muted-foreground">Weaknesses</dt>
-          <dd>{props.weaknesses.join(", ")}</dd>
-        </div>
-      ) : null}
-      {props.mechanics?.length ? (
-        <div className="sm:col-span-2">
-          <dt className="text-muted-foreground">Mechanics</dt>
-          <dd>{props.mechanics.join(" · ")}</dd>
-        </div>
-      ) : null}
-      {props.stagger ? (
-        <div className="sm:col-span-2">
-          <dt className="text-muted-foreground">Stagger</dt>
-          <dd>
-            {[
-              props.stagger.threshold != null ? `threshold ${props.stagger.threshold}` : null,
-              props.stagger.window,
-              props.stagger.notes,
-            ]
-              .filter(Boolean)
-              .join(" · ")}
-          </dd>
-        </div>
-      ) : null}
-      {props.parry ? (
-        <div>
-          <dt className="text-muted-foreground">Parry</dt>
-          <dd>{props.parry}</dd>
-        </div>
-      ) : null}
-      {props.dodge ? (
-        <div>
-          <dt className="text-muted-foreground">Dodge</dt>
-          <dd>{props.dodge}</dd>
-        </div>
-      ) : null}
-    </dl>
-  );
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="mt-8 rounded-2xl bg-card p-5 shadow-[var(--shadow-border)]">
-      <h2 className="font-serif text-2xl">{title}</h2>
-      <div className="mt-3">{children}</div>
-    </section>
   );
 }

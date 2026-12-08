@@ -1,6 +1,8 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { buildActivityLog } from "@/data/walkthruism/activity-log";
+import { formatDateTime } from "@/lib/utils";
 
 export const Route = createFileRoute("/walkthruism/guides/")({
   validateSearch: (s: Record<string, unknown>): { kind?: string } => ({
@@ -14,9 +16,9 @@ export const Route = createFileRoute("/walkthruism/guides/")({
   },
   head: () =>
     pageHead({
-      title: "Log katalog",
+      title: "Catalog Log",
       description:
-        "Catatan pembaruan katalog Walkthruism: entri game, sinkronisasi dataset, dan perubahan terkait — diurutkan dari yang terbaru.",
+        "Actual Walkthruism catalog entries, dataset builds, and related updates ordered from most recent.",
       path: "/walkthruism/guides",
     }),
   component: LogPage,
@@ -24,18 +26,20 @@ export const Route = createFileRoute("/walkthruism/guides/")({
 
 function LogPage() {
   const { entries, kind } = Route.useLoaderData();
+  const { lang, t } = useI18n();
   const kinds = [
-    { id: undefined as string | undefined, label: "Semua" },
-    { id: "catalog", label: "Katalog" },
-    { id: "game", label: "Game" },
+    { id: undefined as string | undefined, label: t.walkthruism.kindAll },
+    { id: "catalog", label: t.walkthruism.kindCatalog },
+    { id: "game", label: t.walkthruism.kindGame },
   ] as const;
 
   return (
     <>
-      <h1 className="font-serif text-4xl">Log pembaruan</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-        Riwayat yang mengacu pada data aktual di katalog (bukan daftar panduan placeholder). Diurutkan
-        dari pembaruan terakhir.
+      <h1 className="text-3xl font-bold tracking-tight text-foreground">
+        {t.walkthruism.logsTitle}
+      </h1>
+      <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
+        {t.walkthruism.logsDesc}
       </p>
       <div className="mt-6 flex flex-wrap gap-2">
         {kinds.map((k) => {
@@ -47,8 +51,8 @@ function LogPage() {
               search={k.id ? { kind: k.id } : {}}
               className={
                 active
-                  ? "rounded-full bg-primary px-3 py-1.5 text-sm text-primary-foreground"
-                  : "rounded-full bg-secondary px-3 py-1.5 text-sm"
+                  ? "inline-flex min-h-10 items-center rounded-lg border border-primary bg-primary px-4 text-xs font-medium text-primary-foreground"
+                  : "inline-flex min-h-10 items-center rounded-lg border border-border bg-card px-4 text-xs font-medium text-muted-foreground hover:text-foreground"
               }
             >
               {k.label}
@@ -56,34 +60,29 @@ function LogPage() {
           );
         })}
       </div>
-      <ul className="mt-8 space-y-3">
+      <ul className="mt-8 divide-y divide-border rounded-xl border border-border bg-card">
         {entries.map((entry) => (
-          <li key={entry.id} className="rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-border)]">
-            <p className="text-xs tabular-nums text-muted-foreground">
-              {new Date(entry.at).toLocaleString("id-ID", {
-                dateStyle: "medium",
-                timeStyle: entry.kind === "catalog" ? "short" : undefined,
-              })}
-              {" · "}
-              {entry.kind}
+          <li key={entry.id} className="p-5">
+            <p className="font-mono text-[11px] tabular-nums text-muted-foreground">
+              {formatDateTime(entry.at, lang)} · {entry.kind}
             </p>
             {entry.gameSlug ? (
               <Link
                 to="/walkthruism/games/$slug"
                 params={{ slug: entry.gameSlug }}
-                className="mt-1 block font-serif text-xl hover:underline"
+                className="mt-1.5 block text-base font-bold text-foreground hover:text-primary transition-colors"
               >
                 {entry.title}
               </Link>
             ) : (
-              <p className="mt-1 font-serif text-xl">{entry.title}</p>
+              <p className="mt-1.5 text-base font-bold text-foreground">{entry.title}</p>
             )}
-            <p className="mt-2 text-sm text-muted-foreground">{entry.summary}</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{entry.summary}</p>
           </li>
         ))}
       </ul>
       {entries.length === 0 ? (
-        <p className="mt-8 text-sm text-muted-foreground">Tidak ada entri untuk filter ini.</p>
+        <p className="mt-8 text-sm text-muted-foreground">{t.walkthruism.logsEmpty}</p>
       ) : null}
     </>
   );

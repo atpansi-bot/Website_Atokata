@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { listAllReleases, deriveStatus } from "@/lib/walkthruism/releases-tracker";
 
@@ -7,7 +8,7 @@ export const Route = createFileRoute("/walkthruism/releases")({
   head: () =>
     pageHead({
       title: "Releases",
-      description: "Universal release tracker — gacha banners and non-gacha DLC/patch calendars.",
+      description: "Cross-game release calendar covering patches, DLC, seasons, and scheduled phases.",
       path: "/walkthruism/releases",
     }),
   component: ReleasesPage,
@@ -15,33 +16,36 @@ export const Route = createFileRoute("/walkthruism/releases")({
 
 function ReleasesPage() {
   const { releases } = Route.useLoaderData();
+  const { t } = useI18n();
 
   return (
     <article>
-      <h1 className="font-serif text-4xl">Release tracker</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-        Kalender rilis lintas game: patch, DLC, season, early access, serta banner/phase/rerun bila
-        relevan — bukan tracker rerun saja.
+      <p className="font-mono text-xs tracking-wider text-primary uppercase">{t.walkthruism.title}</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">{t.nav.releases}</h1>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        {t.walkthruism.releasesPageDesc}
       </p>
       {releases.length === 0 ? (
-        <p className="mt-8 text-sm text-muted-foreground">
-          Belum ada jadwal rilis yang dipublikasikan.
-        </p>
+        <p className="mt-8 text-sm text-muted-foreground">{t.walkthruism.noReleasesYet}</p>
       ) : (
         <ul className="mt-8 space-y-3">
           {releases.map((r) => {
             const status = deriveStatus(r);
             return (
-              <li key={r.id} className="rounded-2xl bg-card p-5 shadow-[var(--shadow-border)]">
+              <li key={r.id} className="rounded-xl border border-border bg-card p-5">
                 <Link
                   to="/walkthruism/games/$slug/releases/$releaseSlug"
                   params={{ slug: r.gameSlug, releaseSlug: r.slug }}
-                  className="font-serif text-2xl hover:underline"
+                  className="text-lg font-bold text-foreground hover:text-primary hover:underline"
                 >
                   {r.title}
                 </Link>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  <Link to="/walkthruism/games/$slug" params={{ slug: r.gameSlug }} className="hover:underline">
+                <p className="mt-1 font-mono text-xs text-muted-foreground">
+                  <Link
+                    to="/walkthruism/games/$slug"
+                    params={{ slug: r.gameSlug }}
+                    className="text-primary hover:underline"
+                  >
                     {r.gameSlug}
                   </Link>
                   {" · "}
@@ -49,8 +53,8 @@ function ReleasesPage() {
                   {r.version ? ` · ${r.version}` : ""}
                   {status ? ` · ${status}` : ""}
                 </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {[r.start?.slice(0, 10), r.end?.slice(0, 10)].filter(Boolean).join(" → ") || "Jadwal TBD"}
+                <p className="mt-1 font-mono text-xs text-muted-foreground">
+                  {[r.start?.slice(0, 10), r.end?.slice(0, 10)].filter(Boolean).join(" → ") || "TBD"}
                 </p>
               </li>
             );

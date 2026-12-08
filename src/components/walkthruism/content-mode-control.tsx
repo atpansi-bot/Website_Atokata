@@ -87,18 +87,17 @@ export function ContentModeControl({ onModeChange }: Props) {
   }
 
   return (
-    <div className="rounded-2xl border border-border bg-card/40 p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Mode konten</p>
+    <div className="rounded-xl border border-border bg-card p-4">
+      <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Content filter</p>
       <p className="mt-1 text-xs text-muted-foreground">
-        Pilih seberapa longgar filter konten. Mode dewasa memerlukan konfirmasi usia dan tidak aktif
-        secara default.
+        Choose how strictly content ratings are filtered. Mature 18+ mode requires age confirmation and stays disabled by default.
       </p>
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Mode konten">
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Content filter">
         {(
           [
-            { id: "safe" as const, label: "Aman" },
-            { id: "mature" as const, label: "Dewasa" },
-            { id: "adult" as const, label: "Ketat 18+" },
+            { id: "safe" as const, label: "Safe" },
+            { id: "mature" as const, label: "Mature" },
+            { id: "adult" as const, label: "Unfiltered 18+" },
           ] as const
         ).map((m) => (
           <button
@@ -107,8 +106,8 @@ export function ContentModeControl({ onModeChange }: Props) {
             onClick={() => requestMode(m.id)}
             className={
               mode === m.id
-                ? "rounded-full bg-primary px-3 py-1.5 text-xs text-primary-foreground"
-                : "rounded-full bg-secondary px-3 py-1.5 text-xs text-muted-foreground"
+                ? "rounded-lg border border-foreground bg-foreground px-3 py-1.5 text-xs font-medium text-background"
+                : "rounded-lg border border-border bg-secondary px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground"
             }
             aria-pressed={mode === m.id}
           >
@@ -118,7 +117,7 @@ export function ContentModeControl({ onModeChange }: Props) {
       </div>
       {mode === "adult" ? (
         <button type="button" className="mt-2 text-xs text-muted-foreground underline" onClick={disableAdult}>
-          Kembali ke mode aman
+          Return to safe mode
         </button>
       ) : null}
 
@@ -131,18 +130,17 @@ export function ContentModeControl({ onModeChange }: Props) {
           onClick={closeGate}
         >
           <div
-            className="w-full max-w-md rounded-2xl bg-background p-6 shadow-xl"
+            className="w-full max-w-md rounded-xl border border-border bg-background p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 id="age-gate-title" className="font-serif text-2xl">
-              Konfirmasi usia
+            <h2 id="age-gate-title" className="text-xl font-bold tracking-tight text-foreground">
+              Age confirmation
             </h2>
             <p className="mt-3 text-sm text-muted-foreground">
-              Mode ini dapat menampilkan klasifikasi konten untuk pemain dewasa. Walkthruism tetap
-              merupakan katalog game, bukan platform konten seksual.
+              This view includes titles carrying mature content classifications. Walkthruism remains a reference game catalog.
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
-              Dengan melanjutkan, Anda menyatakan sudah cukup umur menurut hukum di wilayah Anda.
+              By continuing, you confirm that you meet the legal age requirement in your region.
             </p>
             <label className="mt-4 flex items-start gap-2 text-sm">
               <input
@@ -151,7 +149,7 @@ export function ContentModeControl({ onModeChange }: Props) {
                 onChange={(e) => setAffirmed(e.target.checked)}
                 className="mt-1"
               />
-              <span>Saya sudah cukup umur dan ingin mengaktifkan mode ini.</span>
+              <span>I am of legal age and want to enable this filter mode.</span>
             </label>
             <div className="mt-6 flex flex-wrap gap-2">
               <button
@@ -160,10 +158,10 @@ export function ContentModeControl({ onModeChange }: Props) {
                 onClick={confirmAdult}
                 className="h-10 rounded-md bg-primary px-4 text-sm text-primary-foreground disabled:opacity-40"
               >
-                Lanjutkan
+                Continue
               </button>
               <button type="button" onClick={closeGate} className="h-10 rounded-md bg-secondary px-4 text-sm">
-                Batal
+                Cancel
               </button>
             </div>
           </div>

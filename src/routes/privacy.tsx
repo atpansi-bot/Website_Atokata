@@ -2,69 +2,95 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
+import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacy")({
   head: () =>
     pageHead({
-      title: "Privasi",
-      description: "Data yang dikumpulkan situs Atokata, dan yang tidak.",
+      title: "Privacy",
+      description: "What this site collects and what stays strictly on your device.",
       path: "/privacy",
     }),
   component: PrivacyPage,
 });
 
 function PrivacyPage() {
+  const { lang, t } = useI18n();
+  const isId = lang === "id";
+
   return (
     <SiteShell>
-      <Breadcrumbs items={[{ label: "Beranda", to: "/" }, { label: "Privasi" }]} />
-      <PageHeader eyebrow="Privasi" title="Yang dikumpulkan, yang tidak" />
-      <article className="max-w-2xl space-y-5 text-muted-foreground">
-        <p>
-          Situs ini tidak membuat akun pengunjung. Tidak ada login, tidak ada profil pengunjung, dan
-          tidak ada pelacakan lintas situs yang dipasang sebagai produk analitik.
-        </p>
-        <h2 className="font-serif text-2xl text-foreground">Formulir kontak</h2>
-        <p>
-          Jika Anda mengirim pesan, server menerima nama, identitas kontak, subjek, kategori, proyek
-          opsional, dan isi pesan. Data itu diteruskan ke tujuan yang dikonfigurasi di server (webhook)
-          bila ada. Alamat email pribadi tidak ditampilkan di situs.
-        </p>
-        <p>
-          Untuk mencegah penyalahgunaan, server menyimpan metadata terbatas: waktu kirim, kategori, dan
-          penanda laju per alamat jaringan. Isi pesan tidak ditampilkan kepada pengunjung lain.
-        </p>
-        <h2 className="font-serif text-2xl text-foreground">Penyimpanan di peramban</h2>
-        <p>
-          Riwayat pencarian terakhir disimpan di localStorage peramban Anda. Itu tidak dikirim ke
-          server.
-        </p>
-        <h2 className="font-serif text-2xl text-foreground">Layanan pihak ketiga</h2>
-        <p>
-          Statistik sosial diambil di server dari GitHub REST API, dan bila tersedia dari Reddit serta
-          Jikan (cermin tidak resmi MyAnimeList). Respons yang ditampilkan ke peramban sudah dipangkas:
-          tidak ada token, tidak ada kredensial, tidak ada payload internal.
-        </p>
-        <p>
-          Font dimuat dari Google Fonts. Pratinjau unduhan aplikasi memakai infrastruktur platform
-          tempat situs ini dijalankan.
-        </p>
-        <h2 className="font-serif text-2xl text-foreground">Kuki</h2>
-        <p>
-          Situs ini tidak memakai kuki pelacak. Kuki sesi hanya ada jika infrastruktur platform
-          membutuhkannya untuk pratinjau, bukan untuk membuat profil pengunjung.
-        </p>
-        <h2 className="font-serif text-2xl text-foreground">Retensi</h2>
-        <p>
-          Cache statistik eksternal hidup singkat di memori proses (belasan hingga puluhan menit) lalu
-          kedaluwarsa. Pesan kontak yang diteruskan ke webhook mengikuti kebijakan tujuan itu.
-        </p>
-        <h2 className="font-serif text-2xl text-foreground">Keamanan</h2>
-        <p>
-          Input divalidasi di server, ada pembatasan laju, honeypot, dan header keamanan. Kesalahan
-          produksi tidak menampilkan jejak tumpukan.
-        </p>
-      </article>
+      <Breadcrumbs items={[{ label: t.nav.home, to: "/" }, { label: t.nav.privacy }]} />
+      <PageHeader eyebrow={t.nav.privacy} title={t.legal.privacyTitle} />
+      {isId ? (
+        <article className="max-w-prose space-y-5 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            Situs ini tidak membuat akun pengunjung. Tidak ada proses masuk, tidak ada profil
+            pengunjung, dan tidak ada pelacakan lintas situs sebagai layanan analitik.
+          </p>
+          <h2 className="pt-2 text-lg font-bold text-foreground">Formulir Kontak</h2>
+          <p>
+            Saat Anda mengirim catatan, server menerima nama, identitas kontak opsional, subjek,
+            kategori, proyek terkait, dan isi pesan. Informasi tersebut diteruskan ke tujuan yang
+            dikonfigurasi di server. Alamat pribadi tidak pernah ditampilkan di situs.
+          </p>
+          <p>
+            Untuk mencegah penyalahgunaan, server mencatat metadata terbatas berupa waktu kirim,
+            kategori, serta pembatasan laju per jaringan. Isi pesan tidak dibagikan ke pengunjung
+            lain.
+          </p>
+          <h2 className="pt-2 text-lg font-bold text-foreground">Penyimpanan Peramban</h2>
+          <p>
+            Riwayat pencarian terakhir disimpan secara lokal di localStorage peramban Anda dan tidak
+            pernah dikirim ke server.
+          </p>
+          <h2 className="pt-2 text-lg font-bold text-foreground">Layanan Pihak Ketiga</h2>
+          <p>
+            Statistik sosial diambil di sisi server dari GitHub REST API, serta bila tersedia dari
+            Reddit dan Jikan. Data yang dikirim ke peramban sudah disaring: tanpa token, tanpa
+            kredensial, dan tanpa payload internal.
+          </p>
+          <h2 className="pt-2 text-lg font-bold text-foreground">Kuki &amp; Retensi</h2>
+          <p>
+            Situs ini tidak menggunakan kuki pelacak. Cache statistik eksternal tersimpan sementara di
+            memori server selama beberapa menit sebelum kedaluwarsa.
+          </p>
+        </article>
+      ) : (
+        <article className="max-w-prose space-y-5 text-sm leading-relaxed text-muted-foreground">
+          <p>
+            This site has no visitor accounts. There is no sign-in flow, no user profiling, and no
+            cross-site analytics tracking.
+          </p>
+          <h2 className="pt-2 text-lg font-bold text-foreground">Contact Form</h2>
+          <p>
+            When you submit a note, the server receives your name, optional reply contact, subject,
+            category, and message body. Submissions forward directly to configured server endpoints.
+            Private email addresses are never published.
+          </p>
+          <p>
+            To prevent abuse, the server logs limited rate-limiting metadata such as timestamp and
+            category. Submitted notes are never exposed publicly.
+          </p>
+          <h2 className="pt-2 text-lg font-bold text-foreground">Browser Storage</h2>
+          <p>
+            Recent search terms and theme/language preferences stay strictly inside your browser&apos;s
+            localStorage and are never uploaded to the server.
+          </p>
+          <h2 className="pt-2 text-lg font-bold text-foreground">Third-Party Endpoints</h2>
+          <p>
+            Public social metrics are fetched server-side from the GitHub REST API and, when
+            responsive, Reddit or Jikan. Responses sent to the browser are trimmed to public counts
+            without exposing credentials.
+          </p>
+          <h2 className="pt-2 text-lg font-bold text-foreground">Cookies &amp; Retention</h2>
+          <p>
+            No tracking cookies are used. External profile stats stay cached briefly in process
+            memory before expiring automatically.
+          </p>
+        </article>
+      )}
     </SiteShell>
   );
 }
