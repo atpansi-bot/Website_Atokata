@@ -11,6 +11,7 @@ const CSP = [
   "img-src 'self' data: blob: https:",
   "connect-src 'self' https://api.github.com https://api.jikan.moe https://www.reddit.com",
   "frame-src 'none'",
+  "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -25,6 +26,7 @@ export default async function securityMiddleware(
   const headers = new Headers(result.headers);
   headers.set("Strict-Transport-Security", "max-age=31536000");
   headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "DENY");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set(
     "Permissions-Policy",
