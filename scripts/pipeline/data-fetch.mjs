@@ -11,9 +11,17 @@
  */
 
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
+import {
+  parseCsvByHeaders,
+  mapRawRowToGameRecord,
+} from "../../src/lib/walkthruism/adapters/google-sheets-adapter.ts";
+
+export function parseGoogleSheetsCsv(csvText) {
+  return parseCsvByHeaders(csvText).map(mapRawRowToGameRecord);
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const sourceDir = join(root, "src/data/walkthruism/source");
@@ -42,6 +50,8 @@ async function runDataFetch() {
         if (sheetsJsonUrl) {
           const payload = await res.json();
           games = Array.isArray(payload) ? payload : (payload.data?.games || payload.games || []);
+        } else {
+          games = parseGoogleSheetsCsv(await res.text());
         }
         if (games.length) {
           primarySource = "google-sheets";
@@ -93,7 +103,9 @@ async function runDataFetch() {
   console.log(`✔ [DATA FETCH SUCCESS] Source: ${primarySource} (${games.length} games verified).\n`);
 }
 
-runDataFetch().catch((err) => {
-  console.error("[data:fetch] Fatal error:", err);
-  process.exit(1);
-});
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  runDataFetch().catch((err) => {
+    console.error("[data:fetch] Fatal error:", err);
+    process.exit(1);
+  });
+}

@@ -12,9 +12,25 @@
 // ——— 1. RATE LIMITING ———
 interface RateBucket {
   timestamps: number[];
+  lastSeenAt: number;
 }
 
 const rateLimitWindows = new Map<string, RateBucket>();
+const RATE_BUCKET_IDLE_TTL_MS = 24 * 60 * 60 * 1000;
+const RATE_BUCKET_CLEANUP_INTERVAL_MS = 5 * 60 * 1000;
+let lastRateBucketCleanupAt = 0;
+
+/** Remove expired per-process buckets so inactive IP keys do not accumulate forever. */
+function pruneExpiredRateLimitBuckets(now: number): void {
+  if (now - lastRateBucketCleanupAt < RATE_BUCKET_CLEANUP_INTERVAL_MS) return;
+  lastRateBucketCleanupAt = now;
+
+  for (const [key, bucket] of rateLimitWindows) {
+    if (now - bucket.lastSeenAt > RATE_BUCKET_IDLE_TTL_MS) {
+      rateLimitWindows.delete(key);
+    }
+  }
+}
 
 export function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -33,8 +49,10 @@ export function checkApiRateLimit(
   const ns = options.namespace || "api";
   const key = `${ns}:${ip}`;
   const now = Date.now();
+  pruneExpiredRateLimitBuckets(now);
 
-  const bucket = rateLimitWindows.get(key) || { timestamps: [] };
+  const bucket = rateLimitWindows.get(key) || { timestamps: [], lastSeenAt: now };
+  bucket.lastSeenAt = now;
   // Retain only timestamps within the sliding window
   bucket.timestamps = bucket.timestamps.filter((ts) => now - ts < options.windowMs);
 

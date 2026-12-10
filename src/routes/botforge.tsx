@@ -100,6 +100,25 @@ function BotforgeSite() {
         </article>
       </section>
 
+      <section
+        aria-labelledby="public-evidence-heading"
+        className="mt-10 rounded-xl border border-border bg-card p-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="public-evidence-heading" className="text-base font-bold text-foreground">
+            {lang === "id" ? "Status bukti publik" : "Public evidence status"}
+          </h2>
+          <span className="rounded-md border border-border bg-secondary px-2 py-1 font-mono text-[10px] text-muted-foreground">
+            {lang === "id" ? "Dokumentasi proyek" : "Project documentation"}
+          </span>
+        </div>
+        <p className="mt-3 max-w-prose text-xs leading-relaxed text-muted-foreground">
+          {lang === "id"
+            ? "Halaman ini mendokumentasikan arah arsitektur dan daftar utilitas atau eksperimen. Saat ini belum ada katalog rilis bot produksi, statistik penggunaan, atau catatan uptime publik yang dapat diverifikasi. Entri di bawah sebaiknya dibaca sebagai dokumentasi kerja, bukan bukti bahwa layanan telah berjalan di lingkungan pihak ketiga."
+            : "This page documents the architecture direction and a list of utilities or experiments. It does not currently publish a production bot release catalog, usage statistics, or verifiable public uptime records. Entries below should be read as project documentation, not proof that a service is running in a third-party environment."}
+        </p>
+      </section>
+
       {/* Architecture Notes & Catalog */}
       <section className="mt-12 grid gap-8 lg:grid-cols-2">
         <div className="rounded-xl border border-border bg-card p-6">
