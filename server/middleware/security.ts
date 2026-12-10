@@ -23,7 +23,7 @@ export default async function securityMiddleware(
   const result = await next();
   if (!(result instanceof Response)) return result;
   const headers = new Headers(result.headers);
-  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  headers.set("Strict-Transport-Security", "max-age=31536000");
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set(
