@@ -37,25 +37,17 @@ export const Route = createRootRoute({
           "Personal site of Atokata: projects, field notes, visual gallery, game rankings, and direct documentation.",
       },
       { name: "twitter:image", content: "/og.jpg" },
-      { name: "theme-color", content: "#f7f5f0" },
+      { name: "theme-color", content: "#111315" },
       { name: "application-name", content: APP_NAME },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
       { rel: "apple-touch-icon", href: "/icon-192.png" },
-      { rel: "dns-prefetch", href: "https://fonts.googleapis.com" },
-      { rel: "dns-prefetch", href: "https://fonts.gstatic.com" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com" , crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap",
-      },
     ],
     scripts: [
       {
-        children: `(function(){try{var s=localStorage.getItem("theme");var d=s==="dark"||(!s&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark";}else{document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light";}}catch(e){}})();`,
+        children: `(function(){try{var r=document.documentElement;var s=localStorage.getItem("theme");var d=s==="dark"||!s||(s==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){r.classList.add("dark");r.setAttribute("data-theme","dark");r.style.colorScheme="dark";}else{r.classList.remove("dark");r.setAttribute("data-theme","light");r.style.colorScheme="light";}}catch(e){}})();`,
       },
     ],
   }),
