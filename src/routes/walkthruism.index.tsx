@@ -110,6 +110,93 @@ function WalkthruismHome() {
         </dl>
       </section>
 
+      <section
+        aria-labelledby="methodology-heading"
+        className="mt-10 rounded-xl border border-border bg-card p-5"
+      >
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-3">
+          <h2 id="methodology-heading" className="text-base font-bold text-foreground">
+            {lang === "id" ? "Metode data dan penilaian" : "Data and rating methodology"}
+          </h2>
+          <span className="font-mono text-[10px] text-muted-foreground">
+            {stats.datasetVersion ? `Dataset ${stats.datasetVersion}` : "Dataset metadata"}
+          </span>
+        </div>
+
+        <div className="mt-4 grid gap-5 md:grid-cols-3">
+          <article>
+            <h3 className="text-xs font-semibold text-foreground">
+              {lang === "id" ? "Alur dataset" : "Dataset pipeline"}
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              {lang === "id"
+                ? "Data sumber dimuat saat proses build, divalidasi, dinormalisasi, dihubungkan ke genre dan platform, lalu diterbitkan sebagai berkas JSON statis untuk distribusi CDN. Halaman katalog tidak menjalankan kueri database untuk setiap kunjungan."
+                : "Source data is loaded during the build, validated, normalized, linked to genres and platforms, then emitted as static JSON for CDN delivery. Catalog page views do not run a database query."}
+            </p>
+          </article>
+          <article>
+            <h3 className="text-xs font-semibold text-foreground">
+              {lang === "id" ? "Sumber dan kesegaran" : "Source and freshness"}
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              {lang === "id"
+                ? "Penanda sumber dan waktu di bawah adalah metadata tingkat dataset. Waktu pemuatan tidak membuktikan bahwa setiap kolom pada setiap game telah diperiksa ulang pada saat yg sama. Atribusi per entri ditampilkan bila tersedia."
+                : "The source and time markers below describe the dataset as a whole. An import timestamp does not prove that every field in every game was rechecked at that exact time. Per-entry attribution is shown where available."}
+            </p>
+          </article>
+          <article>
+            <h3 className="text-xs font-semibold text-foreground">
+              {lang === "id" ? "Arti skor" : "What the score means"}
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+              {lang === "id"
+                ? "Skor Metacritic adalah nilai agregat pihak ketiga pada skala 0–100 jika tersedia. Angka tersebut bukan penilaian pribadi Atokata dan tidak tersedia untuk seluruh game."
+                : "Metacritic is a third-party aggregate score on a 0–100 scale when available. It is not an Atokata rating and is not available for every game."}
+            </p>
+          </article>
+        </div>
+
+        <dl className="mt-5 grid gap-3 border-t border-border pt-4 text-xs sm:grid-cols-3">
+          <div>
+            <dt className="font-mono text-[10px] text-muted-foreground">
+              {lang === "id" ? "Sumber saat build terakhir" : "Source used by latest build"}
+            </dt>
+            <dd className="mt-1 font-medium text-foreground">
+              {stats.ingestionSource === "github-json"
+                ? "GitHub JSON"
+                : stats.ingestionSource === "google-sheets"
+                  ? "Google Sheets"
+                  : stats.ingestionSource || (lang === "id" ? "Tidak tercatat" : "Not recorded")}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[10px] text-muted-foreground">
+              {lang === "id" ? "Penanda pemuatan sumber" : "Source import marker"}
+            </dt>
+            <dd className="mt-1 font-medium text-foreground tabular-nums">
+              {stats.sourceUpdatedAt ? formatDate(stats.sourceUpdatedAt, lang) : (lang === "id" ? "Tidak tersedia" : "Unavailable")}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[10px] text-muted-foreground">
+              {lang === "id" ? "Status pipeline" : "Pipeline status"}
+            </dt>
+            <dd className="mt-1 font-medium text-foreground">
+              {stats.freshness === "snapshot-fallback"
+                ? (lang === "id" ? "Snapshot cadangan" : "Snapshot fallback")
+                : stats.sourceStatus === "ok"
+                  ? (lang === "id" ? "Sumber berhasil dimuat saat build" : "Source loaded during build")
+                  : (lang === "id" ? "Status tidak tersedia" : "Status unavailable")}
+            </dd>
+          </div>
+        </dl>
+        {stats.warning ? (
+          <p className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">
+            {stats.warning}
+          </p>
+        ) : null}
+      </section>
+
       {/* Catalog Directory Doorway */}
       <section className="mt-10 rounded-xl border border-border bg-card p-5" aria-labelledby="directory-heading">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -165,8 +252,12 @@ function WalkthruismHome() {
                       {g.title}
                     </Link>
                     {g.metacritic != null ? (
-                      <span className="font-mono text-xs font-semibold text-foreground tabular-nums shrink-0">
-                        MC {g.metacritic}
+                      <span
+                        aria-label={`Metacritic score: ${g.metacritic} out of 100`}
+                        title="Metacritic score (0–100)"
+                        className="font-mono text-xs font-semibold text-foreground tabular-nums shrink-0"
+                      >
+                        Metacritic {g.metacritic}
                       </span>
                     ) : null}
                   </div>
