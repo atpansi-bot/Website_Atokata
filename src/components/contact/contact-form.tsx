@@ -83,7 +83,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid max-w-xl gap-5" noValidate>
+    <form onSubmit={onSubmit} className="grid max-w-xl gap-5" noValidate aria-busy={pending}>
       <div className="grid gap-2">
         <Label htmlFor="name" className="font-bold">
           {t.contact.nameLabel} <span className="text-destructive">*</span>
@@ -94,9 +94,11 @@ export function ContactForm() {
           autoComplete="name"
           required
           placeholder="Name"
+          aria-invalid={Boolean(fieldErrors.name)}
+          aria-describedby={fieldErrors.name ? "name-error" : undefined}
           className={fieldErrors.name ? "border-destructive focus-visible:ring-destructive" : ""}
         />
-        {fieldErrors.name ? <p className="text-xs font-bold text-destructive">{fieldErrors.name}</p> : null}
+        {fieldErrors.name ? <p id="name-error" className="text-xs font-bold text-destructive">{fieldErrors.name}</p> : null}
       </div>
 
       <div className="grid gap-2">
@@ -108,10 +110,12 @@ export function ContactForm() {
           name="contact"
           placeholder="name@example.com / @username"
           required
+          aria-invalid={Boolean(fieldErrors.contact)}
+          aria-describedby={fieldErrors.contact ? "contact-error" : undefined}
           className={fieldErrors.contact ? "border-destructive focus-visible:ring-destructive" : ""}
         />
         {fieldErrors.contact ? (
-          <p className="text-xs font-bold text-destructive">{fieldErrors.contact}</p>
+          <p id="contact-error" className="text-xs font-bold text-destructive">{fieldErrors.contact}</p>
         ) : null}
       </div>
 
@@ -124,10 +128,12 @@ export function ContactForm() {
           name="subject"
           placeholder="Subject"
           required
+          aria-invalid={Boolean(fieldErrors.subject)}
+          aria-describedby={fieldErrors.subject ? "subject-error" : undefined}
           className={fieldErrors.subject ? "border-destructive focus-visible:ring-destructive" : ""}
         />
         {fieldErrors.subject ? (
-          <p className="text-xs font-bold text-destructive">{fieldErrors.subject}</p>
+          <p id="subject-error" className="text-xs font-bold text-destructive">{fieldErrors.subject}</p>
         ) : null}
       </div>
 
@@ -174,10 +180,12 @@ export function ContactForm() {
           rows={5}
           placeholder="Write your message here..."
           required
+          aria-invalid={Boolean(fieldErrors.message)}
+          aria-describedby={fieldErrors.message ? "message-error" : undefined}
           className={fieldErrors.message ? "border-destructive focus-visible:ring-destructive" : ""}
         />
         {fieldErrors.message ? (
-          <p className="text-xs font-bold text-destructive">{fieldErrors.message}</p>
+          <p id="message-error" className="text-xs font-bold text-destructive">{fieldErrors.message}</p>
         ) : null}
       </div>
 
@@ -189,7 +197,8 @@ export function ContactForm() {
 
       {result ? (
         <div
-          role="status"
+          role={result.ok ? "status" : "alert"}
+          aria-live={result.ok ? "polite" : "assertive"}
           className={`flex items-start gap-2.5 rounded-xl border p-3.5 text-sm ${
             result.ok
               ? "border-emerald-500/40 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-300"

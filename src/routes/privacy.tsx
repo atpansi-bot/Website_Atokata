@@ -36,9 +36,10 @@ function PrivacyPage() {
             dikonfigurasi di server. Alamat pribadi tidak pernah ditampilkan di situs.
           </p>
           <p>
-            Untuk mencegah penyalahgunaan, server mencatat metadata terbatas berupa waktu kirim,
-            kategori, serta pembatasan laju per jaringan. Isi pesan tidak dibagikan ke pengunjung
-            lain.
+            Untuk membatasi spam, alamat IP diproses sementara di memori server sebagai kunci
+            pembatasan laju. Alamat tersebut tidak disimpan sebagai profil pengunjung atau
+            ditampilkan secara publik. Pesan yang berhasil diteruskan tunduk pada kebijakan retensi
+            layanan tujuan yang dikonfigurasi.
           </p>
           <h2 className="pt-2 text-lg font-bold text-foreground">Penyimpanan Peramban</h2>
           <p>
@@ -70,8 +71,10 @@ function PrivacyPage() {
             Private email addresses are never published.
           </p>
           <p>
-            To prevent abuse, the server logs limited rate-limiting metadata such as timestamp and
-            category. Submitted notes are never exposed publicly.
+            To limit spam, the server temporarily processes the request IP address in application
+            memory as a rate-limit key. It is not used to build visitor profiles or shown publicly.
+            Messages successfully forwarded to a configured destination are subject to that
+            destination's retention policy.
           </p>
           <h2 className="pt-2 text-lg font-bold text-foreground">Browser Storage</h2>
           <p>

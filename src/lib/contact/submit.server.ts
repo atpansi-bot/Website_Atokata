@@ -1,5 +1,6 @@
 import { parseContact, type ContactInput } from "./schema.ts";
 import { sanitizeInputString } from "../security/api-security.server.ts";
+import { siteConfig, subdomains } from "../../data/site.ts";
 
 type RateBucket = { timestamps: number[] };
 
@@ -26,13 +27,46 @@ function allow(key: string): boolean {
   return true;
 }
 
-function originAllowed(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  if (!origin || !host) return true;
+const allowedHosts = new Set([
+  siteConfig.canonicalHost,
+  `www.${siteConfig.canonicalHost}`,
+  ...Object.values(subdomains).map((site) => new URL(site.url).hostname),
+]);
+
+function requestHostname(request: Request): string {
+  const rawHost =
+    request.headers.get("x-forwarded-host") ??
+    request.headers.get("host") ??
+    new URL(request.url).host;
   try {
-    const originHost = new URL(origin).host;
-    return originHost === host || originHost.endsWith(".atokata.my.id") || host.endsWith(".atokata.my.id");
+    return new URL(`https://${rawHost.split(",")[0]?.trim()}`).hostname.toLowerCase();
+  } catch {
+    return new URL(request.url).hostname.toLowerCase();
+  }
+}
+
+export function isContactOriginAllowed(request: Request): boolean {
+  const targetHost = requestHostname(request);
+  const isLocal = targetHost === "localhost" || targetHost === "127.0.0.1";
+  if (!isLocal && !allowedHosts.has(targetHost)) return false;
+
+  const origin = request.headers.get("origin");
+  // Browser form submissions in production must carry a verifiable Origin.
+  if (!origin) return isLocal;
+
+  try {
+    const parsedOrigin = new URL(origin);
+    const originIsLocal =
+      parsedOrigin.hostname === "localhost" || parsedOrigin.hostname === "127.0.0.1";
+    if (isLocal && originIsLocal) {
+      return parsedOrigin.protocol === "http:" || parsedOrigin.protocol === "https:";
+    }
+
+    return (
+      parsedOrigin.protocol === "https:" &&
+      allowedHosts.has(parsedOrigin.hostname.toLowerCase()) &&
+      parsedOrigin.hostname.toLowerCase() === targetHost
+    );
   } catch {
     return false;
   }
@@ -43,7 +77,7 @@ export type ContactResult =
   | { ok: false; error: string; fields?: Record<string, string> };
 
 export async function handleContact(request: Request, raw: unknown): Promise<ContactResult> {
-  if (!originAllowed(request)) {
+  if (!isContactOriginAllowed(request)) {
     return { ok: false, error: "Permintaan ditolak." };
   }
 
@@ -68,13 +102,20 @@ export async function handleContact(request: Request, raw: unknown): Promise<Con
     return { ok: true, id: "ignored", forwarded: false };
   }
 
+  const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
+  if (!webhook) {
+    return {
+      ok: false,
+      error: "Formulir kontak sedang tidak tersedia. Gunakan kanal sosial yang tercantum di situs.",
+    };
+  }
+
   const key = clientKey(request);
   if (!allow(key)) {
     return { ok: false, error: "Terlalu banyak pesan. Coba lagi nanti." };
   }
 
   const id = `c_${Date.now().toString(36)}`;
-  const webhook = process.env.CONTACT_WEBHOOK_URL?.trim();
   let forwarded = false;
 
   if (webhook) {
@@ -84,21 +125,25 @@ export async function handleContact(request: Request, raw: unknown): Promise<Con
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(8000),
       });
       forwarded = response.ok;
       if (!response.ok) {
-        const errorText = await response.text().catch(() => "");
-        console.info("[contact] webhook_failed", {
-          id,
-          status: response.status,
-          body: errorText.slice(0, 200),
-        });
+        console.info("[contact] webhook_failed", { id, status: response.status });
+        return {
+          ok: false,
+          error: "Pesan belum berhasil diteruskan. Coba kembali atau gunakan kanal sosial.",
+        };
       }
     } catch (error) {
       console.info("[contact] webhook_error", {
         id,
         reason: error instanceof Error ? error.name : "error",
       });
+      return {
+        ok: false,
+        error: "Pesan belum berhasil diteruskan. Coba kembali atau gunakan kanal sosial.",
+      };
     }
   }
 
@@ -109,7 +154,9 @@ export async function handleContact(request: Request, raw: unknown): Promise<Con
     forwarded,
   });
 
-  return { ok: true, id, forwarded };
+  return forwarded
+    ? { ok: true, id, forwarded }
+    : { ok: false, error: "Pesan belum berhasil diteruskan. Coba kembali atau gunakan kanal sosial." };
 }
 
 export function payloadForWebhook(id: string, data: ContactInput, webhookUrl: string) {

@@ -2,7 +2,6 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
-import { Badge } from "@/components/ui/badge";
 import { helpArticles, helpCategories, localizeHelpArticle, localizeHelpCategory } from "@/data/help";
 import { pageHead } from "@/lib/seo";
 import { useI18n } from "@/lib/i18n";
@@ -27,7 +26,14 @@ function HelpHome() {
         eyebrow={t.help.subtitle}
         title={t.help.title}
         description={t.help.desc}
-        actions={<Badge tone="ok">{t.help.allSystemsNormal}</Badge>}
+        actions={
+          <Link
+            to="/help/status"
+            className="inline-flex min-h-9 items-center rounded-lg border border-border px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {t.help.statusButton} ↗
+          </Link>
+        }
       />
 
       <div className="flex flex-wrap gap-2.5">

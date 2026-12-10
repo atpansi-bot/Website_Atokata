@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { gameDetailHead, createGameJsonLd } from "./seo.ts";
+import { gameDetailHead, createGameJsonLd, pageHead } from "./seo.ts";
 import { games } from "../data/games.ts";
 
 test("Game Detail SEO - generates comprehensive metadata and OpenGraph with actual data", () => {
@@ -85,4 +85,36 @@ test("Game Detail SEO - createGameJsonLd produces valid Schema.org VideoGame str
     (jsonLd.aggregateRating as { ratingValue: number }).ratingValue,
     92,
   );
+});
+
+test("Product pages use their own canonical hostname and brand metadata", () => {
+  const cases = [
+    { path: "/help/faq", canonical: "https://help.atokata.my.id/faq", brand: "Help" },
+    { path: "/botforge", canonical: "https://botforge.atokata.my.id", brand: "Botforge" },
+    { path: "/walkthruism/games", canonical: "https://walkthruism.atokata.my.id/games", brand: "Walkthruism" },
+  ];
+
+  for (const item of cases) {
+    const head = pageHead({ title: "Section", description: "A section description.", path: item.path });
+    assert.equal(head.links[0]?.href, item.canonical);
+    assert.ok(head.meta.some((meta) => "property" in meta && meta.property === "og:site_name" && meta.content === item.brand));
+  }
+});
+
+test("Game structured data never fabricates an aggregate rating count", () => {
+  const jsonLd = createGameJsonLd(
+    { title: "Unrated Game", slug: "unrated-game", rating: { score: 88, scale: 100 } },
+    "https://walkthruism.atokata.my.id/games/unrated-game",
+  );
+  assert.equal("aggregateRating" in jsonLd, false);
+});
+
+test("Walkthruism game images use the Walkthruism origin", () => {
+  const head = gameDetailHead({
+    title: "Example",
+    slug: "example",
+    image: "/walkthruism/game.jpg",
+    siteSubdomain: "walkthruism",
+  });
+  assert.ok(head.meta.some((meta) => "property" in meta && meta.property === "og:image" && meta.content === "https://walkthruism.atokata.my.id/walkthruism/game.jpg"));
 });

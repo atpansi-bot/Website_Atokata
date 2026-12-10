@@ -1,33 +1,123 @@
 {
   "rewrites": [
     {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "help.atokata.my.id"
+        }
+      ],
+      "destination": "/robots.txt?site=help"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "help.atokata.my.id"
+        }
+      ],
+      "destination": "/sitemap.xml?site=help"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "walkthruism.atokata.my.id"
+        }
+      ],
+      "destination": "/robots.txt?site=walkthruism"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "walkthruism.atokata.my.id"
+        }
+      ],
+      "destination": "/sitemap.xml?site=walkthruism"
+    },
+    {
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "botforge.atokata.my.id"
+        }
+      ],
+      "destination": "/robots.txt?site=botforge"
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [
+        {
+          "type": "host",
+          "value": "botforge.atokata.my.id"
+        }
+      ],
+      "destination": "/sitemap.xml?site=botforge"
+    },
+    {
       "source": "/",
-      "has": [{ "type": "host", "value": "help.atokata.my.id" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "help.atokata.my.id"
+        }
+      ],
       "destination": "/help"
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "help.atokata.my.id" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "help.atokata.my.id"
+        }
+      ],
       "destination": "/help/:path*"
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "walkthruism.atokata.my.id" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "walkthruism.atokata.my.id"
+        }
+      ],
       "destination": "/walkthruism"
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "walkthruism.atokata.my.id" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "walkthruism.atokata.my.id"
+        }
+      ],
       "destination": "/walkthruism/:path*"
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "botforge.atokata.my.id" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "botforge.atokata.my.id"
+        }
+      ],
       "destination": "/botforge"
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "botforge.atokata.my.id" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "botforge.atokata.my.id"
+        }
+      ],
       "destination": "/botforge/:path*"
     }
   ],
@@ -80,8 +170,24 @@
     {
       "source": "/host-path-bootstrap.js",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=300" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.atokata.my.id"
+        }
+      ],
+      "destination": "https://atokata.my.id/:path*",
+      "permanent": true
     }
   ]
 }
