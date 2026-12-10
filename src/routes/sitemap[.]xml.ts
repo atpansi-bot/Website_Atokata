@@ -47,17 +47,22 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async ({ request }) => {
         const context = getRequestSiteContext(request);
-        const today = new Date().toISOString().slice(0, 10);
         const sitemapMap = new Map<string, SitemapItem>();
 
         const add = (
           href: string,
-          options: { changefreq?: SitemapItem["changefreq"]; priority?: string; lastmod?: string } = {},
+          options: { changefreq?: SitemapItem["changefreq"]; priority?: string; lastmod?: string; localPath?: boolean } = {},
         ) => {
-          const path = publicPathForHref(href, context);
+          const { localPath = false, ...sitemapOptions } = options;
+          const logicalHref =
+            localPath && context.pathPrefix && !href.startsWith("http") &&
+            href !== context.pathPrefix && !href.startsWith(`${context.pathPrefix}/`)
+              ? `${context.pathPrefix}${href.startsWith("/") ? href : `/${href}`}`
+              : href;
+          const path = publicPathForHref(logicalHref, context);
           if (path === null) return;
           const loc = `${context.canonicalUrl}${path === "/" ? "" : path}`;
-          sitemapMap.set(loc, { loc, ...options });
+          sitemapMap.set(loc, { loc, ...sitemapOptions });
         };
 
         // Keep only entries belonging to the hostname serving this sitemap.
@@ -80,12 +85,12 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         if (context.variant === "help") {
           for (const path of ["/", "/faq", "/troubleshooting", "/projects", "/status", "/contact", "/search"]) {
-            add(path, { changefreq: "monthly", priority: path === "/" ? "1.0" : "0.6" });
+            add(path, { changefreq: "monthly", priority: path === "/" ? "1.0" : "0.6", localPath: true });
           }
         }
 
         if (context.variant === "botforge") {
-          add("/", { changefreq: "monthly", priority: "1.0" });
+          add("/", { changefreq: "monthly", priority: "1.0", localPath: true });
         }
 
         if (context.variant === "walkthruism") {
@@ -94,7 +99,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             "/platforms", "/developers", "/publishers", "/studios", "/engines",
             "/releases", "/updates",
           ]) {
-            add(path, { changefreq: "weekly", priority: path === "/" ? "1.0" : "0.7" });
+            add(path, { changefreq: "weekly", priority: path === "/" ? "1.0" : "0.7", localPath: true });
           }
 
           const wtCatalog = walkthruismCatalog as {
@@ -106,10 +111,10 @@ export const Route = createFileRoute("/sitemap.xml")({
           const lastmod = rawLastmod && /^\d{4}-\d{2}-\d{2}$/.test(rawLastmod) ? rawLastmod : undefined;
 
           for (const game of wtCatalog.games ?? []) {
-            add(`/games/${game.slug}`, { changefreq: "weekly", priority: "0.8", ...(lastmod ? { lastmod } : {}) });
+            add(`/games/${game.slug}`, { changefreq: "weekly", priority: "0.8", localPath: true, ...(lastmod ? { lastmod } : {}) });
           }
           for (const guide of wtCatalog.guides ?? []) {
-            add(`/guides/${guide.slug}`, { changefreq: "monthly", priority: "0.7", ...(lastmod ? { lastmod } : {}) });
+            add(`/guides/${guide.slug}`, { changefreq: "monthly", priority: "0.7", localPath: true, ...(lastmod ? { lastmod } : {}) });
           }
         }
 
