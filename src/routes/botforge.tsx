@@ -61,8 +61,8 @@ function BotforgeSite() {
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
           <dt className="font-mono text-[11px] text-muted-foreground">{t.botforge.statusLabel}</dt>
-          <dd className="mt-1.5 font-mono text-sm font-bold text-emerald-700 dark:text-emerald-400">
-            {t.common.online}
+          <dd className="mt-1.5 font-mono text-sm font-bold text-foreground">
+            {project.statusText}
           </dd>
         </div>
         <div className="rounded-xl border border-border bg-card p-4">
