@@ -101,8 +101,8 @@ export function useTheme() {
 
   return {
     theme,
-    resolvedTheme: mounted ? resolvedTheme : "light",
-    isDark: mounted && resolvedTheme === "dark",
+    resolvedTheme: mounted ? resolvedTheme : "dark",
+    isDark: resolvedTheme === "dark",
     setTheme,
     toggleTheme,
     mounted,
