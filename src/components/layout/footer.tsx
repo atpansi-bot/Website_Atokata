@@ -60,10 +60,18 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             </ul>
           </div>
         </div>
-        <div className="mx-auto max-w-6xl border-t border-border/70 px-5 py-6 md:px-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-border/70 px-5 py-6 md:px-8">
           <p className="font-mono text-[11px] text-muted-foreground">
             © {year} Atokata · {subdomains.help.brand}
           </p>
+          <div className="flex items-center gap-4 font-mono text-[11px] text-muted-foreground">
+            <a href={`${siteConfig.canonicalUrl}/privacy`} className="transition-colors hover:text-foreground">
+              {t.nav.privacy}
+            </a>
+            <a href={`${siteConfig.canonicalUrl}/terms`} className="transition-colors hover:text-foreground">
+              {t.nav.terms}
+            </a>
+          </div>
         </div>
       </footer>
     );
@@ -117,10 +125,18 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             </ul>
           </div>
         </div>
-        <div className="mx-auto max-w-6xl border-t border-border/70 px-5 py-6 md:px-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-border/70 px-5 py-6 md:px-8">
           <p className="font-mono text-[11px] text-muted-foreground">
             © {year} Atokata · {site.brand}
           </p>
+          <div className="flex items-center gap-4 font-mono text-[11px] text-muted-foreground">
+            <a href={`${siteConfig.canonicalUrl}/privacy`} className="transition-colors hover:text-foreground">
+              {t.nav.privacy}
+            </a>
+            <a href={`${siteConfig.canonicalUrl}/terms`} className="transition-colors hover:text-foreground">
+              {t.nav.terms}
+            </a>
+          </div>
         </div>
       </footer>
     );
