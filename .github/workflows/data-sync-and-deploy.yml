@@ -53,7 +53,7 @@ jobs:
       - name: 4. Install Dependencies
         run: bun install --frozen-lockfile
 
-      - name: 4. Data Fetch (Google Sheets / Source Catalog)
+      - name: 5. Data Fetch (Google Sheets / Source Catalog)
         env:
           SHEETS_GAMES_JSON_URL: ${{ secrets.SHEETS_GAMES_JSON_URL }}
           SHEETS_GAMES_CSV_URL: ${{ secrets.SHEETS_GAMES_CSV_URL }}
@@ -71,16 +71,16 @@ jobs:
       - name: 8. Search Index Generation & Dataset Chunking
         run: bun run data:index
 
-      - name: 9. Unit & Integration Tests
-        run: bun run test
-
       - name: 10. Application Build
         run: bun run build
 
-      - name: 11. Automated Secret Leak Scanner (Pre-deployment Gate)
+      - name: 11. Unit & Integration Tests
+        run: bun run test
+
+      - name: 12. Automated Secret Leak Scanner (Pre-deployment Gate)
         run: bun run security:scan
 
-      - name: 12. Commit Updated Datasets (if triggered by sheets-sync)
+      - name: 13. Commit Updated Datasets (if triggered by sheets-sync)
         if: github.event_name == 'repository_dispatch' || github.event_name == 'schedule'
         run: |
           git config --global user.name "walkthruism-pipeline[bot]"
