@@ -31,13 +31,13 @@ export function pageHead({
   const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
   const imageUrl = image.startsWith("http")
     ? image
-    : `${siteConfig.canonicalUrl}${image.startsWith("/") ? image : `/${image}`}`;
+    : `${site.url}${image.startsWith("/") ? image : `/${image}`}`;
 
   return {
     meta: [
       { title: pageTitle },
       { name: "description", content: description },
-      { name: "theme-color", content: "#111315" },
+      { name: "theme-color", content: "#0c0d0c" },
       { name: "application-name", content: site.name },
 
       // Open Graph
@@ -214,7 +214,7 @@ export function gameDetailHead(game: GameSeoInput) {
     meta: [
       { title: pageTitle },
       { name: "description", content: rawDesc },
-      { name: "theme-color", content: "#111315" },
+      { name: "theme-color", content: "#0c0d0c" },
       { name: "application-name", content: brandSuffix },
 
       // Open Graph
