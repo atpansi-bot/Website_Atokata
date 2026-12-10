@@ -237,7 +237,7 @@ const QUICK_TARGETS: QuickTarget[] = [
   {
     id: "nav-help-status",
     title: "Service Status",
-    description: "Real-time uptime status for all sites.",
+    description: "Status notes and availability information for the Atokata sites.",
     href: "/help/status",
     category: "help",
     iconType: "status",
@@ -259,54 +259,36 @@ const QUICK_TARGETS: QuickTarget[] = [
 function TargetIcon({ type }: { type: QuickTarget["iconType"] | string }) {
   switch (type) {
     case "profile":
-      return <User className="size-4 text-orange-600 dark:text-orange-400" />;
+      return <User className="size-4 text-primary" />;
     case "project":
       return <FolderGit2 className="size-4 text-primary" />;
     case "walkthruism":
-      return <BookOpen className="size-4 text-sky-600 dark:text-sky-400" />;
+      return <BookOpen className="size-4 text-primary" />;
     case "botforge":
-      return <Box className="size-4 text-purple-600 dark:text-purple-400" />;
+      return <Box className="size-4 text-primary" />;
     case "help":
-      return <HelpCircle className="size-4 text-emerald-600 dark:text-emerald-400" />;
+      return <HelpCircle className="size-4 text-primary" />;
     case "faq":
-      return <LifeBuoy className="size-4 text-blue-600 dark:text-blue-400" />;
+      return <LifeBuoy className="size-4 text-primary" />;
     case "troubleshooting":
-      return <Wrench className="size-4 text-amber-600 dark:text-amber-400" />;
+      return <Wrench className="size-4 text-primary" />;
     case "status":
-      return <CornerDownLeft className="size-4 text-emerald-600 dark:text-emerald-400" />;
+      return <CornerDownLeft className="size-4 text-primary" />;
     case "contact":
-      return <Mail className="size-4 text-emerald-600 dark:text-emerald-400" />;
+      return <Mail className="size-4 text-primary" />;
     case "game":
-      return <Gamepad2 className="size-4 text-indigo-600 dark:text-indigo-400" />;
+      return <Gamepad2 className="size-4 text-primary" />;
     case "hobby":
-      return <Heart className="size-4 text-rose-500" />;
+      return <Heart className="size-4 text-primary" />;
     case "social":
-      return <Share2 className="size-4 text-pink-600" />;
+      return <Share2 className="size-4 text-primary" />;
     default:
       return <Search className="size-4 text-primary" />;
   }
 }
 
-function getBadgeStyle(category: string) {
-  switch (category.toLowerCase()) {
-    case "profile":
-      return "bg-orange-100 dark:bg-orange-950/50 text-orange-800 dark:text-orange-300 border-orange-300 dark:border-orange-800/50";
-    case "project":
-    case "walkthruism":
-      return "bg-sky-100 dark:bg-sky-950/50 text-sky-800 dark:text-sky-300 border-sky-300 dark:border-sky-800/50";
-    case "botforge":
-      return "bg-purple-100 dark:bg-purple-950/50 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-800/50";
-    case "help":
-    case "faq":
-    case "troubleshooting":
-    case "status":
-    case "contact":
-      return "bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800/50";
-    case "game":
-      return "bg-indigo-100 dark:bg-indigo-950/50 text-indigo-800 dark:text-indigo-300 border-indigo-300 dark:border-indigo-800/50";
-    default:
-      return "bg-secondary text-foreground border-border";
-  }
+function getBadgeStyle(_category: string) {
+  return "bg-secondary text-muted-foreground border-border";
 }
 
 export function CommandPalette() {
@@ -496,7 +478,7 @@ export function CommandPalette() {
                     <button
                       type="button"
                       onClick={handleClearHistory}
-                      className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-rose-500 transition-colors"
+                      className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-primary transition-colors"
                     >
                       <Trash2 className="size-3" />
                       {t.common.clear}
