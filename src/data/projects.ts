@@ -52,13 +52,13 @@ export const projects: Project[] = [
     slug: "walkthruism",
     name: "Walkthruism",
     description: "Katalog dan panduan game yang rapi, terstruktur, dan mudah dibaca.",
-    descriptionEn: "A clean, versioned game catalog and guide archive built for quick verification.",
+    descriptionEn: "A structured game catalog and guide archive with dataset-level source and revision markers.",
     longDescription:
       "Walkthruism mengumpulkan data, catatan build, dan panduan bermain lintas genre. Disusun agar informasi mudah dicari, diverifikasi, dan dibaca tanpa gangguan visual.",
     longDescriptionEn:
       "Walkthruism collects game data, build notes, and cross-genre walkthroughs in one place. Every entry is structured so details remain easy to look up, verify, and read without visual noise.",
     purpose: "Mencatat informasi game dan panduan praktis yang jelas serta dapat ditelusuri sumbernya.",
-    purposeEn: "Keep game data and practical guides organized with transparent version and source tracking.",
+    purposeEn: "Keep game data and practical guides organized with clear dataset version and import metadata.",
     contextNote: {
       why: "Dibuat karena wiki game sering menimbun angka statistik sederhana di balik iklan dan suntingan komunitas yang saling bertentangan.",
       challenge: "Merancang satu skema data yang mampu menampung atribut RPG, frame data, hingga bos aksi tanpa terasa dipaksakan.",
@@ -76,9 +76,9 @@ export const projects: Project[] = [
     technology: ["TypeScript", "TanStack Start", "Postgres", "Static JSON"],
     href: "/walkthruism",
     subdomain: "https://walkthruism.atokata.my.id",
-    lastUpdate: "2026-09-11",
-    lastUpdateNote: "Pembaruan katalog, filter berbasis skema, dan sistem atribusi sumber data.",
-    lastUpdateNoteEn: "Catalog expansion, schema-driven filters, and dataset source attribution updates.",
+    lastUpdate: "2026-12-05",
+    lastUpdateNote: "Pembaruan dataset dan metadata impor terakhir yang tercatat pada pipeline.",
+    lastUpdateNoteEn: "Latest dataset refresh and import metadata recorded by the build pipeline.",
     architectureNotes: [
       "Dataset utama dipisahkan menjadi berkas JSON deterministik per versi agar CDN melakukan caching tanpa kueri database di setiap kunjungan.",
       "Antarmuka filter dihasilkan langsung dari definisi skema FilterDefinition sesuai kapabilitas masing-masing game.",
@@ -103,7 +103,7 @@ export const projects: Project[] = [
       {
         layer: "Versi & Atribusi",
         choice: "Deterministic Versioning (2026.09.x)",
-        rationale: "Setiap entri eksternal mencatat lisensi, pemegang hak cipta, dan tingkat kepercayaan data.",
+        rationale: "Pipeline mencatat sumber impor, waktu pemuatan, versi dataset, dan status snapshot; atribusi per entri ditampilkan bila tersedia.",
       },
     ],
     stackDetailsEn: [
@@ -120,7 +120,7 @@ export const projects: Project[] = [
       {
         layer: "Versioning & Attribution",
         choice: "Deterministic Versioning (2026.09.x)",
-        rationale: "Records source URLs, license notices, copyright holders, and confidence ratings per external entry.",
+        rationale: "The pipeline records import source, load time, dataset revision, and snapshot state; per-entry attribution is shown when available.",
       },
     ],
     experiments: [
@@ -168,38 +168,38 @@ export const projects: Project[] = [
     description: "Bengkel bot sederhana untuk kebutuhan komunitas dan otomatisasi ringan.",
     descriptionEn: "A quiet workshop for small, dependable bots serving everyday community tasks.",
     longDescription:
-      "Botforge adalah ruang kerja untuk merancang dan merawat bot yang benar-benar dipakai. Fokusnya pada keandalan fungsi harian tanpa lapisan kerumitan yang tidak perlu.",
+      "Botforge adalah ruang kerja untuk merancang, menguji, dan mendokumentasikan bot kecil untuk tugas komunitas. Halaman publik menampilkan catatan proyek dan utilitas ketika informasi rilisnya tersedia.",
     longDescriptionEn:
-      "Botforge is where small, single-purpose bots are built and kept running. Each tool focuses on one dependable task without unnecessary moving parts.",
+      "Botforge is a workspace for designing, testing, and documenting small bots for community tasks. The public page presents project notes and utilities as release information becomes available.",
     purpose: "Membangun bot praktis yang membantu tugas komunitas dan alur kerja harian.",
     purposeEn: "Build practical bots that solve daily community and notification tasks cleanly.",
     contextNote: {
       why: "Dimulai untuk mengotomatiskan pengingat dan notifikasi komunitas kecil tanpa membangun dasbor bot raksasa yang melelahkan dirawat.",
       challenge: "Menjaga setiap worker webhook tetap terpisah agar gangguan di satu jalur tidak menjatuhkan perintah lain.",
-      favorite: "Lapisan sanitasi payload ringkas yang langsung membersihkan pesan mentah sebelum dikirim ke kanal Discord.",
+      favorite: "Perhatian pada validasi dan sanitasi payload sebelum integrasi komunitas, tanpa mengklaim metrik operasional yang belum dipublikasikan.",
     },
     contextNoteEn: {
       why: "Started to automate repetitive community alerts without turning a light helper into a heavy dashboard to babysit.",
       challenge: "Keeping each webhook worker isolated so an upstream glitch in one channel never tangles the rest.",
-      favorite: "The compact sanitizer pass that drops malformed payload noise before anything reaches a live room.",
+      favorite: "The focus on validating and sanitizing payloads before community integrations, without implying unpublished operational results.",
     },
     category: "Tools & Automation",
     status: "active",
-    developmentState: "Aktif dirawat sebagai proyek terpisah di dalam ekosistem.",
-    developmentStateEn: "Actively maintained as a standalone project site.",
+    developmentState: "Pengembangan dan dokumentasi proyek berjalan; halaman publik belum mencantumkan rilis bot produksi atau metrik operasional.",
+    developmentStateEn: "Project development and documentation are active; the public page does not yet list production bot releases or operational metrics.",
     technology: ["TypeScript", "Node.js", "Webhooks"],
     href: "/botforge",
     subdomain: "https://botforge.atokata.my.id",
-    lastUpdate: "2026-09-10",
-    lastUpdateNote: "Pembaruan berkala bengkel bot dan utilitas webhook.",
-    lastUpdateNoteEn: "Routine maintenance on webhook handlers and small community utilities.",
+    lastUpdate: "2026-12-11",
+    lastUpdateNote: "Pembaruan dokumentasi publik dan penjelasan status utilitas.",
+    lastUpdateNoteEn: "Public documentation update and clarification of utility status.",
     architectureNotes: [
-      "Setiap bot berjalan sebagai pekerja kecil yang independen dengan satu batas tanggung jawab agar mudah dipantau dan diperbaiki.",
+      "Desain mengutamakan worker independen dengan batas tanggung jawab yang jelas; layanan yang benar-benar dirilis dicatat terpisah.",
       "Konfigurasi perintah komunitas dipisahkan dari logika eksekusi inti supaya perubahan aturan tidak menyentuh kode utama.",
       "Mengutamakan penanganan webhook dan penjadwalan deterministik dengan jejak log yang ringkas.",
     ],
     architectureNotesEn: [
-      "Each bot runs as an independent worker with a single clear responsibility so issues stay isolated and easy to inspect.",
+      "The design favors independent workers with clear responsibilities; released services are documented separately.",
       "Community command rules are separated from core execution handlers so policy tweaks never require rewriting core code.",
       "Prefers webhook dispatch and deterministic schedules paired with concise diagnostic logs.",
     ],
