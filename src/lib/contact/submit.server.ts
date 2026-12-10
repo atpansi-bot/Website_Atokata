@@ -2,11 +2,23 @@ import { parseContact, type ContactInput } from "./schema.ts";
 import { sanitizeInputString } from "../security/api-security.server.ts";
 import { siteConfig, subdomains } from "../../data/site.ts";
 
-type RateBucket = { timestamps: number[] };
+type RateBucket = { timestamps: number[]; lastSeenAt: number };
 
 const windows = new Map<string, RateBucket>();
 const MAX_PER_HOUR = 5;
 const WINDOW_MS = 60 * 60 * 1000;
+const BUCKET_IDLE_TTL_MS = 24 * 60 * 60 * 1000;
+const BUCKET_CLEANUP_INTERVAL_MS = 5 * 60 * 1000;
+let lastBucketCleanupAt = 0;
+
+function pruneExpiredContactBuckets(now: number): void {
+  if (now - lastBucketCleanupAt < BUCKET_CLEANUP_INTERVAL_MS) return;
+  lastBucketCleanupAt = now;
+
+  for (const [key, bucket] of windows) {
+    if (now - bucket.lastSeenAt > BUCKET_IDLE_TTL_MS) windows.delete(key);
+  }
+}
 
 function clientKey(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -16,7 +28,9 @@ function clientKey(request: Request): string {
 
 function allow(key: string): boolean {
   const now = Date.now();
-  const bucket = windows.get(key) ?? { timestamps: [] };
+  pruneExpiredContactBuckets(now);
+  const bucket = windows.get(key) ?? { timestamps: [], lastSeenAt: now };
+  bucket.lastSeenAt = now;
   bucket.timestamps = bucket.timestamps.filter((time) => now - time < WINDOW_MS);
   if (bucket.timestamps.length >= MAX_PER_HOUR) {
     windows.set(key, bucket);
