@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "node scripts/with-app-env.mjs vite dev --host 0.0.0.0 --port 3000",
-    "data:fetch": "node scripts/pipeline/data-fetch.mjs",
+    "data:fetch": "node --experimental-strip-types scripts/pipeline/data-fetch.mjs",
     "data:validate": "node scripts/pipeline/data-validate.mjs",
     "data:normalize": "node scripts/pipeline/data-normalize.mjs",
     "data:resolve": "node scripts/pipeline/data-resolve.mjs",
