@@ -190,8 +190,7 @@ export function createGameJsonLd(game: GameSeoInput, canonicalUrl: string) {
 export function gameDetailHead(game: GameSeoInput) {
   const isWalkthruism = game.siteSubdomain === "walkthruism";
   const baseDomain = isWalkthruism ? subdomains.walkthruism.url : siteConfig.canonicalUrl;
-  const pathPrefix = isWalkthruism ? "/games" : "/games";
-  const canonicalUrl = `${baseDomain}${pathPrefix}/${game.slug}`;
+  const canonicalUrl = `${baseDomain}/games/${game.slug}`;
 
   const brandSuffix = isWalkthruism ? "Walkthruism" : siteConfig.name;
   const yearSuffix = game.year ? ` (${game.year})` : "";
@@ -207,7 +206,7 @@ export function gameDetailHead(game: GameSeoInput) {
 
   const imageUrl = game.image?.startsWith("http")
     ? game.image
-    : `${siteConfig.canonicalUrl}${game.image?.startsWith("/") ? game.image : "/og.jpg"}`;
+    : `${baseDomain}${game.image?.startsWith("/") ? game.image : "/og.jpg"}`;
 
   const jsonLd = createGameJsonLd(game, canonicalUrl);
 
