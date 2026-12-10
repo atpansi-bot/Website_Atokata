@@ -1,4 +1,16 @@
-import { siteConfig } from "../data/site.ts";
+import { siteConfig, subdomains } from "../data/site.ts";
+
+type SeoSiteContext = { name: string; url: string; prefix: string };
+
+function resolveSeoSite(path: string): SeoSiteContext {
+  const candidates: SeoSiteContext[] = [
+    { name: subdomains.help.brand, url: subdomains.help.url, prefix: subdomains.help.path },
+    { name: subdomains.botforge.brand, url: subdomains.botforge.url, prefix: subdomains.botforge.path },
+    { name: subdomains.walkthruism.brand, url: subdomains.walkthruism.url, prefix: subdomains.walkthruism.path },
+  ];
+  return candidates.find((site) => path === site.prefix || path.startsWith(`${site.prefix}/`))
+    ?? { name: siteConfig.name, url: siteConfig.canonicalUrl, prefix: "" };
+}
 
 export function pageHead({
   title,
@@ -13,8 +25,10 @@ export function pageHead({
   image?: string;
   type?: "website" | "article" | "profile";
 }) {
-  const url = `${siteConfig.canonicalUrl}${path === "/" ? "" : path}`;
-  const pageTitle = title === siteConfig.name ? title : `${title} · ${siteConfig.name}`;
+  const site = resolveSeoSite(path);
+  const publicPath = site.prefix ? path.slice(site.prefix.length) || "/" : path || "/";
+  const url = `${site.url}${publicPath === "/" ? "" : publicPath}`;
+  const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
   const imageUrl = image.startsWith("http")
     ? image
     : `${siteConfig.canonicalUrl}${image.startsWith("/") ? image : `/${image}`}`;
@@ -23,15 +37,15 @@ export function pageHead({
     meta: [
       { title: pageTitle },
       { name: "description", content: description },
-      { name: "theme-color", content: "#f7f5f0" },
-      { name: "application-name", content: siteConfig.name },
+      { name: "theme-color", content: "#111315" },
+      { name: "application-name", content: site.name },
 
       // Open Graph
       { property: "og:type", content: type },
       { property: "og:title", content: pageTitle },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
-      { property: "og:site_name", content: siteConfig.name },
+      { property: "og:site_name", content: site.name },
       { property: "og:locale", content: "en_US" },
       { property: "og:image", content: imageUrl },
 
@@ -125,6 +139,7 @@ export interface GameSeoInput {
 export function createGameJsonLd(game: GameSeoInput, canonicalUrl: string) {
   const authorName = game.developer || game.studio || "Unknown Studio";
   const publisherName = game.publisher || game.studio || authorName;
+  const canonicalOrigin = new URL(canonicalUrl).origin;
 
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -136,7 +151,7 @@ export function createGameJsonLd(game: GameSeoInput, canonicalUrl: string) {
     url: canonicalUrl,
     image: game.image?.startsWith("http")
       ? game.image
-      : `${siteConfig.canonicalUrl}${game.image?.startsWith("/") ? game.image : "/og.jpg"}`,
+      : `${canonicalOrigin}${game.image?.startsWith("/") ? game.image : "/og.jpg"}`,
     gamePlatform: game.platforms?.length ? game.platforms : ["PC", "Console"],
     genre: game.genres?.length ? game.genres : ["Video Game"],
     author: {
@@ -153,13 +168,19 @@ export function createGameJsonLd(game: GameSeoInput, canonicalUrl: string) {
     jsonLd.datePublished = String(game.year);
   }
 
-  if (game.rating && typeof game.rating.score === "number") {
+  if (
+    game.rating &&
+    Number.isFinite(game.rating.score) &&
+    Number.isFinite(game.rating.scale) &&
+    Number.isInteger(game.rating.voteCount) &&
+    (game.rating.voteCount ?? 0) > 0
+  ) {
     jsonLd.aggregateRating = {
       "@type": "AggregateRating",
       ratingValue: game.rating.score,
       bestRating: game.rating.scale || 100,
       worstRating: 1,
-      ratingCount: game.rating.voteCount || 42,
+      ratingCount: game.rating.voteCount,
     };
   }
 
@@ -168,7 +189,7 @@ export function createGameJsonLd(game: GameSeoInput, canonicalUrl: string) {
 
 export function gameDetailHead(game: GameSeoInput) {
   const isWalkthruism = game.siteSubdomain === "walkthruism";
-  const baseDomain = isWalkthruism ? "https://walkthruism.atokata.my.id" : siteConfig.canonicalUrl;
+  const baseDomain = isWalkthruism ? subdomains.walkthruism.url : siteConfig.canonicalUrl;
   const pathPrefix = isWalkthruism ? "/games" : "/games";
   const canonicalUrl = `${baseDomain}${pathPrefix}/${game.slug}`;
 
@@ -194,7 +215,7 @@ export function gameDetailHead(game: GameSeoInput) {
     meta: [
       { title: pageTitle },
       { name: "description", content: rawDesc },
-      { name: "theme-color", content: "#f7f5f0" },
+      { name: "theme-color", content: "#111315" },
       { name: "application-name", content: brandSuffix },
 
       // Open Graph
