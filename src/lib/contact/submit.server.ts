@@ -29,10 +29,19 @@ function allow(key: string): boolean {
 function originAllowed(request: Request): boolean {
   const origin = request.headers.get("origin");
   const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  if (!origin || !host) return true;
+  if (!origin || !host) return false;
+
   try {
-    const originHost = new URL(origin).host;
-    return originHost === host || originHost.endsWith(".atokata.my.id") || host.endsWith(".atokata.my.id");
+    const originUrl = new URL(origin);
+    const requestHost = new URL(`https://${host.split(",")[0]?.trim()}`);
+    const isLocalDevelopment =
+      (originUrl.hostname === "localhost" || originUrl.hostname === "127.0.0.1") &&
+      originUrl.hostname === requestHost.hostname;
+
+    return (
+      originUrl.hostname === requestHost.hostname &&
+      (originUrl.protocol === "https:" || (isLocalDevelopment && originUrl.protocol === "http:"))
+    );
   } catch {
     return false;
   }
