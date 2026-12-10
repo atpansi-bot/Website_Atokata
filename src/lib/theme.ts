@@ -20,7 +20,7 @@ export function getStoredTheme(): Theme {
   } catch {
     /* ignore storage access error */
   }
-  return "system";
+  return "dark";
 }
 
 export function applyTheme(theme: Theme): ResolvedTheme {
@@ -46,8 +46,8 @@ export function applyTheme(theme: Theme): ResolvedTheme {
 }
 
 export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>("system");
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("light");
+  const [theme, setThemeState] = useState<Theme>("dark");
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
