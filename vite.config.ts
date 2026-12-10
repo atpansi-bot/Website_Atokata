@@ -213,7 +213,9 @@ export default defineConfig(({ command, isPreview }) => ({
             prerender: {
               crawlLinks: false,
               routes: [
-                "/",
+                // Keep the root request dynamic: subdomain roots are host-routed
+                // by server middleware and must not be shadowed by one shared
+                // prerendered `/` document on Vercel.
                 "/about",
                 "/profile",
                 "/gallery",
