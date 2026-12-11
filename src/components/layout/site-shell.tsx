@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import "@/styles/creative-studio.css";
+import "@/styles/help-center.css";
 import { BackToTop } from "./back-to-top";
 import { Footer } from "./footer";
 import { Header } from "./header";
