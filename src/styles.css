@@ -271,3 +271,888 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* -------------------------------------------------------------------------- */
+/* ATOKATA / MULTI-PRODUCT DESIGN SYSTEM                                      */
+/* -------------------------------------------------------------------------- */
+
+.site-shell {
+  --color-background: #0e1018;
+  --color-foreground: #f3f0ec;
+  --color-card: #171a25;
+  --color-card-foreground: #f3f0ec;
+  --color-popover: #171a25;
+  --color-popover-foreground: #f3f0ec;
+  --color-primary: #f2a28a;
+  --color-primary-foreground: #23130f;
+  --color-secondary: #222632;
+  --color-secondary-foreground: #e9e4de;
+  --color-muted: #1b202b;
+  --color-muted-foreground: #a5a6b0;
+  --color-accent: #2d2937;
+  --color-accent-foreground: #f7c5b5;
+  --color-destructive: #ef6262;
+  --color-border: #343744;
+  --color-input: #424653;
+  --color-ring: #f2a28a;
+  --color-ok: #79cba1;
+  --color-warn: #edbd76;
+  --color-paper: #0e1018;
+  --color-ink: #f3f0ec;
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse at 50% -20%, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 52%),
+    var(--color-background);
+  color: var(--color-foreground);
+}
+
+.site-shell::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(760px, 86vh);
+  pointer-events: none;
+  content: "";
+  opacity: 0.92;
+  background:
+    radial-gradient(ellipse at 8% 8%, color-mix(in srgb, var(--color-primary) 11%, transparent), transparent 42%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-card) 44%, transparent), transparent 76%);
+}
+
+.site-shell--main {
+  --color-primary: #f2a28a;
+  --color-primary-foreground: #251510;
+  --color-accent: #3b2b31;
+  --color-accent-foreground: #ffd1c0;
+}
+
+.site-shell--help {
+  --color-background: #0c1523;
+  --color-foreground: #edf4ff;
+  --color-card: #142238;
+  --color-card-foreground: #edf4ff;
+  --color-popover: #142238;
+  --color-popover-foreground: #edf4ff;
+  --color-primary: #9fc3ff;
+  --color-primary-foreground: #12233e;
+  --color-secondary: #1c304b;
+  --color-secondary-foreground: #dceaff;
+  --color-muted: #18283d;
+  --color-muted-foreground: #a5b6cc;
+  --color-accent: #223b5b;
+  --color-accent-foreground: #d7e8ff;
+  --color-border: #2b405b;
+  --color-input: #3b506c;
+  --color-ring: #9fc3ff;
+  --color-ok: #83d8b4;
+  --color-warn: #f0c17d;
+}
+
+.site-shell--botforge {
+  --color-background: #0b0c17;
+  --color-foreground: #f4f2ff;
+  --color-card: #15172a;
+  --color-card-foreground: #f4f2ff;
+  --color-popover: #15172a;
+  --color-popover-foreground: #f4f2ff;
+  --color-primary: #b7a5ff;
+  --color-primary-foreground: #21183f;
+  --color-secondary: #24223d;
+  --color-secondary-foreground: #e5deff;
+  --color-muted: #1c1d31;
+  --color-muted-foreground: #aaa9c0;
+  --color-accent: #34304e;
+  --color-accent-foreground: #e5deff;
+  --color-border: #383650;
+  --color-input: #4a4667;
+  --color-ring: #b7a5ff;
+  --color-ok: #a9e58c;
+  --color-warn: #f1c27c;
+}
+
+.site-shell--walkthruism {
+  --color-background: #09151b;
+  --color-foreground: #eaf6f7;
+  --color-card: #12242c;
+  --color-card-foreground: #eaf6f7;
+  --color-popover: #12242c;
+  --color-popover-foreground: #eaf6f7;
+  --color-primary: #70d7e5;
+  --color-primary-foreground: #08232a;
+  --color-secondary: #1a3039;
+  --color-secondary-foreground: #d9f5f7;
+  --color-muted: #172a32;
+  --color-muted-foreground: #9eb8bf;
+  --color-accent: #29434a;
+  --color-accent-foreground: #d9f5f7;
+  --color-border: #29434b;
+  --color-input: #3b5961;
+  --color-ring: #70d7e5;
+  --color-ok: #8ed5a9;
+  --color-warn: #f0c779;
+}
+
+:root[data-theme="light"] .site-shell {
+  --color-background: #f5f2ee;
+  --color-foreground: #20232b;
+  --color-card: #fffdfa;
+  --color-card-foreground: #20232b;
+  --color-popover: #fffdfa;
+  --color-popover-foreground: #20232b;
+  --color-primary: #a94f3b;
+  --color-primary-foreground: #fff9f5;
+  --color-secondary: #ebe5df;
+  --color-secondary-foreground: #35323a;
+  --color-muted: #eee9e4;
+  --color-muted-foreground: #65636b;
+  --color-accent: #f2e0d9;
+  --color-accent-foreground: #713b31;
+  --color-border: #ded5ce;
+  --color-input: #cfc4bc;
+  --color-ring: #a94f3b;
+  --color-ok: #28744c;
+  --color-warn: #9a5b12;
+}
+
+:root[data-theme="light"] .site-shell--main {
+  --color-primary: #a94f3b;
+  --color-primary-foreground: #fff9f5;
+  --color-accent: #f2e0d9;
+  --color-accent-foreground: #713b31;
+}
+
+:root[data-theme="light"] .site-shell--help {
+  --color-background: #f1f6fd;
+  --color-foreground: #1b2b42;
+  --color-card: #ffffff;
+  --color-card-foreground: #1b2b42;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1b2b42;
+  --color-primary: #3568aa;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e6eef9;
+  --color-secondary-foreground: #28415f;
+  --color-muted: #eaf1fa;
+  --color-muted-foreground: #5b6d84;
+  --color-accent: #dce9fb;
+  --color-accent-foreground: #234b80;
+  --color-border: #d4e0ef;
+  --color-input: #c1d1e4;
+  --color-ring: #3568aa;
+}
+
+:root[data-theme="light"] .site-shell--botforge {
+  --color-background: #f5f3ff;
+  --color-foreground: #242039;
+  --color-card: #ffffff;
+  --color-card-foreground: #242039;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #242039;
+  --color-primary: #654cc2;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #ece9fb;
+  --color-secondary-foreground: #3e3470;
+  --color-muted: #efedfa;
+  --color-muted-foreground: #6d6984;
+  --color-accent: #e3defb;
+  --color-accent-foreground: #473886;
+  --color-border: #ddd8f0;
+  --color-input: #c9c2e4;
+  --color-ring: #654cc2;
+}
+
+:root[data-theme="light"] .site-shell--walkthruism {
+  --color-background: #f0f7f7;
+  --color-foreground: #183139;
+  --color-card: #ffffff;
+  --color-card-foreground: #183139;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #183139;
+  --color-primary: #087985;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e0eff0;
+  --color-secondary-foreground: #21454a;
+  --color-muted: #e8f1f2;
+  --color-muted-foreground: #5d777c;
+  --color-accent: #d7ebec;
+  --color-accent-foreground: #1b6269;
+  --color-border: #cbdfe1;
+  --color-input: #b8d0d3;
+  --color-ring: #087985;
+}
+
+.site-shell--help::before {
+  background:
+    radial-gradient(ellipse at 88% 7%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 38%),
+    radial-gradient(ellipse at 12% 28%, color-mix(in srgb, #4f8fe8 10%, transparent), transparent 45%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-card) 70%, transparent), transparent 74%);
+}
+
+.site-shell--botforge::before {
+  background:
+    radial-gradient(ellipse at 84% 2%, color-mix(in srgb, var(--color-primary) 19%, transparent), transparent 35%),
+    radial-gradient(ellipse at 8% 24%, color-mix(in srgb, #a3e635 8%, transparent), transparent 35%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-card) 54%, transparent), transparent 72%);
+}
+
+.site-shell--botforge::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 560px;
+  pointer-events: none;
+  content: "";
+  opacity: 0.16;
+  background-image:
+    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.site-shell--walkthruism::before {
+  background:
+    radial-gradient(ellipse at 90% 3%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 37%),
+    radial-gradient(ellipse at 5% 30%, color-mix(in srgb, #e7bd72 9%, transparent), transparent 36%),
+    linear-gradient(180deg, color-mix(in srgb, var(--color-card) 62%, transparent), transparent 76%);
+}
+
+.site-shell > header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-color: color-mix(in srgb, var(--color-border) 82%, transparent);
+  background: color-mix(in srgb, var(--color-background) 86%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--color-border) 55%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+.site-shell > header > div {
+  max-width: 1440px;
+  height: 76px;
+}
+
+.site-shell > header a {
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.site-shell > header nav a {
+  font-size: 0.78rem;
+  letter-spacing: 0.015em;
+}
+
+.site-shell > header nav a[aria-current="page"] {
+  color: var(--color-primary);
+}
+
+.site-shell > header button {
+  border-radius: 999px;
+}
+
+.site-shell .site-main {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1440px);
+  max-width: 1440px;
+  padding-top: clamp(2.5rem, 5vw, 5rem);
+  padding-bottom: clamp(4rem, 7vw, 7rem);
+}
+
+.site-shell .site-main h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.65rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+
+.site-shell .site-main h2 {
+  letter-spacing: -0.04em;
+}
+
+.site-shell .site-main > header {
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  border-color: color-mix(in srgb, var(--color-border) 88%, transparent);
+}
+
+.site-shell .site-main .rounded-xl.border.border-border.bg-card {
+  border-radius: 1.25rem;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--color-card) 96%, white 4%), var(--color-card));
+  box-shadow: 0 12px 36px color-mix(in srgb, var(--color-background) 64%, transparent);
+}
+
+.site-shell .site-main input:not([type="checkbox"]):not([type="radio"]),
+.site-shell .site-main select,
+.site-shell .site-main textarea {
+  min-height: 2.85rem;
+  border-radius: 0.8rem;
+  background-color: color-mix(in srgb, var(--color-card) 92%, var(--color-background));
+}
+
+.site-shell .site-main button,
+.site-shell .site-main a.rounded-lg,
+.site-shell .site-main a.rounded-xl {
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    color 180ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-shell .site-main .rounded-xl.border.border-border.bg-card:hover {
+    border-color: color-mix(in srgb, var(--color-primary) 48%, var(--color-border));
+    box-shadow: 0 18px 42px color-mix(in srgb, var(--color-background) 55%, transparent);
+  }
+
+  .site-shell .site-main a.rounded-lg:hover,
+  .site-shell .site-main a.rounded-xl:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.site-shell footer {
+  position: relative;
+  z-index: 1;
+  border-color: color-mix(in srgb, var(--color-border) 82%, transparent);
+  background: color-mix(in srgb, var(--color-background) 92%, transparent);
+}
+
+.site-shell footer > div {
+  max-width: 1440px;
+}
+
+.site-shell [aria-label$="mobile navigation"] {
+  border-color: color-mix(in srgb, var(--color-border) 90%, transparent);
+  background: color-mix(in srgb, var(--color-card) 90%, transparent);
+  box-shadow: 0 -12px 34px color-mix(in srgb, var(--color-background) 55%, transparent);
+  backdrop-filter: blur(20px) saturate(150%);
+}
+
+.site-shell--main .site-main > section:first-child {
+  margin-top: 0.25rem;
+  padding: clamp(1.25rem, 3.4vw, 3.25rem);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
+  border-radius: 1.8rem;
+  background:
+    radial-gradient(ellipse at 88% 5%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 40%),
+    linear-gradient(145deg, color-mix(in srgb, var(--color-card) 86%, transparent), color-mix(in srgb, var(--color-background) 82%, transparent));
+  box-shadow: 0 28px 80px color-mix(in srgb, var(--color-background) 42%, transparent);
+}
+
+.site-shell--main .site-main > section:first-child > p:first-child {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.site-shell--main .site-main > section:first-child h1 {
+  max-width: 13ch;
+}
+
+.site-shell--main .site-main > section:first-child img {
+  border-radius: 1rem;
+}
+
+.site-shell--main .site-main > section:first-child .rounded-xl.border {
+  border-radius: 1.35rem;
+}
+
+.site-shell--help .site-main > header {
+  margin-top: 1rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 25%, var(--color-border));
+  border-radius: 1.65rem;
+  background:
+    radial-gradient(ellipse at 95% 0%, color-mix(in srgb, var(--color-primary) 15%, transparent), transparent 42%),
+    linear-gradient(140deg, color-mix(in srgb, var(--color-card) 92%, transparent), var(--color-card));
+  box-shadow: 0 20px 56px color-mix(in srgb, var(--color-background) 38%, transparent);
+}
+
+.site-shell--help .site-main > header h1 {
+  max-width: 14ch;
+}
+
+.site-shell--help .site-main > div:first-of-type {
+  gap: 0.65rem;
+}
+
+.site-shell--help .site-main > div:first-of-type a {
+  min-height: 2.65rem;
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+}
+
+.site-shell--botforge .site-main > header {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+  border-radius: 1.65rem;
+  background:
+    radial-gradient(ellipse at 90% 8%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 38%),
+    linear-gradient(135deg, color-mix(in srgb, var(--color-card) 92%, transparent), var(--color-card));
+  box-shadow: 0 22px 70px color-mix(in srgb, var(--color-background) 50%, transparent);
+}
+
+.site-shell--botforge .site-main > header h1 {
+  font-family: var(--font-mono);
+  letter-spacing: -0.075em;
+}
+
+.site-shell--botforge .site-main > dl > div {
+  position: relative;
+  overflow: hidden;
+}
+
+.site-shell--botforge .site-main > dl > div::after {
+  position: absolute;
+  right: -1.4rem;
+  bottom: -2.6rem;
+  width: 6rem;
+  height: 6rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.site-shell--walkthruism .site-main > header {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
+  border-radius: 1.65rem;
+  background:
+    radial-gradient(ellipse at 92% 2%, color-mix(in srgb, var(--color-primary) 14%, transparent), transparent 38%),
+    linear-gradient(145deg, color-mix(in srgb, var(--color-card) 92%, transparent), var(--color-card));
+  box-shadow: 0 22px 70px color-mix(in srgb, var(--color-background) 50%, transparent);
+}
+
+.site-shell--walkthruism .site-main > header h1 {
+  max-width: 14ch;
+}
+
+.site-shell--walkthruism .site-main > section[aria-labelledby="stats-heading"] dl > div {
+  border-top: 2px solid color-mix(in srgb, var(--color-primary) 60%, var(--color-border));
+}
+
+.site-shell--walkthruism .site-main > section[aria-labelledby="highlights-heading"] li {
+  min-height: 10rem;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--color-card) 96%, white 4%), var(--color-card));
+}
+
+.site-shell--walkthruism .site-main details summary {
+  list-style-position: inside;
+}
+
+/* Botforge's client-side tool workbench */
+.botforge-workbench {
+  margin-top: 2.75rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+  border-radius: 1.6rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 42%),
+    var(--color-card);
+  box-shadow: 0 24px 72px color-mix(in srgb, var(--color-background) 46%, transparent);
+}
+
+.botforge-workbench__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.botforge-workbench__eyebrow {
+  margin-bottom: 0.4rem;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.botforge-workbench__title {
+  color: var(--color-foreground);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+
+.botforge-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-background) 74%, transparent);
+}
+
+.botforge-tabs button {
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  color: var(--color-muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.botforge-tabs button[aria-selected="true"] {
+  color: var(--color-primary-foreground);
+  background: var(--color-primary);
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.botforge-tool-panel {
+  padding: clamp(1rem, 2.7vw, 1.8rem);
+}
+
+.botforge-tool-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.75fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.botforge-permission-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.botforge-permission-group {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-background) 60%, transparent);
+}
+
+.botforge-permission-group h3 {
+  margin-bottom: 0.8rem;
+  color: var(--color-foreground);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.botforge-permission-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.botforge-permission {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 0.7rem;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.botforge-permission:hover {
+  background: color-mix(in srgb, var(--color-primary) 9%, transparent);
+}
+
+.botforge-permission input {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.12rem;
+  accent-color: var(--color-primary);
+  flex: 0 0 auto;
+}
+
+.botforge-permission__label {
+  display: block;
+  color: var(--color-foreground);
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.botforge-permission__description {
+  display: block;
+  margin-top: 0.18rem;
+  color: var(--color-muted-foreground);
+  font-size: 0.65rem;
+  line-height: 1.45;
+}
+
+.botforge-output {
+  position: sticky;
+  top: 6.5rem;
+  padding: 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
+  border-radius: 1.1rem;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 8%, var(--color-card)), var(--color-card));
+}
+
+.botforge-output__label {
+  color: var(--color-muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.botforge-output__value {
+  display: block;
+  margin-top: 0.5rem;
+  overflow-wrap: anywhere;
+  color: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+}
+
+.botforge-output__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  color: var(--color-muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.botforge-output__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+}
+
+.botforge-output__actions button {
+  min-height: 2.6rem;
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  color: var(--color-foreground);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.botforge-output__actions button:first-child {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+.botforge-tool-note {
+  margin-top: 0.85rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--color-warn) 38%, var(--color-border));
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--color-warn) 7%, transparent);
+  color: var(--color-muted-foreground);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.botforge-embed-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.botforge-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.botforge-form label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--color-foreground);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.botforge-form input:not([type="color"]),
+.botforge-form textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--color-input);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--color-background) 76%, transparent);
+  color: var(--color-foreground);
+  font: inherit;
+  font-size: 0.78rem;
+  outline-offset: 2px;
+}
+
+.botforge-form textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.botforge-form__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--color-muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+
+.botforge-form__color {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.botforge-form input[type="color"] {
+  width: 2.65rem;
+  height: 2.4rem;
+  padding: 0.2rem;
+  border: 1px solid var(--color-input);
+  border-radius: 0.7rem;
+  background: var(--color-card);
+  cursor: pointer;
+}
+
+.botforge-embed-preview {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-background) 76%, transparent);
+}
+
+.botforge-embed-preview__label {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.botforge-embed-card {
+  margin: 1rem;
+  padding: 1rem 1.1rem;
+  border-left: 4px solid var(--embed-color, var(--color-primary));
+  border-radius: 0.45rem;
+  background: #22242b;
+  color: #f2f3f5;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+}
+
+.botforge-embed-card h3 {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 750;
+}
+
+.botforge-embed-card p {
+  margin-top: 0.65rem;
+  color: #dbdee3;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.botforge-embed-card footer {
+  margin-top: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  background: transparent;
+  color: #aeb4bd;
+  font-size: 0.68rem;
+}
+
+.botforge-code-preview {
+  max-height: 20rem;
+  overflow: auto;
+  margin: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--color-background) 90%, black);
+  color: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.6;
+  white-space: pre;
+}
+
+@media (max-width: 760px) {
+  .botforge-tool-grid,
+  .botforge-embed-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .botforge-permission-groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .botforge-output {
+    position: static;
+  }
+
+  .botforge-workbench__top {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 540px) {
+  .site-shell > header > div {
+    height: 66px;
+    gap: 0.5rem;
+  }
+
+  .site-shell .site-main {
+    padding-inline: 1rem;
+    padding-top: 2rem;
+  }
+
+  .site-shell--main .site-main > section:first-child,
+  .site-shell--help .site-main > header,
+  .site-shell--botforge .site-main > header,
+  .site-shell--walkthruism .site-main > header {
+    border-radius: 1.2rem;
+  }
+
+  .botforge-tabs {
+    width: 100%;
+  }
+
+  .botforge-tabs button {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0.55rem;
+  }
+
+  .site-shell [aria-label$="mobile navigation"] ul {
+    padding-inline: 0.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell *,
+  .site-shell *::before,
+  .site-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
