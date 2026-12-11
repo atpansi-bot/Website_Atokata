@@ -10,7 +10,6 @@ import { pageHead, personJsonLd, websiteJsonLd } from "@/lib/seo";
 import { resolveSiteVariantAsync } from "@/lib/request-site";
 import { useI18n } from "@/lib/i18n";
 import { formatDate } from "@/lib/utils";
-import "@/styles/creative-studio.css";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
