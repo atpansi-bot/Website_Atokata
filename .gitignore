@@ -11,3 +11,4 @@ dist/
 # Generated public quality-audit reports
 reports/pagespeed/
 reports/accessibility/
+reports/security/
