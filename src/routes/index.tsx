@@ -34,7 +34,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { lang, t } = useI18n();
+  const { lang } = useI18n();
   const isId = lang === "id";
   const leadArtwork = localizeGalleryArtwork(galleryArtworks[0], lang);
   const showcaseArtworks = galleryArtworks.slice(1, 3).map((art) => localizeGalleryArtwork(art, lang));
@@ -187,14 +187,16 @@ function Home() {
                   <div className="home-space-card__bottom"><span>{space.label}</span><ArrowUpRight aria-hidden="true" /></div>
                 </>
               );
-              return space.external ? (
-                <a key={space.key} href={space.href} target="_blank" rel="noreferrer noopener" className={"home-space-card home-space-card--" + space.number}>
+              return (
+                <a
+                  key={space.key}
+                  href={space.href}
+                  target={space.external ? "_blank" : undefined}
+                  rel={space.external ? "noreferrer noopener" : undefined}
+                  className={"home-space-card home-space-card--" + space.number}
+                >
                   {content}
                 </a>
-              ) : (
-                <Link key={space.key} to={space.href} className={"home-space-card home-space-card--" + space.number}>
-                  {content}
-                </Link>
               );
             })}
           </div>
