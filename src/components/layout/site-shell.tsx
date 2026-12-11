@@ -28,7 +28,7 @@ export function SiteShell({
     variant === "botforge";
 
   return (
-    <div data-site={variant} className={\`site-shell site-shell--\${variant} min-h-dvh bg-background text-foreground\`}>
+    <div data-site={variant} className={`site-shell site-shell--${variant} min-h-dvh bg-background text-foreground`}>
       <HostGuard />
       <HostPathSync />
       <SkipLink />

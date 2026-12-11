@@ -84,8 +84,8 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
           const exactOnly =
             item.to === "/" || item.to === "/help" || item.to === "/walkthruism";
           const active = exactOnly
-            ? pathname === item.to || pathname === \`\${item.to}/\`
-            : pathname === item.to || pathname.startsWith(\`\${item.to}/\`);
+            ? pathname === item.to || pathname === `${item.to}/`
+            : pathname === item.to || pathname.startsWith(`${item.to}/`);
           return (
             <li key={item.to}>
               <Link
