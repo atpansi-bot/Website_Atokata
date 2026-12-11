@@ -69,6 +69,7 @@ export const personJsonLd = {
     "https://www.facebook.com/share/1C6i5AJjHg/",
     "https://github.com/atpansi-bot",
     "https://www.instagram.com/atokataa",
+    "https://www.instagram.com/atart_tm",
     "https://myanimelist.net/profile/Atocha",
     "https://www.reddit.com/u/ATOMNA",
     "https://open.spotify.com/user/31gqbp2ckqe3z3ouvzyq6tjdyfwm",

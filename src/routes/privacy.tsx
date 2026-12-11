@@ -63,11 +63,22 @@ function PrivacyPage() {
             eksternal tetap tunduk pada kebijakan masing-masing penyedia.
           </p>
 
+          <h2 className="pt-2 text-lg font-bold text-foreground">Konten Instagram yang Disematkan</h2>
+          <p>
+            Halaman galeri memuat postingan publik dari akun @atart_tm melalui skrip embed resmi Instagram.
+            Saat embed ditampilkan, peramban Anda terhubung langsung ke layanan Instagram/Meta. Penyedia
+            tersebut dapat menerima alamat IP, informasi perangkat dan peramban, serta data interaksi,
+            dan dapat menggunakan kuki atau teknologi serupa sesuai kebijakan mereka. Atokata hanya
+            menyematkan tautan postingan publik dan tidak menerima kredensial login Instagram atau
+            mengambil statistik privat. Anda dapat membuka postingan asli atau memblokir embed melalui
+            pengaturan peramban. Ketersediaan konten mengikuti status dan pengaturan masing-masing postingan.
+          </p>
+
           <h2 className="pt-2 text-lg font-bold text-foreground">Hosting, Kuki, dan Retensi</h2>
           <p>
             Situs di-host melalui Vercel. Infrastruktur hosting dan keamanan dapat memproses
             metadata teknis seperti alamat jaringan, waktu permintaan, informasi peramban, dan
-            informasi diagnostik sesuai kebijakan penyedia. Situs tidak menggunakan kuki pelacak.
+            informasi diagnostik sesuai kebijakan penyedia. Situs tidak menetapkan kuki pelacak sendiri; embed Instagram dapat menggunakan kuki atau teknologi serupa sesuai kebijakan Meta.
             Cache statistik eksternal dan penghitung pembatasan laju aplikasi disimpan sementara di
             memori. Pesan yang diteruskan mengikuti kebijakan retensi endpoint tujuan; Atokata tidak
             mengendalikan penyimpanan pada layanan tujuan tersebut.
@@ -133,11 +144,22 @@ function PrivacyPage() {
             services remains subject to each provider's own policies.
           </p>
 
+          <h2 className="pt-2 text-lg font-bold text-foreground">Embedded Instagram Content</h2>
+          <p>
+            The gallery loads public posts from @atart_tm through Instagram's official embed script.
+            When an embed is displayed, your browser connects directly to Instagram/Meta. That provider
+            may receive your IP address, device and browser information, and interaction data, and may
+            use cookies or similar technologies under its own policies. Atokata only embeds public post
+            links; it does not receive Instagram login credentials or collect private account metrics.
+            You can open the original post or block embeds through your browser settings. Availability
+            follows the status and settings of each individual post.
+          </p>
+
           <h2 className="pt-2 text-lg font-bold text-foreground">Hosting, Cookies, and Retention</h2>
           <p>
             The site is hosted on Vercel. Hosting and security infrastructure may process technical
             metadata such as network address, request time, browser information, and diagnostic
-            information under the provider's policies. This site does not use tracking cookies.
+            information under the provider's policies. The site does not set its own tracking cookies; Instagram embeds may use cookies or similar technologies under Meta's policies.
             External-stat caches and application rate-limit counters are kept temporarily in
             memory. Forwarded messages are subject to the retention policy of the destination
             endpoint; Atokata does not control storage on that external service.

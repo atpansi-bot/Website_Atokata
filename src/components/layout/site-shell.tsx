@@ -21,13 +21,13 @@ export function SiteShell({
     variant === "main" || variant === "help" || variant === "walkthruism";
 
   return (
-    <div className="min-h-dvh bg-background text-foreground">
+    <div data-site={variant} className={`site-shell site-shell--${variant} min-h-dvh bg-background text-foreground`}>
       <HostGuard />
       <HostPathSync />
       <SkipLink />
       <ScrollProgress />
       <Header variant={variant} />
-      <main id="main" className="page-enter mx-auto w-full max-w-6xl px-5 py-10 md:px-8 md:py-14">
+      <main id="main" className="site-main page-enter mx-auto w-full max-w-6xl px-5 py-10 md:px-8 md:py-14">
         {children}
       </main>
       <Footer variant={variant} />

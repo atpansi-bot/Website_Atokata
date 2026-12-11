@@ -44,7 +44,6 @@ function Home() {
   const { lang, t } = useI18n();
   const leadArtwork = localizeGalleryArtwork(galleryArtworks[0], lang);
   const showcaseArtworks = galleryArtworks
-    .filter((a) => !a.archived)
     .slice(1, 3)
     .map((a) => localizeGalleryArtwork(a, lang));
   const latestNotes = filterLogbookEntries({ includeArchived: false })
@@ -127,9 +126,9 @@ function Home() {
 
           {/* Right Hero Visual Frame */}
           <div className="flex flex-col justify-between rounded-xl border border-border bg-card p-4">
-            <Link to="/gallery" className="group block">
+            <div className="group block">
               <ArtworkFrame artwork={leadArtwork} priority />
-            </Link>
+            </div>
             <div className="mt-3.5 border-t border-border/70 pt-3">
               <div className="flex items-baseline justify-between gap-4">
                 <div>
@@ -207,9 +206,9 @@ function Home() {
             <div className="grid gap-6 sm:grid-cols-2">
               {showcaseArtworks.map((art) => (
                 <article key={art.id} className="group flex flex-col">
-                  <Link to="/gallery" className="block">
+                  <div className="block">
                     <ArtworkFrame artwork={art} />
-                  </Link>
+                  </div>
                   <div className="mt-3">
                     <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
                       {art.figureCode} · {art.displayMedium} · {art.year}

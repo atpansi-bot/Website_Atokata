@@ -6,28 +6,15 @@ export type MakerContextNote = {
   favorite: string;
 };
 
-export const galleryMedia = ["Ilustrasi Garis", "Pixel Art", "Sketsa"] as const;
-
+export const galleryMedia = ["Arsip Instagram"] as const;
 export type GalleryMedium = (typeof galleryMedia)[number];
 
 const mediumLabels: Record<GalleryMedium, Record<Language, string>> = {
-  "Ilustrasi Garis": {
-    en: "Line Illustration",
-    id: "Ilustrasi Garis",
-    jv: "Ilustrasi Garis",
-    ja: "線画イラスト",
-  },
-  "Pixel Art": {
-    en: "Pixel Art",
-    id: "Pixel Art",
-    jv: "Pixel Art",
-    ja: "ドット絵",
-  },
-  Sketsa: {
-    en: "Sketch",
-    id: "Sketsa",
-    jv: "Sketsa",
-    ja: "スケッチ",
+  "Arsip Instagram": {
+    en: "Instagram archive",
+    id: "Arsip Instagram",
+    jv: "Arsip Instagram",
+    ja: "Instagram アーカイブ",
   },
 };
 
@@ -44,143 +31,253 @@ export type GalleryArtwork = {
   series: string;
   seriesEn: string;
   year: string;
-  dimensions: string;
-  /**
-   * Local image path inside `public/gallery/`.
-   * To swap in your own work, place the file in `public/gallery/`
-   * and update `imagePath` below.
-   */
-  imagePath: string;
-  aspect: "16/9" | "4/3";
+  publishedAt: string;
+  /** Canonical public Instagram post URL; embeds render media from the artist's source post. */
+  sourceUrl: string;
+  /** Original public caption, retained for context rather than rewritten as an artwork title. */
+  sourceCaption: string;
   notes: string;
   notesEn: string;
   contextNote: MakerContextNote;
   contextNoteEn: MakerContextNote;
-  paletteHint: [string, string, string];
   featured?: boolean;
-  archived?: boolean;
 };
+
+function sourceContext(date: string): MakerContextNote {
+  return {
+    why: `Unggahan publik @atart_tm bertanggal ${date}. Buka postingan asli untuk melihat karya dan konteks lengkapnya.`,
+    challenge: "Metadata publik tidak mencantumkan media, dimensi, atau proses pengerjaan; detail tersebut sengaja tidak ditebak.",
+    favorite: "Karya ditampilkan melalui embed Instagram resmi dan tetap terhubung ke sumber aslinya.",
+  };
+}
+
+function sourceContextEn(date: string): MakerContextNote {
+  return {
+    why: `Public @atart_tm post dated ${date}. Open the original post for the complete artwork and its context.`,
+    challenge: "Public metadata does not specify the medium, dimensions, or process, so those details are intentionally left unclaimed.",
+    favorite: "The artwork is displayed through Instagram's official embed and remains linked to its original source.",
+  };
+}
 
 export const galleryArtworks: GalleryArtwork[] = [
   {
-    id: "station-twilight",
-    figureCode: "Fig. 01",
-    title: "Peron Senja (Suburban Platform)",
-    titleEn: "Suburban Platform at Dusk",
-    medium: "Ilustrasi Garis",
-    series: "Catatan Stasiun",
-    seriesEn: "Station Notes",
-    year: "2026",
-    dimensions: "1920 × 1080 px",
-    imagePath: "/gallery/station-twilight.jpg",
-    aspect: "16/9",
-    notes:
-      "Studi garis arsitektural rangka atap stasiun pinggiran kota dengan warna senja hangat dan bayangan abu arang.",
-    notesEn:
-      "Architectural line study of a suburban station canopy under warm twilight color and deep charcoal shadows.",
-    contextNote: {
-      why: "Digambar setelah menunggu hujan reda di stasiun pinggiran kota ketika jajaran rangka atapnya membentuk ritme garis yang tenang.",
-      challenge: "Menjaga garis baja tetap tegas tanpa menenggelamkan sapuan cahaya senja di balik peron.",
-      favorite: "Pantulan tipis lampu jingga di tepi lantai peron yang masih lembap sesaat sebelum kereta tiba.",
-    },
-    contextNoteEn: {
-      why: "Drawn after waiting out light rain at a quiet suburban station where the canopy beams lined up down the track.",
-      challenge: "Keeping the structural steel lines sharp without letting heavy ink overpower the soft evening wash.",
-      favorite: "The thin amber reflection along the damp platform edge just before the last train pulls in.",
-    },
-    paletteHint: ["#c2412d", "#3b4d6b", "#efeae0"],
+    id: "atart-coc6pvghlmd",
+    figureCode: "AT-01",
+    title: "ATART · 24 April 2021",
+    titleEn: "ATART · 24 April 2021",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2021",
+    publishedAt: "2021-04-24",
+    sourceUrl: "https://www.instagram.com/p/COC6pVGHlmd/",
+    sourceCaption: "Full DM discord Hiro#2433\n\n@animeow.ch",
+    notes: "Unggahan asli dari akun khusus gambar @atart_tm.",
+    notesEn: "Original post from the dedicated art account @atart_tm.",
+    contextNote: sourceContext("24 April 2021"),
+    contextNoteEn: sourceContextEn("24 April 2021"),
     featured: true,
   },
   {
-    id: "study-desk",
-    figureCode: "Fig. 02",
-    title: "Meja Kerja Selepas Petang",
-    titleEn: "Evening Study Desk",
-    medium: "Pixel Art",
-    series: "Ruang Harian",
-    seriesEn: "Daily Spaces",
-    year: "2026",
-    dimensions: "320 × 240 px · ×4",
-    imagePath: "/gallery/study-desk.jpg",
-    aspect: "4/3",
-    notes:
-      "Adegan pixel art di meja gambar dan kerja: lampu meja amber hangat, buku sketsa terbuka, dan langit sore di jendela.",
-    notesEn:
-      "Quiet pixel art study of a drawing and coding desk: warm amber lamp, open sketchbook, and late-evening sky outside.",
-    contextNote: {
-      why: "Dibuat sebagai latihan kanvas kecil untuk merekam suasana meja kerja saat beralih dari menulis kode ke menggambar.",
-      challenge: "Memisahkan pendar hangat lampu meja dan dinginnya langit malam memakai batas sekitar empat belas warna.",
-      favorite: "Kilau dua piksel di bibir cangkir serta lekukan sudut kertas buku sketsa yang terbuka.",
-    },
-    contextNoteEn: {
-      why: "Made as a small-canvas exercise to capture how my desk feels late at night between writing code and sketching.",
-      challenge: "Separating the warm desk lamp glow from the cool midnight window within roughly fourteen deliberate tones.",
-      favorite: "The two-pixel highlight on the ceramic mug and the subtle corner curl on the open sketchbook.",
-    },
-    paletteHint: ["#e06d53", "#232a3b", "#141518"],
+    id: "atart-cmbwqljhb3g",
+    figureCode: "AT-02",
+    title: "ATART · 5 Maret 2021",
+    titleEn: "ATART · 5 March 2021",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2021",
+    publishedAt: "2021-03-05",
+    sourceUrl: "https://www.instagram.com/p/CMBwqlJHb3G/",
+    sourceCaption: "😶😶😶\n\n@animeow.ch",
+    notes: "Unggahan carousel asli dari @atart_tm.",
+    notesEn: "Original carousel post from @atart_tm.",
+    contextNote: sourceContext("5 Maret 2021"),
+    contextNoteEn: sourceContextEn("5 March 2021"),
     featured: true,
   },
   {
-    id: "coastal-overpass",
-    figureCode: "Fig. 03",
-    title: "Jembatan Penyeberangan Pesisir",
-    titleEn: "Coastal Overpass",
-    medium: "Sketsa",
-    series: "Garis & Struktur",
-    seriesEn: "Lines & Structure",
-    year: "2025",
-    dimensions: "2400 × 1800 px",
-    imagePath: "/gallery/coastal-overpass.jpg",
-    aspect: "4/3",
-    notes:
-      "Sketsa tinta tipis yang menelusuri ritme pagar besi, tangga beton, dan garis laut yang tenang menjelang malam.",
-    notesEn:
-      "Fine ink contour sketch tracing iron railings, concrete stairs, and a calm sea horizon before nightfall.",
-    contextNote: {
-      why: "Bermula dari sketsa cepat di buku saku ketika berhenti menepi di jembatan penyeberangan dekat pelabuhan lama.",
-      challenge: "Menerjemahkan ulang pengulangan pagar besi dan anak tangga beton hanya lewat ketebalan garis tinta.",
-      favorite: "Ruang bordes tangga yang kosong tempat angin laut dan garis cakrawala bertemu tanpa objek tambahan.",
-    },
-    contextNoteEn: {
-      why: "Started as a quick pocket-notebook study after pulling over near a footbridge beside an old coastal harbor.",
-      challenge: "Translating repeating iron railings and concrete stairs clearly using only ink contour line weight.",
-      favorite: "The quiet stair landing where the sea horizon meets the sky with nothing extra crowding the frame.",
-    },
-    paletteHint: ["#4f5d75", "#d9b99b", "#f7f5f0"],
+    id: "atart-cl79nksnqnn",
+    figureCode: "AT-03",
+    title: "ATART · 2 Maret 2021",
+    titleEn: "ATART · 2 March 2021",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2021",
+    publishedAt: "2021-03-02",
+    sourceUrl: "https://www.instagram.com/p/CL79nksnqnN/",
+    sourceCaption: "😶😶😶\n\n@animeow.ch",
+    notes: "Unggahan asli dari @atart_tm.",
+    notesEn: "Original post from @atart_tm.",
+    contextNote: sourceContext("2 Maret 2021"),
+    contextNoteEn: sourceContextEn("2 March 2021"),
   },
   {
-    id: "night-vending",
-    figureCode: "Fig. 04",
-    title: "Sudut Jalan & Mesin Minuman",
-    titleEn: "Street Corner & Vending Machine",
-    medium: "Pixel Art",
-    series: "Arsip Stasiun",
-    seriesEn: "Station Archive",
-    year: "2024",
-    dimensions: "320 × 240 px · ×4",
-    imagePath: "/gallery/night-vending.jpg",
-    aspect: "4/3",
-    notes:
-      "Arsip studi pencahayaan kontras rendah pada sudut jalan pemukiman yang sunyi, memadukan pendar mesin minuman dan langit senja.",
-    notesEn:
-      "Early low-contrast lighting study of a quiet neighborhood corner lit by a vending machine against fading dusk.",
-    contextNote: {
-      why: "Studi pencahayaan awal dari kebiasaan berjalan malam—menguji apakah satu sumber cahaya dingin-hangat cukup menghidupkan sudut jalan.",
-      challenge: "Menjaga panel lampu mesin tetap terang tanpa membuat bayangan tembok di sekitarnya terlihat rata.",
-      favorite: "Bias cahaya tipis yang jatuh menyentuh retakan aspal di sudut depan komposisi.",
-    },
-    contextNoteEn: {
-      why: "An early night-walk lighting test asking whether a single warm-cool light source can hold a quiet corner scene.",
-      challenge: "Keeping the glowing vending panel bright without flattening the surrounding concrete wall shadows.",
-      favorite: "The faint light spill grazing the cracked asphalt in the bottom foreground corner.",
-    },
-    paletteHint: ["#d97742", "#2b3648", "#181920"],
-    archived: true,
+    id: "atart-cl4a40thhh1",
+    figureCode: "AT-04",
+    title: "ATART · 1 Maret 2021",
+    titleEn: "ATART · 1 March 2021",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2021",
+    publishedAt: "2021-03-01",
+    sourceUrl: "https://www.instagram.com/p/CL4A40THhh1/",
+    sourceCaption: "😶😶😶\n\n@animeow.ch",
+    notes: "Unggahan asli dari @atart_tm.",
+    notesEn: "Original post from @atart_tm.",
+    contextNote: sourceContext("1 Maret 2021"),
+    contextNoteEn: sourceContextEn("1 March 2021"),
+  },
+  {
+    id: "atart-cl1g0g0hbp7",
+    figureCode: "AT-05",
+    title: "ATART · 28 Februari 2021",
+    titleEn: "ATART · 28 February 2021",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2021",
+    publishedAt: "2021-02-28",
+    sourceUrl: "https://www.instagram.com/p/CL1g0g0HbP7/",
+    sourceCaption: "😶😶😶\n\n@animeow.ch",
+    notes: "Unggahan asli dari @atart_tm.",
+    notesEn: "Original post from @atart_tm.",
+    contextNote: sourceContext("28 Februari 2021"),
+    contextNoteEn: sourceContextEn("28 February 2021"),
+  },
+  {
+    id: "atart-cg9udjpnkug",
+    figureCode: "AT-06",
+    title: "ATART · 30 Oktober 2020",
+    titleEn: "ATART · 30 October 2020",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2020",
+    publishedAt: "2020-10-30",
+    sourceUrl: "https://www.instagram.com/p/CG9udJpnkUG/",
+    sourceCaption: "😶😶😶\n\n@animeow.ch",
+    notes: "Unggahan asli dari @atart_tm.",
+    notesEn: "Original post from @atart_tm.",
+    contextNote: sourceContext("30 Oktober 2020"),
+    contextNoteEn: sourceContextEn("30 October 2020"),
+  },
+  {
+    id: "atart-cguz-a5vnr0v",
+    figureCode: "AT-07",
+    title: "Pen Tidur · 24 Oktober 2020",
+    titleEn: "Sleeping Pen · 24 October 2020",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2020",
+    publishedAt: "2020-10-24",
+    sourceUrl: "https://www.instagram.com/p/CGuzA5vnr0v/",
+    sourceCaption: "Pen tidur...\n\n@animeow.ch",
+    notes: "Judul mengikuti caption asli yang ditulis pada postingan.",
+    notesEn: "The title follows the original caption on the post.",
+    contextNote: sourceContext("24 Oktober 2020"),
+    contextNoteEn: sourceContextEn("24 October 2020"),
+  },
+  {
+    id: "atart-cgqzedche-3",
+    figureCode: "AT-08",
+    title: "ATART · 23 Oktober 2020",
+    titleEn: "ATART · 23 October 2020",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2020",
+    publishedAt: "2020-10-23",
+    sourceUrl: "https://www.instagram.com/p/CGqzEDCHE-3/",
+    sourceCaption: ".\n\n@animeow.ch",
+    notes: "Caption asli berupa satu tanda titik dan mention @animeow.ch.",
+    notesEn: "The original caption is a single period and a mention of @animeow.ch.",
+    contextNote: sourceContext("23 Oktober 2020"),
+    contextNoteEn: sourceContextEn("23 October 2020"),
+  },
+  {
+    id: "atart-cgupqyoncia",
+    figureCode: "AT-09",
+    title: "ATART · 14 Oktober 2020",
+    titleEn: "ATART · 14 October 2020",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2020",
+    publishedAt: "2020-10-14",
+    sourceUrl: "https://www.instagram.com/p/CGUPQYonCIA/",
+    sourceCaption: "😢😢😢\n\n@animeow.ch",
+    notes: "Unggahan carousel asli dari @atart_tm.",
+    notesEn: "Original carousel post from @atart_tm.",
+    contextNote: sourceContext("14 Oktober 2020"),
+    contextNoteEn: sourceContextEn("14 October 2020"),
+  },
+  {
+    id: "atart-cgsjorghexh",
+    figureCode: "AT-10",
+    title: "ATART · 13 Oktober 2020",
+    titleEn: "ATART · 13 October 2020",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2020",
+    publishedAt: "2020-10-13",
+    sourceUrl: "https://www.instagram.com/p/CGSjORGHeXH/",
+    sourceCaption: "😶😶😶\n\n@animeow.ch",
+    notes: "Unggahan asli dari @atart_tm.",
+    notesEn: "Original post from @atart_tm.",
+    contextNote: sourceContext("13 Oktober 2020"),
+    contextNoteEn: sourceContextEn("13 October 2020"),
+  },
+  {
+    id: "atart-cf6x-anwsp",
+    figureCode: "AT-11",
+    title: "Impostor · 6 Oktober 2020",
+    titleEn: "Impostor · 6 October 2020",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2020",
+    publishedAt: "2020-10-06",
+    sourceUrl: "https://www.instagram.com/p/CF_6X_AnWsP/",
+    sourceCaption: "Impostor\n\n@animeow.ch",
+    notes: "Judul mengikuti caption asli; unggahan berupa carousel.",
+    notesEn: "The title follows the original caption; the post is a carousel.",
+    contextNote: sourceContext("6 Oktober 2020"),
+    contextNoteEn: sourceContextEn("6 October 2020"),
+  },
+  {
+    id: "atart-cflqvvunytt",
+    figureCode: "AT-12",
+    title: "ATART · 25 September 2020",
+    titleEn: "ATART · 25 September 2020",
+    medium: "Arsip Instagram",
+    series: "Arsip ATART",
+    seriesEn: "ATART Archive",
+    year: "2020",
+    publishedAt: "2020-09-25",
+    sourceUrl: "https://www.instagram.com/p/CFlQVvUnYtT/",
+    sourceCaption: "😶😶😶\n\n@animeow.ch",
+    notes: "Unggahan carousel asli dari @atart_tm.",
+    notesEn: "Original carousel post from @atart_tm.",
+    contextNote: sourceContext("25 September 2020"),
+    contextNoteEn: sourceContextEn("25 September 2020"),
   },
 ];
 
 export function localizeGalleryArtwork(artwork: GalleryArtwork, lang: Language) {
   const isId = lang === "id";
+  const locale = lang === "ja" ? "ja-JP" : lang === "jv" ? "jv-ID" : isId ? "id-ID" : "en-US";
+  const displayDate = new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${artwork.publishedAt}T12:00:00Z`));
+
   return {
     ...artwork,
     displayTitle: isId ? artwork.title : artwork.titleEn,
@@ -188,6 +285,7 @@ export function localizeGalleryArtwork(artwork: GalleryArtwork, lang: Language) 
     displaySeries: isId ? artwork.series : artwork.seriesEn,
     displayNotes: isId ? artwork.notes : artwork.notesEn,
     displayContextNote: isId ? artwork.contextNote : artwork.contextNoteEn,
+    displayDate,
   };
 }
 
@@ -203,11 +301,9 @@ export function listGalleryYears(): string[] {
 export function filterGalleryArtworks(options: {
   medium?: "Semua" | GalleryMedium;
   year?: "Semua" | string;
-  includeArchived?: boolean;
 }): GalleryArtwork[] {
-  const { medium = "Semua", year = "Semua", includeArchived = false } = options;
+  const { medium = "Semua", year = "Semua" } = options;
   return galleryArtworks.filter((item) => {
-    if (!includeArchived && item.archived) return false;
     if (medium !== "Semua" && item.medium !== medium) return false;
     if (year !== "Semua" && item.year !== year) return false;
     return true;

@@ -5,12 +5,12 @@ type SecurityEvent = {
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://www.instagram.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
   "img-src 'self' data: blob: https:",
-  "connect-src 'self' https://api.github.com https://api.jikan.moe https://www.reddit.com",
-  "frame-src 'none'",
+  "connect-src 'self' https://api.github.com https://api.jikan.moe https://www.reddit.com https://www.instagram.com",
+  "frame-src 'self' https://www.instagram.com",
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",

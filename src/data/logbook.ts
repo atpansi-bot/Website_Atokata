@@ -30,7 +30,6 @@ export type LogbookEntry = {
   takeaways: string[];
   takeawaysEn: string[];
   relatedProjectSlug?: "walkthruism" | "botforge";
-  relatedGalleryId?: string;
   archived?: boolean;
 };
 
@@ -95,7 +94,6 @@ export const logbookEntries: LogbookEntry[] = [
       "A five-minute fine-liner sketch locks down proportions and shadow angles before the light drops.",
       "A pocket notebook forces closer observation than taking fifty identical phone photos.",
     ],
-    relatedGalleryId: "coastal-overpass",
   },
   {
     slug: "palet-senja-dan-skala-pixel-art",
@@ -126,7 +124,6 @@ export const logbookEntries: LogbookEntry[] = [
       "Rely on temperature contrast—warm amber against cool slate—instead of pushing saturation.",
       "Small highlights on a glass edge suggest volume without crowding the composition.",
     ],
-    relatedGalleryId: "study-desk",
   },
   {
     slug: "filter-dinamis-berbasis-skema-capability",
@@ -189,7 +186,6 @@ export const logbookEntries: LogbookEntry[] = [
       "A single-point perspective from the bench keeps long overhead beams aligned.",
       "Keeping older sketches archived provides an honest baseline for tracking how line work evolves.",
     ],
-    relatedGalleryId: "station-twilight",
     archived: true,
   },
 ];
