@@ -1,0 +1,438 @@
+/* Botforge: a restrained Discord utility workspace. */
+.site-shell--botforge {
+  --color-background: #10161c;
+  --color-foreground: #e9eef2;
+  --color-card: #182129;
+  --color-card-foreground: #e9eef2;
+  --color-popover: #182129;
+  --color-popover-foreground: #e9eef2;
+  --color-primary: #8494f4;
+  --color-primary-foreground: #101528;
+  --color-secondary: #202b35;
+  --color-secondary-foreground: #dce4eb;
+  --color-muted: #202a33;
+  --color-muted-foreground: #a4b0ba;
+  --color-accent: #273447;
+  --color-accent-foreground: #e3e9ff;
+  --color-border: #34424e;
+  --color-input: #4a5a67;
+  --color-ring: #a5b2ff;
+  --color-ok: #83c9a4;
+  --color-warn: #d5ad70;
+  --color-paper: #10161c;
+  --color-ink: #e9eef2;
+  background: var(--color-background);
+}
+:root[data-theme="light"] .site-shell--botforge {
+  --color-background: #f2f5f8;
+  --color-foreground: #202a33;
+  --color-card: #ffffff;
+  --color-card-foreground: #202a33;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #202a33;
+  --color-primary: #4d5fd5;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #e9eef3;
+  --color-secondary-foreground: #283640;
+  --color-muted: #eaf0f4;
+  --color-muted-foreground: #586a77;
+  --color-accent: #e3e9f7;
+  --color-accent-foreground: #34448c;
+  --color-border: #d5dee5;
+  --color-input: #bdcad4;
+  --color-ring: #4d5fd5;
+  --color-ok: #28744c;
+  --color-warn: #9a641a;
+  --color-paper: #f2f5f8;
+  --color-ink: #202a33;
+}
+.site-shell--botforge::before,
+.site-shell--botforge::after {
+  display: none !important;
+  content: none !important;
+}
+.site-shell--botforge .site-header {
+  position: relative;
+  z-index: 20;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background);
+  box-shadow: none;
+}
+.site-shell--botforge .site-header__inner {
+  display: grid;
+  width: min(100%, 1440px);
+  min-height: 70px;
+  grid-template-columns: 220px minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+.site-shell--botforge .site-brand__mark {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: #5865f2;
+}
+.site-shell--botforge .site-brand__mark i {
+  background: #fff;
+}
+.site-shell--botforge .site-brand__wording strong {
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  letter-spacing: -0.025em;
+}
+.site-shell--botforge .site-brand__wording small {
+  color: var(--color-muted-foreground);
+  font-size: 0.52rem;
+  letter-spacing: 0.13em;
+}
+.site-shell--botforge .site-header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2.5vw, 2.4rem);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.site-shell--botforge .site-header__nav-link {
+  min-height: 70px;
+  padding: 0;
+  border-radius: 0;
+  color: var(--color-muted-foreground);
+  font-size: 0.73rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.site-shell--botforge .site-header__nav-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--color-primary);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 140ms ease;
+}
+.site-shell--botforge .site-header__nav-link:hover,
+.site-shell--botforge .site-header__nav-link.is-active {
+  color: var(--color-foreground);
+  background: transparent;
+  box-shadow: none;
+}
+.site-shell--botforge .site-header__nav-link:hover::after,
+.site-shell--botforge .site-header__nav-link.is-active::after {
+  transform: scaleX(1);
+}
+.site-shell--botforge .site-header__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.site-shell--botforge .site-header__crosslink,
+.site-shell--botforge .site-header__tools > div > button {
+  display: inline-flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.45rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-muted-foreground);
+  font-size: 0.68rem;
+  text-decoration: none;
+}
+.site-shell--botforge .site-header__crosslink:hover,
+.site-shell--botforge .site-header__tools > div > button:hover {
+  color: var(--color-primary);
+  background: transparent;
+}
+.site-shell--botforge .site-main {
+  width: min(100%, 1440px);
+  max-width: 1440px;
+  padding: 1.6rem 2rem 5rem;
+}
+.bf-site {
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+.bf-masthead,
+.bf-console__top,
+.bf-catalog-card__top {
+  display: flex;
+  min-height: 35px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.bf-masthead i { padding: 0 0.35rem; color: var(--color-primary); font-style: normal; }
+.bf-masthead__status { display: inline-flex; align-items: center; gap: 0.5rem; letter-spacing: 0.02em; text-transform: none; }
+.bf-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--color-ok); }
+.bf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.62fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  padding: clamp(3.2rem, 7vw, 6.6rem) 0 clamp(3.5rem, 7vw, 6rem);
+  border-bottom: 1px solid var(--color-border);
+}
+.bf-eyebrow {
+  margin: 0 0 1.2rem;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.bf-hero h1,
+.bf-section-heading h2,
+.bf-principles h2,
+.bf-project-record h2 {
+  margin: 0;
+  color: var(--color-foreground);
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+}
+.bf-hero h1 {
+  max-width: 12ch;
+  font-size: clamp(3.3rem, 6vw, 6.25rem);
+  line-height: 0.98;
+}
+.bf-hero h1 em { color: var(--color-primary); font-weight: 500; }
+.bf-hero__description {
+  max-width: 56ch;
+  margin: 1.6rem 0 0;
+  color: var(--color-muted-foreground);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+.bf-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; margin-top: 1.8rem; }
+.bf-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.bf-button--primary { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-primary-foreground); }
+.bf-button--primary:hover { background: color-mix(in srgb, var(--color-primary) 88%, white); }
+.bf-button--secondary { color: var(--color-foreground); background: transparent; }
+.bf-button--secondary:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.bf-text-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--color-muted-foreground); font-size: 0.72rem; text-decoration: underline; text-underline-offset: 4px; }
+.bf-text-link:hover { color: var(--color-primary); }
+.bf-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  margin: 2.5rem 0 0;
+  padding: 0.9rem 0 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  list-style: none;
+}
+.bf-hero__facts li::before { content: "✓"; margin-right: 0.45rem; color: var(--color-ok); }
+.bf-console {
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+}
+.bf-console__top { padding: 0 1rem; }
+.bf-console__row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 18px;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 84px;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  text-decoration: none;
+}
+.bf-console__row:hover { background: color-mix(in srgb, var(--color-primary) 7%, var(--color-card)); }
+.bf-console__number { color: var(--color-primary); font-family: var(--font-mono); font-size: 0.7rem; }
+.bf-console__row strong { display: block; font-size: 0.8rem; }
+.bf-console__row small { display: block; margin-top: 0.25rem; color: var(--color-muted-foreground); font-size: 0.65rem; line-height: 1.45; }
+.bf-console__row > span:last-child { color: var(--color-muted-foreground); }
+.bf-console__meta { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; padding: 1rem; }
+.bf-console__meta div span,
+.bf-console__meta div strong { display: block; }
+.bf-console__meta div span { color: var(--color-muted-foreground); font-size: 0.59rem; }
+.bf-console__meta div strong { margin-top: 0.25rem; font-family: var(--font-mono); font-size: 0.68rem; }
+.bf-console__meta > span { grid-column: 1 / -1; justify-self: start; }
+.bf-workbench-section { padding: clamp(3.2rem, 6vw, 5.4rem) 0; border-bottom: 1px solid var(--color-border); scroll-margin-top: 90px; }
+.bf-section-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 0.6fr); gap: 2rem; align-items: end; margin-bottom: 1.5rem; }
+.bf-section-heading .bf-eyebrow { margin-bottom: 0.5rem; }
+.bf-section-heading h2, .bf-principles h2, .bf-project-record h2 { font-size: clamp(2.1rem, 4vw, 3.35rem); line-height: 1.02; }
+.bf-section-heading > p { max-width: 44ch; margin: 0 0 0.15rem; color: var(--color-muted-foreground); font-size: 0.76rem; line-height: 1.75; }
+.botforge-workbench {
+  margin-top: 0;
+  overflow: clip;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: var(--color-card);
+  box-shadow: none;
+}
+.botforge-workbench__top { padding: 1.1rem 1.25rem; border-bottom: 1px solid var(--color-border); background: var(--color-card); }
+.botforge-workbench__eyebrow { margin-bottom: 0.3rem; color: var(--color-muted-foreground); font-size: 0.55rem; letter-spacing: 0.12em; }
+.botforge-workbench__title { color: var(--color-foreground); font-family: var(--font-sans); font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; }
+.botforge-tabs { gap: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+.botforge-tabs button { min-height: 38px; padding: 0 0.9rem; border: 1px solid var(--color-border); border-radius: 4px; color: var(--color-muted-foreground); font-size: 0.68rem; }
+.botforge-tabs button + button { margin-left: 0.4rem; }
+.botforge-tabs button[aria-selected="true"] { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 12%, var(--color-card)); color: var(--color-foreground); box-shadow: none; }
+.botforge-tabs button svg { width: 14px; height: 14px; }
+.botforge-tool-panel { padding: 1rem; }
+.botforge-tool-grid { grid-template-columns: minmax(0, 1.55fr) minmax(275px, 0.7fr); gap: 1rem; }
+.botforge-permission-groups { gap: 0.6rem; }
+.botforge-permission-group { padding: 0.95rem; border-radius: 5px; background: var(--color-background); }
+.botforge-permission-group h3,
+.botforge-permission-group h4 { margin: 0 0 0.65rem; color: var(--color-foreground); font-size: 0.72rem; font-weight: 750; }
+.botforge-permission-list { gap: 0.15rem; }
+.botforge-permission { gap: 0.55rem; padding: 0.55rem 0.45rem; border-radius: 3px; }
+.botforge-permission:hover { background: color-mix(in srgb, var(--color-primary) 7%, transparent); }
+.botforge-permission input { margin-top: 0.15rem; accent-color: var(--color-primary); }
+.botforge-permission__label { font-size: 0.7rem; font-weight: 650; }
+.botforge-permission__description { font-size: 0.61rem; }
+.botforge-output { position: sticky; top: 5rem; padding: 1rem; border: 1px solid var(--color-border); border-radius: 5px; background: var(--color-background); box-shadow: none; }
+.botforge-output__label { font-size: 0.58rem; letter-spacing: 0.1em; }
+.botforge-output__value { margin: 0.7rem 0 0; color: var(--color-foreground); font-size: clamp(1.15rem, 2vw, 1.65rem); font-weight: 700; }
+.botforge-output__meta { padding-top: 0.65rem; border-top: 1px solid var(--color-border); font-size: 0.6rem; }
+.botforge-output__actions { gap: 0.4rem; margin-top: 0.9rem; }
+.botforge-output__actions button { min-height: 38px; border-radius: 4px; font-size: 0.67rem; }
+.botforge-output__actions button:first-child { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-primary-foreground); }
+.botforge-output__actions button svg { width: 14px; height: 14px; }
+.botforge-tool-note { border-radius: 4px; background: color-mix(in srgb, var(--color-warn) 7%, var(--color-background)); font-size: 0.65rem; }
+.botforge-embed-grid { grid-template-columns: minmax(0, 0.95fr) minmax(300px, 1.05fr); gap: 1.1rem; }
+.botforge-form { gap: 0.8rem; }
+.botforge-form label { font-size: 0.68rem; font-weight: 650; }
+.botforge-form input:not([type="color"]),
+.botforge-form textarea,
+.site-shell--botforge .site-main .bf-decode input,
+.site-shell--botforge .site-main .bf-invite input {
+  min-height: 38px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-input);
+  border-radius: 4px;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font: inherit;
+  font-size: 0.72rem;
+}
+.botforge-form textarea { min-height: 7.5rem; }
+.botforge-form input[type="color"] { width: 42px; height: 36px; border-radius: 4px; }
+.botforge-form__meta { font-size: 0.57rem; }
+.botforge-embed-preview { border-radius: 5px; background: var(--color-background); }
+.botforge-embed-preview__label { padding: 0.65rem 0.8rem; font-size: 0.56rem; }
+.botforge-embed-card { margin: 0.8rem; padding: 0.9rem; border-radius: 3px; box-shadow: none; }
+.botforge-embed-card h3, .botforge-embed-card h4 { color: #fff; font-size: 0.85rem; }
+.botforge-embed-card p { margin-top: 0.55rem; font-size: 0.7rem; }
+.botforge-embed-card a { color: #a9b7ff; font-size: 0.67rem; overflow-wrap: anywhere; }
+.botforge-embed-card footer { margin-top: 0.7rem; font-size: 0.62rem; }
+.botforge-code-preview { max-height: 22rem; margin: 0.8rem; border-radius: 4px; font-size: 0.62rem; }
+.bf-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.8rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--color-border); }
+.bf-presets > span, .bf-decode > label, .bf-invite > label { color: var(--color-muted-foreground); font-family: var(--font-mono); font-size: 0.55rem; font-weight: 700; letter-spacing: 0.08em; }
+.bf-presets > span { margin-right: 0.35rem; }
+.bf-presets button, .bf-decode__row button, .bf-invite__actions button {
+  min-height: 33px;
+  padding: 0 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: var(--color-foreground);
+  font-size: 0.63rem;
+  font-weight: 650;
+}
+.bf-presets button:hover, .bf-decode__row button:hover, .bf-invite__actions button:hover { border-color: var(--color-primary); }
+.bf-presets .bf-presets__clear { margin-left: auto; color: var(--color-muted-foreground); }
+.bf-decode { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+.bf-decode__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.45rem; margin-top: 0.45rem; }
+.bf-decode > p, .bf-invite > p, .bf-inline-status { margin: 0.5rem 0 0; color: var(--color-muted-foreground); font-size: 0.62rem; line-height: 1.5; }
+.bf-invite { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--color-border); }
+.bf-invite input { display: block; width: 100%; margin-top: 0.45rem; }
+.bf-invite__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
+.bf-invite__actions a { color: var(--color-primary); font-size: 0.65rem; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.bf-field-error { color: #e39b8e; font-size: 0.61rem; }
+.bf-discord-message { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 0.65rem; margin: 0.9rem; padding: 0.2rem 0; }
+.bf-discord-message__avatar { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #5865f2; color: #fff; font-size: 0.8rem; font-weight: 800; }
+.bf-discord-message__body { min-width: 0; }
+.bf-discord-message__meta { display: flex; align-items: baseline; gap: 0.5rem; color: #f2f3f5; font-size: 0.69rem; }
+.bf-discord-message__meta span { color: #949ba4; font-size: 0.57rem; }
+.bf-discord-message .botforge-embed-card { margin: 0.6rem 0 0; }
+.bf-embed-author { margin: 0 !important; color: #f1f2f4 !important; font-weight: 700; }
+.bf-principles { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 3rem; padding: clamp(3rem, 6vw, 5rem) 0; border-bottom: 1px solid var(--color-border); scroll-margin-top: 90px; }
+.bf-principles__intro .bf-eyebrow, .bf-project-record .bf-eyebrow { margin-bottom: 0.55rem; }
+.bf-principles__intro > p:last-child, .bf-project-record > div:first-child > p:not(.bf-eyebrow) { max-width: 52ch; margin: 1rem 0 0; color: var(--color-muted-foreground); font-size: 0.78rem; line-height: 1.8; }
+.bf-principles__list article { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0.9rem; padding: 1rem 0; border-top: 1px solid var(--color-border); }
+.bf-principles__list article > span { color: var(--color-primary); font-family: var(--font-mono); font-size: 0.67rem; }
+.bf-principles__list h3 { margin: 0; color: var(--color-foreground); font-size: 0.77rem; font-weight: 700; }
+.bf-principles__list p { margin: 0.3rem 0 0; color: var(--color-muted-foreground); font-size: 0.68rem; line-height: 1.65; }
+.bf-project-record { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3rem; padding: clamp(3rem, 6vw, 5rem) 0 1rem; scroll-margin-top: 90px; }
+.bf-record__links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.2rem; }
+.bf-record__links a { color: var(--color-primary); font-size: 0.66rem; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.bf-record__notes > span { color: var(--color-muted-foreground); font-family: var(--font-mono); font-size: 0.56rem; font-weight: 700; letter-spacing: 0.1em; }
+.bf-record__notes ol { margin: 0.7rem 0 0; padding: 0; list-style: none; }
+.bf-record__notes li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--color-border); }
+.bf-record__notes li b { color: var(--color-primary); font-family: var(--font-mono); font-size: 0.65rem; }
+.bf-record__notes li p { margin: 0; color: var(--color-muted-foreground); font-size: 0.68rem; line-height: 1.6; }
+.site-shell--botforge .site-footer { border-top: 1px solid var(--color-border); background: var(--color-card); color: var(--color-foreground); }
+.site-shell--botforge .site-footer a { color: var(--color-foreground); text-underline-offset: 3px; }
+.site-shell--botforge .site-footer a:hover { color: var(--color-primary); }
+.site-shell--botforge [aria-label="Botforge mobile navigation"] { border-top: 1px solid var(--color-border); background: var(--color-card); }
+.site-shell--botforge [aria-label="Botforge mobile navigation"] ul { max-width: 620px; margin: 0 auto; }
+.site-shell--botforge [aria-label="Botforge mobile navigation"] a { display: flex; min-height: 56px; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; color: var(--color-muted-foreground); font-size: 0.58rem; text-decoration: none; }
+.site-shell--botforge [aria-label="Botforge mobile navigation"] a:hover { color: var(--color-primary); }
+.site-shell--botforge [aria-label="Botforge mobile navigation"] svg { width: 16px; height: 16px; }
+@media (max-width: 900px) {
+  .site-shell--botforge .site-header__inner { grid-template-columns: auto 1fr auto; gap: 0.9rem; padding-inline: 1.2rem; }
+  .site-shell--botforge .site-header__nav { gap: 1rem; }
+  .site-shell--botforge .site-header__nav-link { font-size: 0.64rem; }
+  .bf-hero { grid-template-columns: minmax(0, 1fr) minmax(260px, 0.72fr); gap: 2rem; }
+}
+@media (max-width: 700px) {
+  .site-shell--botforge .site-header__inner { display: flex; min-height: 64px; flex-wrap: wrap; padding: 0.5rem 1rem; }
+  .site-shell--botforge .site-header__nav { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .site-shell--botforge .site-header__nav::-webkit-scrollbar { display: none; }
+  .site-shell--botforge .site-header__nav-link { min-height: 33px; flex: 0 0 auto; }
+  .site-shell--botforge .site-header__tools { margin-left: auto; }
+  .site-shell--botforge .site-main { padding: 0 1rem 5rem; }
+  .bf-hero { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
+  .bf-hero h1 { font-size: clamp(3.25rem, 13vw, 5rem); }
+  .bf-section-heading { grid-template-columns: 1fr; gap: 0.7rem; }
+  .botforge-tool-grid, .botforge-embed-grid { grid-template-columns: 1fr; }
+  .botforge-output { position: static; }
+  .bf-principles, .bf-project-record { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media (max-width: 520px) {
+  .bf-masthead { font-size: 0.5rem; }
+  .bf-masthead__status { display: none; }
+  .botforge-workbench__top { align-items: flex-start; }
+  .botforge-tabs { width: 100%; }
+  .botforge-tabs button { flex: 1; justify-content: center; padding-inline: 0.45rem; }
+  .botforge-permission-groups { grid-template-columns: 1fr; }
+  .bf-presets { align-items: stretch; }
+  .bf-presets > span { flex-basis: 100%; }
+  .bf-presets .bf-presets__clear { margin-left: 0; }
+  .bf-console__meta { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-shell--botforge .site-header__nav-link,
+  .bf-button,
+  .bf-console__row { transition: none !important; }
+}

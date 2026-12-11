@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import "@/styles/creative-studio.css";
 import "@/styles/help-center.css";
+import "@/styles/botforge-console.css";
+import "@/styles/walkthruism-atlas.css";
 import { BackToTop } from "./back-to-top";
 import { Footer } from "./footer";
 import { Header } from "./header";
@@ -20,10 +22,13 @@ export function SiteShell({
   variant?: SiteVariant;
 }) {
   const showMobileNav =
-    variant === "main" || variant === "help" || variant === "walkthruism";
+    variant === "main" ||
+    variant === "help" ||
+    variant === "walkthruism" ||
+    variant === "botforge";
 
   return (
-    <div data-site={variant} className={`site-shell site-shell--${variant} min-h-dvh bg-background text-foreground`}>
+    <div data-site={variant} className={\`site-shell site-shell--\${variant} min-h-dvh bg-background text-foreground\`}>
       <HostGuard />
       <HostPathSync />
       <SkipLink />

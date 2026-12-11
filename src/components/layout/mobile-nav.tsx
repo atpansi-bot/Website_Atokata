@@ -4,13 +4,16 @@ import {
   BookText,
   Calculator,
   CircleHelp,
+  Code2,
   FolderKanban,
   Gamepad2,
   House,
   Image as ImageIcon,
   LifeBuoy,
   Search,
+  ShieldCheck,
   Tags,
+  Wrench,
 } from "lucide-react";
 import type { SiteVariant } from "@/data/site";
 import { useI18n } from "@/lib/i18n";
@@ -19,6 +22,18 @@ import { cn } from "@/lib/utils";
 export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { t } = useI18n();
+
+  if (variant === "botforge") {
+    return (
+      <nav aria-label="Botforge mobile navigation" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden">
+        <ul className="grid grid-cols-3">
+          <li><a href="#toolbox"><Wrench aria-hidden="true" /><span>Workspace</span></a></li>
+          <li><a href="#principles"><ShieldCheck aria-hidden="true" /><span>Guidelines</span></a></li>
+          <li><a href="#project-notes"><Code2 aria-hidden="true" /><span>Project</span></a></li>
+        </ul>
+      </nav>
+    );
+  }
 
   const mainItems = [
     { to: "/", label: t.nav.home, icon: House },
@@ -69,8 +84,8 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
           const exactOnly =
             item.to === "/" || item.to === "/help" || item.to === "/walkthruism";
           const active = exactOnly
-            ? pathname === item.to || pathname === `${item.to}/`
-            : pathname === item.to || pathname.startsWith(`${item.to}/`);
+            ? pathname === item.to || pathname === \`\${item.to}/\`
+            : pathname === item.to || pathname.startsWith(\`\${item.to}/\`);
           return (
             <li key={item.to}>
               <Link

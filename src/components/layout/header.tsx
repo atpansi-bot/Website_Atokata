@@ -6,7 +6,7 @@ import { useI18n } from "@/lib/i18n";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 
-type NavItem = { to: string; label: string };
+type NavItem = { to?: string; href?: string; label: string };
 
 export function Header({ variant = "main" }: { variant?: SiteVariant }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -16,9 +16,9 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
   const brand = variant === "help"
     ? { label: "Atokata", descriptor: "HELP CENTER", to: "/help", aria: "Atokata Help Center" }
     : variant === "walkthruism"
-      ? { label: "Walkthruism", descriptor: "GAME ARCHIVE", to: "/walkthruism", aria: "Walkthruism Game Archive" }
+      ? { label: "Walkthruism", descriptor: "GAME REFERENCE", to: "/walkthruism", aria: "Walkthruism Game Reference" }
       : variant === "botforge"
-        ? { label: "Botforge", descriptor: "COMMUNITY TOOLS", to: "/botforge", aria: "Botforge Community Tools" }
+        ? { label: "Botforge", descriptor: "DISCORD UTILITIES", to: "/botforge", aria: "Botforge Discord Utilities" }
         : { label: siteConfig.name, descriptor: "PERSONAL ARCHIVE", to: "/", aria: "Atokata Personal Archive" };
 
   const items: NavItem[] = (() => {
@@ -32,14 +32,18 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
         ];
       case "walkthruism":
         return [
-          { to: "/walkthruism", label: t.nav.home },
           { to: "/walkthruism/games", label: t.nav.search },
           { to: "/walkthruism/guides", label: t.walkthruism.guidesButton },
+          { to: "/walkthruism/updates", label: t.nav.updates },
           { to: "/walkthruism/calculator", label: t.nav.calculator },
           { to: "/walkthruism/taxonomy", label: t.nav.taxonomy },
         ];
       case "botforge":
-        return [{ to: "/botforge", label: t.nav.home }];
+        return [
+          { href: "#toolbox", label: "Workspace" },
+          { href: "#principles", label: "Guidelines" },
+          { href: "#project-notes", label: "Project notes" },
+        ];
       default:
         return [
           { to: "/", label: t.nav.home },
@@ -55,7 +59,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
     ? { href: siteConfig.canonicalUrl, label: t.nav.mainHub }
     : { href: subdomains.help.url, label: t.nav.help };
   const statusLabel = t.help.statusButton;
-  const showGlobalSearch = variant !== "help";
+  const showGlobalSearch = variant === "main" || variant === "walkthruism";
 
   return (
     <header className="site-header" data-header-site={variant}>
@@ -68,15 +72,25 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
           </span>
         </Link>
 
-        <nav className="site-header__nav" aria-label={variant === "help" ? "Help Center Navigation" : "Main Navigation"}>
+        <nav className="site-header__nav" aria-label={
+          variant === "help" ? "Help Center Navigation" :
+          variant === "walkthruism" ? "Walkthruism Navigation" :
+          variant === "botforge" ? "Botforge Navigation" : "Main Navigation"
+        }>
           {items.map((item) => {
-            const active = item.to === "/"
-              ? pathname === item.to
-              : pathname === item.to || pathname.startsWith(item.to + "/");
-            return (
+            const active = item.to
+              ? item.to === "/"
+                ? pathname === item.to
+                : pathname === item.to || pathname.startsWith(item.to + "/")
+              : false;
+            return item.href ? (
+              <a key={item.href} href={item.href} className="site-header__nav-link">
+                {item.label}
+              </a>
+            ) : (
               <Link
                 key={item.to}
-                to={item.to}
+                to={item.to!}
                 className={"site-header__nav-link" + (active ? " is-active" : "")}
                 aria-current={active ? "page" : undefined}
               >
