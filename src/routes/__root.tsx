@@ -4,6 +4,7 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { RouteProgressBar } from "@/components/layout/route-progress-bar";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import appCss from "../styles.css?url";
+import { useI18n } from "@/lib/i18n";
 
 const APP_NAME = "Atokata";
 
@@ -57,8 +58,9 @@ export const Route = createRootRoute({
 });
 
 function RootDocument() {
+  const { lang } = useI18n();
   return (
-    <html lang="en" className="antialiased" suppressHydrationWarning>
+    <html lang={lang} className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
