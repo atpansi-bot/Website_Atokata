@@ -23,6 +23,7 @@ import {
   writeFreshnessMetadata,
 } from "./snapshot-manager.mjs";
 import { validateDataIntegrity } from "./validate-data-integrity.mjs";
+import { resolveGuideGameReference } from "./guide-relations.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const sourceDir = join(root, "src/data/walkthruism/source");
@@ -366,20 +367,6 @@ function normalize(gamesRaw, genres = [], platforms = []) {
 }
 
 // ——— RELATIONSHIP RESOLVER ———
-function resolveGuideGameReference(guide, games) {
-  const reference = String(
-    guide.gameSlug || guide.game_id || guide.gameId || guide.game?.slug || "",
-  ).trim();
-  if (!reference) return { slug: "", title: "" };
-
-  // Older source sheets use game_id; new Markdown guides use gameSlug.
-  // Resolve either identifier to the canonical public game slug.
-  const matched = games.find((game) => game.slug === reference || game.id === reference);
-  return matched
-    ? { slug: matched.slug, title: matched.title }
-    : { slug: reference, title: guide.gameTitle || guide.game?.title || "" };
-}
-
 function resolveRelations(games, genres, platforms, guides) {
   const genreByName = new Map(genres.map((g) => [g.name.toLowerCase(), g]));
   const platformByName = new Map(platforms.map((p) => [p.name.toLowerCase(), p]));
