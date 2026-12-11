@@ -70,6 +70,7 @@ test("Snapshot Manager - saveValidatedSnapshot saves valid snapshot and freshnes
     genres: [{ id: "action", name: "Action" }],
     platforms: [{ id: "pc", name: "PC" }],
     source: "unit-test",
+    stages: { sourceUpdatedAt: "2026-12-10T12:00:00.000Z" },
   });
 
   assert.equal(res.ok, true);
@@ -156,7 +157,8 @@ test("Snapshot Manager - writeFreshnessMetadata correctly persists status", asyn
   assert.equal(readMeta.isSnapshotFallback, true);
   assert.equal(readMeta.warning, "Simulated offline condition");
   assert.ok(readMeta.generatedAt, "readMeta must have generatedAt");
-  assert.ok(readMeta.sourceUpdatedAt, "readMeta must have sourceUpdatedAt");
+  assert.equal("sourceUpdatedAt" in readMeta, true, "readMeta must retain the sourceUpdatedAt field");
+  assert.equal(readMeta.sourceUpdatedAt, null, "unknown source timestamp must remain null");
   assert.ok(readMeta.datasetVersion, "readMeta must have datasetVersion");
 });
 
@@ -164,12 +166,12 @@ test("Data Freshness - static datasets persist generatedAt, sourceUpdatedAt, and
   const statsPath = join(root, "public/walkthruism/data/stats.json");
   const stats = JSON.parse(await readFile(statsPath, "utf8"));
   assert.ok(stats.generatedAt, "stats.json must contain generatedAt");
-  assert.ok(stats.sourceUpdatedAt, "stats.json must contain sourceUpdatedAt");
+  assert.equal("sourceUpdatedAt" in stats, true, "stats.json must contain the sourceUpdatedAt field even when unknown");
   assert.ok(stats.datasetVersion, "stats.json must contain datasetVersion");
 
   const freshnessPath = join(root, "public/walkthruism/data/freshness.json");
   const freshness = JSON.parse(await readFile(freshnessPath, "utf8"));
   assert.ok(freshness.generatedAt, "freshness.json must contain generatedAt");
-  assert.ok(freshness.sourceUpdatedAt, "freshness.json must contain sourceUpdatedAt");
+  assert.equal("sourceUpdatedAt" in freshness, true, "freshness.json must contain the sourceUpdatedAt field even when unknown");
   assert.ok(freshness.datasetVersion, "freshness.json must contain datasetVersion");
 });
