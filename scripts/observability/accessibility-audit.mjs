@@ -212,11 +212,6 @@ try {
   await browser.close();
 }
 
-await mkdir(outputDir, { recursive: true });
-const dateStamp = new Date().toISOString().slice(0, 10);
-const outputPath = resolve(outputDir, `axe-${dateStamp}.json`);
-await writeFile(outputPath, JSON.stringify(report, null, 2) + "\n", "utf8");
-
 const failedPages = report.results.filter((result) => result.error).length;
 const failedHttpPages = report.results.filter(
   (result) => !result.error && (result.httpStatus == null || result.httpStatus < 200 || result.httpStatus >= 400),
@@ -245,6 +240,10 @@ report.summary = {
   moderateOrMinorViolations,
   gate: failedPages === 0 && failedHttpPages === 0 && blockingViolations === 0 ? "pass" : "fail",
 };
+await mkdir(outputDir, { recursive: true });
+const dateStamp = new Date().toISOString().slice(0, 10);
+const outputPath = resolve(outputDir, `axe-${dateStamp}.json`);
+await writeFile(outputPath, JSON.stringify(report, null, 2) + "\n", "utf8");
 console.log(`[axe] wrote ${outputPath}`);
 console.log(
   `[axe] pages: ${report.results.length}; scan errors: ${failedPages}; HTTP failures: ${failedHttpPages}; ${criticalOrSeriousViolations} critical/serious groups; ${moderateOrMinorViolations} moderate/minor groups`,
