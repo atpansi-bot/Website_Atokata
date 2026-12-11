@@ -110,7 +110,10 @@ try {
   const response = await request("https://www.atokata.my.id/known-path?redirect-check=1", { redirect: "manual" });
   const location = response.headers.get("location");
   const locationUrl = location ? new URL(location, "https://www.atokata.my.id") : null;
-  const correctTarget = locationUrl?.origin === "https://atokata.my.id" && locationUrl.pathname === "/known-path";
+  const correctTarget =
+    locationUrl?.origin === "https://atokata.my.id" &&
+    locationUrl.pathname === "/known-path" &&
+    locationUrl.search === "?redirect-check=1";
   report.wwwRedirect = {
     status: response.status,
     location,
