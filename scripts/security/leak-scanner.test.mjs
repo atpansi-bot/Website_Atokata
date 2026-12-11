@@ -29,6 +29,12 @@ test("Leak Scanner - Detects client_secret values", () => {
   assert.equal(findings[0].ruleId, "CLIENT_SECRET_VALUE");
 });
 
+test("Leak Scanner - Detects namespaced client secret constants", () => {
+  const code = 'export const PREVIEW_CLIENT_SECRET = "deliberately_fake_test_secret";';
+  const findings = scanContent(code, "src/lib/auth/preview.ts");
+  assert.ok(findings.some((finding) => finding.ruleId === "CLIENT_SECRET_VALUE"));
+});
+
 test("Leak Scanner - Detects webhook_secret values", () => {
   const code = 'const WALKTRUISM_WEBHOOK_SECRET = "production_wh_token_98765";';
   const findings = scanContent(code, "test/client.js");
