@@ -177,7 +177,7 @@ function HelpHome() {
                 <div className="help-topic-card__top"><span>0{index + 1} / {category.displayName.toLocaleUpperCase()}</span><Icon aria-hidden="true" /></div>
                 <h3>{category.displayName}</h3>
                 <p>{category.displayDescription}</p>
-                <div className="help-topic-card__bottom"><span>{articles.length} {copy.guideUnit}</span><Link to="/help/search" search={{ q: category.displayName }}>{copy.open}<ArrowUpRight aria-hidden="true" /></Link></div>
+                <div className="help-topic-card__bottom"><span>{articles.length} {copy.guideUnit}</span>{articles[0] ? <Link to="/help/$slug" params={{ slug: articles[0].slug }}>{copy.open}<ArrowUpRight aria-hidden="true" /></Link> : <Link to="/help/faq">{copy.open}<ArrowUpRight aria-hidden="true" /></Link>}</div>
               </section>
             );
           })}
