@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Archive, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
@@ -35,35 +35,17 @@ function GalleryPage() {
   const { lang, t } = useI18n();
   const [selectedMedium, setSelectedMedium] = useState<MediumFilter>("Semua");
   const [selectedYear, setSelectedYear] = useState<string>("Semua");
-  const [includeArchived, setIncludeArchived] = useState(false);
   const [activeArtworkId, setActiveArtworkId] = useState<string | null>(null);
 
   const years = useMemo(() => listGalleryYears(), []);
-  const archivedCount = useMemo(
-    () => galleryArtworks.filter((item) => item.archived).length,
-    [],
-  );
-
-  const handleYearChange = (nextYear: string) => {
-    setSelectedYear(nextYear);
-    if (nextYear !== "Semua") {
-      const hasArchivedInYear = galleryArtworks.some(
-        (item) => item.year === nextYear && item.archived,
-      );
-      if (hasArchivedInYear) {
-        setIncludeArchived(true);
-      }
-    }
-  };
-
   const filteredArtworks = useMemo(
     () =>
       filterGalleryArtworks({
         medium: selectedMedium,
         year: selectedYear,
-        includeArchived,
+        includeArchived: true,
       }).map((item) => localizeGalleryArtwork(item, lang)),
-    [selectedMedium, selectedYear, includeArchived, lang],
+    [selectedMedium, selectedYear, lang],
   );
 
   const activeIndex = useMemo(() => {
@@ -127,7 +109,7 @@ function GalleryPage() {
         </a>
       </section>
 
-      {/* Filter Bar & Archive Controls */}
+      {/* Source and year filters */}
       <div className="mb-10 flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label={t.gallery.title}>
           {filterTabs.map((tab) => {
@@ -159,7 +141,7 @@ function GalleryPage() {
           <select
             id="gallery-year-filter"
             value={selectedYear}
-            onChange={(e) => handleYearChange(e.target.value)}
+            onChange={(e) => setSelectedYear(e.target.value)}
             className="min-h-11 rounded-lg border border-border bg-card px-3 font-mono text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="Semua">{t.common.allYears}</option>
@@ -170,21 +152,6 @@ function GalleryPage() {
             ))}
           </select>
 
-          <button
-            type="button"
-            aria-pressed={includeArchived}
-            onClick={() => setIncludeArchived((prev) => !prev)}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-              includeArchived
-                ? "border-primary/60 bg-accent text-accent-foreground"
-                : "border-border bg-card text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            <Archive className="size-3.5" aria-hidden="true" />
-            <span>
-              {t.common.archive} ({archivedCount})
-            </span>
-          </button>
 
           <span className="font-mono text-xs text-muted-foreground tabular-nums pl-1">
             {t.gallery.worksCount.replace("{count}", String(filteredArtworks.length))}
@@ -201,7 +168,6 @@ function GalleryPage() {
             onClick={() => {
               setSelectedMedium("Semua");
               setSelectedYear("Semua");
-              setIncludeArchived(true);
             }}
             className="mt-4 inline-flex min-h-10 items-center rounded-lg border border-border bg-background px-4 text-xs font-medium text-foreground hover:bg-secondary"
           >
@@ -220,7 +186,7 @@ function GalleryPage() {
                 <div>
                   <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
                     {artwork.figureCode} · {artwork.displayMedium} · {artwork.displaySeries}
-                    {artwork.archived ? ` · ${t.common.archived}` : ""}
+                    
                   </p>
                   <h2 className="mt-1 text-lg font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
                     <button
