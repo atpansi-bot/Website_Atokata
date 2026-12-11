@@ -7,6 +7,16 @@ import { chromium } from "playwright";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const outputDir = resolve(root, "reports/accessibility");
 const axeUrl = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.3/axe.min.js";
+const auditLocal = process.env.AUDIT_LOCAL === "true";
+const auditPort = Number.parseInt(process.env.AUDIT_LOCAL_PORT ?? "8081", 10);
+if (!Number.isInteger(auditPort) || auditPort < 1 || auditPort > 65535) {
+  throw new Error("AUDIT_LOCAL_PORT must be a valid TCP port");
+}
+function auditUrl(publicUrl) {
+  if (!auditLocal) return publicUrl;
+  const parsed = new URL(publicUrl);
+  return `http://${parsed.hostname}:${auditPort}${parsed.pathname}${parsed.search}`;
+}
 const viewports = [
   { name: "mobile", width: 390, height: 844 },
   { name: "desktop", width: 1440, height: 1000 },
@@ -33,6 +43,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   standard: "WCAG 2.2 A/AA automated rule tags",
   axeVersion: "4.10.3",
+  environment: auditLocal ? "built local preview" : "public production deployment",
   note: "Automated axe findings are a partial audit. Keyboard workflows, screen-reader output, target size exceptions, cognitive accessibility, and full WCAG conformance require manual review.",
   results: [],
 };
@@ -40,9 +51,10 @@ const report = {
 try {
   for (const target of targets) {
     for (const viewport of viewports) {
+      const targetUrl = auditUrl(target.url);
       const page = await browser.newPage({ viewport: { width: viewport.width, height: viewport.height } });
       try {
-        const response = await page.goto(target.url, { waitUntil: "domcontentloaded", timeout: 45_000 });
+        const response = await page.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 45_000 });
         await page.waitForLoadState("networkidle", { timeout: 8_000 }).catch(() => undefined);
         await page.addScriptTag({ content: axeSource, timeout: 30_000 });
         const scan = await page.evaluate(async () => {
@@ -84,7 +96,8 @@ try {
         });
         report.results.push({
           target: target.name,
-          url: target.url,
+          url: targetUrl,
+          publicUrl: target.url,
           viewport: viewport.name,
           httpStatus: response?.status() ?? null,
           ...scan,
@@ -94,7 +107,8 @@ try {
       } catch (error) {
         report.results.push({
           target: target.name,
-          url: target.url,
+          url: targetUrl,
+          publicUrl: target.url,
           viewport: viewport.name,
           error: error instanceof Error ? error.message : String(error),
         });
