@@ -1,0 +1,56 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const readSource = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+const [faq, footer, gameSearch, queryBuilder] = await Promise.all([
+  readSource("../../src/routes/help.faq.tsx"),
+  readSource("../../src/components/layout/footer.tsx"),
+  readSource("../../src/components/walkthruism/global-game-search.tsx"),
+  readSource("../../src/components/walkthruism/advanced-query-builder.tsx"),
+]);
+
+test("Help FAQ uses valid semantic question and answer structure", () => {
+  assert.doesNotMatch(faq, /<\/?(?:dl|dt|dd)\b/);
+  assert.match(faq, /<h3\b/);
+  assert.match(faq, /<p\b/);
+});
+
+test("all ecosystem footer links remain distinguishable without color", () => {
+  const linkClasses = footer.match(/className="[^"]*text-foreground\/90[^"]*"/g) ?? [];
+  assert.ok(linkClasses.length >= 16, "expected ecosystem links in both footer variants");
+  for (const className of linkClasses) {
+    assert.match(className, /\bunderline\b/, className);
+  }
+  assert.doesNotMatch(footer, /text-foreground\/90 hover:text-primary/);
+});
+
+test("catalog result count uses the normal text contrast token", () => {
+  const marker = gameSearch.indexOf('data-testid="filter-count"');
+  assert.notEqual(marker, -1);
+  const block = gameSearch.slice(marker, marker + 350);
+  assert.match(block, /text-muted-foreground/);
+  assert.doesNotMatch(block, /text-muted-foreground\/80/);
+});
+
+test("dynamic query-builder controls have explicit accessible names", () => {
+  for (const name of [
+    "field",
+    "operator",
+    "platform",
+    "status",
+    "value",
+    "genre",
+  ]) {
+    assert.ok(
+      queryBuilder.includes(`Condition ${i + 1} ${name}`),
+      `missing accessible name for query-builder ${name}`,
+    );
+  }
+});
+
+test("catalog status and business-model filters have accessible names", () => {
+  assert.match(gameSearch, /aria-label="Filter by game status"/);
+  assert.match(gameSearch, /aria-label="Filter by business model"/);
+});
