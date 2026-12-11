@@ -1,8 +1,7 @@
 import { Link, createFileRoute, redirect } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Compass, Layers3, Sparkles } from "lucide-react";
 import { SiteShell } from "@/components/layout/site-shell";
 import { ArtworkFrame } from "@/components/gallery/artwork-frame";
-import { Badge } from "@/components/ui/badge";
 import { galleryArtworks, localizeGalleryArtwork } from "@/data/gallery";
 import { filterLogbookEntries, localizeLogbookEntry } from "@/data/logbook";
 import { profile } from "@/data/profile";
@@ -15,20 +14,14 @@ import { formatDate } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   loader: async () => {
     const site = await resolveSiteVariantAsync();
-    if (site === "walkthruism") {
-      throw redirect({ to: "/walkthruism" });
-    }
-    if (site === "help") {
-      throw redirect({ to: "/help" });
-    }
-    if (site === "botforge") {
-      throw redirect({ to: "/botforge" });
-    }
+    if (site === "walkthruism") throw redirect({ to: "/walkthruism" });
+    if (site === "help") throw redirect({ to: "/help" });
+    if (site === "botforge") throw redirect({ to: "/botforge" });
     return { site: "main" as const };
   },
   head: () => ({
     ...pageHead({
-      title: "Atokata",
+      title: "Atokata — Independent Creative Practice",
       description: profile.statement,
       path: "/",
     }),
@@ -42,286 +35,209 @@ export const Route = createFileRoute("/")({
 
 function Home() {
   const { lang, t } = useI18n();
+  const isId = lang === "id";
   const leadArtwork = localizeGalleryArtwork(galleryArtworks[0], lang);
-  const showcaseArtworks = galleryArtworks
-    .slice(1, 3)
-    .map((a) => localizeGalleryArtwork(a, lang));
+  const showcaseArtworks = galleryArtworks.slice(1, 3).map((art) => localizeGalleryArtwork(art, lang));
   const latestNotes = filterLogbookEntries({ includeArchived: false })
     .slice(0, 3)
-    .map((e) => localizeLogbookEntry(e, lang));
-  const localizedProjects = projects.map((p) => localizeProject(p, lang));
+    .map((entry) => localizeLogbookEntry(entry, lang));
+  const localizedProjects = projects.map((project) => localizeProject(project, lang));
 
-  const guidedEntries = [
+  const copy = isId
+    ? {
+        kicker: "RUANG KERJA KREATIF INDEPENDEN",
+        titleFirst: "Membangun",
+        titleSecond: "hal yang berarti.",
+        description:
+          "Tempat eksperimen digital, proyek yang terus dirawat, dan karya visual. Dibuat dengan rasa ingin tahu, dikerjakan dengan sengaja, dan dibagikan apa adanya.",
+        explore: "Jelajahi ruang",
+        artwork: "Lihat karya",
+        featured: "KARYA PILIHAN",
+        featuredTitle: "Garis, bentuk, dan cerita.",
+        featuredDesc: "Arsip visual dari akun gambar khusus @atart_tm. Setiap karya tetap tertaut ke unggahan aslinya.",
+        spaces: "RUANG YANG SEDANG DIBANGUN",
+        spacesTitle: "Satu tempat, banyak kemungkinan.",
+        spacesDesc: "Masuk langsung ke bagian yang ingin kamu jelajahi.",
+        notes: "CATATAN TERBARU",
+        notesTitle: "Proses di balik layar.",
+        notesDesc: "Catatan singkat tentang sistem, eksperimen, dan perjalanan.",
+        contact: "ADA YANG BISA DIBANTU?",
+        contactTitle: "Mulai dari satu pertanyaan.",
+        contactDesc: "Panduan, jawaban, dan jalur kontak tersedia di pusat bantuan.",
+        openHelp: "Buka pusat bantuan",
+        about: "Tentang ruang ini",
+        aboutDesc: "Kode untuk membuat sesuatu bekerja. Gambar untuk menangkap sesuatu yang terasa. Catatan untuk mengingat bagaimana semuanya berjalan.",
+      }
+    : {
+        kicker: "INDEPENDENT CREATIVE PRACTICE",
+        titleFirst: "Build things.",
+        titleSecond: "Make them matter.",
+        description:
+          "A home for digital experiments, carefully maintained projects, and visual work. Made with curiosity, built with intention, and shared without the noise.",
+        explore: "Explore the spaces",
+        artwork: "View the artwork",
+        featured: "FEATURED WORK",
+        featuredTitle: "Lines, forms, and stories.",
+        featuredDesc: "A visual archive from the dedicated art account @atart_tm. Every piece stays connected to its original post.",
+        spaces: "SPACES IN PROGRESS",
+        spacesTitle: "One home. Different directions.",
+        spacesDesc: "Go straight to the part of the studio you came to explore.",
+        notes: "LATEST FIELD NOTES",
+        notesTitle: "A little behind the work.",
+        notesDesc: "Notes on systems, experiments, and the road in between.",
+        contact: "NEED A HAND?",
+        contactTitle: "Every good project starts with a question.",
+        contactDesc: "Guides, answers, and a direct route to support live in the Help Center.",
+        openHelp: "Visit Help Center",
+        about: "A note on this space",
+        aboutDesc: "Code to make things work. Drawings to capture a feeling. Notes to remember how it all came together.",
+      };
+
+  const spaceCards = [
+    ...localizedProjects.slice(0, 2).map((project, index) => ({
+      key: project.slug,
+      number: index === 0 ? "01" : "02",
+      eyebrow: index === 0 ? (isId ? "KATALOG & PANDUAN" : "CATALOG & GUIDES") : (isId ? "ALAT KOMUNITAS" : "COMMUNITY TOOLS"),
+      title: project.name,
+      description: project.displayDescription,
+      href: project.subdomain,
+      external: true,
+      label: isId ? "Kunjungi proyek" : "Visit project",
+      icon: index === 0 ? Compass : Layers3,
+    })),
     {
-      index: "01",
-      title: t.home.entryToolsTitle,
-      desc: t.home.entryToolsDesc,
-      to: "/projects" as const,
-      cta: t.home.openBreakdown,
-    },
-    {
-      index: "02",
-      title: t.home.entryVisualTitle,
-      desc: t.home.entryVisualDesc,
-      to: "/gallery" as const,
-      cta: t.home.openGallery,
-    },
-    {
-      index: "03",
-      title: t.home.entryNotesTitle,
-      desc: t.home.entryNotesDesc,
-      to: "/logbook" as const,
-      cta: t.home.openLogbook,
+      key: "atart",
+      number: "03",
+      eyebrow: isId ? "ARSIP VISUAL" : "VISUAL ARCHIVE",
+      title: "ATART",
+      description: isId ? "Gambar dan eksperimen visual dari akun khusus @atart_tm." : "Drawings and visual experiments from the dedicated @atart_tm account.",
+      href: "/gallery",
+      external: false,
+      label: isId ? "Buka galeri" : "Open gallery",
+      icon: Sparkles,
     },
   ];
 
   return (
     <SiteShell>
-      {/* 01. 15-Second Identity Strip & Editorial Hero Split */}
-      <section className="border-b border-border pb-12">
-        <p className="mb-6 border-b border-border/70 pb-3 font-mono text-xs text-muted-foreground">
-          <span className="font-semibold text-foreground">{t.home.introBadge}</span>
-          <span aria-hidden="true"> · </span>
-          <span>{t.home.identityStrip}</span>
-        </p>
+      <div className="home-v3">
+        <div className="home-overline">
+          <span><i aria-hidden="true" /> {copy.kicker}</span>
+          <a href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener">@ATART_TM <ArrowUpRight aria-hidden="true" /></a>
+        </div>
 
-        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
-          <div className="flex flex-col justify-between py-1">
-            <div>
-              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-5xl text-balance">
-                {t.home.introTitle}
-              </h1>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
-                {t.home.introBio}
-              </p>
+        <section className="home-hero" aria-labelledby="home-title">
+          <div className="home-hero__copy">
+            <p className="home-eyebrow"><span>ATOKATA</span><span>—</span><span>EST. 2026</span></p>
+            <h1 id="home-title">{copy.titleFirst}<br /><em>{copy.titleSecond}</em></h1>
+            <p className="home-hero__description">{copy.description}</p>
+            <div className="home-actions">
+              <a className="home-button home-button--primary" href="#spaces">{copy.explore}<ArrowRight aria-hidden="true" /></a>
+              <a className="home-button home-button--secondary" href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener">{copy.artwork}<ArrowUpRight aria-hidden="true" /></a>
             </div>
-
-            <div className="mt-8 space-y-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  to="/projects"
-                  className="inline-flex min-h-11 items-center rounded-lg bg-primary px-5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
-                >
-                  {t.home.exploreProjects}
-                </Link>
-                <Link
-                  to="/gallery"
-                  className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-5 text-xs font-medium text-foreground transition-colors hover:border-foreground/35 hover:bg-secondary/60 whitespace-nowrap shrink-0"
-                >
-                  {t.home.openGallery}
-                </Link>
-                <Link
-                  to="/lab"
-                  className="inline-flex min-h-11 items-center px-3 text-xs font-medium text-muted-foreground transition-colors hover:text-primary whitespace-nowrap shrink-0"
-                >
-                  {t.home.openLab} →
-                </Link>
-              </div>
-
-              <div className="border-t border-border/80 pt-4">
-                <p className="text-xs italic text-muted-foreground">{t.home.quote}</p>
-              </div>
+            <div className="home-hero__facts">
+              <div><strong>01</strong><span>{isId ? "PROYEK & SISTEM" : "PROJECTS & SYSTEMS"}</span></div>
+              <div><strong>02</strong><span>{isId ? "KARYA VISUAL" : "VISUAL WORK"}</span></div>
+              <div><strong>03</strong><span>{isId ? "CATATAN LAPANGAN" : "FIELD NOTES"}</span></div>
             </div>
           </div>
 
-          {/* Right Hero Visual Frame */}
-          <div className="flex flex-col justify-between rounded-xl border border-border bg-card p-4">
-            <div className="group block">
+          <div className="home-hero__art">
+            <div className="home-hero__art-top"><span>{isId ? "ARSIP / KARYA PILIHAN" : "ARCHIVE / SELECTED WORK"}</span><span>{leadArtwork.figureCode}</span></div>
+            <div className="home-hero__art-frame">
               <ArtworkFrame artwork={leadArtwork} priority />
+              <span className="home-art-stamp" aria-hidden="true">AT<br />ART</span>
             </div>
-            <div className="mt-3.5 border-t border-border/70 pt-3">
-              <div className="flex items-baseline justify-between gap-4">
-                <div>
-                  <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
-                    {leadArtwork.figureCode} · {leadArtwork.displayMedium} · {leadArtwork.year}
-                  </p>
-                  <p className="mt-0.5 text-sm font-semibold text-foreground">{leadArtwork.displayTitle}</p>
-                </div>
-                <Link
-                  to="/gallery"
-                  className="font-mono text-xs font-medium text-primary hover:underline whitespace-nowrap shrink-0"
-                >
-                  {t.nav.gallery} ↗
+            <div className="home-hero__art-caption">
+              <div><span>{leadArtwork.displayDate}</span><strong>{leadArtwork.displayTitle}</strong></div>
+              <a href={leadArtwork.sourceUrl} target="_blank" rel="noreferrer noopener" aria-label={isId ? "Buka karya asli di Instagram" : "Open original artwork on Instagram"}><ArrowUpRight aria-hidden="true" /></a>
+            </div>
+          </div>
+          <span className="home-hero__side-note" aria-hidden="true">CREATE / EXPLORE / REPEAT</span>
+        </section>
+
+        <div className="home-ticker" aria-hidden="true">
+          <div className="home-ticker__track">
+            {Array.from({ length: 2 }, (_, index) => (
+              <span key={index}>THINK&nbsp; <b>✳</b>&nbsp; BUILD&nbsp; <b>✳</b>&nbsp; DRAW&nbsp; <b>✳</b>&nbsp; PLAY&nbsp; <b>✳</b>&nbsp; REPEAT&nbsp; <b>✳</b>&nbsp;</span>
+            ))}
+          </div>
+        </div>
+
+        <section className="home-about" aria-labelledby="home-about-title">
+          <div className="home-section-index"><span>01 / THE IDEA</span><span>ATOKATA STUDIO</span></div>
+          <div className="home-about__body">
+            <h2 id="home-about-title">{copy.about}</h2>
+            <p>{copy.aboutDesc}</p>
+          </div>
+        </section>
+
+        <section className="home-spaces" id="spaces" aria-labelledby="home-spaces-title">
+          <div className="home-section-heading">
+            <div><span className="home-section-label">{copy.spaces}</span><h2 id="home-spaces-title">{copy.spacesTitle}</h2><p>{copy.spacesDesc}</p></div>
+            <span className="home-section-count">03 <i>SPACES</i></span>
+          </div>
+          <div className="home-space-grid">
+            {spaceCards.map((space) => {
+              const Icon = space.icon;
+              const content = (
+                <>
+                  <div className="home-space-card__top"><span>{space.number} / {space.eyebrow}</span><Icon aria-hidden="true" /></div>
+                  <div className="home-space-card__main"><h3>{space.title}</h3><p>{space.description}</p></div>
+                  <div className="home-space-card__bottom"><span>{space.label}</span><ArrowUpRight aria-hidden="true" /></div>
+                </>
+              );
+              return space.external ? (
+                <a key={space.key} href={space.href} target="_blank" rel="noreferrer noopener" className={"home-space-card home-space-card--" + space.number}>
+                  {content}
+                </a>
+              ) : (
+                <Link key={space.key} to={space.href} className={"home-space-card home-space-card--" + space.number}>
+                  {content}
                 </Link>
-              </div>
-              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                {leadArtwork.displayContextNote.why}
-              </p>
-            </div>
+              );
+            })}
           </div>
-        </div>
+        </section>
 
-        {/* Guided Quick-Entry Strip for First-Time Visitors */}
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {guidedEntries.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="group flex flex-col justify-between rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/45"
-            >
-              <div>
-                <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
-                  {item.index}. {item.title}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                  {item.desc}
-                </p>
-              </div>
-              <span className="mt-3 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-primary group-hover:underline">
-                <span>{item.cta}</span>
-                <ArrowRight className="size-3" aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 02. Main Showcase: Featured Visual Gallery & Active Core Projects */}
-      <section className="mt-14 border-b border-border pb-14" aria-labelledby="dual-showcase-heading">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs text-muted-foreground">{t.home.showcaseEyebrow}</p>
-            <h2 id="dual-showcase-heading" className="mt-1.5 text-2xl font-bold tracking-tight text-foreground">
-              {t.home.showcaseTitle}
-            </h2>
+        <section className="home-featured" aria-labelledby="home-featured-title">
+          <div className="home-section-heading">
+            <div><span className="home-section-label">{copy.featured}</span><h2 id="home-featured-title">{copy.featuredTitle}</h2><p>{copy.featuredDesc}</p></div>
+            <a className="home-text-link" href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener">@ATART_TM <ArrowUpRight aria-hidden="true" /></a>
           </div>
-          <div className="flex items-center gap-5 font-mono text-xs">
-            <Link to="/gallery" className="text-primary hover:underline whitespace-nowrap shrink-0">
-              {t.home.openGallery} ↗
-            </Link>
-            <Link to="/projects" className="text-muted-foreground hover:text-foreground whitespace-nowrap shrink-0">
-              {t.home.openBreakdown} ↗
-            </Link>
+          <div className="home-art-grid">
+            {showcaseArtworks.map((art, index) => (
+              <article key={art.id} className={"home-art-card home-art-card--" + (index + 1)}>
+                <div className="home-art-card__frame"><ArtworkFrame artwork={art} /></div>
+                <div className="home-art-card__caption"><div><span>{art.figureCode} · {art.displayDate}</span><h3>{art.displayTitle}</h3></div><a href={art.sourceUrl} target="_blank" rel="noreferrer noopener" aria-label={art.displayTitle + " — Instagram"}><ArrowUpRight aria-hidden="true" /></a></div>
+              </article>
+            ))}
           </div>
-        </div>
+          <a className="home-gallery-link" href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener"><span>{isId ? "JELAJAHI SELURUH ARSIP DI INSTAGRAM" : "EXPLORE THE FULL ARCHIVE ON INSTAGRAM"}</span><ArrowUpRight aria-hidden="true" /></a>
+        </section>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:items-start">
-          {/* Left Pane: Featured Gallery */}
-          <div className="space-y-5">
-            <div className="border-b border-border/70 pb-3">
-              <h3 className="text-base font-bold text-foreground">{t.home.galleryPanelTitle}</h3>
-              <p className="mt-1 text-xs text-muted-foreground">{t.home.galleryPanelDesc}</p>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2">
-              {showcaseArtworks.map((art) => (
-                <article key={art.id} className="group flex flex-col">
-                  <div className="block">
-                    <ArtworkFrame artwork={art} />
-                  </div>
-                  <div className="mt-3">
-                    <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
-                      {art.figureCode} · {art.displayMedium} · {art.year}
-                    </p>
-                    <h4 className="mt-0.5 text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                      <Link to="/gallery">{art.displayTitle}</Link>
-                    </h4>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                      {art.displayContextNote.why}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
+        <section className="home-notes" aria-labelledby="home-notes-title">
+          <div className="home-section-heading">
+            <div><span className="home-section-label">{copy.notes}</span><h2 id="home-notes-title">{copy.notesTitle}</h2><p>{copy.notesDesc}</p></div>
+            <Link className="home-text-link" to="/logbook">{isId ? "SEMUA CATATAN" : "ALL NOTES"} <ArrowUpRight aria-hidden="true" /></Link>
           </div>
-
-          {/* Right Pane: Active Core Projects */}
-          <div className="space-y-5">
-            <div className="border-b border-border/70 pb-3">
-              <h3 className="text-base font-bold text-foreground">{t.home.breakdownPanelTitle}</h3>
-              <p className="mt-1 text-xs text-muted-foreground">{t.home.breakdownPanelDesc}</p>
-            </div>
-
-            <div className="divide-y divide-border/80 rounded-xl border border-border bg-card">
-              {localizedProjects.map((project) => (
-                <Link
-                  key={project.slug}
-                  to="/projects/$slug"
-                  params={{ slug: project.slug }}
-                  className="group block p-5 transition-colors hover:bg-secondary/40"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <h4 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">
-                      {project.name}
-                    </h4>
-                    <Badge tone="ok">{project.statusText}</Badge>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-foreground/85">
-                    {project.displayDescription}
-                  </p>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                    {project.displayContextNote.why}
-                  </p>
-                  <div className="mt-3 flex items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">
-                    <span>{project.technology.slice(0, 3).join(" / ")}</span>
-                    <span className="text-primary group-hover:underline whitespace-nowrap shrink-0">
-                      {t.home.technicalNotesLink} →
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Quiet Doorway Separating Showcase from Lab Sandbox */}
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border/80 bg-secondary/25 px-5 py-3.5 text-xs">
-          <p className="text-muted-foreground">{t.home.labDoorwayPrompt}</p>
-          <Link
-            to="/lab"
-            className="inline-flex items-center gap-1.5 font-mono font-medium text-primary hover:underline whitespace-nowrap shrink-0"
-          >
-            <span>{t.home.openLab}</span>
-            <ArrowRight className="size-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-
-      {/* 03. Recent Logbook Entries */}
-      <section className="mt-14" aria-labelledby="logbook-heading">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <div>
-            <p className="font-mono text-xs text-muted-foreground">{t.home.logbookEyebrow}</p>
-            <h2 id="logbook-heading" className="mt-1 text-2xl font-bold tracking-tight text-foreground">
-              {t.home.logbookTitle}
-            </h2>
-          </div>
-          <Link to="/logbook" className="font-mono text-xs text-primary hover:underline whitespace-nowrap shrink-0">
-            {t.home.openLogbook} ↗
-          </Link>
-        </div>
-
-        <ol className="mt-6 divide-y divide-border rounded-xl border border-border bg-card">
-          {latestNotes.map((entry) => (
-            <li key={entry.slug}>
-              <Link
-                to="/logbook/$slug"
-                params={{ slug: entry.slug }}
-                className="group flex flex-col justify-between gap-3 p-5 transition-colors hover:bg-secondary/40 md:flex-row md:items-center"
-              >
-                <div className="min-w-0 max-w-2xl">
-                  <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground tabular-nums">
-                    <span className="font-medium text-foreground">{entry.code}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-primary">{entry.categoryLabel}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{formatDate(entry.date, lang)}</span>
-                  </div>
-                  <h3 className="mt-1 text-sm font-bold text-foreground group-hover:text-primary transition-colors md:text-base">
-                    {entry.displayTitle}
-                  </h3>
-                  <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">
-                    {entry.displaySummary}
-                  </p>
-                </div>
-                <span className="font-mono text-xs text-muted-foreground group-hover:text-primary shrink-0">
-                  {t.common.readMore} →
-                </span>
+          <div className="home-note-list">
+            {latestNotes.map((entry, index) => (
+              <Link key={entry.slug} to="/logbook/$slug" params={{ slug: entry.slug }} className="home-note-row">
+                <span className="home-note-row__number">{index === 0 ? "01" : index === 1 ? "02" : "03"}</span>
+                <div className="home-note-row__body"><span>{entry.categoryLabel} · {formatDate(entry.date, lang)}</span><h3>{entry.displayTitle}</h3><p>{entry.displaySummary}</p></div>
+                <ArrowUpRight className="home-note-row__arrow" aria-hidden="true" />
               </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
+            ))}
+          </div>
+        </section>
+
+        <section className="home-contact" aria-labelledby="home-contact-title">
+          <div><span className="home-section-label">{copy.contact}</span><h2 id="home-contact-title">{copy.contactTitle}</h2><p>{copy.contactDesc}</p></div>
+          <Link to="/help" className="home-button home-button--light">{copy.openHelp}<ArrowUpRight aria-hidden="true" /></Link>
+          <span className="home-contact__decoration" aria-hidden="true">?</span>
+        </section>
+      </div>
     </SiteShell>
   );
 }
