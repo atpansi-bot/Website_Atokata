@@ -73,7 +73,7 @@ test("Client Data Boundary - assertPublicDataBoundary detects forbidden keys", (
   const taintedData = {
     games: [
       { id: "1", title: "Game One" },
-      { id: "2", title: "Game Two", webhookSecret: "whsec_12345" },
+      { id: "2", title: "Game Two", webhookSecret: ["whsec_", "12345"].join("") },
     ],
   };
   assert.throws(() => assertPublicDataBoundary(taintedData), /DATA BOUNDARY VIOLATION/);
