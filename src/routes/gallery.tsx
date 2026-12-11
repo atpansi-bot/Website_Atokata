@@ -101,8 +101,31 @@ function GalleryPage() {
       <PageHeader
         eyebrow={t.gallery.eyebrow}
         title={t.gallery.title}
-        description={t.gallery.description}
+        description={lang === "id"
+          ? "Arsip karya publik dari akun khusus ilustrasi @atart_tm. Setiap karya ditautkan ke postingan Instagram aslinya."
+          : "A public artwork archive from the dedicated illustration account @atart_tm. Every piece links back to its original Instagram post."}
       />
+      <section className="mb-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-5">
+        <div>
+          <p className="font-mono text-[11px] text-muted-foreground">
+            {lang === "id" ? "AKUN KHUSUS GAMBAR" : "DEDICATED ART ACCOUNT"}
+          </p>
+          <h2 className="mt-1 text-lg font-bold text-foreground">@atart_tm</h2>
+          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-muted-foreground">
+            {lang === "id"
+              ? "12 unggahan publik yang terindeks, bertanggal September 2020–April 2021. Konten ditampilkan dari Instagram agar karya dan atribusi tetap merujuk ke sumber asli."
+              : "12 indexed public posts dated September 2020–April 2021. Content is displayed from Instagram so each artwork and its attribution remain tied to the original source."}
+          </p>
+        </div>
+        <a
+          href="https://www.instagram.com/atart_tm/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+        >
+          {lang === "id" ? "Buka Instagram ATART ↗" : "Open ATART on Instagram ↗"}
+        </a>
+      </section>
 
       {/* Filter Bar & Archive Controls */}
       <div className="mb-10 flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-center md:justify-between">
@@ -222,9 +245,25 @@ function GalleryPage() {
               <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
                 {artwork.displayContextNote.why}
               </p>
+              <div className="mt-3 rounded-lg bg-secondary/45 px-3 py-2.5">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                  {lang === "id" ? "Caption asli" : "Original caption"}
+                </p>
+                <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-foreground/85">
+                  {artwork.sourceCaption}
+                </p>
+              </div>
 
-              <div className="mt-3 flex items-center justify-between border-t border-border/70 pt-3 font-mono text-[11px] text-muted-foreground tabular-nums">
+              <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/70 pt-3 font-mono text-[11px] text-muted-foreground tabular-nums">
                 <span>{artwork.dimensions}</span>
+                <a
+                  href={artwork.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-primary hover:underline"
+                >
+                  {lang === "id" ? "Postingan asli ↗" : "Original post ↗"}
+                </a>
                 <button
                   type="button"
                   onClick={() => setActiveArtworkId(artwork.id)}
@@ -238,16 +277,19 @@ function GalleryPage() {
         </div>
       )}
 
-      {/* Editorial Note for Custom Replacement & Rough Sketches Lab Link */}
       <aside className="mt-16 border-t border-border pt-8">
         <div className="grid gap-4 md:grid-cols-[0.4fr_1fr]">
-          <p className="font-mono text-xs text-muted-foreground">{t.gallery.assetNoteTitle}</p>
+          <p className="font-mono text-xs text-muted-foreground">
+            {lang === "id" ? "SUMBER & ATRIBUSI" : "SOURCE & ATTRIBUTION"}
+          </p>
           <div className="space-y-3">
             <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
-              {t.gallery.assetNoteBody}
+              {lang === "id"
+                ? "Semua visual pada arsip ini berasal dari postingan publik @atart_tm dan dirender melalui embed resmi Instagram. Beberapa caption menyebut @animeow.ch; mention tersebut dipertahankan agar konteks sumber tidak hilang. Ketersediaan embed mengikuti status dan pengaturan postingan di Instagram."
+                : "Every visual in this archive comes from public @atart_tm posts and is rendered through Instagram's official embed. Some captions mention @animeow.ch; those mentions are retained so the original context is not lost. Embed availability follows each post's status and Instagram settings."}
             </p>
             <p className="text-xs text-muted-foreground">
-              {t.home.labDoorwayPrompt}{" "}
+              {lang === "id" ? "Catatan visual eksperimental tetap tersedia di" : "Experimental visual notes are still available in"}{" "}
               <Link to="/lab" className="font-mono font-medium text-primary hover:underline">
                 {t.home.openLab} →
               </Link>
