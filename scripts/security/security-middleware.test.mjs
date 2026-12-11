@@ -50,3 +50,31 @@ test("Vercel edge headers cover static and rewritten pages across every hostname
   assert.equal(values.get("referrer-policy"), "strict-origin-when-cross-origin");
   assert.ok(values.has("permissions-policy"));
 });
+
+
+test("Vercel edge policy stays identical to the application security middleware", async () => {
+  const config = JSON.parse(
+    await readFile(new URL("../../vercel.json", import.meta.url), "utf8"),
+  );
+  const rule = config.headers.find((item) => item.source === "/(.*)");
+  assert.ok(rule, "a catch-all Vercel header rule must exist");
+  const edgeHeaders = new Map(rule.headers.map((item) => [item.key.toLowerCase(), item.value]));
+  const appResponse = await securityMiddleware(event, async () => new Response("ok"));
+
+  for (const name of [
+    "Strict-Transport-Security",
+    "Content-Security-Policy",
+    "X-Content-Type-Options",
+    "X-Frame-Options",
+    "Referrer-Policy",
+    "Permissions-Policy",
+    "X-DNS-Prefetch-Control",
+    "Cross-Origin-Opener-Policy",
+  ]) {
+    assert.equal(
+      edgeHeaders.get(name.toLowerCase()),
+      appResponse.headers.get(name),
+      `${name} must match between Vercel static responses and application responses`,
+    );
+  }
+});
