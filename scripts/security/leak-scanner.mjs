@@ -29,6 +29,11 @@ import { existsSync } from "node:fs";
 
 // Directories to scan before deployment
 const DEFAULT_TARGET_DIRS = [
+  // Scan first-party source as well as deployable output. A server-only secret
+  // is still exposed when the repository itself is public.
+  "src",
+  "server",
+  ".github",
   "dist",
   "public",
   "src/data/walkthruism/generated",
