@@ -23,7 +23,7 @@ export const Route = createFileRoute("/gallery")({
     pageHead({
       title: "Visual Gallery",
       description:
-        "Architectural line studies, evening sketches, and low-palette pixel work by Atokata.",
+        "Public artwork archive sourced from the dedicated @atart_tm Instagram account, with original post links and attribution.",
       path: "/gallery",
     }),
   component: GalleryPage,
@@ -212,14 +212,9 @@ function GalleryPage() {
         <div className="grid gap-10 md:grid-cols-2">
           {filteredArtworks.map((artwork) => (
             <article key={artwork.id} className="group flex flex-col">
-              <button
-                type="button"
-                onClick={() => setActiveArtworkId(artwork.id)}
-                className="block w-full rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                aria-label={`${t.gallery.enlarge}: ${artwork.displayTitle}`}
-              >
+              <div className="block w-full">
                 <ArtworkFrame artwork={artwork} priority={Boolean(artwork.featured)} />
-              </button>
+              </div>
 
               <div className="mt-4 flex items-baseline justify-between gap-4">
                 <div>
