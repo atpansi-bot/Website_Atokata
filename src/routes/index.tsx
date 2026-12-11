@@ -127,9 +127,9 @@ function Home() {
 
           {/* Right Hero Visual Frame */}
           <div className="flex flex-col justify-between rounded-xl border border-border bg-card p-4">
-            <Link to="/gallery" className="group block">
+            <div className="group block">
               <ArtworkFrame artwork={leadArtwork} priority />
-            </Link>
+            </div>
             <div className="mt-3.5 border-t border-border/70 pt-3">
               <div className="flex items-baseline justify-between gap-4">
                 <div>
