@@ -61,7 +61,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
     <header className="site-header" data-header-site={variant}>
       <div className="site-header__inner">
         <Link to={brand.to} className="site-brand" aria-label={brand.aria}>
-          <span className="site-brand__mark" aria-hidden="true">a</span>
+          <span className="site-brand__mark" aria-hidden="true">{variant === "walkthruism" || variant === "botforge" ? <><i /><i /><i /></> : "a"}</span>
           <span className="site-brand__wording">
             <strong>{brand.label}</strong>
             <small>{brand.descriptor}</small>
