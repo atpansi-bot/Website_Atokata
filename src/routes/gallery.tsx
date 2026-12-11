@@ -43,7 +43,6 @@ function GalleryPage() {
       filterGalleryArtworks({
         medium: selectedMedium,
         year: selectedYear,
-        includeArchived: true,
       }).map((item) => localizeGalleryArtwork(item, lang)),
     [selectedMedium, selectedYear, lang],
   );
@@ -216,7 +215,7 @@ function GalleryPage() {
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-3 border-t border-border/70 pt-3 font-mono text-[11px] text-muted-foreground tabular-nums">
-                <span>{artwork.dimensions}</span>
+                <span>{artwork.displayDate}</span>
                 <a
                   href={artwork.sourceUrl}
                   target="_blank"
@@ -275,7 +274,7 @@ function GalleryPage() {
             <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3.5">
               <div className="min-w-0">
                 <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
-                  {activeArtwork.figureCode} · {activeArtwork.displayMedium} · {activeArtwork.dimensions}
+                  {activeArtwork.figureCode} · {activeArtwork.displayMedium} · {activeArtwork.displayDate}
                 </p>
                 <h2 id="lightbox-title" className="truncate text-base font-bold text-foreground">
                   {activeArtwork.displayTitle}
