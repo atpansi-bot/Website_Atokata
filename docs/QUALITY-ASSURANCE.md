@@ -23,7 +23,7 @@ bun install --frozen-lockfile
 bun run lint
 bun run typecheck
 bun run check:auth
-bun test
+bun run test
 bun run walkthruism:check
 bun run build
 ```
