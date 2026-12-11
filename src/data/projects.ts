@@ -1,9 +1,20 @@
 import type { Language } from "@/lib/i18n";
 import type { MakerContextNote } from "@/data/gallery";
+import walkthruismCatalog from "./walkthruism/generated/catalog.json" with { type: "json" };
+
+type WalkthruismManifest = { meta?: { generatedAt?: string; datasetVersion?: string } };
+const walkthruismManifest = walkthruismCatalog as WalkthruismManifest;
+const walkthruismBuildDate = (() => {
+  const raw = walkthruismManifest.meta?.generatedAt;
+  if (!raw) return "2026-12-05";
+  const date = new Date(raw);
+  return Number.isNaN(date.getTime()) ? "2026-12-05" : date.toISOString().slice(0, 10);
+})();
 
 export const projectStatuses = ["planned", "active", "maintenance", "paused", "archived"] as const;
 
 export type ProjectStatus = (typeof projectStatuses)[number];
+export type ProjectReleaseStage = "available" | "experimental" | "released";
 
 export type ProjectArchitectureLayer = {
   layer: string;
@@ -31,6 +42,7 @@ export type Project = {
   contextNoteEn: MakerContextNote;
   category: string;
   status: ProjectStatus;
+  releaseStage: ProjectReleaseStage;
   developmentState: string;
   developmentStateEn: string;
   technology: string[];
@@ -71,13 +83,14 @@ export const projects: Project[] = [
     },
     category: "Game Catalog",
     status: "active",
+    releaseStage: "available",
     developmentState: "Katalog dan panduan aktif dirawat di walkthruism.atokata.my.id.",
     developmentStateEn: "Actively maintained as a standalone catalog at walkthruism.atokata.my.id.",
     technology: ["TypeScript", "TanStack Start", "Postgres", "Static JSON"],
     href: "/walkthruism",
     subdomain: "https://walkthruism.atokata.my.id",
-    lastUpdate: "2026-12-05",
-    lastUpdateNote: "Pembaruan dataset dan metadata impor terakhir yang tercatat pada pipeline.",
+    lastUpdate: walkthruismBuildDate,
+    lastUpdateNote: `Tanggal build dibaca langsung dari manifest dataset${walkthruismManifest.meta?.datasetVersion ? ` (${walkthruismManifest.meta.datasetVersion})` : ""}.`,
     lastUpdateNoteEn: "Latest dataset refresh and import metadata recorded by the build pipeline.",
     architectureNotes: [
       "Dataset utama dipisahkan menjadi berkas JSON deterministik per versi agar CDN melakukan caching tanpa kueri database di setiap kunjungan.",
@@ -185,6 +198,7 @@ export const projects: Project[] = [
     },
     category: "Tools & Automation",
     status: "active",
+    releaseStage: "experimental",
     developmentState: "Pengembangan dan dokumentasi proyek berjalan; halaman publik belum mencantumkan rilis bot produksi atau metrik operasional.",
     developmentStateEn: "Project development and documentation are active; the public page does not yet list production bot releases or operational metrics.",
     technology: ["TypeScript", "Node.js", "Webhooks"],
