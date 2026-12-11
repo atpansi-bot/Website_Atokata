@@ -40,24 +40,26 @@ describe("logbook filtering and lookup", () => {
   });
 });
 
-describe("gallery archive and year filtering", () => {
-  it("hides archived artworks by default and shows them when toggled", () => {
-    const active = filterGalleryArtworks({});
-    const all = filterGalleryArtworks({ includeArchived: true });
-    assert.equal(active.length, 3);
-    assert.equal(all.length, 4);
+describe("Instagram artwork archive and year filtering", () => {
+  it("contains only source-linked public posts from the dedicated art account", () => {
+    const all = filterGalleryArtworks({});
+    assert.equal(all.length, 12);
+    assert.ok(all.every((item) => item.sourceUrl.startsWith("https://www.instagram.com/p/")));
+    assert.ok(all.every((item) => item.id.startsWith("atart-")));
+    assert.ok(all.every((item) => !("imagePath" in item)));
   });
 
-  it("filters artworks by medium and year", () => {
-    const years = listGalleryYears();
-    assert.deepEqual(years, ["2026", "2025", "2024"]);
+  it("filters the source archive by year and resolves the original post", () => {
+    assert.deepEqual(listGalleryYears(), ["2021", "2020"]);
 
-    const pixelActive = filterGalleryArtworks({ medium: "Pixel Art", includeArchived: false });
-    assert.equal(pixelActive.length, 1);
-    assert.equal(pixelActive[0]?.id, "study-desk");
+    const posts2021 = filterGalleryArtworks({ medium: "Arsip Instagram", year: "2021" });
+    assert.equal(posts2021.length, 5);
 
-    const pixelAll = filterGalleryArtworks({ medium: "Pixel Art", includeArchived: true });
-    assert.equal(pixelAll.length, 2);
-    assert.ok(getGalleryArtwork("night-vending")?.archived);
+    const posts2020 = filterGalleryArtworks({ medium: "Arsip Instagram", year: "2020" });
+    assert.equal(posts2020.length, 7);
+
+    const firstPost = getGalleryArtwork("atart-coc6pvghlmd");
+    assert.equal(firstPost?.sourceUrl, "https://www.instagram.com/p/COC6pVGHlmd/");
+    assert.equal(firstPost?.publishedAt, "2021-04-24");
   });
 });
