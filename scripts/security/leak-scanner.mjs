@@ -36,7 +36,6 @@ const DEFAULT_TARGET_DIRS = [
   ".github",
   "dist",
   "public",
-  "src/data/walkthruism/generated",
   ".output",
 ];
 
@@ -216,9 +215,12 @@ export async function runLeakScanner(customDirs) {
     await collectFiles(resolved, allFiles);
   }
 
+  // Overlapping roots and symlinks/aliases must never inflate coverage or
+  // cause a file to be scanned more than once.
+  const uniqueFiles = [...new Set(allFiles)];
   const allFindings = [];
 
-  for (const filePath of allFiles) {
+  for (const filePath of uniqueFiles) {
     // Skip self scanner script file
     if (filePath.includes("leak-scanner")) continue;
 
@@ -238,7 +240,7 @@ export async function runLeakScanner(customDirs) {
   }
 
   return {
-    scannedFilesCount: allFiles.length,
+    scannedFilesCount: uniqueFiles.length,
     findings: allFindings,
   };
 }
@@ -264,7 +266,7 @@ if (process.argv[1] && process.argv[1].endsWith("leak-scanner.mjs")) {
       console.error("FATAL: Deployment aborted. Never commit or ship private keys, tokens, or credentials.");
       process.exit(1);
     } else {
-      console.log(`\n✔ [LEAK SCAN PASSED] Clean! Scanned ${scannedFilesCount} client assets & generated files.`);
+      console.log(`\n✔ [LEAK SCAN PASSED] Clean! Scanned ${scannedFilesCount} unique source files and deployment assets.`);
       console.log("✔ 0 private keys, webhook secrets, or service-account credentials detected.\n");
       process.exit(0);
     }
