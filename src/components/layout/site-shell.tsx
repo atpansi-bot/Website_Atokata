@@ -17,7 +17,8 @@ export function SiteShell({
   children: ReactNode;
   variant?: SiteVariant;
 }) {
-  const showMobileNav = variant === "main" || variant === "help";
+  const showMobileNav =
+    variant === "main" || variant === "help" || variant === "walkthruism";
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
