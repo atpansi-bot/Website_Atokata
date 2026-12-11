@@ -209,10 +209,21 @@ try {
   report.wwwRedirect = { ok: false, error: error instanceof Error ? error.message : String(error) };
 }
 
+const failed = report.checks.filter((check) => !check.ok).length;
+const routeChecks = report.checks.flatMap((check) => check.routeChecks ?? []);
+report.summary = {
+  hostsChecked: report.checks.length,
+  hostsPassed: report.checks.filter((check) => check.ok).length,
+  hostsFailed: failed,
+  nestedRoutesChecked: routeChecks.length,
+  nestedRoutesPassed: routeChecks.filter((check) => check.ok).length,
+  nestedRoutesFailed: routeChecks.filter((check) => !check.ok).length,
+  wwwRedirectPassed: Boolean(report.wwwRedirect?.ok),
+  environment: report.environment,
+  gate: failed === 0 && Boolean(report.wwwRedirect?.ok) ? "pass" : "fail",
+};
 await mkdir(outputDir, { recursive: true });
 const outputPath = resolve(outputDir, `public-domain-security-${new Date().toISOString().slice(0, 10)}.json`);
 await writeFile(outputPath, JSON.stringify(report, null, 2) + "\n", "utf8");
 console.log(`[headers] wrote ${outputPath}`);
-
-const failed = report.checks.filter((check) => !check.ok).length;
 if (failed > 0 || !report.wwwRedirect?.ok) process.exitCode = 1;
