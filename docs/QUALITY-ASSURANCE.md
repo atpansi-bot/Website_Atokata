@@ -22,13 +22,22 @@ Use the project's pinned Bun lockfile.
 bun install --frozen-lockfile
 bun run lint
 bun run typecheck
-bun run check:auth
 bun run test
 bun run walkthruism:check
 bun run build
 ```
 
 The application build also runs the data integrity pipeline and the repository's secret/leak scanner. Never commit generated local audit reports or secrets.
+
+## Authentication environment check
+
+Start the dev server in one terminal, then run the comparison in another. The probe reads the dev-only `/__app-env` endpoint; it is not a standalone headless CI check.
+
+```sh
+bun run dev
+# second terminal, using the dev server URL reported by Vite:
+bun run check:auth -- --dev-url http://127.0.0.1:3000
+```
 
 ## Public audits
 
