@@ -44,7 +44,6 @@ function Home() {
   const { lang, t } = useI18n();
   const leadArtwork = localizeGalleryArtwork(galleryArtworks[0], lang);
   const showcaseArtworks = galleryArtworks
-    .filter((a) => !a.archived)
     .slice(1, 3)
     .map((a) => localizeGalleryArtwork(a, lang));
   const latestNotes = filterLogbookEntries({ includeArchived: false })
