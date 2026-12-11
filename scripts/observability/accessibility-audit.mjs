@@ -17,6 +17,41 @@ function auditUrl(publicUrl) {
   const parsed = new URL(publicUrl);
   return `http://${parsed.hostname}:${auditPort}${parsed.pathname}${parsed.search}`;
 }
+
+async function installLocalStylesheetBundles(page) {
+  if (!auditLocal) return [];
+
+  const links = await page.locator('link[rel="stylesheet"]').evaluateAll((elements) =>
+    elements.map((element) => element.href).filter(Boolean),
+  );
+  if (links.length === 0) {
+    throw new Error("Built branch page did not expose a stylesheet link");
+  }
+
+  const installed = [];
+  for (const href of links) {
+    const asset = new URL(href);
+    const localAssetUrl = `http://127.0.0.1:${auditPort}${asset.pathname}${asset.search}`;
+    const response = await fetch(localAssetUrl, { signal: AbortSignal.timeout(15_000) });
+    if (!response.ok) {
+      throw new Error(`Local stylesheet request failed: HTTP ${response.status} for ${asset.pathname}`);
+    }
+    const css = await response.text();
+    if (!css.trim()) throw new Error(`Local stylesheet is empty: ${asset.pathname}`);
+    await page.addStyleTag({ content: css });
+    installed.push({ asset: asset.pathname, status: response.status, bytes: Buffer.byteLength(css) });
+  }
+
+  // The CI preview is HTTP-only. Chromium may upgrade the linked asset URL due
+  // to cached HSTS for the real public hostname, so the same built CSS bundle
+  // is fetched over loopback and installed as an inline stylesheet for this
+  // isolated audit page. The application's production CSS and CSP are unchanged.
+  await page.locator('link[rel="stylesheet"]').evaluateAll((elements) =>
+    elements.forEach((element) => element.remove()),
+  );
+  return installed;
+}
+
 const viewports = [
   { name: "mobile", width: 390, height: 844 },
   { name: "desktop", width: 1440, height: 1000 },
@@ -56,6 +91,7 @@ try {
       try {
         const response = await page.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 45_000 });
         await page.waitForLoadState("networkidle", { timeout: 8_000 }).catch(() => undefined);
+        const localStylesheets = await installLocalStylesheetBundles(page);
         await page.addScriptTag({ content: axeSource, timeout: 30_000 });
         const runtimeDiagnostics = await page.evaluate(() => {
           const readStyle = (selector) => {
@@ -155,6 +191,8 @@ try {
           ...scan,
           keyboardSmoke,
           runtimeDiagnostics,
+          localStylesheets,
+          localStylesheets,
         });
         console.log(`[axe] ${target.name} · ${viewport.name}: ${scan.violations.length} violation groups`);
       } catch (error) {
