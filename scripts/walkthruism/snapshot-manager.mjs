@@ -225,7 +225,7 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
           genres: parsed.genres || [],
           platforms: parsed.platforms || [],
           characters: [],
-          metadata: { generatedAt: now, sourceUpdatedAt: now, datasetVersion: `snapshot-seed-${parsed.games.length}g`, savedAt: now, source: "source-seed" },
+          metadata: { generatedAt: now, sourceUpdatedAt: null, datasetVersion: `snapshot-seed-${parsed.games.length}g`, savedAt: now, source: "source-seed" },
           freshness,
         };
       }
