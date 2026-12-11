@@ -571,7 +571,7 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
 
       <p className="mt-3 text-sm text-muted-foreground" aria-live="polite" data-testid="filter-count">
         {formatGamesFound(results.length)}
-        <span className="text-muted-foreground/80">
+        <span className="text-muted-foreground">
           {" "}
           · of {new Intl.NumberFormat("en-US").format(all.length)} indexed
         </span>
