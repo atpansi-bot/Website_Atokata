@@ -61,7 +61,7 @@ Reference Core Web Vitals thresholds are evaluated at the 75th percentile:
 - INP: 200 milliseconds or less.
 - CLS: 0.1 or less.
 
-A PageSpeed API key is recommended for scheduled automation to avoid anonymous quota constraints. Store it as the repository secret `PSI_API_KEY`; do not commit it.
+A PageSpeed API key is recommended for scheduled automation to avoid anonymous quota constraints. Store it as the repository secret `PSI_API_KEY`; do not commit it. The audit records whether this key is configured. When Google reports daily quota exhaustion, the report marks the remaining measurements as unavailable and exits without presenting missing metrics as a successful performance result. Add a valid key or raise the Google API quota before using the workflow for release performance decisions.
 
 ### Accessibility
 
@@ -104,6 +104,8 @@ A preview deployment can differ from production domain configuration. Run the li
 
 - `bun run security:scan` runs the repository's existing secret/leak scanner.
 - The OSV Scanner workflow checks dependency lockfiles, including `bun.lock`, on pull requests, pushes to main, and weekly.
+- The secret scanner examines first-party source, server code, workflow files, static assets, and generated build output. Test/spec fixture files are excluded from this source scan and should contain only deliberately fake credentials.
+- If any credential was committed to a public repository, remove it from the current source and rotate or revoke it at the issuing provider. A current-tree scan cannot erase prior Git history, forks, caches, or old deployment artifacts.
 - Review and remediate high/critical advisories. Do not automatically upgrade major dependencies without validating compatibility.
 
 The dependency scan is not a dynamic application security test. Security review must also cover authorization, input validation, output encoding, CSRF, SSRF, rate limiting, webhook verification, secret storage, and data retention.
