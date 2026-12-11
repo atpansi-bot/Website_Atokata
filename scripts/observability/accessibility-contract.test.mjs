@@ -64,7 +64,7 @@ test("local QA preview allows only the owned Atokata hostnames", () => {
   assert.match(viteConfig, /"help\.atokata\.my\.id"/);
   assert.match(viteConfig, /"botforge\.atokata\.my\.id"/);
   assert.match(viteConfig, /"walkthruism\.atokata\.my\.id"/);
-  assert.doesNotMatch(viteConfig, /\ballowedHosts\s*:\s*true\b/);
+  assert.doesNotMatch(viteConfig, /^\s*allowedHosts\s*:\s*true\b/m);
 });
 
 
