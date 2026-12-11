@@ -29,15 +29,9 @@ import { existsSync } from "node:fs";
 
 // Directories to scan before deployment
 const DEFAULT_TARGET_DIRS = [
-  // Scan first-party source as well as deployable output. A server-only secret
-  // is still exposed when the repository itself is public.
-  "src",
-  "server",
-  ".github",
-  "scripts",
-  "dist",
-  "public",
-  ".output",
+  // Scan the complete repository tree so deployment configuration and root
+  // environment files are covered as well as source and generated assets.
+  ".",
 ];
 
 // File extensions to scan
@@ -94,6 +88,11 @@ export const LEAK_RULES = [
     regex: /(?:\b[A-Z0-9_]*CLIENT_SECRET\b|\bclientSecret\b|\bclient_secret\b)\s*[:=]\s*["'][a-zA-Z0-9_.-]{8,}["']/i,
   },
   {
+    id: "ENV_SECRET_ASSIGNMENT",
+    description: "Unquoted secret assignment in an environment file",
+    regex: /^\s*[A-Z0-9_]*(?:SECRET|TOKEN|API_KEY|PASSWORD|PRIVATE_KEY)[A-Z0-9_]*\s*=\s*[^\\s#"'\\x60]{8,}\s*$/i,
+  },
+  {
     id: "WEBHOOK_SECRET_VALUE",
     description: "Webhook secret token value assignment",
     regex: /(?:webhook_secret|webhookSecret|WALKTRUISM_WEBHOOK_SECRET)\s*[:=]\s*["'][a-zA-Z0-9_.-]{8,}["']/i,
@@ -137,7 +136,7 @@ async function collectFiles(dirPath, fileList = []) {
       }
     } else if (entry.isFile()) {
       const ext = extname(entry.name).toLowerCase();
-      if (SCANNABLE_EXTENSIONS.has(ext)) {
+      if (entry.name.startsWith(".env") || SCANNABLE_EXTENSIONS.has(ext)) {
         fileList.push(fullPath);
       }
     }
@@ -181,7 +180,9 @@ export function scanContent(content, filePath) {
     // Skip comments in source maps or schema descriptions
     if (line.trim().startsWith("//") && line.includes("eslint-disable")) continue;
 
+    const isEnvironmentFile = /(^|\\/)\\.env(?:\\.[^/]+)?$/.test(filePath);
     for (const rule of LEAK_RULES) {
+      if (rule.id === "ENV_SECRET_ASSIGNMENT" && !isEnvironmentFile) continue;
       if (rule.regex.test(line)) {
         const match = line.match(rule.regex);
         const matchedSnippet = match ? match[0] : line.trim();
