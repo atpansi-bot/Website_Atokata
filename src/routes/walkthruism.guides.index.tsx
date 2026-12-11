@@ -27,7 +27,7 @@ export const Route = createFileRoute("/walkthruism/guides/")({
           .includes(query);
       })
       .sort((a, b) => a.title.localeCompare(b.title));
-    return { guides, total: allGuides.length, query: deps.q ?? "", kind: deps.kind ?? "" };
+    return { guides, total: allGuides.length, availableKinds: [...new Set(allGuides.map((guide) => guide.content_kind).filter(Boolean))].sort(), query: deps.q ?? "", kind: deps.kind ?? "" };
   },
   head: () =>
     pageHead({
@@ -40,14 +40,14 @@ export const Route = createFileRoute("/walkthruism/guides/")({
 });
 
 function GuidesIndexPage() {
-  const { guides, total, query, kind } = Route.useLoaderData();
+  const { guides, total, availableKinds, query, kind } = Route.useLoaderData();
   const { lang, t } = useI18n();
   const navigate = useNavigate({ from: "/walkthruism/guides" });
   const [searchText, setSearchText] = useState(query);
   const [contentKind, setContentKind] = useState(kind || "all");
   const isId = lang === "id";
 
-  const kinds = [...new Set(guides.map((guide) => guide.content_kind).filter(Boolean))].sort();
+  const kinds = availableKinds;
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
