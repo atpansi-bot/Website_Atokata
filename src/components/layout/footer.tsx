@@ -216,7 +216,7 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             {t.nav.social}
           </p>
           <ul className="mt-3 space-y-2 text-xs">
-            {socialPlatforms.slice(0, 4).map((item) => (
+            {socialPlatforms.slice(0, 5).map((item) => (
               <li key={item.id}>
                 <a
                   href={item.url}
