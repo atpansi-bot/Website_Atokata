@@ -622,7 +622,7 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
     },
   };
 
-  const sourceFreshness = classifySourceFreshness(sourceUpdatedAt, nowDate);
+  const sourceFreshness = classifySourceFreshness(sourceUpdatedAt, new Date(now));
   const freshnessWarning = sourceFreshness === "stale"
     ? `The latest verifiable source update is ${sourceUpdatedAt}; it is older than the 14-day freshness window.`
     : sourceFreshness === "unavailable"
