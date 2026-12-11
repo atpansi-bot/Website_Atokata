@@ -259,21 +259,30 @@ function WalkthruismHome() {
                 {lang === "id" ? "Lihat cakupan metadata tambahan" : "View optional metadata coverage"}
               </summary>
               <dl className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
-                {[
-                  [lang === "id" ? "Tanggal rilis lengkap" : "Full release date", stats.dataQuality.optionalFields.releaseDate],
-                  [lang === "id" ? "Game engine" : "Game engine", stats.dataQuality.optionalFields.engine],
-                  [lang === "id" ? "Tags" : "Tags", stats.dataQuality.optionalFields.tags],
-                  [lang === "id" ? "Deskripsi panjang" : "Long description", stats.dataQuality.optionalFields.description],
-                  [lang === "id" ? "Judul alternatif" : "Alternative titles", stats.dataQuality.optionalFields.alternativeTitles],
-                  [lang === "id" ? "Situs resmi" : "Official website", stats.dataQuality.optionalFields.officialWebsite],
-                ].map(([label, coverage]) => (
-                  <div key={String(label)} className="flex items-center justify-between gap-3 border-b border-border/70 py-1">
-                    <dt className="text-muted-foreground">{label}</dt>
-                    <dd className="font-mono tabular-nums text-foreground">
-                      {coverage.available}/{stats.dataQuality.games.total}
-                    </dd>
-                  </div>
-                ))}
+                <div className="flex items-center justify-between gap-3 border-b border-border/70 py-1">
+                  <dt className="text-muted-foreground">{lang === "id" ? "Tanggal rilis lengkap" : "Full release date"}</dt>
+                  <dd className="font-mono tabular-nums text-foreground">{stats.dataQuality.optionalFields.releaseDate.available}/{stats.dataQuality.games.total}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 border-b border-border/70 py-1">
+                  <dt className="text-muted-foreground">Game engine</dt>
+                  <dd className="font-mono tabular-nums text-foreground">{stats.dataQuality.optionalFields.engine.available}/{stats.dataQuality.games.total}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 border-b border-border/70 py-1">
+                  <dt className="text-muted-foreground">Tags</dt>
+                  <dd className="font-mono tabular-nums text-foreground">{stats.dataQuality.optionalFields.tags.available}/{stats.dataQuality.games.total}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 border-b border-border/70 py-1">
+                  <dt className="text-muted-foreground">{lang === "id" ? "Deskripsi panjang" : "Long description"}</dt>
+                  <dd className="font-mono tabular-nums text-foreground">{stats.dataQuality.optionalFields.description.available}/{stats.dataQuality.games.total}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 border-b border-border/70 py-1">
+                  <dt className="text-muted-foreground">{lang === "id" ? "Judul alternatif" : "Alternative titles"}</dt>
+                  <dd className="font-mono tabular-nums text-foreground">{stats.dataQuality.optionalFields.alternativeTitles.available}/{stats.dataQuality.games.total}</dd>
+                </div>
+                <div className="flex items-center justify-between gap-3 border-b border-border/70 py-1">
+                  <dt className="text-muted-foreground">{lang === "id" ? "Situs resmi" : "Official website"}</dt>
+                  <dd className="font-mono tabular-nums text-foreground">{stats.dataQuality.optionalFields.officialWebsite.available}/{stats.dataQuality.games.total}</dd>
+                </div>
               </dl>
             </details>
           </section>
