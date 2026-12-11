@@ -58,7 +58,7 @@ export async function saveValidatedSnapshot({
 
   const now = new Date().toISOString();
   const sourceUpdatedAt = stages.sourceUpdatedAt || stages.sourceModifiedAt || null;
-  const datasetVersion = stages.datasetVersion || `2026.09.${games.length}`;
+  const datasetVersion = stages.datasetVersion || `snapshot-${games.length}g`;
 
   const metadata = {
     generatedAt: now,
@@ -292,7 +292,7 @@ export async function writeFreshnessMetadata(freshness) {
   const now = new Date().toISOString();
   const payload = {
     generatedAt: freshness.generatedAt || now,
-    sourceUpdatedAt: freshness.sourceUpdatedAt ?? freshness.lastValidatedAt ?? freshness.snapshotTimestamp ?? null,
+    sourceUpdatedAt: freshness.sourceUpdatedAt ?? null,
     datasetVersion: freshness.datasetVersion || (freshness.itemCounts?.games ? `snapshot-${freshness.itemCounts.games}g` : "snapshot-unknown"),
     ...freshness,
   };
