@@ -35,6 +35,6 @@ export function getDatasetVersion(): string {
 export function isValidDatasetVersion(value: unknown): boolean {
   return (
     typeof value === "string" &&
-    /^\\d{4}\\.(0[1-9]|1[0-2])\\.[a-zA-Z0-9_-]+$/.test(value.trim())
+    /^\d{4}\.(0[1-9]|1[0-2])\.[a-zA-Z0-9_-]+$/.test(value.trim())
   );
 }
