@@ -82,7 +82,7 @@ export const LEAK_RULES = [
   {
     id: "CLIENT_SECRET_VALUE",
     description: "OAuth or API client_secret assignment with value",
-    regex: /(?:client_secret|clientSecret)\s*[:=]\s*["'][a-zA-Z0-9_.-]{8,}["']/i,
+    regex: /(?:\b[A-Z0-9_]*CLIENT_SECRET\b|\bclientSecret\b|\bclient_secret\b)\s*[:=]\s*["'][a-zA-Z0-9_.-]{8,}["']/i,
   },
   {
     id: "WEBHOOK_SECRET_VALUE",
