@@ -102,6 +102,26 @@ test("Snapshot Manager - saveValidatedSnapshot saves valid snapshot and freshnes
   assert.ok(parsed.metadata.datasetVersion, "snapshot metadata must contain datasetVersion");
 });
 
+test("Snapshot Manager - labels old source timestamps as stale instead of live", async () => {
+  const sampleGames = [{
+    id: "stale-test-game",
+    slug: "stale-test-game",
+    title: "Stale Test Game",
+  }];
+  const result = await saveValidatedSnapshot({
+    games: sampleGames,
+    source: "unit-test",
+    stages: { sourceUpdatedAt: "2026-09-25T00:00:00.000Z" },
+  });
+
+  assert.equal(result.ok, true);
+  assert.equal(result.metadata.freshness, "stale");
+  const freshnessPath = join(root, "public/walkthruism/data/freshness.json");
+  const freshness = JSON.parse(await readFile(freshnessPath, "utf8"));
+  assert.equal(freshness.freshness, "stale");
+  assert.equal(freshness.sourceStatus, "stale");
+});
+
 test("Snapshot Manager - saveValidatedSnapshot rejects empty or fake/invalid games", async () => {
   // Empty games array
   const emptyRes = await saveValidatedSnapshot({ games: [] });
