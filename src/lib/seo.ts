@@ -106,19 +106,30 @@ export function createProjectJsonLd(project: {
   slug: string;
   releaseStage?: "available" | "experimental" | "released";
 }) {
+  const author = {
+    "@type": "Person",
+    name: "Atokata",
+    url: siteConfig.canonicalUrl,
+  };
+  if (project.releaseStage === "experimental") {
+    return {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: project.name,
+      description: project.description,
+      url: project.subdomain,
+      author,
+    };
+  }
   return {
     "@context": "https://schema.org",
-    "@type": project.releaseStage === "experimental" ? "CreativeWork" : "SoftwareApplication",
+    "@type": "SoftwareApplication",
     name: project.name,
     description: project.description,
     applicationCategory: project.category,
     operatingSystem: "Web Browser",
     url: project.subdomain,
-    author: {
-      "@type": "Person",
-      name: "Atokata",
-      url: siteConfig.canonicalUrl,
-    },
+    author,
   };
 }
 
