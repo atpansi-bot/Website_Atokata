@@ -127,7 +127,7 @@ function BotforgeSite() {
         </p>
         <div className="mt-4 flex flex-wrap gap-3 border-t border-border pt-4 text-xs">
           <a
-            href="https://github.com/atpansi-bot/Website_Atokata/blob/chore/ecosystem-quality-hardening-2026-12/src/lib/botforge/payload-sanitizer.ts"
+            href="https://github.com/atpansi-bot/Website_Atokata/blob/main/src/lib/botforge/payload-sanitizer.ts"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-primary underline-offset-4 hover:underline"
@@ -135,7 +135,7 @@ function BotforgeSite() {
             {lang === "id" ? "Lihat implementasi prototipe" : "Inspect the prototype source"} ↗
           </a>
           <a
-            href="https://github.com/atpansi-bot/Website_Atokata/blob/chore/ecosystem-quality-hardening-2026-12/scripts/security/botforge-payload-sanitizer.test.mjs"
+            href="https://github.com/atpansi-bot/Website_Atokata/blob/main/scripts/security/botforge-payload-sanitizer.test.mjs"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-primary underline-offset-4 hover:underline"
