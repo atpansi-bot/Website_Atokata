@@ -70,7 +70,7 @@ export async function saveValidatedSnapshot({
     source,
     stages,
     status: "valid",
-    freshness: "live",
+    freshness: sourceUpdatedAt ? "live" : "unavailable",
     isSnapshotFallback: false,
     itemCounts: {
       games: games.length,
@@ -108,7 +108,7 @@ export async function saveValidatedSnapshot({
     datasetVersion,
     freshness: "live",
     isSnapshotFallback: false,
-    sourceStatus: "ok",
+    sourceStatus: sourceUpdatedAt ? "ok" : "partial",
     primarySource: source,
     lastCheckedAt: now,
     lastValidatedAt: now,
