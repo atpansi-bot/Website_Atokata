@@ -171,13 +171,22 @@ for (const target of targets) {
   }
 }
 
+const fieldAvailable = report.results.filter((result) => result.field?.available).length;
+const labAvailable = report.results.filter((result) => result.lab).length;
+const unavailable = report.results.filter((result) => result.unavailableReason || result.error).length;
+report.summary = {
+  totalMeasurements: report.results.length,
+  labReportsAvailable: labAvailable,
+  cruxFieldReportsAvailable: fieldAvailable,
+  measurementsUnavailable: unavailable,
+  quotaExhausted,
+  apiKeyConfigured: report.methodology.apiKeyConfigured,
+  status: failedRequests > 0 ? "fail" : quotaExhausted ? "metrics_unavailable" : "complete",
+};
 await mkdir(outputDir, { recursive: true });
 const dateStamp = new Date().toISOString().slice(0, 10);
 const outputPath = resolve(outputDir, `pagespeed-${dateStamp}.json`);
 await writeFile(outputPath, JSON.stringify(report, null, 2) + "\n", "utf8");
-
-const fieldAvailable = report.results.filter((result) => result.field?.available).length;
-const labAvailable = report.results.filter((result) => result.lab).length;
 console.log(`[PageSpeed] wrote ${outputPath}`);
 console.log(`[PageSpeed] lab reports: ${labAvailable}/${report.results.length}; CrUX field reports: ${fieldAvailable}/${report.results.length}`);
 if (quotaExhausted && failedRequests === 0) {
