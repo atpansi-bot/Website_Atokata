@@ -736,7 +736,8 @@
 .site-shell--main .site-footer__column a {
   color: var(--studio-ink);
   font-size: 0.72rem;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .site-shell--main .site-footer__column a:hover {
