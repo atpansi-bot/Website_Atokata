@@ -31,6 +31,16 @@ const generatedDir = join(root, "src/data/walkthruism/generated");
 const publicData = join(root, "public/walkthruism/data");
 const mdGuidesDir = join(root, "content/guides");
 
+const SOURCE_FRESHNESS_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
+
+function classifySourceFreshness(sourceUpdatedAt, now = new Date()) {
+  if (!sourceUpdatedAt) return "unavailable";
+  const timestamp = Date.parse(sourceUpdatedAt);
+  if (!Number.isFinite(timestamp)) return "unavailable";
+  const age = now.getTime() - timestamp;
+  if (age < -5 * 60 * 1000) return "unavailable";
+  return age <= SOURCE_FRESHNESS_WINDOW_MS ? "live" : "stale";
+}
 function createDatasetVersion({ games, genres, platforms, guides }) {
   const digest = createHash("sha256")
     .update(JSON.stringify({ games, genres, platforms, guides }))
@@ -243,6 +253,8 @@ async function ingest() {
       addRecordedDate(metadata.metadata?.fetchedAt);
       addRecordedDate(metadata.metadata?.updatedAt);
       addRecordedDate(metadata.metadata?.syncedAt);
+      // Fixture spreadsheet IDs are not production source evidence.
+      if (metadata.metadata?.spreadsheetId && /test|example|placeholder/i.test(metadata.metadata.spreadsheetId)) recordedSourceDates.pop();
     } catch (error) {
       console.warn(`[pipeline:metadata] unable to read ${metadataPath}: ${error.message}`);
     }
@@ -610,6 +622,13 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
     },
   };
 
+  const sourceFreshness = classifySourceFreshness(sourceUpdatedAt, nowDate);
+  const freshnessWarning = sourceFreshness === "stale"
+    ? `The latest verifiable source update is ${sourceUpdatedAt}; it is older than the 14-day freshness window.`
+    : sourceFreshness === "unavailable"
+      ? "No verifiable upstream source update timestamp was recorded for this build."
+      : null;
+
   const stats = {
     games: games.length,
     guides: guides.length,
@@ -621,11 +640,12 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
     identity: "Structured Video Game Catalog & Guide Archive",
     pipeline: "ingest→validate→normalize→relations→index→static",
     ingestionSource: stages.source,
-    freshness: isSnapshotFallback ? "snapshot-fallback" : sourceUpdatedAt ? "live" : "unavailable",
+    freshness: isSnapshotFallback ? "snapshot-fallback" : sourceFreshness,
+    freshnessWindowDays: 14,
     isSnapshotFallback,
     snapshotTimestamp: stages.snapshotTimestamp || null,
-    sourceStatus: isSnapshotFallback ? "unavailable" : sourceUpdatedAt ? "ok" : "partial",
-    warning: stages.warning || (!sourceUpdatedAt ? "No verifiable source update timestamp was recorded for this build." : null),
+    sourceStatus: isSnapshotFallback ? "unavailable" : sourceFreshness === "live" ? "ok" : sourceFreshness === "stale" ? "stale" : "partial",
+    warning: stages.warning || freshnessWarning,
     dataQuality,
   };
 
