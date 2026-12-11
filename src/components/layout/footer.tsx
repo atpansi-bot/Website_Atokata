@@ -18,7 +18,7 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
               {t.footer.helpTagline}
             </p>
             <p className="mt-4 font-mono text-xs text-muted-foreground">
-              <a href={siteConfig.canonicalUrl} className="hover:text-primary transition-colors">
+              <a href={siteConfig.canonicalUrl} className="underline underline-offset-2 hover:text-primary transition-colors">
                 {siteConfig.canonicalHost}
               </a>
             </p>
@@ -30,7 +30,7 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             <ul className="mt-3 space-y-2 text-xs">
               {helpNav.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="text-foreground/90 hover:text-primary transition-colors">
+                  <Link to={item.to} className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                     {item.label}
                   </Link>
                 </li>
@@ -89,7 +89,7 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">{tagline}</p>
             <p className="mt-4 font-mono text-xs text-muted-foreground">
               Atokata Ecosystem ·{" "}
-              <a href={siteConfig.canonicalUrl} className="text-foreground hover:text-primary transition-colors">
+              <a href={siteConfig.canonicalUrl} className="text-foreground underline underline-offset-2 hover:text-primary transition-colors">
                 {siteConfig.canonicalHost}
               </a>
             </p>
