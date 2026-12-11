@@ -1186,7 +1186,7 @@ export const translations = {
         "Cathetan proyek, rincian implementasi, lan status rilis Walkthruism lan Botforge.",
       logbookButton: "Logbook Eksperimen",
       coreHeading: "01. Proyek Utama",
-      activeCount: "{count} aktif",
+      activeCount: "{count} proyek",
       readBreakdown: "Waca Rincian Teknis",
       experimentsHeading: "02. Eksperimen & Piranti Cilik",
       experimentsSub: "Modul kapisah sing bisa langsung dibukak utawa ditelusuri saka proyek indhuke.",
