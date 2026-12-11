@@ -3,7 +3,7 @@ import {
   siteConfig,
   subdomains,
   type SiteVariant,
-} from "@/data/site";
+} from "../data/site.ts";
 
 export interface RequestSiteContext {
   variant: SiteVariant;
