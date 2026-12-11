@@ -148,4 +148,18 @@ export interface WtStats extends WtFreshnessInfo {
   platforms: number;
   identity?: string;
   pipeline?: string;
+  dataQuality?: {
+    requiredFields: string[];
+    games: {
+      total: number;
+      completeRecords: number;
+      incompleteRecords: number;
+      completePercent: number;
+      fieldCoverage: Record<string, { present: number; missing: number; percent: number }>;
+    };
+    optionalFields: {
+      metacritic: { available: number; unavailable: number; unavailableSlugs: string[]; note: string };
+    };
+    guides: { total: number; withActionableSections: number; withReferences: number };
+  };
 }
