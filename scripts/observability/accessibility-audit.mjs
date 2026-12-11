@@ -57,6 +57,58 @@ try {
         const response = await page.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 45_000 });
         await page.waitForLoadState("networkidle", { timeout: 8_000 }).catch(() => undefined);
         await page.addScriptTag({ content: axeSource, timeout: 30_000 });
+        const runtimeDiagnostics = await page.evaluate(() => {
+          const readStyle = (selector) => {
+            const element = document.querySelector(selector);
+            if (!(element instanceof HTMLElement)) return null;
+            const style = getComputedStyle(element);
+            const rect = element.getBoundingClientRect();
+            return {
+              selector,
+              text: (element.innerText || element.textContent || "").trim().slice(0, 90),
+              color: style.color,
+              backgroundColor: style.backgroundColor,
+              fontSize: style.fontSize,
+              lineHeight: style.lineHeight,
+              display: style.display,
+              minHeight: style.minHeight,
+              paddingBlock: `${style.paddingTop} ${style.paddingBottom}`,
+              width: Math.round(rect.width * 10) / 10,
+              height: Math.round(rect.height * 10) / 10,
+            };
+          };
+          return {
+            documentTheme: document.documentElement.getAttribute("data-theme"),
+            documentClasses: document.documentElement.className,
+            bodyColor: getComputedStyle(document.body).color,
+            bodyBackground: getComputedStyle(document.body).backgroundColor,
+            themeVariables: {
+              foreground: getComputedStyle(document.documentElement).getPropertyValue("--foreground").trim(),
+              colorForeground: getComputedStyle(document.documentElement).getPropertyValue("--color-foreground").trim(),
+              primary: getComputedStyle(document.documentElement).getPropertyValue("--primary").trim(),
+            },
+            stylesheetLinks: [...document.querySelectorAll('link[rel="stylesheet"]')].map((link) => ({
+              href: link.href,
+              media: link.media,
+              disabled: link.disabled,
+            })),
+            loadedStylesheets: [...document.styleSheets].map((sheet) => {
+              try {
+                return { href: sheet.href, rules: sheet.cssRules.length };
+              } catch (error) {
+                return { href: sheet.href, error: String(error) };
+              }
+            }),
+            samples: [
+              readStyle("body"),
+              readStyle("header a"),
+              readStyle("nav a"),
+              readStyle("button"),
+              readStyle(".text-muted-foreground"),
+              readStyle(".min-h-11"),
+            ].filter(Boolean),
+          };
+        });
         const scan = await page.evaluate(async () => {
           const result = await window.axe.run(document, {
             runOnly: {
@@ -102,6 +154,7 @@ try {
           httpStatus: response?.status() ?? null,
           ...scan,
           keyboardSmoke,
+          runtimeDiagnostics,
         });
         console.log(`[axe] ${target.name} · ${viewport.name}: ${scan.violations.length} violation groups`);
       } catch (error) {
