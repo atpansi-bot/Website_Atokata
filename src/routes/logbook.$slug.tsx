@@ -4,7 +4,6 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { getLogbookEntry, localizeLogbookEntry, logbookEntries } from "@/data/logbook";
 import { getProject } from "@/data/projects";
-import { getGalleryArtwork, localizeGalleryArtwork } from "@/data/gallery";
 import { useI18n } from "@/lib/i18n";
 import { pageHead } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
@@ -46,8 +45,6 @@ function LogbookEntryPage() {
   const nextEntry = rawNext ? localizeLogbookEntry(rawNext, lang) : null;
 
   const relatedProject = entry.relatedProjectSlug ? getProject(entry.relatedProjectSlug) : undefined;
-  const rawArtwork = entry.relatedGalleryId ? getGalleryArtwork(entry.relatedGalleryId) : undefined;
-  const relatedArtwork = rawArtwork ? localizeGalleryArtwork(rawArtwork, lang) : undefined;
 
   return (
     <>
@@ -92,34 +89,21 @@ function LogbookEntryPage() {
           </ul>
         </section>
 
-        {/* Contextual Doorway to Related Work */}
-        {(relatedProject || relatedArtwork) ? (
+        {/* Contextual Doorway to Related Project */}
+        {relatedProject ? (
           <section className="border-t border-border pt-6">
             <p className="font-mono text-xs text-muted-foreground">{t.logbook.relatedTitle}</p>
             <div className="mt-3 flex flex-wrap gap-3">
-              {relatedProject ? (
-                <Link
-                  to="/projects/$slug"
-                  params={{ slug: relatedProject.slug }}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 text-xs font-medium text-foreground hover:border-primary hover:text-primary transition-colors"
-                >
-                  <span>
-                    {t.logbook.relatedProjectPrefix}: {relatedProject.name}
-                  </span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              ) : null}
-              {relatedArtwork ? (
-                <Link
-                  to="/gallery"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 text-xs font-medium text-foreground hover:border-primary hover:text-primary transition-colors"
-                >
-                  <span>
-                    {t.logbook.relatedGalleryPrefix}: {relatedArtwork.displayTitle}
-                  </span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              ) : null}
+              <Link
+                to="/projects/$slug"
+                params={{ slug: relatedProject.slug }}
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border bg-card px-4 text-xs font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                <span>
+                  {t.logbook.relatedProjectPrefix}: {relatedProject.name}
+                </span>
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </section>
         ) : null}
