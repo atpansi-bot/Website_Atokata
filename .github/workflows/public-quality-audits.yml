@@ -2,6 +2,13 @@ name: Public Performance and Accessibility Audits
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - chore/ecosystem-quality-hardening-2026-12
+    paths:
+      - ".github/workflows/public-quality-audits.yml"
+      - "scripts/observability/**"
+      - "scripts/security/public-header-audit.mjs"
   schedule:
     - cron: "0 3 * * 1"
 
