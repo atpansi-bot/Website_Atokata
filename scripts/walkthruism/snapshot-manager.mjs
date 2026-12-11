@@ -80,7 +80,7 @@ export async function saveValidatedSnapshot({
     source,
     stages,
     status: "valid",
-    freshness: sourceUpdatedAt ? "live" : "unavailable",
+    freshness: classifySourceFreshness(sourceUpdatedAt, new Date(now)),
     isSnapshotFallback: false,
     itemCounts: {
       games: games.length,
