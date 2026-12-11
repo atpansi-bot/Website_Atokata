@@ -4,13 +4,14 @@ import { readFile } from "node:fs/promises";
 
 const readSource = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-const [faq, footer, gameSearch, queryBuilder, viteConfig, headerAudit] = await Promise.all([
+const [faq, footer, gameSearch, queryBuilder, viteConfig, headerAudit, accessibilityAudit] = await Promise.all([
   readSource("../../src/routes/help.faq.tsx"),
   readSource("../../src/components/layout/footer.tsx"),
   readSource("../../src/components/walkthruism/global-game-search.tsx"),
   readSource("../../src/components/walkthruism/advanced-query-builder.tsx"),
   readSource("../../vite.config.ts"),
   readSource("../security/public-header-audit.mjs"),
+  readSource("./accessibility-audit.mjs"),
 ]);
 
 test("Help FAQ uses valid semantic question and answer structure", () => {
@@ -73,4 +74,12 @@ test("local security audit resolves homepage, nested pages, and SEO endpoints to
   assert.match(headerAudit, /request\(auditUrl\(domain\.url \+ route\)/);
   assert.match(headerAudit, /request\(auditUrl\(domain\.url \+ endpoint\)/);
   assert.match(headerAudit, /if \(auditLocal\)/);
+});
+
+
+test("local axe checks install the branch build stylesheet rather than scanning unstyled HTML", () => {
+  assert.match(accessibilityAudit, /async function installLocalStylesheetBundles\(page\)/);
+  assert.match(accessibilityAudit, /fetch\(localAssetUrl/);
+  assert.match(accessibilityAudit, /page\.addStyleTag\(\{ content: css \}\)/);
+  assert.match(accessibilityAudit, /installLocalStylesheetBundles\(page\)/);
 });
