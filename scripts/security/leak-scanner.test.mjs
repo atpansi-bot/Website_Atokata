@@ -37,6 +37,13 @@ test("Leak Scanner - Detects namespaced client secret constants", () => {
   assert.ok(findings.some((finding) => finding.ruleId === "CLIENT_SECRET_VALUE"));
 });
 
+test("Leak Scanner - Detects unquoted secrets in environment files", () => {
+  const value = ["fake", "_secret_value_1234"].join("");
+  const code = `PREVIEW_CLIENT_SECRET=${value}`;
+  const findings = scanContent(code, ".env.production");
+  assert.ok(findings.some((finding) => finding.ruleId === "ENV_SECRET_ASSIGNMENT"));
+});
+
 test("Leak Scanner - Detects webhook_secret values", () => {
   const code = ["const WALKTRUISM_WEBHOOK_SECRET = ", '"production_wh_', 'token_98765";'].join("");
   const findings = scanContent(code, "test/client.js");
