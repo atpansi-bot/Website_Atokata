@@ -121,6 +121,7 @@ export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply 
                   value={rule.value}
                   onChange={(e) => update(rule.id, { value: e.target.value })}
                   placeholder="RPG"
+                  aria-label={`Condition ${i + 1} genre`}
                 />
               ) : rule.field === "platform" ? (
                 <select
