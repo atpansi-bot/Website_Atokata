@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Search } from "lucide-react";
+import { ArrowUpRight, Search } from "lucide-react";
 import { siteConfig, subdomains, type SiteVariant } from "@/data/site";
 import { useUiStore } from "@/lib/ui-store";
 import { useI18n } from "@/lib/i18n";
@@ -7,41 +7,20 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { cn } from "@/lib/utils";
 
-type NavItem = { to: string; label: string };
+type NavItem = { to: string; label: string; external?: boolean };
 
 export function Header({ variant = "main" }: { variant?: SiteVariant }) {
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const setSearchOpen = useUiStore((s) => s.setSearchOpen);
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const setSearchOpen = useUiStore((state) => state.setSearchOpen);
   const { t } = useI18n();
 
-  const brand = (() => {
-    switch (variant) {
-      case "help":
-        return {
-          label: subdomains.help.brand,
-          to: "/help",
-          aria: `${subdomains.help.brand} - Help`,
-        };
-      case "walkthruism":
-        return {
-          label: subdomains.walkthruism.brand,
-          to: "/walkthruism",
-          aria: `${subdomains.walkthruism.brand} - Archive`,
-        };
-      case "botforge":
-        return {
-          label: subdomains.botforge.brand,
-          to: "/botforge",
-          aria: `${subdomains.botforge.brand} - Bots`,
-        };
-      default:
-        return {
-          label: siteConfig.name,
-          to: "/",
-          aria: `${siteConfig.name} - Home`,
-        };
-    }
-  })();
+  const brand = variant === "help"
+    ? { label: "Atokata", descriptor: "HELP CENTER", to: "/help", aria: "Atokata Help Center" }
+    : variant === "walkthruism"
+      ? { label: "Walkthruism", descriptor: "GAME ARCHIVE", to: "/walkthruism", aria: "Walkthruism Game Archive" }
+      : variant === "botforge"
+        ? { label: "Botforge", descriptor: "COMMUNITY TOOLS", to: "/botforge", aria: "Botforge Community Tools" }
+        : { label: siteConfig.name, descriptor: "CREATIVE STUDIO", to: "/", aria: "Atokata Creative Studio" };
 
   const items: NavItem[] = (() => {
     switch (variant) {
@@ -49,8 +28,8 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
         return [
           { to: "/help", label: t.nav.home },
           { to: "/help/faq", label: t.nav.faq },
+          { to: "/help/search", label: t.nav.search },
           { to: "/help/troubleshooting", label: t.nav.troubleshooting },
-          { to: "/help/projects", label: t.nav.projects },
           { to: "/help/contact", label: t.nav.contact },
         ];
       case "walkthruism":
@@ -74,45 +53,29 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
     }
   })();
 
-  return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xs">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 md:px-8">
-        {/* Zone 1: Single-line Wordmark */}
-        <div className="flex items-baseline gap-3 shrink-0">
-          <Link
-            to={brand.to}
-            className="text-base font-bold tracking-tight text-foreground transition-colors hover:text-primary whitespace-nowrap shrink-0"
-            aria-label={brand.aria}
-          >
-            {brand.label}
-          </Link>
-          {variant !== "main" ? (
-            <a
-              href={siteConfig.canonicalUrl}
-              className="hidden sm:inline-block font-mono text-xs text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap shrink-0"
-            >
-              / {t.nav.mainHub}
-            </a>
-          ) : null}
-        </div>
+  const crossLink = variant === "help"
+    ? { href: siteConfig.canonicalUrl, label: t.nav.mainHub }
+    : { href: subdomains.help.url, label: t.nav.help };
+  const statusLabel = t.help.statusButton;
 
-        {/* Zone 2: Clean Single-Line Text Navigation */}
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main Navigation">
+  return (
+    <header className="site-header" data-header-site={variant}>
+      <div className="site-header__inner">
+        <Link to={brand.to} className="site-brand" aria-label={brand.aria}>
+          <span className="site-brand__mark" aria-hidden="true"><i /><i /><i /></span>
+          <span className="site-brand__wording"><strong>{brand.label}</strong><small>{brand.descriptor}</small></span>
+        </Link>
+
+        <nav className="site-header__nav" aria-label={variant === "help" ? "Help Center Navigation" : "Main Navigation"}>
           {items.map((item) => {
-            const active =
-              item.to === "/" || item.to === "/help" || item.to === "/walkthruism" || item.to === "/botforge"
-                ? pathname === item.to
-                : pathname === item.to || pathname.startsWith(`${item.to}/`);
+            const active = item.to === "/"
+              ? pathname === item.to
+              : pathname === item.to || pathname.startsWith(item.to + "/");
             return (
               <Link
                 key={item.to}
                 to={item.to}
-                className={cn(
-                  "relative py-1 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0",
-                  active
-                    ? "text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:bg-primary"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
+                className={cn("site-header__nav-link", active && "is-active")}
                 aria-current={active ? "page" : undefined}
               >
                 {item.label}
@@ -121,22 +84,22 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
           })}
         </nav>
 
-        {/* Zone 3: Minimal Utility Controls */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="site-header__tools">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
             aria-keyshortcuts="/ Control+K"
             aria-label={t.common.searchPrompt}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border bg-card px-3 text-xs text-muted-foreground transition-colors hover:border-foreground/35 hover:text-foreground whitespace-nowrap shrink-0"
+            className="site-header__search"
           >
-            <Search className="size-3.5 shrink-0" aria-hidden="true" />
-            <span className="hidden md:inline font-medium">{t.common.searchPrompt}</span>
-            <kbd className="hidden lg:inline-block font-mono text-[10px] text-muted-foreground/80">
-              /
-            </kbd>
+            <Search aria-hidden="true" /><span>{t.common.searchPrompt}</span><kbd>/</kbd>
           </button>
-
+          <a className="site-header__crosslink" href={crossLink.href}>
+            <span>{crossLink.label}</span><ArrowUpRight aria-hidden="true" />
+          </a>
+          {variant === "help" ? (
+            <Link to="/help/status" className="site-header__status">{statusLabel}<i aria-hidden="true" /></Link>
+          ) : null}
           <LanguageSwitcher />
           <ThemeToggle />
         </div>
