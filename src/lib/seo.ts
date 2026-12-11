@@ -104,6 +104,7 @@ export function createProjectJsonLd(project: {
   category: string;
   subdomain: string;
   slug: string;
+  releaseStage?: "available" | "experimental" | "released";
 }) {
   return {
     "@context": "https://schema.org",
