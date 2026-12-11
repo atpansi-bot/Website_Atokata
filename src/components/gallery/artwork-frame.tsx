@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import type { GalleryArtwork } from "@/data/gallery";
+import { useI18n } from "@/lib/i18n";
 
 interface ArtworkFrameProps {
   artwork: GalleryArtwork;
@@ -19,14 +20,51 @@ declare global {
 }
 
 /**
- * Renders the original public Instagram post rather than a locally fabricated
- * preview. The official embed script is shared by every artwork frame.
+ * Shows the original public Instagram post. Embeds are loaded only when their
+ * frame approaches the viewport to keep the gallery lightweight on mobile.
  */
-export function ArtworkFrame({ artwork, className = "", priority = false }: ArtworkFrameProps) {
+export function ArtworkFrame({
+  artwork,
+  className = "",
+  priority = false,
+}: ArtworkFrameProps) {
+  const { lang } = useI18n();
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [shouldLoad, setShouldLoad] = useState(priority);
+  const [failed, setFailed] = useState(false);
+  const isId = lang === "id";
+
   useEffect(() => {
-    if (!artwork.sourceUrl) return;
+    if (shouldLoad) return;
+
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    if (!("IntersectionObserver" in window)) {
+      setShouldLoad(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "480px 0px" },
+    );
+
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [shouldLoad]);
+
+  useEffect(() => {
+    if (!shouldLoad || failed) return;
 
     const processEmbeds = () => window.instgrm?.Embeds?.process();
+    const onLoad = () => processEmbeds();
+    const onError = () => setFailed(true);
     const existing = document.getElementById("atart-instagram-embed") as HTMLScriptElement | null;
 
     if (existing) {
@@ -35,19 +73,27 @@ export function ArtworkFrame({ artwork, className = "", priority = false }: Artw
         return;
       }
 
-      existing.addEventListener("load", processEmbeds);
-      return () => existing.removeEventListener("load", processEmbeds);
+      existing.addEventListener("load", onLoad);
+      existing.addEventListener("error", onError);
+      return () => {
+        existing.removeEventListener("load", onLoad);
+        existing.removeEventListener("error", onError);
+      };
     }
 
     const script = document.createElement("script");
     script.id = "atart-instagram-embed";
     script.src = "https://www.instagram.com/embed.js";
     script.async = true;
-    script.addEventListener("load", processEmbeds);
+    script.addEventListener("load", onLoad);
+    script.addEventListener("error", onError);
     document.body.appendChild(script);
 
-    return () => script.removeEventListener("load", processEmbeds);
-  }, [artwork.sourceUrl]);
+    return () => {
+      script.removeEventListener("load", onLoad);
+      script.removeEventListener("error", onError);
+    };
+  }, [failed, shouldLoad]);
 
   const embedStyle: CSSProperties = {
     background: "#ffffff",
@@ -56,32 +102,78 @@ export function ArtworkFrame({ artwork, className = "", priority = false }: Artw
     boxShadow: "none",
     margin: "0 auto",
     maxWidth: 540,
+    minHeight: 320,
     minWidth: 0,
     padding: 0,
     width: "100%",
   };
 
+  const linkLabel = isId ? "Lihat karya asli di Instagram ↗" : "View original artwork on Instagram ↗";
+
   return (
     <div
+      ref={frameRef}
       className={`relative w-full overflow-hidden rounded-lg border border-border bg-card p-2 sm:p-3 ${className}`}
+      role="group"
       aria-label={`Original Instagram artwork by @atart_tm: ${artwork.title}`}
     >
-      <blockquote
-        className="instagram-media"
-        data-instgrm-permalink={artwork.sourceUrl}
-        data-instgrm-version="14"
-        data-instgrm-captioned
-        style={embedStyle}
-      >
-        <a
-          href={artwork.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex min-h-72 items-center justify-center rounded-lg border border-border bg-secondary px-6 text-center text-sm font-medium text-foreground underline underline-offset-4"
+      {failed ? (
+        <div className="flex min-h-80 flex-col items-center justify-center gap-4 rounded-lg bg-secondary px-6 py-10 text-center">
+          <div className="max-w-sm">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              @atart_tm · {artwork.figureCode}
+            </p>
+            <p className="mt-2 text-base font-semibold text-foreground">{artwork.title}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {isId
+                ? "Embed Instagram tidak dapat dimuat di sini. Buka postingan asli untuk melihat karya."
+                : "The Instagram embed could not be loaded here. Open the original public post to view the artwork."}
+            </p>
+          </div>
+          <a
+            href={artwork.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-border bg-card px-4 text-xs font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            {linkLabel}
+          </a>
+        </div>
+      ) : shouldLoad ? (
+        <blockquote
+          className="instagram-media"
+          data-instgrm-permalink={artwork.sourceUrl}
+          data-instgrm-version="14"
+          data-instgrm-captioned="true"
+          style={embedStyle}
         >
-          {priority ? "Open original artwork by @atart_tm" : "View original artwork on Instagram"}
-        </a>
-      </blockquote>
+          <a
+            href={artwork.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-80 items-center justify-center rounded-lg border border-border bg-secondary px-6 text-center text-sm font-medium text-foreground underline underline-offset-4"
+          >
+            {linkLabel}
+          </a>
+        </blockquote>
+      ) : (
+        <div className="flex min-h-80 flex-col items-center justify-center gap-3 rounded-lg bg-secondary px-6 py-10 text-center">
+          <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+            @atart_tm · {artwork.figureCode}
+          </p>
+          <p className="text-sm font-medium text-foreground">
+            {isId ? "Karya akan dimuat saat bagian ini mendekati layar." : "Artwork loads as this section approaches the screen."}
+          </p>
+          <a
+            href={artwork.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-medium text-primary underline-offset-4 hover:underline"
+          >
+            {linkLabel}
+          </a>
+        </div>
+      )}
     </div>
   );
 }
