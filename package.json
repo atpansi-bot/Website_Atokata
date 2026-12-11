@@ -16,6 +16,7 @@
     "security:scan": "node scripts/security/leak-scanner.mjs",
     "audit:pagespeed": "node scripts/observability/pagespeed-audit.mjs",
     "audit:accessibility": "node scripts/observability/accessibility-audit.mjs",
+    "audit:headers": "node scripts/security/public-header-audit.mjs",
     "artifacts:prepare": "node scripts/prepare-build-artifacts.mjs",
     "build": "npm run data:validate && npm run walkthruism:build && node scripts/compress-json.mjs && node scripts/with-app-env.mjs vite build && node scripts/prepare-build-artifacts.mjs && npm run security:scan && npm run db:migrate",
     "compress:json": "node scripts/compress-json.mjs",
