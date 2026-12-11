@@ -75,14 +75,14 @@ jobs:
       - name: 9. Lint
         run: bun run lint
 
-      - name: 9a. TypeScript
-        run: bun run typecheck
-
       - name: 9b. Authentication invariants
         run: bun run check:auth
 
-      - name: 10. Application Build
+      - name: 10. Application Build (generates the TanStack route tree)
         run: bun run build
+
+      - name: 10a. TypeScript (after route generation)
+        run: bun run typecheck
 
       - name: 11. Unit & Integration Tests
         run: bun run test
