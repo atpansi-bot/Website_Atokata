@@ -192,7 +192,6 @@ try {
           keyboardSmoke,
           runtimeDiagnostics,
           localStylesheets,
-          localStylesheets,
         });
         console.log(`[axe] ${target.name} · ${viewport.name}: ${scan.violations.length} violation groups`);
       } catch (error) {
