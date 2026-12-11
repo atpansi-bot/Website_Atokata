@@ -90,7 +90,7 @@ export const LEAK_RULES = [
   {
     id: "ENV_SECRET_ASSIGNMENT",
     description: "Unquoted secret assignment in an environment file",
-    regex: /^\s*[A-Z0-9_]*(?:SECRET|TOKEN|API_KEY|PASSWORD|PRIVATE_KEY)[A-Z0-9_]*\s*=\s*[^\\s#"'\\x60]{8,}\s*$/i,
+    regex: /^\s*[A-Z0-9_]*(?:SECRET|TOKEN|API_KEY|PASSWORD|PRIVATE_KEY)[A-Z0-9_]*\s*=\s*[^\s#'"]{8,}\s*$/i,
   },
   {
     id: "WEBHOOK_SECRET_VALUE",
@@ -180,7 +180,7 @@ export function scanContent(content, filePath) {
     // Skip comments in source maps or schema descriptions
     if (line.trim().startsWith("//") && line.includes("eslint-disable")) continue;
 
-    const isEnvironmentFile = /(^|\\/)\\.env(?:\\.[^/]+)?$/.test(filePath);
+    const isEnvironmentFile = /(^|\/)\.env(?:\.[^/]+)?$/.test(filePath);
     for (const rule of LEAK_RULES) {
       if (rule.id === "ENV_SECRET_ASSIGNMENT" && !isEnvironmentFile) continue;
       if (rule.regex.test(line)) {
