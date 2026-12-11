@@ -8,3 +8,6 @@ dist/
 .env.*.local
 *.log
 .DS_Store
+# Generated public quality-audit reports
+reports/pagespeed/
+reports/accessibility/
