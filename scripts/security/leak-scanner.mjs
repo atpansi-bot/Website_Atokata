@@ -24,7 +24,7 @@
  */
 
 import { readdir, readFile, stat } from "node:fs/promises";
-import { join, resolve, extname } from "node:path";
+import { basename, join, resolve, extname } from "node:path";
 import { existsSync } from "node:fs";
 
 // Directories to scan before deployment
@@ -34,6 +34,7 @@ const DEFAULT_TARGET_DIRS = [
   "src",
   "server",
   ".github",
+  "scripts",
   "dist",
   "public",
   ".output",
@@ -68,7 +69,6 @@ const IGNORED_DIRS = new Set([
   "node_modules",
   ".git",
   ".vite",
-  "scripts/security",
 ]);
 
 // Leak detection rules (Regex patterns)
@@ -221,8 +221,9 @@ export async function runLeakScanner(customDirs) {
   const allFindings = [];
 
   for (const filePath of uniqueFiles) {
-    // Skip self scanner script file
-    if (filePath.includes("leak-scanner")) continue;
+    // Skip only this scanner implementation; its tests and all other scripts
+    // remain in scope so credentials cannot hide in test or automation code.
+    if (basename(filePath) === "leak-scanner.mjs") continue;
 
     try {
       const stats = await stat(filePath);
