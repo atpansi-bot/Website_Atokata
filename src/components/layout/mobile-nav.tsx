@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Activity,
   BookText,
+  Calculator,
   CircleHelp,
   FolderKanban,
   Gamepad2,
@@ -9,6 +10,7 @@ import {
   Image as ImageIcon,
   LifeBuoy,
   Search,
+  Tags,
 } from "lucide-react";
 import type { SiteVariant } from "@/data/site";
 import { useI18n } from "@/lib/i18n";
@@ -34,20 +36,41 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
     { to: "/help/contact", label: t.nav.contact, icon: LifeBuoy },
   ] as const;
 
-  const items = variant === "help" ? helpItems : mainItems;
+  const walkthruismItems = [
+    { to: "/walkthruism", label: t.nav.home, icon: House },
+    { to: "/walkthruism/games", label: t.nav.search, icon: Search },
+    { to: "/walkthruism/guides", label: t.walkthruism.guidesButton, icon: BookText },
+    { to: "/walkthruism/calculator", label: t.nav.calculator, icon: Calculator },
+    { to: "/walkthruism/taxonomy", label: t.nav.taxonomy, icon: Tags },
+  ] as const;
+
+  const items =
+    variant === "help"
+      ? helpItems
+      : variant === "walkthruism"
+        ? walkthruismItems
+        : mainItems;
+
+  const navigationLabel =
+    variant === "help"
+      ? "Help Center mobile navigation"
+      : variant === "walkthruism"
+        ? "Walkthruism mobile navigation"
+        : "Main mobile navigation";
 
   return (
     <nav
-      aria-label="Mobile Navigation"
+      aria-label={navigationLabel}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xs lg:hidden"
     >
       <ul className="grid grid-cols-5">
         {items.map((item) => {
           const Icon = item.icon;
-          const active =
-            item.to === "/" || item.to === "/help"
-              ? pathname === item.to || pathname === `${item.to}/`
-              : pathname === item.to || pathname.startsWith(`${item.to}/`);
+          const exactOnly =
+            item.to === "/" || item.to === "/help" || item.to === "/walkthruism";
+          const active = exactOnly
+            ? pathname === item.to || pathname === `${item.to}/`
+            : pathname === item.to || pathname.startsWith(`${item.to}/`);
           return (
             <li key={item.to}>
               <Link
