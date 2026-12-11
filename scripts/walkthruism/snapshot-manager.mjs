@@ -12,6 +12,16 @@ import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const SOURCE_FRESHNESS_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
+
+function classifySourceFreshness(sourceUpdatedAt, now = new Date()) {
+  if (!sourceUpdatedAt) return "unavailable";
+  const timestamp = Date.parse(sourceUpdatedAt);
+  if (!Number.isFinite(timestamp)) return "unavailable";
+  const age = now.getTime() - timestamp;
+  if (age < -5 * 60 * 1000) return "unavailable";
+  return age <= SOURCE_FRESHNESS_WINDOW_MS ? "live" : "stale";
+}
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const snapshotsDir = join(root, "src/data/walkthruism/snapshots");
 const publicSnapshotsDir = join(root, "public/walkthruism/data/snapshots");
@@ -106,15 +116,20 @@ export async function saveValidatedSnapshot({
     generatedAt: now,
     sourceUpdatedAt,
     datasetVersion,
-    freshness: sourceUpdatedAt ? "live" : "unavailable",
+    freshness: classifySourceFreshness(sourceUpdatedAt, new Date(now)),
     isSnapshotFallback: false,
-    sourceStatus: sourceUpdatedAt ? "ok" : "partial",
+    sourceStatus: classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "live" ? "ok" : classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "stale" ? "stale" : "partial",
     primarySource: source,
     lastCheckedAt: now,
     lastValidatedAt: now,
     snapshotTimestamp: now,
     itemCounts: metadata.itemCounts,
-    warning: sourceUpdatedAt ? null : "No verifiable upstream source timestamp was recorded.",
+    warning:
+      classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "stale"
+        ? `The latest verifiable source update is ${sourceUpdatedAt}; it is older than the 14-day freshness window.`
+        : classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "unavailable"
+          ? "No verifiable upstream source timestamp was recorded."
+          : null,
   };
 
   await writeFile(FRESHNESS_FILE, JSON.stringify(freshnessMeta, null, 2), "utf8");
@@ -290,12 +305,23 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
  */
 export async function writeFreshnessMetadata(freshness) {
   const now = new Date().toISOString();
+  const sourceUpdatedAt = freshness.sourceUpdatedAt ?? null;
+  const derivedFreshness = freshness.isSnapshotFallback
+    ? "snapshot-fallback"
+    : classifySourceFreshness(sourceUpdatedAt, new Date(now));
   const payload = {
     ...freshness,
     generatedAt: freshness.generatedAt || now,
-    // Keep the field explicitly present; null means the upstream did not
-    // provide a verifiable timestamp. Snapshot/build time is not a substitute.
-    sourceUpdatedAt: freshness.sourceUpdatedAt ?? null,
+    // Null means no verifiable upstream source timestamp exists.
+    sourceUpdatedAt,
+    freshness: derivedFreshness,
+    sourceStatus: freshness.isSnapshotFallback
+      ? "unavailable"
+      : derivedFreshness === "live"
+        ? "ok"
+        : derivedFreshness === "stale"
+          ? "stale"
+          : "partial",
     datasetVersion: freshness.datasetVersion || (freshness.itemCounts?.games ? `snapshot-${freshness.itemCounts.games}g` : "snapshot-unknown"),
   };
   await mkdir(publicDataDir, { recursive: true });
