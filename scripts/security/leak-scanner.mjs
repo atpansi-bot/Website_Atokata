@@ -3,7 +3,7 @@
  * AUTOMATED SECRET LEAK SCANNER
  *
  * Pre-deployment security boundary enforcement.
- * Scans client-accessible bundles, static assets, and generated files:
+ * Scans first-party source, client-accessible bundles, static assets, and generated files:
  *   - dist/
  *   - public/
  *   - src/data/walkthruism/generated/
@@ -42,6 +42,16 @@ const DEFAULT_TARGET_DIRS = [
 
 // File extensions to scan
 const SCANNABLE_EXTENSIONS = new Set([
+  ".tsx",
+  ".jsx",
+  ".sql",
+  ".yml",
+  ".yaml",
+  ".toml",
+  ".sh",
+  ".md",
+  ".properties",
+  ".kts",
   ".js",
   ".mjs",
   ".cjs",
@@ -127,6 +137,9 @@ async function collectFiles(dirPath, fileList = []) {
         await collectFiles(fullPath, fileList);
       }
     } else if (entry.isFile()) {
+      // Unit/spec files contain deliberate credential-shaped fixtures. They
+      // are not part of deployable output and are covered by test review.
+      if (/\.(?:test|spec)\.[^.]+$/i.test(entry.name)) continue;
       const ext = extname(entry.name).toLowerCase();
       if (SCANNABLE_EXTENSIONS.has(ext)) {
         fileList.push(fullPath);
@@ -234,12 +247,12 @@ export async function runLeakScanner(customDirs) {
 if (process.argv[1] && process.argv[1].endsWith("leak-scanner.mjs")) {
   console.log("=================================================");
   console.log("🔒 AUTOMATED SECRET LEAK SCANNER");
-  console.log("Pre-deployment client-bundle security scan");
+  console.log("Pre-deployment repository and asset security scan");
   console.log("=================================================");
 
   runLeakScanner().then(({ scannedFilesCount, findings }) => {
     if (findings.length > 0) {
-      console.error("\n❌ [BUILD FAILURE] Detected secret or credential leaks in client-accessible assets!");
+      console.error("\n❌ [BUILD FAILURE] Detected secret or credential leaks in first-party source or deployment assets!");
       console.error(`Total violations: ${findings.length}\n`);
 
       findings.forEach((f, idx) => {
@@ -248,7 +261,7 @@ if (process.argv[1] && process.argv[1].endsWith("leak-scanner.mjs")) {
         console.error(`     Preview: ${f.preview}\n`);
       });
 
-      console.error("FATAL: Deployment aborted. Never leak private keys, tokens, or credentials to client bundles.");
+      console.error("FATAL: Deployment aborted. Never commit or ship private keys, tokens, or credentials.");
       process.exit(1);
     } else {
       console.log(`\n✔ [LEAK SCAN PASSED] Clean! Scanned ${scannedFilesCount} client assets & generated files.`);
