@@ -118,12 +118,13 @@ const failedHttpPages = report.results.filter(
   (result) => !result.error && (result.httpStatus == null || result.httpStatus < 200 || result.httpStatus >= 400),
 ).length;
 const violationGroups = report.results.reduce((sum, result) => sum + (result.violations?.length ?? 0), 0);
-const blockingViolations = report.results.reduce(
+const criticalOrSeriousViolations = report.results.reduce(
   (sum, result) => sum + (result.violations ?? []).filter(
     (violation) => violation.impact === "critical" || violation.impact === "serious",
   ).length,
   0,
 );
+const blockingViolations = violationGroups;
 const moderateOrMinorViolations = report.results.reduce(
   (sum, result) => sum + (result.violations ?? []).filter(
     (violation) => violation.impact === "moderate" || violation.impact === "minor",
@@ -136,11 +137,12 @@ report.summary = {
   failedHttpPages,
   violationGroups,
   blockingViolations,
+  criticalOrSeriousViolations,
   moderateOrMinorViolations,
   gate: failedPages === 0 && failedHttpPages === 0 && blockingViolations === 0 ? "pass" : "fail",
 };
 console.log(`[axe] wrote ${outputPath}`);
 console.log(
-  `[axe] pages: ${report.results.length}; scan errors: ${failedPages}; HTTP failures: ${failedHttpPages}; ${blockingViolations} critical/serious violation groups; ${moderateOrMinorViolations} moderate/minor groups`,
+  `[axe] pages: ${report.results.length}; scan errors: ${failedPages}; HTTP failures: ${failedHttpPages}; ${criticalOrSeriousViolations} critical/serious groups; ${moderateOrMinorViolations} moderate/minor groups`,
 );
 if (failedPages > 0 || failedHttpPages > 0 || blockingViolations > 0) process.exitCode = 1;
