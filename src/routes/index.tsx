@@ -207,9 +207,9 @@ function Home() {
             <div className="grid gap-6 sm:grid-cols-2">
               {showcaseArtworks.map((art) => (
                 <article key={art.id} className="group flex flex-col">
-                  <Link to="/gallery" className="block">
+                  <div className="block">
                     <ArtworkFrame artwork={art} />
-                  </Link>
+                  </div>
                   <div className="mt-3">
                     <p className="font-mono text-[11px] text-muted-foreground tabular-nums">
                       {art.figureCode} · {art.displayMedium} · {art.year}
