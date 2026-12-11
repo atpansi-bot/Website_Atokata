@@ -886,3 +886,8 @@
     transition: none !important;
   }
 }
+
+.site-shell--help::before {
+  display: none !important;
+  content: none !important;
+}
