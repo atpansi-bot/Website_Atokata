@@ -278,6 +278,16 @@ async function validate(gamesRaw, genres = [], platforms = [], guides = []) {
     if (!id) errors.push(`${ctx}: missing id`);
     if (!slug) errors.push(`${ctx}: missing slug`);
     if (!title) errors.push(`${ctx}: missing title`);
+
+    const hasValue = (value) =>
+      value !== undefined &&
+      value !== null &&
+      value !== "" &&
+      (!Array.isArray(value) || value.length > 0);
+    for (const field of ["developer", "publisher", "summary", "genres", "platforms", "status", "contentVisibility"]) {
+      if (!hasValue(row[field])) errors.push(`${ctx} (${slug || id}): missing required field ${field}`);
+    }
+
     if (id && seenId.has(id)) errors.push(`${ctx}: duplicate id ${id}`);
     if (slug && seenSlug.has(slug)) errors.push(`${ctx}: duplicate slug ${slug}`);
     if (id) seenId.add(id);
