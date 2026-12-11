@@ -57,7 +57,7 @@ export async function saveValidatedSnapshot({
   }
 
   const now = new Date().toISOString();
-  const sourceUpdatedAt = stages.sourceUpdatedAt || stages.sourceModifiedAt || now;
+  const sourceUpdatedAt = stages.sourceUpdatedAt || stages.sourceModifiedAt || null;
   const datasetVersion = stages.datasetVersion || `2026.09.${games.length}`;
 
   const metadata = {
@@ -149,7 +149,7 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
       if (Array.isArray(games) && games.length > 0) {
         const savedAt = parsed.metadata?.savedAt || parsed.savedAt || new Date().toISOString();
         const now = new Date().toISOString();
-        const sourceUpdatedAt = parsed.metadata?.sourceUpdatedAt || parsed.sourceUpdatedAt || savedAt;
+        const sourceUpdatedAt = parsed.metadata?.sourceUpdatedAt || parsed.sourceUpdatedAt || null;
         const datasetVersion = parsed.metadata?.datasetVersion || parsed.datasetVersion || `snapshot-${games.length}g`;
         const freshness = {
           generatedAt: now,
@@ -199,7 +199,7 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
         const now = new Date().toISOString();
         const freshness = {
           generatedAt: now,
-          sourceUpdatedAt: now,
+          sourceUpdatedAt: null,
           datasetVersion: `snapshot-seed-${parsed.games.length}g`,
           freshness: "snapshot-fallback",
           isSnapshotFallback: true,
@@ -243,7 +243,7 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
       if (Array.isArray(parsed.games) && parsed.games.length > 0) {
         const now = new Date().toISOString();
         const savedAt = parsed.stats?.generatedAt || now;
-        const sourceUpdatedAt = parsed.stats?.sourceUpdatedAt || parsed.meta?.sourceUpdatedAt || savedAt;
+        const sourceUpdatedAt = parsed.stats?.sourceUpdatedAt || parsed.meta?.sourceUpdatedAt || null;
         const datasetVersion = parsed.stats?.datasetVersion || parsed.meta?.datasetVersion || `snapshot-catalog-${parsed.games.length}g`;
         const freshness = {
           generatedAt: now,
@@ -292,8 +292,8 @@ export async function writeFreshnessMetadata(freshness) {
   const now = new Date().toISOString();
   const payload = {
     generatedAt: freshness.generatedAt || now,
-    sourceUpdatedAt: freshness.sourceUpdatedAt || freshness.lastValidatedAt || freshness.snapshotTimestamp || now,
-    datasetVersion: freshness.datasetVersion || (freshness.itemCounts?.games ? `2026.09.${freshness.itemCounts.games}` : "2026.09.18"),
+    sourceUpdatedAt: freshness.sourceUpdatedAt ?? freshness.lastValidatedAt ?? freshness.snapshotTimestamp ?? null,
+    datasetVersion: freshness.datasetVersion || (freshness.itemCounts?.games ? `snapshot-${freshness.itemCounts.games}g` : "snapshot-unknown"),
     ...freshness,
   };
   await mkdir(publicDataDir, { recursive: true });
