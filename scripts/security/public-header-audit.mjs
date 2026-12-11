@@ -5,6 +5,16 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const outputDir = resolve(root, "reports/security");
+const auditLocal = process.env.AUDIT_LOCAL === "true";
+const auditPort = Number.parseInt(process.env.AUDIT_LOCAL_PORT ?? "8081", 10);
+if (!Number.isInteger(auditPort) || auditPort < 1 || auditPort > 65535) {
+  throw new Error("AUDIT_LOCAL_PORT must be a valid TCP port");
+}
+function auditUrl(publicUrl) {
+  if (!auditLocal) return publicUrl;
+  const parsed = new URL(publicUrl);
+  return `http://${parsed.hostname}:${auditPort}${parsed.pathname}${parsed.search}`;
+}
 const domains = [
   { name: "Atokata", url: "https://atokata.my.id", routes: ["/projects", "/privacy"] },
   { name: "Help Center", url: "https://help.atokata.my.id", routes: ["/faq", "/contact"] },
@@ -31,6 +41,7 @@ async function request(url, options = {}) {
 
 const report = {
   generatedAt: new Date().toISOString(),
+  environment: auditLocal ? "built local preview" : "public production deployment",
   checks: [],
   wwwRedirect: null,
 };
@@ -101,7 +112,7 @@ for (const domain of domains) {
     for (const route of domain.routes ?? []) {
       const routeCheck = { path: route, passed: [], failures: [] };
       try {
-        const page = await request(domain.url + route, { redirect: "manual" });
+        const page = await request(auditUrl(domain.url + route), { redirect: "manual" });
         routeCheck.httpStatus = page.status;
         const pageHeaders = page.headers;
         if (page.status >= 200 && page.status < 400) routeCheck.passed.push("Route responds successfully");
