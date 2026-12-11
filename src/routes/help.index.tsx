@@ -109,7 +109,6 @@ function HelpHome() {
             <h1 id="support-title">{copy.title}</h1>
             <p>{copy.introduction}</p>
           </div>
-          <span className="support-intro__index" aria-hidden="true">?</span>
         </div>
 
         <div className="support-search">
