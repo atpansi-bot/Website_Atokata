@@ -107,7 +107,7 @@ export function createProjectJsonLd(project: {
 }) {
   return {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+    "@type": project.releaseStage === "experimental" ? "CreativeWork" : "SoftwareApplication",
     name: project.name,
     description: project.description,
     applicationCategory: project.category,
@@ -137,35 +137,34 @@ export interface GameSeoInput {
 }
 
 export function createGameJsonLd(game: GameSeoInput, canonicalUrl: string) {
-  const authorName = game.developer || game.studio || "Unknown Studio";
-  const publisherName = game.publisher || game.studio || authorName;
   const canonicalOrigin = new URL(canonicalUrl).origin;
-
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "VideoGame",
     name: game.title,
-    description:
-      game.description ||
-      `${game.title} is a ${game.genres?.join(", ") || "video"} game developed by ${authorName}.`,
     url: canonicalUrl,
     image: game.image?.startsWith("http")
       ? game.image
       : `${canonicalOrigin}${game.image?.startsWith("/") ? game.image : "/og.jpg"}`,
-    gamePlatform: game.platforms?.length ? game.platforms : ["PC", "Console"],
-    genre: game.genres?.length ? game.genres : ["Video Game"],
-    author: {
-      "@type": "Organization",
-      name: authorName,
-    },
-    publisher: {
-      "@type": "Organization",
-      name: publisherName,
-    },
   };
 
-  if (game.year) {
-    jsonLd.datePublished = String(game.year);
+  if (game.description?.trim()) jsonLd.description = game.description.trim();
+  if (game.platforms?.length) jsonLd.gamePlatform = game.platforms;
+  if (game.genres?.length) jsonLd.genre = game.genres;
+  if (game.year) jsonLd.datePublished = String(game.year);
+
+  const developer = game.developer || game.studio;
+  if (developer) {
+    jsonLd.author = {
+      "@type": "Organization",
+      name: developer,
+    };
+  }
+  if (game.publisher) {
+    jsonLd.publisher = {
+      "@type": "Organization",
+      name: game.publisher,
+    };
   }
 
   if (
