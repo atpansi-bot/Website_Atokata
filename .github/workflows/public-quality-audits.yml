@@ -1,0 +1,61 @@
+name: Public Performance and Accessibility Audits
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-quality-audits
+  cancel-in-progress: true
+
+jobs:
+  pagespeed:
+    name: PageSpeed Insights and CrUX
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run mobile and desktop PageSpeed checks
+        env:
+          PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
+        run: node scripts/observability/pagespeed-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pagespeed-crux-report
+          path: reports/pagespeed/
+          if-no-files-found: warn
+          retention-days: 30
+
+  accessibility:
+    name: WCAG 2.2 AA automated scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Install Chromium
+        run: bunx playwright install --with-deps chromium
+      - name: Scan public pages at mobile and desktop sizes
+        run: node scripts/observability/accessibility-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wcag-axe-report
+          path: reports/accessibility/
+          if-no-files-found: warn
+          retention-days: 30
