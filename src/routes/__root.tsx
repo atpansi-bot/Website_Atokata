@@ -17,7 +17,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Personal site of Atokata: projects, field notes, visual gallery, game rankings, and direct documentation.",
+          "Personal archive for compact web tools, community projects, game notes, drawings, and field notes by Atokata.",
       },
       { property: "og:site_name", content: APP_NAME },
       { property: "og:locale", content: "en_US" },
@@ -38,7 +38,7 @@ export const Route = createRootRoute({
           "Personal site of Atokata: projects, field notes, visual gallery, game rankings, and direct documentation.",
       },
       { name: "twitter:image", content: "/og.jpg" },
-      { name: "theme-color", content: "#0c0d0c" },
+      { name: "theme-color", content: "#f3f0e8" },
       { name: "application-name", content: APP_NAME },
     ],
     links: [
