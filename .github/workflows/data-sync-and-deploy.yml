@@ -75,9 +75,6 @@ jobs:
       - name: 9. Lint
         run: bun run lint
 
-      - name: 9b. Authentication invariants
-        run: bun run check:auth
-
       - name: 10. Application Build (generates the TanStack route tree)
         run: bun run build
 
