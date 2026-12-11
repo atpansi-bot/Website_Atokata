@@ -22,6 +22,12 @@ const targets = [
   { name: "Walkthruism guides", url: "https://walkthruism.atokata.my.id/guides" },
 ];
 
+const axeResponse = await fetch(axeUrl, { signal: AbortSignal.timeout(30_000) });
+if (!axeResponse.ok) {
+  throw new Error(`Unable to download axe-core: HTTP ${axeResponse.status}`);
+}
+const axeSource = await axeResponse.text();
+
 const browser = await chromium.launch({ headless: true });
 const report = {
   generatedAt: new Date().toISOString(),
@@ -38,7 +44,7 @@ try {
       try {
         const response = await page.goto(target.url, { waitUntil: "domcontentloaded", timeout: 45_000 });
         await page.waitForLoadState("networkidle", { timeout: 8_000 }).catch(() => undefined);
-        await page.addScriptTag({ url: axeUrl, timeout: 30_000 });
+        await page.addScriptTag({ content: axeSource, timeout: 30_000 });
         const scan = await page.evaluate(async () => {
           const result = await window.axe.run(document, {
             runOnly: {
