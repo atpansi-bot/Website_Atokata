@@ -42,7 +42,7 @@ export const Route = createFileRoute("/walkthruism/guides/")({
 function GuidesIndexPage() {
   const { guides, total, availableKinds, query, kind } = Route.useLoaderData();
   const { lang, t } = useI18n();
-  const navigate = useNavigate({ from: "/walkthruism/guides" });
+  const navigate = useNavigate({ from: "/walkthruism/guides/" });
   const [searchText, setSearchText] = useState(query);
   const [contentKind, setContentKind] = useState(kind || "all");
   const isId = lang === "id";
