@@ -541,7 +541,7 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
 
   const isSnapshotFallback = Boolean(stages.isSnapshotFallback);
   const now = new Date().toISOString();
-  const sourceUpdatedAt = stages.sourceUpdatedAt || stages.snapshotTimestamp || null;
+  const sourceUpdatedAt = stages.sourceUpdatedAt || null;
   const datasetVersion = stages.datasetVersion || createDatasetVersion({ games, genres, platforms, guides });
 
   const requiredGameFields = [
