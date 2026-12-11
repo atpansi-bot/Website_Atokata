@@ -56,6 +56,21 @@ export const socialPlatforms = [
     provider: "none",
   },
   {
+    id: "instagram-art",
+    name: "Instagram · Art",
+    username: "atart_tm",
+    identity: "ATART · @atart_tm",
+    identityId: "ATART · @atart_tm",
+    url: "https://www.instagram.com/atart_tm/",
+    summary:
+      "Dedicated illustration account and primary source for the visual archive on this site. Artwork is embedded from its original public Instagram posts.",
+    summaryId:
+      "Akun khusus ilustrasi dan sumber utama arsip visual di situs ini. Karya ditampilkan dari postingan publik Instagram aslinya.",
+    statsNote: "Public profile metrics are not queried without an authorized Instagram API connection.",
+    statsNoteId: "Statistik profil publik tidak diambil tanpa koneksi API Instagram yang berizin.",
+    provider: "none",
+  },
+  {
     id: "myanimelist",
     name: "MyAnimeList",
     username: "Atocha",
