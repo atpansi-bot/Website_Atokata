@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { PageHeader } from "@/components/layout/page-header";
 import { useI18n } from "@/lib/i18n";
@@ -41,11 +41,14 @@ export const Route = createFileRoute("/walkthruism/guides/")({
 
 function GuidesIndexPage() {
   const { guides, total, availableKinds, query, kind } = Route.useLoaderData();
-  const { lang, t } = useI18n();
+  const { lang } = useI18n();
   const navigate = useNavigate({ from: "/walkthruism/guides/" });
   const [searchText, setSearchText] = useState(query);
   const [contentKind, setContentKind] = useState(kind || "all");
   const isId = lang === "id";
+
+  useEffect(() => setSearchText(query), [query]);
+  useEffect(() => setContentKind(kind || "all"), [kind]);
 
   const kinds = availableKinds;
 
