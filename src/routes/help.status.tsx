@@ -43,13 +43,16 @@ function StatusPage() {
       />
       <div className="rounded-xl border border-border bg-card p-5">
         <p className="text-sm">
-          {resolveLocalized(lang, "Site:", "Situs:")}{" "}
-          {data.ok
-            ? resolveLocalized(lang, "operational", "berjalan")
-            : resolveLocalized(lang, "degraded", "terganggu")}{" "}
-          · {resolveLocalized(lang, "checked", "diperiksa")}{" "}
+          {resolveLocalized(lang, "Build snapshot", "Snapshot build")} ·{" "}
           <span suppressHydrationWarning>{formatDateTime(data.checkedAt, lang)}</span> ·{" "}
           <span className="font-mono tabular-nums">{data.durationMs} ms</span>
+        </p>
+        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+          {resolveLocalized(
+            lang,
+            "This page is generated during deployment, not a live uptime monitor. The source statuses below reflect checks made for that build and can change between deployments.",
+            "Halaman ini dihasilkan saat deployment, bukan pemantau uptime langsung. Status sumber di bawah mencerminkan pemeriksaan pada proses build tersebut dan dapat berubah di antara deployment.",
+          )}
         </p>
       </div>
       <ul className="mt-4 grid gap-3 md:grid-cols-2">
