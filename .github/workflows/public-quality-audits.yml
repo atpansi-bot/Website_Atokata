@@ -35,8 +35,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Audit all public hosts
+      - name: Build the current branch for header testing
+        run: bun install --frozen-lockfile && bun run build
+      - name: Map public hostnames to the local preview
+        run: |
+          echo "127.0.0.1 atokata.my.id help.atokata.my.id botforge.atokata.my.id walkthruism.atokata.my.id" | sudo tee -a /etc/hosts
+      - name: Start the built application
+        run: node scripts/preview.mjs restart
+      - name: Audit branch host routing and response headers
+        env:
+          AUDIT_LOCAL: "true"
+          AUDIT_LOCAL_PORT: "8081"
         run: node scripts/security/public-header-audit.mjs
+      - name: Stop local preview
+        if: always()
+        run: node scripts/preview.mjs stop
       - uses: actions/upload-artifact@v4
         if: always()
         with:
