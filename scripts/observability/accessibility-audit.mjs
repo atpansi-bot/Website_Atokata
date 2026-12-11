@@ -114,7 +114,33 @@ const outputPath = resolve(outputDir, `axe-${dateStamp}.json`);
 await writeFile(outputPath, JSON.stringify(report, null, 2) + "\n", "utf8");
 
 const failedPages = report.results.filter((result) => result.error).length;
+const failedHttpPages = report.results.filter(
+  (result) => !result.error && (result.httpStatus == null || result.httpStatus < 200 || result.httpStatus >= 400),
+).length;
 const violationGroups = report.results.reduce((sum, result) => sum + (result.violations?.length ?? 0), 0);
+const blockingViolations = report.results.reduce(
+  (sum, result) => sum + (result.violations ?? []).filter(
+    (violation) => violation.impact === "critical" || violation.impact === "serious",
+  ).length,
+  0,
+);
+const moderateOrMinorViolations = report.results.reduce(
+  (sum, result) => sum + (result.violations ?? []).filter(
+    (violation) => violation.impact === "moderate" || violation.impact === "minor",
+  ).length,
+  0,
+);
+report.summary = {
+  scannedPages: report.results.length,
+  failedPages,
+  failedHttpPages,
+  violationGroups,
+  blockingViolations,
+  moderateOrMinorViolations,
+  gate: failedPages === 0 && failedHttpPages === 0 && blockingViolations === 0 ? "pass" : "fail",
+};
 console.log(`[axe] wrote ${outputPath}`);
-console.log(`[axe] pages with scan errors: ${failedPages}/${report.results.length}; violation groups: ${violationGroups}`);
-if (failedPages === report.results.length) process.exitCode = 1;
+console.log(
+  `[axe] pages: ${report.results.length}; scan errors: ${failedPages}; HTTP failures: ${failedHttpPages}; ${blockingViolations} critical/serious violation groups; ${moderateOrMinorViolations} moderate/minor groups`,
+);
+if (failedPages > 0 || failedHttpPages > 0 || blockingViolations > 0) process.exitCode = 1;
