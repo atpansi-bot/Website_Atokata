@@ -5,9 +5,8 @@ import { useUiStore } from "@/lib/ui-store";
 import { useI18n } from "@/lib/i18n";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
-import { cn } from "@/lib/utils";
 
-type NavItem = { to: string; label: string; external?: boolean };
+type NavItem = { to: string; label: string };
 
 export function Header({ variant = "main" }: { variant?: SiteVariant }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -20,7 +19,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
       ? { label: "Walkthruism", descriptor: "GAME ARCHIVE", to: "/walkthruism", aria: "Walkthruism Game Archive" }
       : variant === "botforge"
         ? { label: "Botforge", descriptor: "COMMUNITY TOOLS", to: "/botforge", aria: "Botforge Community Tools" }
-        : { label: siteConfig.name, descriptor: "CREATIVE STUDIO", to: "/", aria: "Atokata Creative Studio" };
+        : { label: siteConfig.name, descriptor: "PERSONAL ARCHIVE", to: "/", aria: "Atokata Personal Archive" };
 
   const items: NavItem[] = (() => {
     switch (variant) {
@@ -28,7 +27,6 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
         return [
           { to: "/help", label: t.nav.home },
           { to: "/help/faq", label: t.nav.faq },
-          { to: "/help/search", label: t.nav.search },
           { to: "/help/troubleshooting", label: t.nav.troubleshooting },
           { to: "/help/contact", label: t.nav.contact },
         ];
@@ -44,7 +42,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
         return [{ to: "/botforge", label: t.nav.home }];
       default:
         return [
-          { to: "/profile", label: t.nav.profile },
+          { to: "/", label: t.nav.home },
           { to: "/gallery", label: t.nav.gallery },
           { to: "/projects", label: t.nav.projects },
           { to: "/logbook", label: t.nav.logbook },
@@ -57,13 +55,17 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
     ? { href: siteConfig.canonicalUrl, label: t.nav.mainHub }
     : { href: subdomains.help.url, label: t.nav.help };
   const statusLabel = t.help.statusButton;
+  const showGlobalSearch = variant !== "help";
 
   return (
     <header className="site-header" data-header-site={variant}>
       <div className="site-header__inner">
         <Link to={brand.to} className="site-brand" aria-label={brand.aria}>
-          <span className="site-brand__mark" aria-hidden="true"><i /><i /><i /></span>
-          <span className="site-brand__wording"><strong>{brand.label}</strong><small>{brand.descriptor}</small></span>
+          <span className="site-brand__mark" aria-hidden="true">a</span>
+          <span className="site-brand__wording">
+            <strong>{brand.label}</strong>
+            <small>{brand.descriptor}</small>
+          </span>
         </Link>
 
         <nav className="site-header__nav" aria-label={variant === "help" ? "Help Center Navigation" : "Main Navigation"}>
@@ -75,7 +77,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
               <Link
                 key={item.to}
                 to={item.to}
-                className={cn("site-header__nav-link", active && "is-active")}
+                className={"site-header__nav-link" + (active ? " is-active" : "")}
                 aria-current={active ? "page" : undefined}
               >
                 {item.label}
@@ -85,20 +87,22 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
         </nav>
 
         <div className="site-header__tools">
-          <button
-            type="button"
-            onClick={() => setSearchOpen(true)}
-            aria-keyshortcuts="/ Control+K"
-            aria-label={t.common.searchPrompt}
-            className="site-header__search"
-          >
-            <Search aria-hidden="true" /><span>{t.common.searchPrompt}</span><kbd>/</kbd>
-          </button>
+          {showGlobalSearch ? (
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-keyshortcuts="/ Control+K"
+              aria-label={t.common.searchPrompt}
+              className="site-header__search"
+            >
+              <Search aria-hidden="true" /><span>{t.common.searchPrompt}</span><kbd>/</kbd>
+            </button>
+          ) : null}
           <a className="site-header__crosslink" href={crossLink.href}>
             <span>{crossLink.label}</span><ArrowUpRight aria-hidden="true" />
           </a>
           {variant === "help" ? (
-            <Link to="/help/status" className="site-header__status">{statusLabel}<i aria-hidden="true" /></Link>
+            <Link to="/help/status" className="site-header__status">{statusLabel}</Link>
           ) : null}
           <LanguageSwitcher />
           <ThemeToggle />
