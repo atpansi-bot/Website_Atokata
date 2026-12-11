@@ -254,6 +254,28 @@ function WalkthruismHome() {
                 ? "Kelengkapan dihitung dari field wajib yang ditentukan skema. Skor pihak ketiga yang tidak tersedia tetap kosong, bukan dianggap nol. Kelengkapan field bukan jaminan bahwa seluruh informasi telah diperiksa ulang secara independen."
                 : "Completeness is calculated from the fields required by the schema. Missing third-party scores remain unavailable rather than becoming zero. Field completeness does not mean every value has been independently re-verified."}
             </p>
+            <details className="mt-3 rounded-lg border border-border bg-background px-3 py-2">
+              <summary className="cursor-pointer text-xs font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+                {lang === "id" ? "Lihat cakupan metadata tambahan" : "View optional metadata coverage"}
+              </summary>
+              <dl className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
+                {[
+                  [lang === "id" ? "Tanggal rilis lengkap" : "Full release date", stats.dataQuality.optionalFields.releaseDate],
+                  [lang === "id" ? "Game engine" : "Game engine", stats.dataQuality.optionalFields.engine],
+                  [lang === "id" ? "Tags" : "Tags", stats.dataQuality.optionalFields.tags],
+                  [lang === "id" ? "Deskripsi panjang" : "Long description", stats.dataQuality.optionalFields.description],
+                  [lang === "id" ? "Judul alternatif" : "Alternative titles", stats.dataQuality.optionalFields.alternativeTitles],
+                  [lang === "id" ? "Situs resmi" : "Official website", stats.dataQuality.optionalFields.officialWebsite],
+                ].map(([label, coverage]) => (
+                  <div key={String(label)} className="flex items-center justify-between gap-3 border-b border-border/70 py-1">
+                    <dt className="text-muted-foreground">{label}</dt>
+                    <dd className="font-mono tabular-nums text-foreground">
+                      {coverage.available}/{stats.dataQuality.games.total}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
           </section>
         ) : null}
       </section>
