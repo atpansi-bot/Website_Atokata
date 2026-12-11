@@ -360,12 +360,7 @@ function GalleryPage() {
 
             <div className="flex flex-1 flex-col gap-5 overflow-auto bg-background/95 p-4 md:p-6">
               <div className="flex items-center justify-center">
-                <img
-                  src={activeArtwork.imagePath}
-                  alt={activeArtwork.displayTitle}
-                  referrerPolicy="no-referrer"
-                  className="max-h-[54dvh] w-auto rounded-md object-contain"
-                />
+                <ArtworkFrame artwork={activeArtwork} priority className="w-full max-w-xl" />
               </div>
               <MakerContextBlock note={activeArtwork.displayContextNote} compact />
             </div>
@@ -374,6 +369,14 @@ function GalleryPage() {
               <p className="max-w-2xl text-xs leading-relaxed text-muted-foreground">
                 {activeArtwork.displayNotes}
               </p>
+              <a
+                href={activeArtwork.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center font-mono text-xs font-medium text-primary hover:underline"
+              >
+                {lang === "id" ? "Lihat postingan asli di Instagram ↗" : "View original Instagram post ↗"}
+              </a>
               <span className="font-mono text-[11px] text-muted-foreground tabular-nums shrink-0">
                 {t.gallery.seriesPrefix}: {activeArtwork.displaySeries} · {activeArtwork.year}
               </span>
