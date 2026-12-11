@@ -118,3 +118,17 @@ test("Walkthruism game images use the Walkthruism origin", () => {
   });
   assert.ok(head.meta.some((meta) => "property" in meta && meta.property === "og:image" && meta.content === "https://walkthruism.atokata.my.id/walkthruism/game.jpg"));
 });
+
+test("VideoGame JSON-LD omits attributes that are not supported by source data", () => {
+  const jsonLd = createGameJsonLd(
+    { title: "Unverified Title", slug: "unverified-title" },
+    "https://walkthruism.atokata.my.id/games/unverified-title",
+  );
+
+  assert.equal("description" in jsonLd, false);
+  assert.equal("gamePlatform" in jsonLd, false);
+  assert.equal("genre" in jsonLd, false);
+  assert.equal("author" in jsonLd, false);
+  assert.equal("publisher" in jsonLd, false);
+  assert.equal("aggregateRating" in jsonLd, false);
+});
