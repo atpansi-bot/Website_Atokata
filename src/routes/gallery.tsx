@@ -5,7 +5,6 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { ArtworkFrame } from "@/components/gallery/artwork-frame";
-import { MakerContextBlock } from "@/components/common/maker-context-block";
 import {
   filterGalleryArtworks,
   galleryArtworks,
@@ -170,7 +169,7 @@ function GalleryPage() {
             }}
             className="mt-4 inline-flex min-h-10 items-center rounded-lg border border-border bg-background px-4 text-xs font-medium text-foreground hover:bg-secondary"
           >
-            {t.common.showAllWithArchive}
+            {lang === "id" ? "Atur ulang filter" : "Reset filters"}
           </button>
         </div>
       ) : (
@@ -322,7 +321,17 @@ function GalleryPage() {
               <div className="flex items-center justify-center">
                 <ArtworkFrame artwork={activeArtwork} priority className="w-full max-w-xl" />
               </div>
-              <MakerContextBlock note={activeArtwork.displayContextNote} compact />
+              <div className="w-full max-w-xl rounded-xl border border-border bg-card p-4">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  {lang === "id" ? "Caption asli" : "Original caption"}
+                </p>
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-foreground/90">
+                  {activeArtwork.sourceCaption}
+                </p>
+                <p className="mt-3 border-t border-border pt-3 font-mono text-[11px] text-muted-foreground">
+                  @atart_tm · {activeArtwork.displayDate}
+                </p>
+              </div>
             </div>
 
             <div className="flex flex-col gap-2 border-t border-border px-5 py-3.5 md:flex-row md:items-center md:justify-between">
