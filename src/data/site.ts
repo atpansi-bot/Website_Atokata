@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Atokata",
-  tagline: "Projects, field notes, and quiet visual studies.",
+  tagline: "Web tools, game notes, drawings, and the work around them.",
   description:
-    "Personal site of Atokata: projects, field notes, an Instagram-sourced art archive, game rankings, and direct documentation.",
+    "Personal archive for compact web tools, community projects, game notes, drawings, and field notes by Atokata.",
   canonicalHost: "atokata.my.id",
   canonicalUrl: "https://atokata.my.id",
   locale: "en-US",
