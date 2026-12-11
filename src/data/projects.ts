@@ -310,6 +310,12 @@ export function localizeProject(project: Project, lang: Language) {
   return {
     ...project,
     statusText: getProjectStatusLabel(project.status, lang),
+    releaseStageText:
+      project.releaseStage === "experimental"
+        ? (isId ? "Eksperimental" : "Experimental")
+        : project.releaseStage === "released"
+          ? (isId ? "Dirilis" : "Released")
+          : (isId ? "Tersedia" : "Available"),
     displayDescription: isId ? project.description : project.descriptionEn,
     displayLongDescription: isId ? project.longDescription : project.longDescriptionEn,
     displayPurpose: isId ? project.purpose : project.purposeEn,
