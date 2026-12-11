@@ -136,9 +136,6 @@ async function collectFiles(dirPath, fileList = []) {
         await collectFiles(fullPath, fileList);
       }
     } else if (entry.isFile()) {
-      // Unit/spec files contain deliberate credential-shaped fixtures. They
-      // are not part of deployable output and are covered by test review.
-      if (/\.(?:test|spec)\.[^.]+$/i.test(entry.name)) continue;
       const ext = extname(entry.name).toLowerCase();
       if (SCANNABLE_EXTENSIONS.has(ext)) {
         fileList.push(fullPath);
