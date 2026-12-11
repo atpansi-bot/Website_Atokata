@@ -4,12 +4,13 @@ import { readFile } from "node:fs/promises";
 
 const readSource = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-const [faq, footer, gameSearch, queryBuilder, viteConfig] = await Promise.all([
+const [faq, footer, gameSearch, queryBuilder, viteConfig, headerAudit] = await Promise.all([
   readSource("../../src/routes/help.faq.tsx"),
   readSource("../../src/components/layout/footer.tsx"),
   readSource("../../src/components/walkthruism/global-game-search.tsx"),
   readSource("../../src/components/walkthruism/advanced-query-builder.tsx"),
   readSource("../../vite.config.ts"),
+  readSource("../security/public-header-audit.mjs"),
 ]);
 
 test("Help FAQ uses valid semantic question and answer structure", () => {
@@ -64,4 +65,12 @@ test("local QA preview allows only the owned Atokata hostnames", () => {
   assert.match(viteConfig, /"botforge\.atokata\.my\.id"/);
   assert.match(viteConfig, /"walkthruism\.atokata\.my\.id"/);
   assert.doesNotMatch(viteConfig, /\ballowedHosts\s*:\s*true\b/);
+});
+
+
+test("local security audit resolves homepage, nested pages, and SEO endpoints to the branch preview", () => {
+  assert.match(headerAudit, /request\(auditUrl\(domain\.url \+ "\/"\)/);
+  assert.match(headerAudit, /request\(auditUrl\(domain\.url \+ route\)/);
+  assert.match(headerAudit, /request\(auditUrl\(domain\.url \+ endpoint\)/);
+  assert.match(headerAudit, /if \(auditLocal\)/);
 });
