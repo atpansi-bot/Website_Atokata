@@ -998,3 +998,8 @@
     transition: none !important;
   }
 }
+
+.site-shell--main::before {
+  display: none !important;
+  content: none !important;
+}
