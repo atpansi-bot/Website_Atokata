@@ -13,6 +13,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  public-headers:
+    name: Public domain, canonical and security headers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Audit all public hosts
+        run: node scripts/security/public-header-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-domain-security-report
+          path: reports/security/
+          if-no-files-found: warn
+          retention-days: 30
+
   pagespeed:
     name: PageSpeed Insights and CrUX
     runs-on: ubuntu-latest
