@@ -171,7 +171,7 @@ function WalkthruismHome() {
           </div>
           <div>
             <dt className="font-mono text-[10px] text-muted-foreground">
-              {lang === "id" ? "Penanda pemuatan sumber" : "Source import marker"}
+              {lang === "id" ? "Pembaruan data tercatat" : "Latest recorded data update"}
             </dt>
             <dd className="mt-1 font-medium text-foreground tabular-nums">
               {stats.sourceUpdatedAt ? formatDate(stats.sourceUpdatedAt, lang) : (lang === "id" ? "Tidak tersedia" : "Unavailable")}
@@ -194,6 +194,67 @@ function WalkthruismHome() {
           <p className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground">
             {stats.warning}
           </p>
+        ) : null}
+
+        {stats.dataQuality ? (
+          <section
+            aria-labelledby="data-quality-heading"
+            className="mt-5 border-t border-border pt-4"
+          >
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 id="data-quality-heading" className="text-xs font-semibold text-foreground">
+                {lang === "id" ? "Kelengkapan data katalog" : "Catalog data completeness"}
+              </h3>
+              <span className="font-mono text-xs tabular-nums text-muted-foreground">
+                {stats.dataQuality.games.completePercent.toFixed(1)}%
+              </span>
+            </div>
+            <div
+              className="mt-2 h-2 overflow-hidden rounded-full bg-secondary"
+              role="img"
+              aria-label={
+                lang === "id"
+                  ? `${stats.dataQuality.games.completePercent}% catatan game memiliki seluruh field wajib`
+                  : `${stats.dataQuality.games.completePercent}% of game records have all required fields`
+              }
+            >
+              <div
+                className="h-full rounded-full bg-primary"
+                style={{ width: `${stats.dataQuality.games.completePercent}%` }}
+              />
+            </div>
+            <dl className="mt-3 grid gap-3 text-xs sm:grid-cols-3">
+              <div>
+                <dt className="text-muted-foreground">
+                  {lang === "id" ? "Catatan lengkap" : "Complete records"}
+                </dt>
+                <dd className="mt-1 font-mono font-semibold tabular-nums text-foreground">
+                  {stats.dataQuality.games.completeRecords} / {stats.dataQuality.games.total}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">
+                  {lang === "id" ? "Skor Metacritic tidak tersedia" : "Metacritic scores unavailable"}
+                </dt>
+                <dd className="mt-1 font-mono font-semibold tabular-nums text-foreground">
+                  {stats.dataQuality.optionalFields.metacritic.unavailable}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-muted-foreground">
+                  {lang === "id" ? "Panduan dengan sumber" : "Guides with references"}
+                </dt>
+                <dd className="mt-1 font-mono font-semibold tabular-nums text-foreground">
+                  {stats.dataQuality.guides.withReferences} / {stats.dataQuality.guides.total}
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+              {lang === "id"
+                ? "Kelengkapan dihitung dari field wajib yang ditentukan skema. Skor pihak ketiga yang tidak tersedia tetap kosong, bukan dianggap nol. Kelengkapan field bukan jaminan bahwa seluruh informasi telah diperiksa ulang secara independen."
+                : "Completeness is calculated from the fields required by the schema. Missing third-party scores remain unavailable rather than becoming zero. Field completeness does not mean every value has been independently re-verified."}
+            </p>
+          </section>
         ) : null}
       </section>
 
