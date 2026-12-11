@@ -9,8 +9,10 @@
  * (see `server.ts`).
  */
 export const PREVIEW_CLIENT_ID = "app_preview";
-export const PREVIEW_CLIENT_SECRET =
-  "8bcdb7fc5a33874ad933ca568918d5790388a0795e44c4d1dea691f801b17ec5";
+// Secret material must come from the server runtime, never from repository source.
+ // Configure PREVIEW_CLIENT_SECRET in the deployment's encrypted environment.
+ // If unset, federated preview authentication stays disabled (fail closed).
+export const PREVIEW_CLIENT_SECRET = process.env.PREVIEW_CLIENT_SECRET?.trim() ?? "";
 
 /** The shared auth broker issuer (OIDC discovery lives under it). */
 export const AUTH_ISSUER_DEFAULT = "https://auth.atokata.my.id";
