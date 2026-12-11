@@ -44,7 +44,7 @@ test("dynamic query-builder controls have explicit accessible names", () => {
     "genre",
   ]) {
     assert.ok(
-      queryBuilder.includes(`Condition ${i + 1} ${name}`),
+      queryBuilder.includes("Condition ${i + 1} " + name),
       `missing accessible name for query-builder ${name}`,
     );
   }
