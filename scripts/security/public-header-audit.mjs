@@ -16,7 +16,14 @@ function auditUrl(publicUrl) {
   return `http://${parsed.hostname}:${auditPort}${parsed.pathname}${parsed.search}`;
 }
 const domains = [
-  { name: "Atokata", url: "https://atokata.my.id", routes: ["/projects", "/privacy"] },
+  {
+    name: "Atokata",
+    url: "https://atokata.my.id",
+    routes: ["/projects", "/privacy"],
+    // These are prerendered static documents. Vercel edge headers are verified
+    // from vercel.json by the security middleware parity test, not Nitro preview.
+    localRoutes: [],
+  },
   { name: "Help Center", url: "https://help.atokata.my.id", routes: ["/faq", "/contact"] },
   { name: "Botforge", url: "https://botforge.atokata.my.id", routes: [] },
   { name: "Walkthruism", url: "https://walkthruism.atokata.my.id", routes: ["/games", "/guides"] },
@@ -109,7 +116,8 @@ for (const domain of domains) {
     }
 
     check.routeChecks = [];
-    for (const route of domain.routes ?? []) {
+    const routesToCheck = auditLocal ? (domain.localRoutes ?? domain.routes ?? []) : (domain.routes ?? []);
+    for (const route of routesToCheck) {
       const routeCheck = { path: route, passed: [], failures: [] };
       try {
         const page = await request(auditUrl(domain.url + route), { redirect: "manual" });
