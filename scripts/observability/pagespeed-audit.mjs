@@ -100,6 +100,9 @@ async function requestPageSpeed(url, strategy) {
       const payload = await response.json().catch(() => null);
       if (!response.ok) {
         const message = payload?.error?.message || `PageSpeed API returned HTTP ${response.status}`;
+        if (/quota exceeded|queries per day|daily quota/i.test(message)) {
+          throw Object.assign(new Error(message), { code: "PAGESPEED_QUOTA_EXCEEDED" });
+        }
         if (response.status === 429 || response.status >= 500) {
           lastError = new Error(message);
           await new Promise((resolveDelay) => setTimeout(resolveDelay, attempt * 2_000));
@@ -109,6 +112,7 @@ async function requestPageSpeed(url, strategy) {
       }
       return payload;
     } catch (error) {
+      if (error?.code === "PAGESPEED_QUOTA_EXCEEDED") throw error;
       lastError = error;
       if (attempt < 3) await new Promise((resolveDelay) => setTimeout(resolveDelay, attempt * 2_000));
     }
@@ -122,15 +126,27 @@ const report = {
     field: "Chrome UX Report (CrUX), trailing 28-day real-user dataset when eligible data exists",
     lab: "Lighthouse via PageSpeed Insights API",
     note: "Field data absence is recorded as unavailable, not zero. Lab values are not substitutes for CrUX.",
+    apiKeyConfigured: Boolean(process.env.PSI_API_KEY),
   },
   results: [],
 };
 
 let failedRequests = 0;
+let quotaExhausted = false;
 for (const target of targets) {
   for (const strategy of strategies) {
     process.stdout.write(`[PageSpeed] ${strategy} · ${target.url}\n`);
     try {
+      if (quotaExhausted) {
+        report.results.push({
+          target: target.name,
+          url: target.url,
+          strategy,
+          error: "Skipped because the PageSpeed API daily quota was already exhausted.",
+          unavailableReason: "api_quota_exhausted",
+        });
+        continue;
+      }
       const payload = await requestPageSpeed(target.url, strategy);
       report.results.push({
         target: target.name,
@@ -140,14 +156,17 @@ for (const target of targets) {
         lab: summarizeLabData(payload),
       });
     } catch (error) {
-      failedRequests += 1;
+      const quotaFailure = error?.code === "PAGESPEED_QUOTA_EXCEEDED";
+      if (quotaFailure) quotaExhausted = true;
+      else failedRequests += 1;
       report.results.push({
         target: target.name,
         url: target.url,
         strategy,
         error: error instanceof Error ? error.message : String(error),
+        ...(quotaFailure ? { unavailableReason: "api_quota_exhausted" } : {}),
       });
-      console.error(`[PageSpeed] failed: ${error instanceof Error ? error.message : String(error)}`);
+      console.error(`[PageSpeed] ${quotaFailure ? "quota unavailable" : "failed"}: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
 }
@@ -161,4 +180,8 @@ const fieldAvailable = report.results.filter((result) => result.field?.available
 const labAvailable = report.results.filter((result) => result.lab).length;
 console.log(`[PageSpeed] wrote ${outputPath}`);
 console.log(`[PageSpeed] lab reports: ${labAvailable}/${report.results.length}; CrUX field reports: ${fieldAvailable}/${report.results.length}`);
-if (failedRequests === report.results.length) process.exitCode = 1;
+if (quotaExhausted && failedRequests === 0) {
+  console.warn("[PageSpeed] Daily API quota exhausted. Metrics are unavailable, not passed. Configure PSI_API_KEY or raise the Google API quota to collect measurements.");
+} else if (failedRequests > 0) {
+  process.exitCode = 1;
+}
