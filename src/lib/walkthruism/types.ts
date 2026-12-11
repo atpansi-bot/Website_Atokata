@@ -123,7 +123,7 @@ export type WtSearchFilters = {
 
 export interface WtFreshnessInfo {
   generatedAt?: string;
-  sourceUpdatedAt?: string;
+  sourceUpdatedAt?: string | null;
   datasetVersion?: string;
   freshness?: "live" | "snapshot-fallback" | "stale" | "unavailable";
   isSnapshotFallback?: boolean;
