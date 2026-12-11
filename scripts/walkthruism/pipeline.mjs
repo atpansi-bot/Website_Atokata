@@ -566,7 +566,16 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
   const completeGameRecords = games.filter((game) =>
     requiredGameFields.every((field) => hasValue(game[field])),
   ).length;
-  const missingMetacritic = games.filter((game) => !hasValue(game.metacritic)).map((game) => game.slug);
+  const optionalCoverage = (fieldNames) => {
+    const availableSlugs = games
+      .filter((game) => fieldNames.some((field) => hasValue(game[field])))
+      .map((game) => game.slug);
+    return {
+      available: availableSlugs.length,
+      unavailable: games.length - availableSlugs.length,
+      unavailableSlugs: games.filter((game) => !fieldNames.some((field) => hasValue(game[field]))).map((game) => game.slug),
+    };
+  };
   const dataQuality = {
     requiredFields: requiredGameFields,
     games: {
@@ -577,10 +586,20 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
       fieldCoverage,
     },
     optionalFields: {
+      releaseDate: {
+        ...optionalCoverage(["release_date", "releaseDate"]),
+        note: "A release year is recorded separately; a missing full release date is not inferred.",
+      },
+      engine: optionalCoverage(["engine", "engines"]),
+      tags: optionalCoverage(["tags"]),
+      description: {
+        ...optionalCoverage(["description"]),
+        note: "The required summary is kept separate from a longer description.",
+      },
+      alternativeTitles: optionalCoverage(["alternativeTitles", "alternative_titles"]),
+      officialWebsite: optionalCoverage(["officialWebsite", "official_website", "website"]),
       metacritic: {
-        available: games.length - missingMetacritic.length,
-        unavailable: missingMetacritic.length,
-        unavailableSlugs: missingMetacritic,
+        ...optionalCoverage(["metacritic"]),
         note: "Missing third-party ratings remain null; they are never inferred or replaced with zero.",
       },
     },
