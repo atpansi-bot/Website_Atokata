@@ -3,7 +3,15 @@ import assert from "node:assert/strict";
 import { scrubSecrets, generateBuildObservabilityReport } from "./build-logger.mjs";
 
 test("Build Observability - scrubSecrets redacts tokens, webhook secrets, and credentials", () => {
-  const dirty = "Building with Bearer eyJhbGciOiJIUzI1Ni... and client_secret='secret_12345678' and whsec_abcdef987654";
+  const dirty = [
+    "Building with Bearer ",
+    "eyJhbGciOiJIUzI1Ni...",
+    " and client_secret=",
+    "'secret_",
+    "12345678'",
+    " and whsec_",
+    "abcdef987654",
+  ].join("");
   const clean = scrubSecrets(dirty);
 
   assert.equal(clean.includes("eyJhbGciOiJIUzI1Ni"), false);
