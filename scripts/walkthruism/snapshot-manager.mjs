@@ -106,7 +106,7 @@ export async function saveValidatedSnapshot({
     generatedAt: now,
     sourceUpdatedAt,
     datasetVersion,
-    freshness: "live",
+    freshness: sourceUpdatedAt ? "live" : "unavailable",
     isSnapshotFallback: false,
     sourceStatus: sourceUpdatedAt ? "ok" : "partial",
     primarySource: source,
@@ -114,7 +114,7 @@ export async function saveValidatedSnapshot({
     lastValidatedAt: now,
     snapshotTimestamp: now,
     itemCounts: metadata.itemCounts,
-    warning: null,
+    warning: sourceUpdatedAt ? null : "No verifiable upstream source timestamp was recorded.",
   };
 
   await writeFile(FRESHNESS_FILE, JSON.stringify(freshnessMeta, null, 2), "utf8");
@@ -291,10 +291,12 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
 export async function writeFreshnessMetadata(freshness) {
   const now = new Date().toISOString();
   const payload = {
+    ...freshness,
     generatedAt: freshness.generatedAt || now,
+    // Keep the field explicitly present; null means the upstream did not
+    // provide a verifiable timestamp. Snapshot/build time is not a substitute.
     sourceUpdatedAt: freshness.sourceUpdatedAt ?? null,
     datasetVersion: freshness.datasetVersion || (freshness.itemCounts?.games ? `snapshot-${freshness.itemCounts.games}g` : "snapshot-unknown"),
-    ...freshness,
   };
   await mkdir(publicDataDir, { recursive: true });
   await mkdir(generatedDir, { recursive: true });
