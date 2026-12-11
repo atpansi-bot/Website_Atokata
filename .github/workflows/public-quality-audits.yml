@@ -35,8 +35,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
       - name: Build the current branch for header testing
-        run: bun install --frozen-lockfile && bun run build
+        run: bun run build
       - name: Map public hostnames to the local preview
         run: |
           echo "127.0.0.1 atokata.my.id help.atokata.my.id botforge.atokata.my.id walkthruism.atokata.my.id" | sudo tee -a /etc/hosts
