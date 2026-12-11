@@ -70,7 +70,7 @@ bunx playwright install --with-deps chromium
 bun run audit:accessibility
 ```
 
-The axe scan checks representative pages at 390 × 844 and 1440 × 1000 CSS pixels against automated WCAG 2.0/2.1 A/AA and WCAG 2.2 AA rule tags. Reports are saved under `reports/accessibility/`.
+The axe scan checks representative pages at 390 × 844 and 1440 × 1000 CSS pixels against automated WCAG 2.0/2.1 A/AA and WCAG 2.2 AA rule tags. Reports are saved under `reports/accessibility/`. For pull-request validation, CI builds the current branch, starts the built app locally, maps the production hostnames to that preview, and scans the branch output. Scheduled/manual public audits continue to scan the deployed public domains.
 
 An automated axe scan is not WCAG certification. Before a release, manually complete the following checks:
 
@@ -104,7 +104,7 @@ A preview deployment can differ from production domain configuration. Run the li
 
 - `bun run security:scan` runs the repository's existing secret/leak scanner.
 - The OSV Scanner workflow checks dependency lockfiles, including `bun.lock`, on pull requests, pushes to main, and weekly.
-- The secret scanner examines first-party source, server code, workflow files, static assets, and generated build output. Test/spec fixture files are excluded from this source scan and should contain only deliberately fake credentials.
+- The secret scanner examines the full repository tree, including source, server code, scripts, test/spec files, root deployment configuration, `.env*` files, workflow files, static assets, and generated build output. Test fixtures must construct fake credential values at runtime rather than embedding credential-shaped literals. The scanner also checks unquoted secret assignments in environment files.
 - If any credential was committed to a public repository, remove it from the current source and rotate or revoke it at the issuing provider. A current-tree scan cannot erase prior Git history, forks, caches, or old deployment artifacts.
 - Review and remediate high/critical advisories. Do not automatically upgrade major dependencies without validating compatibility.
 
@@ -130,7 +130,7 @@ A release is ready only when:
 
 - Lint, TypeScript, authentication invariants, unit tests, and data integrity pass.
 - No secrets are detected in the repository or generated client assets.
-- Public hostname, canonical, redirect, sitemap, robots, and response-header checks pass.
+- Public hostname, canonical, redirect, sitemap, robots, and response-header checks pass. Representative nested routes are checked for the same security header policy as the homepage.
 - No unresolved critical/high security findings remain without a documented exception.
 - Accessibility automation has no unresolved critical/serious issue; manual keyboard and screen-reader checks are recorded.
 - Performance reports are reviewed. CrUX absence is documented rather than treated as a pass.
