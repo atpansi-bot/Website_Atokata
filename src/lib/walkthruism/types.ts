@@ -158,6 +158,12 @@ export interface WtStats extends WtFreshnessInfo {
       fieldCoverage: Record<string, { present: number; missing: number; percent: number }>;
     };
     optionalFields: {
+      releaseDate: { available: number; unavailable: number; unavailableSlugs: string[]; note: string };
+      engine: { available: number; unavailable: number; unavailableSlugs: string[] };
+      tags: { available: number; unavailable: number; unavailableSlugs: string[] };
+      description: { available: number; unavailable: number; unavailableSlugs: string[]; note: string };
+      alternativeTitles: { available: number; unavailable: number; unavailableSlugs: string[] };
+      officialWebsite: { available: number; unavailable: number; unavailableSlugs: string[] };
       metacritic: { available: number; unavailable: number; unavailableSlugs: string[]; note: string };
     };
     guides: { total: number; withActionableSections: number; withReferences: number };
