@@ -4,7 +4,17 @@ import { readFile } from "node:fs/promises";
 
 const readSource = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-const [faq, footer, gameSearch, queryBuilder, viteConfig, headerAudit, accessibilityAudit] = await Promise.all([
+const [
+  faq,
+  footer,
+  gameSearch,
+  queryBuilder,
+  viteConfig,
+  headerAudit,
+  accessibilityAudit,
+  mobileNav,
+  siteShell,
+] = await Promise.all([
   readSource("../../src/routes/help.faq.tsx"),
   readSource("../../src/components/layout/footer.tsx"),
   readSource("../../src/components/walkthruism/global-game-search.tsx"),
@@ -12,6 +22,8 @@ const [faq, footer, gameSearch, queryBuilder, viteConfig, headerAudit, accessibi
   readSource("../../vite.config.ts"),
   readSource("../security/public-header-audit.mjs"),
   readSource("./accessibility-audit.mjs"),
+  readSource("../../src/components/layout/mobile-nav.tsx"),
+  readSource("../../src/components/layout/site-shell.tsx"),
 ]);
 
 test("Help FAQ uses valid semantic question and answer structure", () => {
@@ -82,4 +94,20 @@ test("local axe checks install the branch build stylesheet rather than scanning 
   assert.match(accessibilityAudit, /fetch\(localAssetUrl/);
   assert.match(accessibilityAudit, /page\.addStyleTag\(\{ content: css \}\)/);
   assert.match(accessibilityAudit, /installLocalStylesheetBundles\(page\)/);
+});
+
+
+test("Walkthruism exposes all primary destinations in mobile navigation", () => {
+  for (const route of [
+    "/walkthruism",
+    "/walkthruism/games",
+    "/walkthruism/guides",
+    "/walkthruism/calculator",
+    "/walkthruism/taxonomy",
+  ]) {
+    assert.ok(mobileNav.includes(`to: "${route}"`), `missing mobile route ${route}`);
+  }
+  assert.match(siteShell, /variant === "walkthruism"/);
+  assert.match(mobileNav, /item\.to === "\/walkthruism"/);
+  assert.match(mobileNav, /Walkthruism mobile navigation/);
 });
