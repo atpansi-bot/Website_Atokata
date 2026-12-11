@@ -4,7 +4,6 @@ import { ArrowUpRight, Search } from "lucide-react";
 import { helpArticles, helpCategories, localizeHelpArticle, localizeHelpCategory } from "@/data/help";
 import { pageHead } from "@/lib/seo";
 import { useI18n } from "@/lib/i18n";
-import "@/styles/help-center.css";
 
 export const Route = createFileRoute("/help/")({
   head: () =>
