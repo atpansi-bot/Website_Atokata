@@ -891,3 +891,32 @@
   display: none !important;
   content: none !important;
 }
+
+/* Route-specific hierarchy over legacy ecosystem defaults. */
+.site-shell--help .site-main .support-intro h1 {
+  margin: 0;
+  color: var(--support-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.6rem, 7vw, 7.2rem);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 0.88;
+}
+.site-shell--help .site-main .support-section-heading h2 {
+  color: var(--support-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+.site-shell--help .site-main .support-utility h2 {
+  color: var(--support-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+@media (max-width: 700px) {
+  .site-shell--help .site-main .support-intro h1 { font-size: clamp(3.4rem, 14vw, 5rem); }
+  .site-shell--help .site-main .support-section-heading h2 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+}
