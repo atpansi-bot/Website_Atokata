@@ -366,6 +366,20 @@ function normalize(gamesRaw, genres = [], platforms = []) {
 }
 
 // ——— RELATIONSHIP RESOLVER ———
+function resolveGuideGameReference(guide, games) {
+  const reference = String(
+    guide.gameSlug || guide.game_id || guide.gameId || guide.game?.slug || "",
+  ).trim();
+  if (!reference) return { slug: "", title: "" };
+
+  // Older source sheets use game_id; new Markdown guides use gameSlug.
+  // Resolve either identifier to the canonical public game slug.
+  const matched = games.find((game) => game.slug === reference || game.id === reference);
+  return matched
+    ? { slug: matched.slug, title: matched.title }
+    : { slug: reference, title: guide.gameTitle || guide.game?.title || "" };
+}
+
 function resolveRelations(games, genres, platforms, guides) {
   const genreByName = new Map(genres.map((g) => [g.name.toLowerCase(), g]));
   const platformByName = new Map(platforms.map((p) => [p.name.toLowerCase(), p]));
@@ -383,7 +397,7 @@ function resolveRelations(games, genres, platforms, guides) {
       .filter(Boolean)
       .map((x) => ({ id: x.id, name: x.name, family: x.family || "" }));
     const relatedGuides = guides
-      .filter((x) => x.gameSlug === g.slug || x.game?.slug === g.slug)
+      .filter((x) => resolveGuideGameReference(x, games).slug === g.slug)
       .map((x) => ({
         slug: x.slug,
         title: x.title,
@@ -405,12 +419,9 @@ function resolveRelations(games, genres, platforms, guides) {
   for (const g of guides) {
     const slug = g.slug;
     if (!slug) continue;
-    const gameSlug = g.gameSlug || g.game?.slug || "";
-    const gameTitle =
-      g.gameTitle ||
-      games.find((x) => x.slug === gameSlug)?.title ||
-      g.game?.title ||
-      "";
+    const gameReference = resolveGuideGameReference(g, games);
+    const gameSlug = gameReference.slug;
+    const gameTitle = g.gameTitle || gameReference.title || "";
     guidesBySlug[slug] = {
       id: g.id || slug,
       slug,
@@ -624,15 +635,18 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
     platforms,
     games,
     gamesBySlug,
-    guides: guides.map((g) => ({
-      slug: g.slug,
-      title: g.title,
-      summary: g.summary,
-      difficulty: g.difficulty || "normal",
-      content_kind: g.content_kind || "guide",
-      gameTitle: g.gameTitle || g.game?.title || "",
-      gameSlug: g.gameSlug || g.game?.slug || "",
-    })),
+    guides: guides.map((g) => {
+      const game = resolveGuideGameReference(g, games);
+      return {
+        slug: g.slug,
+        title: g.title,
+        summary: g.summary,
+        difficulty: g.difficulty || "normal",
+        content_kind: g.content_kind || "guide",
+        gameTitle: g.gameTitle || game.title || "",
+        gameSlug: game.slug,
+      };
+    }),
     guidesBySlug,
     byGenre,
     byPlatform,
