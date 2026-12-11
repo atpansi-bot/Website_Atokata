@@ -16,22 +16,22 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             <span className="site-footer__eyebrow">ATOKATA / SUPPORT</span>
             <p className="site-footer__brand">Help Center</p>
             <p>{t.footer.helpTagline}</p>
-            <a href={siteConfig.canonicalUrl}>{siteConfig.canonicalHost}<span aria-hidden="true"> ↗</span></a>
+            <a href={siteConfig.canonicalUrl} className="text-foreground/90 underline underline-offset-2">{siteConfig.canonicalHost}<span aria-hidden="true"> ↗</span></a>
           </div>
           <div className="site-footer__column">
             <h2>{t.footer.helpNavTitle}</h2>
             <ul>
               {helpNav.map((item) => (
-                <li key={item.to}><Link to={item.to}>{item.label}</Link></li>
+                <li key={item.to}><Link to={item.to} className="text-foreground/90 underline underline-offset-2">{item.label}</Link></li>
               ))}
             </ul>
           </div>
           <div className="site-footer__column">
             <h2>{t.footer.ecosystemTitle}</h2>
             <ul>
-              <li><a href={subdomains.walkthruism.url}>Walkthruism ↗</a></li>
-              <li><a href={subdomains.botforge.url}>Botforge ↗</a></li>
-              <li><a href={siteConfig.canonicalUrl}>Atokata ↗</a></li>
+              <li><a href={subdomains.walkthruism.url} className="text-foreground/90 underline underline-offset-2">Walkthruism ↗</a></li>
+              <li><a href={subdomains.botforge.url} className="text-foreground/90 underline underline-offset-2">Botforge ↗</a></li>
+              <li><a href={siteConfig.canonicalUrl} className="text-foreground/90 underline underline-offset-2">Atokata ↗</a></li>
             </ul>
           </div>
         </div>
@@ -56,17 +56,17 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             <p className="text-base font-bold tracking-tight text-foreground">{site.brand}</p>
             <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">{tagline}</p>
             <p className="mt-4 font-mono text-xs text-muted-foreground">
-              Atokata Ecosystem · <a href={siteConfig.canonicalUrl} className="underline underline-offset-2">{siteConfig.canonicalHost}</a>
+              Atokata Ecosystem · <a href={siteConfig.canonicalUrl} className="text-foreground/90 underline underline-offset-2">{siteConfig.canonicalHost}</a>
             </p>
           </div>
           <div>
             <p className="font-mono text-xs font-medium text-muted-foreground">{t.footer.ecosystemTitle}</p>
             <ul className="mt-3 space-y-2 text-xs">
-              <li><a href={siteConfig.canonicalUrl} className="underline underline-offset-2">{t.nav.mainHub} · atokata.my.id</a></li>
+              <li><a href={siteConfig.canonicalUrl} className="text-foreground/90 underline underline-offset-2">{t.nav.mainHub} · atokata.my.id</a></li>
               <li><a href={subdomains.help.url} className="underline underline-offset-2">{t.nav.help}</a></li>
               {variant === "walkthruism"
-                ? <li><a href={subdomains.botforge.url} className="underline underline-offset-2">Botforge</a></li>
-                : <li><a href={subdomains.walkthruism.url} className="underline underline-offset-2">Walkthruism</a></li>}
+                ? <li><a href={subdomains.botforge.url} className="text-foreground/90 underline underline-offset-2">Botforge</a></li>
+                : <li><a href={subdomains.walkthruism.url} className="text-foreground/90 underline underline-offset-2">Walkthruism</a></li>}
             </ul>
           </div>
         </div>
@@ -88,25 +88,25 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
           <span className="site-footer__eyebrow">PERSONAL ARCHIVE / {year}</span>
           <p className="site-footer__brand">{siteConfig.name}</p>
           <p>{t.footer.mainTagline}</p>
-          <a href={siteConfig.canonicalUrl}>{siteConfig.canonicalHost}<span aria-hidden="true"> ↗</span></a>
+          <a href={siteConfig.canonicalUrl} className="text-foreground/90 underline underline-offset-2">{siteConfig.canonicalHost}<span aria-hidden="true"> ↗</span></a>
         </div>
         <div className="site-footer__column">
           <h2>{t.nav.home}</h2>
           <ul>
-            <li><Link to="/profile">{t.nav.profile}</Link></li>
-            <li><Link to="/gallery">{t.nav.gallery}</Link></li>
-            <li><Link to="/projects">{t.nav.projects}</Link></li>
-            <li><Link to="/logbook">{t.nav.logbook}</Link></li>
-            <li><Link to="/games">{t.nav.games}</Link></li>
+            <li><Link to="/profile" className="text-foreground/90 underline underline-offset-2">{t.nav.profile}</Link></li>
+            <li><Link to="/gallery" className="text-foreground/90 underline underline-offset-2">{t.nav.gallery}</Link></li>
+            <li><Link to="/projects" className="text-foreground/90 underline underline-offset-2">{t.nav.projects}</Link></li>
+            <li><Link to="/logbook" className="text-foreground/90 underline underline-offset-2">{t.nav.logbook}</Link></li>
+            <li><Link to="/games" className="text-foreground/90 underline underline-offset-2">{t.nav.games}</Link></li>
           </ul>
         </div>
         <div className="site-footer__column">
           <h2>{t.footer.projectsTitle}</h2>
           <ul>
             {projects.map((project) => (
-              <li key={project.slug}><a href={project.subdomain}>{project.name} ↗</a></li>
+              <li key={project.slug}><a href={project.subdomain} className="text-foreground/90 underline underline-offset-2">{project.name} ↗</a></li>
             ))}
-            <li><a href={subdomains.help.url}>{t.nav.help} ↗</a></li>
+            <li><a href={subdomains.help.url} className="text-foreground/90 underline underline-offset-2">{t.nav.help} ↗</a></li>
           </ul>
         </div>
         <div className="site-footer__column">
@@ -114,7 +114,7 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
           <ul>
             {socialPlatforms.slice(0, 5).map((item) => (
               <li key={item.id}>
-                <a href={item.url} target="_blank" rel="noreferrer noopener">{item.name} ↗</a>
+                <a href={item.url} target="_blank" rel="noreferrer noopener" className="text-foreground/90 underline underline-offset-2">{item.name} ↗</a>
               </li>
             ))}
           </ul>
@@ -123,8 +123,8 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
       <div className="site-footer__base">
         <span>© {year} {siteConfig.name} · {siteConfig.canonicalHost}</span>
         <div>
-          <Link to="/privacy">{t.nav.privacy}</Link>
-          <Link to="/terms">{t.nav.terms}</Link>
+          <Link to="/privacy" className="text-foreground/90 underline underline-offset-2">{t.nav.privacy}</Link>
+          <Link to="/terms" className="text-foreground/90 underline underline-offset-2">{t.nav.terms}</Link>
         </div>
       </div>
     </footer>
