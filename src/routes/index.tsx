@@ -126,7 +126,7 @@ function Home() {
 
         <section className="studio-intro" aria-labelledby="studio-title">
           <div className="studio-intro__copy">
-            <p className="studio-eyebrow">ATOKATA <span>—</span> {isId ? "SEJAK 2020" : "SINCE 2020"}</p>
+            <p className="studio-eyebrow">ATOKATA <span>—</span> {isId ? "ARSIP PERSONAL" : "PERSONAL ARCHIVE"}</p>
             <h1 id="studio-title">
               {copy.heading[0]}<br />
               {copy.heading[1]}<br />
@@ -179,7 +179,7 @@ function Home() {
                     <ArrowUpRight aria-hidden="true" />
                   </a>
                 ) : (
-                  <Link to={item.href} aria-label={copy.open + " " + item.title}>
+                  <Link to="/gallery" aria-label={copy.open + " " + item.title}>
                     <ArrowUpRight aria-hidden="true" />
                   </Link>
                 )}
