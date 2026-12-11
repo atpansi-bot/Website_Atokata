@@ -1003,3 +1003,51 @@
   display: none !important;
   content: none !important;
 }
+
+/* Route-specific hierarchy over legacy ecosystem defaults. */
+.site-shell--main .site-main .studio-intro h1 {
+  max-width: 10ch;
+  color: var(--studio-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.7rem, 6.7vw, 7.2rem);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 0.89;
+}
+.site-shell--main .site-main .studio-intro h1 em {
+  color: var(--studio-accent);
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+}
+.site-shell--main .site-main .studio-section-heading h2,
+.site-shell--main .site-main .studio-colophon h2 {
+  color: var(--studio-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.15rem, 3.6vw, 3.7rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+}
+.site-shell--main .site-main .studio-index-row__detail h3 {
+  color: var(--studio-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.site-shell--main .site-main .studio-archive-piece figcaption > a,
+.site-shell--main .site-main .studio-cover figcaption > a,
+.site-shell--main .site-main .studio-note-row__title {
+  color: var(--studio-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+@media (max-width: 820px) {
+  .site-shell--main .site-main .studio-intro h1 { font-size: clamp(3.4rem, 7.5vw, 5.6rem); }
+}
+@media (max-width: 620px) {
+  .site-shell--main .site-main .studio-intro h1 { font-size: clamp(3.55rem, 15vw, 5.2rem); }
+  .site-shell--main .site-main .studio-section-heading h2,
+  .site-shell--main .site-main .studio-colophon h2 { font-size: clamp(2.25rem, 10vw, 3.15rem); }
+}
