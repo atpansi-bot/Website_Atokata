@@ -18,7 +18,7 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
               {t.footer.helpTagline}
             </p>
             <p className="mt-4 font-mono text-xs text-muted-foreground">
-              <a href={siteConfig.canonicalUrl} className="hover:text-primary transition-colors">
+              <a href={siteConfig.canonicalUrl} className="underline underline-offset-2 hover:text-primary transition-colors">
                 {siteConfig.canonicalHost}
               </a>
             </p>
@@ -30,7 +30,7 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             <ul className="mt-3 space-y-2 text-xs">
               {helpNav.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="text-foreground/90 hover:text-primary transition-colors">
+                  <Link to={item.to} className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                     {item.label}
                   </Link>
                 </li>
@@ -43,17 +43,17 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             </p>
             <ul className="mt-3 space-y-2 text-xs">
               <li>
-                <a href={siteConfig.canonicalUrl} className="text-foreground/90 hover:text-primary transition-colors">
+                <a href={siteConfig.canonicalUrl} className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                   atokata.my.id · {t.nav.mainHub}
                 </a>
               </li>
               <li>
-                <a href={subdomains.walkthruism.url} className="text-foreground/90 hover:text-primary transition-colors">
+                <a href={subdomains.walkthruism.url} className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                   Walkthruism
                 </a>
               </li>
               <li>
-                <a href={subdomains.botforge.url} className="text-foreground/90 hover:text-primary transition-colors">
+                <a href={subdomains.botforge.url} className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                   Botforge
                 </a>
               </li>
@@ -89,7 +89,7 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">{tagline}</p>
             <p className="mt-4 font-mono text-xs text-muted-foreground">
               Atokata Ecosystem ·{" "}
-              <a href={siteConfig.canonicalUrl} className="text-foreground hover:text-primary transition-colors">
+              <a href={siteConfig.canonicalUrl} className="text-foreground underline underline-offset-2 hover:text-primary transition-colors">
                 {siteConfig.canonicalHost}
               </a>
             </p>
@@ -100,24 +100,24 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             </p>
             <ul className="mt-3 space-y-2 text-xs">
               <li>
-                <a href={siteConfig.canonicalUrl} className="text-foreground/90 hover:text-primary transition-colors">
+                <a href={siteConfig.canonicalUrl} className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                   {t.nav.mainHub} · atokata.my.id
                 </a>
               </li>
               <li>
-                <a href={subdomains.help.url} className="text-foreground/90 hover:text-primary transition-colors">
+                <a href={subdomains.help.url} className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                   {t.nav.help}
                 </a>
               </li>
               {variant === "walkthruism" ? (
                 <li>
-                  <a href={subdomains.botforge.url} className="text-foreground/90 hover:text-primary transition-colors">
+                  <a href={subdomains.botforge.url} className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                     Botforge
                   </a>
                 </li>
               ) : (
                 <li>
-                  <a href={subdomains.walkthruism.url} className="text-foreground/90 hover:text-primary transition-colors">
+                  <a href={subdomains.walkthruism.url} className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                     Walkthruism
                   </a>
                 </li>
@@ -159,32 +159,32 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
           </p>
           <ul className="mt-3 space-y-2 text-xs">
             <li>
-              <Link to="/profile" className="text-foreground/90 hover:text-primary transition-colors">
+              <Link to="/profile" className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                 {t.nav.profile}
               </Link>
             </li>
             <li>
-              <Link to="/gallery" className="text-foreground/90 hover:text-primary transition-colors">
+              <Link to="/gallery" className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                 {t.nav.gallery}
               </Link>
             </li>
             <li>
-              <Link to="/logbook" className="text-foreground/90 hover:text-primary transition-colors">
+              <Link to="/logbook" className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                 {t.nav.logbook}
               </Link>
             </li>
             <li>
-              <Link to="/lab" className="text-foreground/90 hover:text-primary transition-colors">
+              <Link to="/lab" className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                 {t.nav.lab}
               </Link>
             </li>
             <li>
-              <Link to="/hobbies" className="text-foreground/90 hover:text-primary transition-colors">
+              <Link to="/hobbies" className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                 {t.nav.hobbies}
               </Link>
             </li>
             <li>
-              <Link to="/activity" className="text-foreground/90 hover:text-primary transition-colors">
+              <Link to="/activity" className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                 {t.nav.activity}
               </Link>
             </li>
@@ -198,13 +198,13 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
           <ul className="mt-3 space-y-2 text-xs">
             {projects.map((project) => (
               <li key={project.slug}>
-                <a href={project.subdomain} className="text-foreground/90 hover:text-primary transition-colors">
+                <a href={project.subdomain} className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                   {project.name}
                 </a>
               </li>
             ))}
             <li>
-              <a href={subdomains.help.url} className="text-foreground/90 hover:text-primary transition-colors">
+              <a href={subdomains.help.url} className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors">
                 {t.nav.help}
               </a>
             </li>
@@ -222,7 +222,7 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
                   href={item.url}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="text-foreground/90 hover:text-primary transition-colors"
+                  className="text-foreground/90 underline underline-offset-2 hover:text-primary transition-colors"
                 >
                   {item.name}
                 </a>

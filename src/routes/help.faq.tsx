@@ -54,15 +54,15 @@ function FaqPage() {
         return (
           <section key={category.id} className="mb-10">
             <h2 className="text-xl font-bold text-foreground">{category.displayName}</h2>
-            <dl className="mt-4 grid gap-4">
+            <div className="mt-4 grid gap-4">
               {items.map((faq) => (
                 <div key={faq.id} className="rounded-xl border border-border bg-card p-5">
-                  <dt className="font-semibold text-foreground">
+                  <h3 className="font-semibold text-foreground">
                     {isId ? faq.questionId : faq.question}
-                  </dt>
-                  <dd className="mt-2 text-sm text-muted-foreground">
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">
                     {isId ? faq.answerId : faq.answer}
-                  </dd>
+                  </p>
                   <p className="mt-3 font-mono text-xs">
                     <Link to="/help/$slug" params={{ slug: faq.id }} className="text-primary hover:underline">
                       {t.common.readMore} →
@@ -70,7 +70,7 @@ function FaqPage() {
                   </p>
                 </div>
               ))}
-            </dl>
+            </div>
           </section>
         );
       })}

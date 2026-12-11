@@ -94,7 +94,7 @@ export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply 
                     : meta.operators[0];
                   update(rule.id, { field, operator });
                 }}
-                aria-label="Field"
+                aria-label={`Condition ${i + 1} field`}
               >
                 {QUERY_FIELDS.map((f) => (
                   <option key={f.id} value={f.id}>
@@ -106,7 +106,7 @@ export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply 
                 className={inputClass}
                 value={rule.operator}
                 onChange={(e) => update(rule.id, { operator: e.target.value as QueryOperator })}
-                aria-label="Operator"
+                aria-label={`Condition ${i + 1} operator`}
               >
                 {ops.map((op) => (
                   <option key={op} value={op}>
@@ -121,12 +121,14 @@ export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply 
                   value={rule.value}
                   onChange={(e) => update(rule.id, { value: e.target.value })}
                   placeholder="RPG"
+                  aria-label={`Condition ${i + 1} genre`}
                 />
               ) : rule.field === "platform" ? (
                 <select
                   className={inputClass}
                   value={rule.value}
                   onChange={(e) => update(rule.id, { value: e.target.value })}
+                  aria-label={`Condition ${i + 1} platform`}
                 >
                   <option value="">—</option>
                   {platforms.map((p) => (
@@ -140,6 +142,7 @@ export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply 
                   className={inputClass}
                   value={rule.value}
                   onChange={(e) => update(rule.id, { value: e.target.value })}
+                  aria-label={`Condition ${i + 1} status`}
                 >
                   <option value="">—</option>
                   <option value="released">released</option>
@@ -152,6 +155,7 @@ export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply 
                   className={inputClass}
                   value={rule.value}
                   onChange={(e) => update(rule.id, { value: e.target.value })}
+                  aria-label={`Condition ${i + 1} value`}
                   placeholder={
                     rule.field === "rating"
                       ? "8"
@@ -167,6 +171,7 @@ export function AdvancedQueryBuilder({ genres, platforms, initialRules, onApply 
                 type="button"
                 className="text-xs text-muted-foreground hover:text-foreground"
                 onClick={() => remove(rule.id)}
+                aria-label={`Remove condition ${i + 1}`}
               >
                 {resolveLocalized(lang, "Remove", "Hapus", "Busak", "削除")}
               </button>

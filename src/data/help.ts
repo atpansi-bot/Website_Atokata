@@ -186,6 +186,66 @@ export const helpArticles: HelpArticle[] = [
     ],
   },
   {
+    slug: "filter-katalog-game",
+    title: "Cara memakai filter katalog game",
+    titleEn: "Using the game catalog filters",
+    category: "game",
+    summary: "Cari judul dan persempit hasil berdasarkan genre, platform, tahun, atau urutan.",
+    summaryEn: "Search titles and narrow results by genre, platform, year, or sort order.",
+    body: [
+      "Buka Walkthruism lalu pilih Browse. Gunakan kolom pencarian untuk judul, pengembang, penerbit, atau kata kunci ringkasan.",
+      "Tambahkan filter genre atau platform untuk mempersempit hasil. Gunakan rentang tahun dan pilihan urutan jika tersedia pada panel katalog.",
+      "Hapus filter ketika hasil kosong. Periksa kembali ejaan dan pastikan filter tidak saling meniadakan.",
+      "Saat URL memuat parameter pencarian, salin alamat halaman untuk membagikan tampilan hasil yang sama. Perilaku parameter dapat berubah jika filter direset."
+    ],
+    bodyEn: [
+      "Open Walkthruism and choose Browse. Use the search field for a title, developer, publisher, or a term from the summary.",
+      "Add genre or platform filters to narrow the result set. Use the year range and sort controls when available in the catalog panel.",
+      "Clear filters when there are no results. Check spelling and make sure the selected filters do not exclude each other.",
+      "When the URL contains search parameters, copy the address to share the same result view. The parameters change when filters are reset."
+    ],
+  },
+  {
+    slug: "kesegaran-dataset",
+    title: "Memahami versi dan kelengkapan data game",
+    titleEn: "Understanding game data freshness and completeness",
+    category: "game",
+    summary: "Waktu build, waktu sumber, versi dataset, dan kolom yang belum tersedia memiliki arti berbeda.",
+    summaryEn: "Build time, source time, dataset version, and unavailable fields describe different things.",
+    body: [
+      "Waktu build menunjukkan kapan katalog statis terakhir dibuat. Waktu sumber hanya menunjukkan pembaruan sumber yang dapat dibuktikan oleh metadata atau catatan tiap entri.",
+      "Tidak semua kolom berlaku untuk setiap game. Skor agregat seperti Metacritic dapat tidak tersedia untuk judul tertentu; kolom kosong tidak boleh ditafsirkan sebagai skor nol.",
+      "Periksa halaman detail dan daftar sumber sebelum memakai informasi untuk keputusan pembelian atau perbandingan. Tanggal rilis, platform, dan status dapat berbeda menurut edisi atau wilayah.",
+      "Jika menemukan kesalahan, kirim judul game, URL halaman, nama field, sumber pembanding, dan tanggal pemeriksaan melalui formulir kontak."
+    ],
+    bodyEn: [
+      "Build time records when the static catalog was generated. Source time is shown only when it can be supported by source metadata or an entry-level update record.",
+      "Not every field applies to every game. An aggregate score such as Metacritic may be unavailable for a title; a missing value must never be read as zero.",
+      "Check the detail page and its references before using information for a purchase decision or comparison. Release dates, platforms, and status can vary by edition or region.",
+      "To report an issue, include the game title, page URL, field name, a reference source, and the date you checked it."
+    ],
+  },
+  {
+    slug: "status-rilis-botforge",
+    title: "Status rilis Botforge",
+    titleEn: "Botforge release status",
+    category: "proyek",
+    summary: "Membedakan dokumentasi eksperimen, prototipe yang diuji, dan bot produksi yang benar-benar dirilis.",
+    summaryEn: "Distinguish experiment notes, tested prototypes, and bots that have actually been released.",
+    body: [
+      "Botforge saat ini berada pada tahap eksperimental. Halaman proyek mencatat arah arsitektur dan utilitas yang sedang dikerjakan.",
+      "Entri berlabel eksperimen atau prototipe bukan layanan bot publik dan tidak menjamin uptime, dukungan, atau integrasi pihak ketiga.",
+      "Bot hanya boleh diberi status Released setelah tersedia paket atau repository rilis, instruksi instalasi yang dapat diikuti, versi yang dapat diverifikasi, dan catatan perubahan.",
+      "Gunakan halaman proyek untuk melihat status terbaru. Jangan mengirim token bot, webhook secret, atau credential ke formulir dukungan."
+    ],
+    bodyEn: [
+      "Botforge is currently experimental. Its project page documents architecture decisions and utilities under development.",
+      "An entry labeled experiment or prototype is not a public bot service and does not imply uptime, support, or a third-party integration.",
+      "A bot should only be marked Released when a release package or repository, usable installation instructions, a verifiable version, and release notes are available.",
+      "Use the project page for the current status. Never submit bot tokens, webhook secrets, or credentials through the support form."
+    ],
+  },
+  {
     slug: "formulir-kontak",
     title: "Mengirim pesan lewat formulir",
     titleEn: "Sending a note through the contact form",

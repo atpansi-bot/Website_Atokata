@@ -12,6 +12,16 @@ import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const SOURCE_FRESHNESS_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
+
+function classifySourceFreshness(sourceUpdatedAt, now = new Date()) {
+  if (!sourceUpdatedAt) return "unavailable";
+  const timestamp = Date.parse(sourceUpdatedAt);
+  if (!Number.isFinite(timestamp)) return "unavailable";
+  const age = now.getTime() - timestamp;
+  if (age < -5 * 60 * 1000) return "unavailable";
+  return age <= SOURCE_FRESHNESS_WINDOW_MS ? "live" : "stale";
+}
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const snapshotsDir = join(root, "src/data/walkthruism/snapshots");
 const publicSnapshotsDir = join(root, "public/walkthruism/data/snapshots");
@@ -57,8 +67,8 @@ export async function saveValidatedSnapshot({
   }
 
   const now = new Date().toISOString();
-  const sourceUpdatedAt = stages.sourceUpdatedAt || stages.sourceModifiedAt || now;
-  const datasetVersion = stages.datasetVersion || `2026.09.${games.length}`;
+  const sourceUpdatedAt = stages.sourceUpdatedAt || stages.sourceModifiedAt || null;
+  const datasetVersion = stages.datasetVersion || `snapshot-${games.length}g`;
 
   const metadata = {
     generatedAt: now,
@@ -70,7 +80,7 @@ export async function saveValidatedSnapshot({
     source,
     stages,
     status: "valid",
-    freshness: "live",
+    freshness: classifySourceFreshness(sourceUpdatedAt, new Date(now)),
     isSnapshotFallback: false,
     itemCounts: {
       games: games.length,
@@ -106,15 +116,20 @@ export async function saveValidatedSnapshot({
     generatedAt: now,
     sourceUpdatedAt,
     datasetVersion,
-    freshness: "live",
+    freshness: classifySourceFreshness(sourceUpdatedAt, new Date(now)),
     isSnapshotFallback: false,
-    sourceStatus: "ok",
+    sourceStatus: classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "live" ? "ok" : classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "stale" ? "stale" : "partial",
     primarySource: source,
     lastCheckedAt: now,
     lastValidatedAt: now,
     snapshotTimestamp: now,
     itemCounts: metadata.itemCounts,
-    warning: null,
+    warning:
+      classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "stale"
+        ? `The latest verifiable source update is ${sourceUpdatedAt}; it is older than the 14-day freshness window.`
+        : classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "unavailable"
+          ? "No verifiable upstream source timestamp was recorded."
+          : null,
   };
 
   await writeFile(FRESHNESS_FILE, JSON.stringify(freshnessMeta, null, 2), "utf8");
@@ -149,7 +164,7 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
       if (Array.isArray(games) && games.length > 0) {
         const savedAt = parsed.metadata?.savedAt || parsed.savedAt || new Date().toISOString();
         const now = new Date().toISOString();
-        const sourceUpdatedAt = parsed.metadata?.sourceUpdatedAt || parsed.sourceUpdatedAt || savedAt;
+        const sourceUpdatedAt = parsed.metadata?.sourceUpdatedAt || parsed.sourceUpdatedAt || null;
         const datasetVersion = parsed.metadata?.datasetVersion || parsed.datasetVersion || `snapshot-${games.length}g`;
         const freshness = {
           generatedAt: now,
@@ -199,7 +214,7 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
         const now = new Date().toISOString();
         const freshness = {
           generatedAt: now,
-          sourceUpdatedAt: now,
+          sourceUpdatedAt: null,
           datasetVersion: `snapshot-seed-${parsed.games.length}g`,
           freshness: "snapshot-fallback",
           isSnapshotFallback: true,
@@ -225,7 +240,7 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
           genres: parsed.genres || [],
           platforms: parsed.platforms || [],
           characters: [],
-          metadata: { generatedAt: now, sourceUpdatedAt: now, datasetVersion: `snapshot-seed-${parsed.games.length}g`, savedAt: now, source: "source-seed" },
+          metadata: { generatedAt: now, sourceUpdatedAt: null, datasetVersion: `snapshot-seed-${parsed.games.length}g`, savedAt: now, source: "source-seed" },
           freshness,
         };
       }
@@ -243,7 +258,7 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
       if (Array.isArray(parsed.games) && parsed.games.length > 0) {
         const now = new Date().toISOString();
         const savedAt = parsed.stats?.generatedAt || now;
-        const sourceUpdatedAt = parsed.stats?.sourceUpdatedAt || parsed.meta?.sourceUpdatedAt || savedAt;
+        const sourceUpdatedAt = parsed.stats?.sourceUpdatedAt || parsed.meta?.sourceUpdatedAt || null;
         const datasetVersion = parsed.stats?.datasetVersion || parsed.meta?.datasetVersion || `snapshot-catalog-${parsed.games.length}g`;
         const freshness = {
           generatedAt: now,
@@ -290,11 +305,24 @@ export async function loadValidatedSnapshot(failureReason = "upstream source una
  */
 export async function writeFreshnessMetadata(freshness) {
   const now = new Date().toISOString();
+  const sourceUpdatedAt = freshness.sourceUpdatedAt ?? null;
+  const derivedFreshness = freshness.isSnapshotFallback
+    ? "snapshot-fallback"
+    : classifySourceFreshness(sourceUpdatedAt, new Date(now));
   const payload = {
-    generatedAt: freshness.generatedAt || now,
-    sourceUpdatedAt: freshness.sourceUpdatedAt || freshness.lastValidatedAt || freshness.snapshotTimestamp || now,
-    datasetVersion: freshness.datasetVersion || (freshness.itemCounts?.games ? `2026.09.${freshness.itemCounts.games}` : "2026.09.18"),
     ...freshness,
+    generatedAt: freshness.generatedAt || now,
+    // Null means no verifiable upstream source timestamp exists.
+    sourceUpdatedAt,
+    freshness: derivedFreshness,
+    sourceStatus: freshness.isSnapshotFallback
+      ? "unavailable"
+      : derivedFreshness === "live"
+        ? "ok"
+        : derivedFreshness === "stale"
+          ? "stale"
+          : "partial",
+    datasetVersion: freshness.datasetVersion || (freshness.itemCounts?.games ? `snapshot-${freshness.itemCounts.games}g` : "snapshot-unknown"),
   };
   await mkdir(publicDataDir, { recursive: true });
   await mkdir(generatedDir, { recursive: true });

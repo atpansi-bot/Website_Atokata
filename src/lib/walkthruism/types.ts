@@ -123,7 +123,7 @@ export type WtSearchFilters = {
 
 export interface WtFreshnessInfo {
   generatedAt?: string;
-  sourceUpdatedAt?: string;
+  sourceUpdatedAt?: string | null;
   datasetVersion?: string;
   freshness?: "live" | "snapshot-fallback" | "stale" | "unavailable";
   isSnapshotFallback?: boolean;
@@ -148,4 +148,24 @@ export interface WtStats extends WtFreshnessInfo {
   platforms: number;
   identity?: string;
   pipeline?: string;
+  dataQuality?: {
+    requiredFields: string[];
+    games: {
+      total: number;
+      completeRecords: number;
+      incompleteRecords: number;
+      completePercent: number;
+      fieldCoverage: Record<string, { present: number; missing: number; percent: number }>;
+    };
+    optionalFields: {
+      releaseDate: { available: number; unavailable: number; unavailableSlugs: string[]; note: string };
+      engine: { available: number; unavailable: number; unavailableSlugs: string[] };
+      tags: { available: number; unavailable: number; unavailableSlugs: string[] };
+      description: { available: number; unavailable: number; unavailableSlugs: string[]; note: string };
+      alternativeTitles: { available: number; unavailable: number; unavailableSlugs: string[] };
+      officialWebsite: { available: number; unavailable: number; unavailableSlugs: string[] };
+      metacritic: { available: number; unavailable: number; unavailableSlugs: string[]; note: string };
+    };
+    guides: { total: number; withActionableSections: number; withReferences: number };
+  };
 }

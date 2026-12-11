@@ -153,6 +153,14 @@ export default defineConfig(({ command, isPreview }) => ({
     host: "127.0.0.1",
     port: 8081,
     strictPort: true,
+    // Only the Atokata hostnames are trusted by the local multi-site QA preview.
+    // Keep Vite's DNS-rebinding protection enabled; do not use allowedHosts: true.
+    allowedHosts: [
+      "atokata.my.id",
+      "help.atokata.my.id",
+      "botforge.atokata.my.id",
+      "walkthruism.atokata.my.id",
+    ],
   },
   resolve: { tsconfigPaths: true },
   build: {

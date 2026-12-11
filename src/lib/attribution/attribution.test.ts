@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   DATASET_VERSION,
+  CURRENT_DATASET_CYCLE,
   formatDatasetVersion,
   isValidDatasetVersion,
   getDatasetVersion,
@@ -15,15 +16,15 @@ import {
 import { getEntityLegalMetadata, KNOWN_LEGAL_METADATA } from "../../data/attribution.ts";
 import { withDatasetVersion } from "../walkthruism/data-loader.ts";
 
-test("Dataset Versioning - follows 2026.09.x pattern deterministically", () => {
-  assert.ok(isValidDatasetVersion(DATASET_VERSION), `Expected ${DATASET_VERSION} to match 2026.09.x`);
+test("Dataset Versioning - follows the generated cycle and content revision", () => {
+  assert.ok(isValidDatasetVersion(DATASET_VERSION), `Expected ${DATASET_VERSION} to match YYYY.MM.revision`);
   assert.equal(getDatasetVersion(), DATASET_VERSION);
-  assert.equal(formatDatasetVersion("18"), "2026.09.18");
-  assert.equal(formatDatasetVersion(65), "2026.09.65");
+  assert.equal(formatDatasetVersion("18"), `${CURRENT_DATASET_CYCLE}.18`);
+  assert.equal(formatDatasetVersion(65), `${CURRENT_DATASET_CYCLE}.65`);
   assert.equal(isValidDatasetVersion("2026.09.1"), true);
   assert.equal(isValidDatasetVersion("2026.09.build-65g"), true);
   assert.equal(isValidDatasetVersion("v1.0.0"), false);
-  assert.equal(isValidDatasetVersion("2025.01.1"), false);
+  assert.equal(isValidDatasetVersion("2025.01.1"), true);
 });
 
 test("Source Attribution - validates mandatory attribution attributes", () => {

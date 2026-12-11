@@ -1,0 +1,124 @@
+name: Public Performance and Accessibility Audits
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - chore/ecosystem-quality-hardening-2026-12
+    paths:
+      - ".github/workflows/public-quality-audits.yml"
+      - "scripts/observability/**"
+      - "scripts/security/public-header-audit.mjs"
+      - "src/**"
+      - "server/**"
+      - "vercel.json"
+      - "vite.config.ts"
+      - "package.json"
+      - "bun.lock"
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-quality-audits
+  cancel-in-progress: true
+
+jobs:
+  public-headers:
+    name: Public domain, canonical and security headers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Build the current branch for header testing
+        run: bun run build
+      - name: Map public hostnames to the local preview
+        run: |
+          echo "127.0.0.1 atokata.my.id help.atokata.my.id botforge.atokata.my.id walkthruism.atokata.my.id" | sudo tee -a /etc/hosts
+      - name: Start the built application
+        run: node scripts/preview.mjs restart
+      - name: Audit branch host routing and response headers
+        env:
+          AUDIT_LOCAL: "true"
+          AUDIT_LOCAL_PORT: "8081"
+        run: node scripts/security/public-header-audit.mjs
+      - name: Stop local preview
+        if: always()
+        run: node scripts/preview.mjs stop
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-domain-security-report
+          path: reports/security/
+          if-no-files-found: warn
+          retention-days: 30
+
+  pagespeed:
+    name: PageSpeed Insights and CrUX
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run mobile and desktop PageSpeed checks
+        env:
+          PSI_API_KEY: ${{ secrets.PSI_API_KEY }}
+        run: node scripts/observability/pagespeed-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pagespeed-crux-report
+          path: reports/pagespeed/
+          if-no-files-found: warn
+          retention-days: 30
+
+  accessibility:
+    name: WCAG 2.2 AA automated scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
+      - name: Install Chromium
+        run: bunx playwright install --with-deps chromium
+      - name: Build the current branch for local browser testing
+        run: bun run build
+      - name: Map public hostnames to the local preview
+        run: |
+          echo "127.0.0.1 atokata.my.id help.atokata.my.id botforge.atokata.my.id walkthruism.atokata.my.id" | sudo tee -a /etc/hosts
+      - name: Start the built application
+        run: node scripts/preview.mjs restart
+      - name: Scan branch build at mobile and desktop sizes
+        env:
+          AUDIT_LOCAL: "true"
+          AUDIT_LOCAL_PORT: "8081"
+        run: node scripts/observability/accessibility-audit.mjs
+      - name: Stop local preview
+        if: always()
+        run: node scripts/preview.mjs stop
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wcag-axe-report
+          path: reports/accessibility/
+          if-no-files-found: warn
+          retention-days: 30

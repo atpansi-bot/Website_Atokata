@@ -18,7 +18,7 @@ export const subdomains = {
     url: "https://walkthruism.atokata.my.id",
     path: "/walkthruism",
     brand: "Walkthruism",
-    tagline: "Global Video Game Database, Guide, Archive & Interactive Analysis Platform.",
+    tagline: "A structured game catalog, source-linked guides, and a growing reference archive.",
   },
   botforge: {
     host: "botforge.atokata.my.id",

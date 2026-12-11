@@ -15,28 +15,15 @@ export interface GuideSummary {
   gameTitle?: string;
 }
 
-const allGuides: GuideSummary[] = (catalog.guides || []).map((g: any) => {
-  let matchedGameSlug = g.gameSlug || "";
-  if (!matchedGameSlug) {
-    if (g.slug.startsWith("elden-ring")) matchedGameSlug = "elden-ring";
-    else if (g.slug.startsWith("hollow-knight")) matchedGameSlug = "hollow-knight";
-    else if (g.slug.startsWith("celeste")) matchedGameSlug = "celeste";
-    else if (g.slug.startsWith("botw")) matchedGameSlug = "the-legend-of-zelda-breath-of-the-wild";
-    else if (g.slug.startsWith("persona-5")) matchedGameSlug = "persona-5-royal";
-    else if (g.slug.startsWith("hades")) matchedGameSlug = "hades";
-    else if (g.slug.startsWith("re4")) matchedGameSlug = "resident-evil-4";
-    else if (g.slug.startsWith("slay-the-spire")) matchedGameSlug = "slay-the-spire";
-  }
-  return {
-    slug: g.slug,
-    title: g.title,
-    summary: g.summary || "",
-    difficulty: g.difficulty || "normal",
-    content_kind: g.content_kind || "guide",
-    gameSlug: matchedGameSlug,
-    gameTitle: g.gameTitle || "",
-  };
-});
+const allGuides: GuideSummary[] = (catalog.guides || []).map((g: any) => ({
+  slug: g.slug,
+  title: g.title,
+  summary: g.summary || "",
+  difficulty: g.difficulty || "normal",
+  content_kind: g.content_kind || "guide",
+  gameSlug: g.gameSlug || "",
+  gameTitle: g.gameTitle || "",
+}));
 
 export function listAllGuides(): GuideSummary[] {
   return allGuides;

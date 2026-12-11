@@ -12,7 +12,8 @@
  *
  * On external failure: use snapshot / mark unavailable — never invent rows.
  */
-import { readFile, writeFile, mkdir, access, readdir, stat } from "node:fs/promises";
+import { readFile, writeFile, mkdir, access, readdir } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { parseGuideMarkdown } from "./parse-guide-md.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,12 +23,33 @@ import {
   writeFreshnessMetadata,
 } from "./snapshot-manager.mjs";
 import { validateDataIntegrity } from "./validate-data-integrity.mjs";
+import { resolveGuideGameReference } from "./guide-relations.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const sourceDir = join(root, "src/data/walkthruism/source");
 const generatedDir = join(root, "src/data/walkthruism/generated");
 const publicData = join(root, "public/walkthruism/data");
 const mdGuidesDir = join(root, "content/guides");
+
+const SOURCE_FRESHNESS_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
+
+function classifySourceFreshness(sourceUpdatedAt, now = new Date()) {
+  if (!sourceUpdatedAt) return "unavailable";
+  const timestamp = Date.parse(sourceUpdatedAt);
+  if (!Number.isFinite(timestamp)) return "unavailable";
+  const age = now.getTime() - timestamp;
+  if (age < -5 * 60 * 1000) return "unavailable";
+  return age <= SOURCE_FRESHNESS_WINDOW_MS ? "live" : "stale";
+}
+function createDatasetVersion({ games, genres, platforms, guides }) {
+  const digest = createHash("sha256")
+    .update(JSON.stringify({ games, genres, platforms, guides }))
+    .digest("hex")
+    .slice(0, 12);
+  const now = new Date();
+  const cycle = `${now.getUTCFullYear()}.${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
+  return `${cycle}.${digest}`;
+}
 
 function fail(msg) {
   console.error("[pipeline]", msg);
@@ -209,55 +231,48 @@ async function ingest() {
     }
   }
 
-  let sourceUpdatedAt = null;
-  const sourceCandidates = [
-    join(sourceDir, "games.json"),
-    join(sourceDir, "games.csv"),
-    join(sourceDir, "guides.json"),
-    join(sourceDir, "genres.json"),
-    join(sourceDir, "platforms.json"),
-    join(root, "src/data/walkthruism/source.json"),
-  ];
+  // Only publish a source timestamp when the source itself recorded one.
+  // File mtimes are deliberately excluded because CI checkout times are not source update times.
+  const recordedSourceDates = [];
+  const addRecordedDate = (value) => {
+    if (typeof value !== "string" || !value.trim()) return;
+    const timestamp = Date.parse(value);
+    if (Number.isFinite(timestamp)) recordedSourceDates.push(new Date(timestamp).toISOString());
+  };
 
-  for (const p of sourceCandidates) {
-    if (await exists(p)) {
-      try {
-        const s = await stat(p);
-        const mtimeIso = s.mtime.toISOString();
-        if (!sourceUpdatedAt || Date.parse(mtimeIso) > Date.parse(sourceUpdatedAt)) {
-          sourceUpdatedAt = mtimeIso;
-        }
-      } catch {}
+  for (const metadataPath of [
+    join(sourceDir, "fetch-metadata.json"),
+    join(sourceDir, "google-sheets-latest.json"),
+  ]) {
+    if (!(await exists(metadataPath))) continue;
+    try {
+      const metadata = await readJson(metadataPath);
+      addRecordedDate(metadata.fetchedAt);
+      addRecordedDate(metadata.updatedAt);
+      addRecordedDate(metadata.syncedAt);
+      addRecordedDate(metadata.metadata?.fetchedAt);
+      addRecordedDate(metadata.metadata?.updatedAt);
+      addRecordedDate(metadata.metadata?.syncedAt);
+      // Fixture spreadsheet IDs are not production source evidence.
+      if (metadata.metadata?.spreadsheetId && /test|example|placeholder/i.test(metadata.metadata.spreadsheetId)) recordedSourceDates.pop();
+    } catch (error) {
+      console.warn(`[pipeline:metadata] unable to read ${metadataPath}: ${error.message}`);
     }
   }
 
-  for (const g of gamesRaw || []) {
-    const u = g.updated_at || g.updatedAt || g.modifiedAt;
-    if (u) {
-      const ms = Date.parse(u);
-      if (!isNaN(ms) && (!sourceUpdatedAt || ms > Date.parse(sourceUpdatedAt))) {
-        sourceUpdatedAt = new Date(ms).toISOString();
-      }
-    }
-  }
-  for (const g of guides || []) {
-    const u = g.updated_at || g.updatedAt || g.modifiedAt;
-    if (u) {
-      const ms = Date.parse(u);
-      if (!isNaN(ms) && (!sourceUpdatedAt || ms > Date.parse(sourceUpdatedAt))) {
-        sourceUpdatedAt = new Date(ms).toISOString();
-      }
-    }
+  for (const row of [...(gamesRaw || []), ...(guides || [])]) {
+    addRecordedDate(row.updated_at);
+    addRecordedDate(row.updatedAt);
+    addRecordedDate(row.modifiedAt);
   }
 
-  if (isSnapshotFallback && snapshotTimestamp) {
-    sourceUpdatedAt = snapshotTimestamp;
-  }
-  if (!sourceUpdatedAt) {
-    sourceUpdatedAt = new Date().toISOString();
-  }
+  if (isSnapshotFallback) addRecordedDate(snapshotTimestamp);
+  const sourceUpdatedAt = recordedSourceDates.length
+    ? recordedSourceDates.sort().at(-1)
+    : null;
+
   stages.sourceUpdatedAt = sourceUpdatedAt;
-  stages.datasetVersion = stages.datasetVersion || `2026.09.${gamesRaw ? gamesRaw.length : 18}`;
+  stages.datasetVersion = createDatasetVersion({ games: gamesRaw || [], genres, platforms, guides });
 
   return { gamesRaw, genres, platforms, guides, stages };
 
@@ -276,6 +291,16 @@ async function validate(gamesRaw, genres = [], platforms = [], guides = []) {
     if (!id) errors.push(`${ctx}: missing id`);
     if (!slug) errors.push(`${ctx}: missing slug`);
     if (!title) errors.push(`${ctx}: missing title`);
+
+    const hasValue = (value) =>
+      value !== undefined &&
+      value !== null &&
+      value !== "" &&
+      (!Array.isArray(value) || value.length > 0);
+    for (const field of ["developer", "publisher", "summary", "genres", "platforms", "status", "contentVisibility"]) {
+      if (!hasValue(row[field])) errors.push(`${ctx} (${slug || id}): missing required field ${field}`);
+    }
+
     if (id && seenId.has(id)) errors.push(`${ctx}: duplicate id ${id}`);
     if (slug && seenSlug.has(slug)) errors.push(`${ctx}: duplicate slug ${slug}`);
     if (id) seenId.add(id);
@@ -371,7 +396,7 @@ function resolveRelations(games, genres, platforms, guides) {
       .filter(Boolean)
       .map((x) => ({ id: x.id, name: x.name, family: x.family || "" }));
     const relatedGuides = guides
-      .filter((x) => x.gameSlug === g.slug || x.game?.slug === g.slug)
+      .filter((x) => resolveGuideGameReference(x, games).slug === g.slug)
       .map((x) => ({
         slug: x.slug,
         title: x.title,
@@ -393,12 +418,9 @@ function resolveRelations(games, genres, platforms, guides) {
   for (const g of guides) {
     const slug = g.slug;
     if (!slug) continue;
-    const gameSlug = g.gameSlug || g.game?.slug || "";
-    const gameTitle =
-      g.gameTitle ||
-      games.find((x) => x.slug === gameSlug)?.title ||
-      g.game?.title ||
-      "";
+    const gameReference = resolveGuideGameReference(g, games);
+    const gameSlug = gameReference.slug;
+    const gameTitle = g.gameTitle || gameReference.title || "";
     guidesBySlug[slug] = {
       id: g.id || slug,
       slug,
@@ -531,8 +553,81 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
 
   const isSnapshotFallback = Boolean(stages.isSnapshotFallback);
   const now = new Date().toISOString();
-  const sourceUpdatedAt = stages.sourceUpdatedAt || stages.snapshotTimestamp || now;
-  const datasetVersion = stages.datasetVersion || `2026.09.${games.length}`;
+  const sourceUpdatedAt = stages.sourceUpdatedAt || null;
+  const datasetVersion = stages.datasetVersion || createDatasetVersion({ games, genres, platforms, guides });
+
+  const requiredGameFields = [
+    "id", "slug", "title", "release_year", "developer", "publisher",
+    "summary", "genres", "platforms", "status", "contentVisibility",
+  ];
+  const hasValue = (value) =>
+    value !== undefined &&
+    value !== null &&
+    value !== "" &&
+    (!Array.isArray(value) || value.length > 0);
+  const fieldCoverage = Object.fromEntries(
+    requiredGameFields.map((field) => {
+      const present = games.filter((game) => hasValue(game[field])).length;
+      return [field, {
+        present,
+        missing: games.length - present,
+        percent: games.length ? Math.round((present / games.length) * 1000) / 10 : 0,
+      }];
+    }),
+  );
+  const completeGameRecords = games.filter((game) =>
+    requiredGameFields.every((field) => hasValue(game[field])),
+  ).length;
+  const optionalCoverage = (fieldNames) => {
+    const availableSlugs = games
+      .filter((game) => fieldNames.some((field) => hasValue(game[field])))
+      .map((game) => game.slug);
+    return {
+      available: availableSlugs.length,
+      unavailable: games.length - availableSlugs.length,
+      unavailableSlugs: games.filter((game) => !fieldNames.some((field) => hasValue(game[field]))).map((game) => game.slug),
+    };
+  };
+  const dataQuality = {
+    requiredFields: requiredGameFields,
+    games: {
+      total: games.length,
+      completeRecords: completeGameRecords,
+      incompleteRecords: games.length - completeGameRecords,
+      completePercent: games.length ? Math.round((completeGameRecords / games.length) * 1000) / 10 : 0,
+      fieldCoverage,
+    },
+    optionalFields: {
+      releaseDate: {
+        ...optionalCoverage(["release_date", "releaseDate"]),
+        note: "A release year is recorded separately; a missing full release date is not inferred.",
+      },
+      engine: optionalCoverage(["engine", "engines"]),
+      tags: optionalCoverage(["tags"]),
+      description: {
+        ...optionalCoverage(["description"]),
+        note: "The required summary is kept separate from a longer description.",
+      },
+      alternativeTitles: optionalCoverage(["alternativeTitles", "alternative_titles"]),
+      officialWebsite: optionalCoverage(["officialWebsite", "official_website", "website"]),
+      metacritic: {
+        ...optionalCoverage(["metacritic"]),
+        note: "Missing third-party ratings remain null; they are never inferred or replaced with zero.",
+      },
+    },
+    guides: {
+      total: guides.length,
+      withActionableSections: guides.filter((guide) => Array.isArray(guide.sections) && guide.sections.some((section) => String(section.body || "").trim().length > 0)).length,
+      withReferences: guides.filter((guide) => Array.isArray(guide.sources) && guide.sources.some((source) => source.href)).length,
+    },
+  };
+
+  const sourceFreshness = classifySourceFreshness(sourceUpdatedAt, new Date(now));
+  const freshnessWarning = sourceFreshness === "stale"
+    ? `The latest verifiable source update is ${sourceUpdatedAt}; it is older than the 14-day freshness window.`
+    : sourceFreshness === "unavailable"
+      ? "No verifiable upstream source update timestamp was recorded for this build."
+      : null;
 
   const stats = {
     games: games.length,
@@ -542,14 +637,16 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
     generatedAt: now,
     sourceUpdatedAt,
     datasetVersion,
-    identity: "Global Video Game Database, Guide, Archive & Interactive Analysis Platform",
+    identity: "Structured Video Game Catalog & Guide Archive",
     pipeline: "ingest→validate→normalize→relations→index→static",
     ingestionSource: stages.source,
-    freshness: isSnapshotFallback ? "snapshot-fallback" : "live",
+    freshness: isSnapshotFallback ? "snapshot-fallback" : sourceFreshness,
+    freshnessWindowDays: 14,
     isSnapshotFallback,
     snapshotTimestamp: stages.snapshotTimestamp || null,
-    sourceStatus: isSnapshotFallback ? "unavailable" : "ok",
-    warning: stages.warning || null,
+    sourceStatus: isSnapshotFallback ? "unavailable" : sourceFreshness === "live" ? "ok" : sourceFreshness === "stale" ? "stale" : "partial",
+    warning: stages.warning || freshnessWarning,
+    dataQuality,
   };
 
   const catalog = {
@@ -557,21 +654,25 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
       generatedAt: stats.generatedAt,
       sourceUpdatedAt: stats.sourceUpdatedAt,
       datasetVersion: stats.datasetVersion,
+      dataQuality: stats.dataQuality,
     },
     stats,
     genres,
     platforms,
     games,
     gamesBySlug,
-    guides: guides.map((g) => ({
-      slug: g.slug,
-      title: g.title,
-      summary: g.summary,
-      difficulty: g.difficulty || "normal",
-      content_kind: g.content_kind || "guide",
-      gameTitle: g.gameTitle || g.game?.title || "",
-      gameSlug: g.gameSlug || g.game?.slug || "",
-    })),
+    guides: guides.map((g) => {
+      const game = resolveGuideGameReference(g, games);
+      return {
+        slug: g.slug,
+        title: g.title,
+        summary: g.summary,
+        difficulty: g.difficulty || "normal",
+        content_kind: g.content_kind || "guide",
+        gameTitle: g.gameTitle || game.title || "",
+        gameSlug: game.slug,
+      };
+    }),
     guidesBySlug,
     byGenre,
     byPlatform,
@@ -579,6 +680,7 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
   };
 
   await writeFile(join(generatedDir, "catalog.json"), JSON.stringify(catalog));
+  await writeFile(join(generatedDir, "data-quality.json"), JSON.stringify(dataQuality, null, 2) + "\n");
   await writeFile(
     join(generatedDir, "catalog.ts"),
     `/* auto-generated by scripts/walkthruism/pipeline.mjs */\nimport catalog from "./catalog.json";\nexport default catalog;\nexport type WalkthruismCatalog = typeof catalog;\n`,
@@ -606,6 +708,7 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
   await writeFile(join(publicData, "by-genre.json"), JSON.stringify(byGenre));
   await writeFile(join(publicData, "by-platform.json"), JSON.stringify(byPlatform));
   await writeFile(join(publicData, "stats.json"), JSON.stringify(stats));
+  await writeFile(join(publicData, "data-quality.json"), JSON.stringify(dataQuality, null, 2));
   await writeFile(join(publicData, "genres.json"), JSON.stringify(genres, null, 2));
   await writeFile(join(publicData, "platforms.json"), JSON.stringify(platforms, null, 2));
   await writeFile(join(sourceDir, "games.json"), JSON.stringify(games, null, 2) + "\n");

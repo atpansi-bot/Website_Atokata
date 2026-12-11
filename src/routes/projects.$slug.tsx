@@ -69,7 +69,7 @@ function ProjectDetail() {
         eyebrow={`${project.category} · ${t.common.updated} ${formatDate(project.lastUpdate, lang)}`}
         title={project.name}
         description={project.displayDescription}
-        actions={<Badge tone="ok">{project.statusText}</Badge>}
+        actions={<Badge tone={project.releaseStage === "experimental" ? "warn" : "ok"}>{project.releaseStageText}</Badge>}
       />
 
       <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">

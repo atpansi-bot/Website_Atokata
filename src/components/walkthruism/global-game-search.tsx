@@ -424,7 +424,12 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
               inputMode="numeric"
             />
           </div>
-          <select className={inputClass} value={status} onChange={(e) => setStatus(e.target.value)}>
+          <select
+            className={inputClass}
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            aria-label="Filter by game status"
+          >
             <option value="">Status</option>
             <option value="released">Released</option>
             <option value="early-access">Early access</option>
@@ -447,7 +452,12 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
               inputMode="numeric"
             />
           </div>
-          <select className={inputClass} value={business} onChange={(e) => setBusiness(e.target.value)}>
+          <select
+            className={inputClass}
+            value={business}
+            onChange={(e) => setBusiness(e.target.value)}
+            aria-label="Filter by business model"
+          >
             <option value="">Business model</option>
             {(businessModels as { id: string; name: string }[]).map((b) => (
               <option key={b.id} value={b.name}>
@@ -571,7 +581,7 @@ export function GlobalGameSearch({ genres, platforms, initialSearch = {} }: Prop
 
       <p className="mt-3 text-sm text-muted-foreground" aria-live="polite" data-testid="filter-count">
         {formatGamesFound(results.length)}
-        <span className="text-muted-foreground/80">
+        <span className="text-muted-foreground">
           {" "}
           · of {new Intl.NumberFormat("en-US").format(all.length)} indexed
         </span>

@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: "bun"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "07:00"
+      timezone: "Asia/Jakarta"
+    open-pull-requests-limit: 10
+    groups:
+      frontend-toolchain:
+        patterns:
+          - "vite"
+          - "@vitejs/*"
+          - "@tanstack/*"
+          - "typescript"
+          - "typescript-eslint"
+          - "eslint"
+      auth-and-security:
+        patterns:
+          - "better-auth"
+          - "@better-auth/*"
+          - "jose"
+          - "zod"
+          - "cross-spawn"
+          - "minimatch"
+          - "seroval"
+          - "source-map-js"

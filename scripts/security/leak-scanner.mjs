@@ -3,7 +3,7 @@
  * AUTOMATED SECRET LEAK SCANNER
  *
  * Pre-deployment security boundary enforcement.
- * Scans client-accessible bundles, static assets, and generated files:
+ * Scans first-party source, client-accessible bundles, static assets, and generated files:
  *   - dist/
  *   - public/
  *   - src/data/walkthruism/generated/
@@ -24,19 +24,28 @@
  */
 
 import { readdir, readFile, stat } from "node:fs/promises";
-import { join, resolve, extname } from "node:path";
+import { basename, join, resolve, extname } from "node:path";
 import { existsSync } from "node:fs";
 
 // Directories to scan before deployment
 const DEFAULT_TARGET_DIRS = [
-  "dist",
-  "public",
-  "src/data/walkthruism/generated",
-  ".output",
+  // Scan the complete repository tree so deployment configuration and root
+  // environment files are covered as well as source and generated assets.
+  ".",
 ];
 
 // File extensions to scan
 const SCANNABLE_EXTENSIONS = new Set([
+  ".tsx",
+  ".jsx",
+  ".sql",
+  ".yml",
+  ".yaml",
+  ".toml",
+  ".sh",
+  ".md",
+  ".properties",
+  ".kts",
   ".js",
   ".mjs",
   ".cjs",
@@ -54,7 +63,6 @@ const IGNORED_DIRS = new Set([
   "node_modules",
   ".git",
   ".vite",
-  "scripts/security",
 ]);
 
 // Leak detection rules (Regex patterns)
@@ -77,7 +85,12 @@ export const LEAK_RULES = [
   {
     id: "CLIENT_SECRET_VALUE",
     description: "OAuth or API client_secret assignment with value",
-    regex: /(?:client_secret|clientSecret)\s*[:=]\s*["'][a-zA-Z0-9_.-]{8,}["']/i,
+    regex: /(?:\b[A-Z0-9_]*CLIENT_SECRET\b|\bclientSecret\b|\bclient_secret\b)\s*[:=]\s*["'][a-zA-Z0-9_.-]{8,}["']/i,
+  },
+  {
+    id: "ENV_SECRET_ASSIGNMENT",
+    description: "Unquoted secret assignment in an environment file",
+    regex: /^\s*[A-Z0-9_]*(?:SECRET|TOKEN|API_KEY|PASSWORD|PRIVATE_KEY)[A-Z0-9_]*\s*=\s*[^\s#'"]{8,}\s*$/i,
   },
   {
     id: "WEBHOOK_SECRET_VALUE",
@@ -123,7 +136,7 @@ async function collectFiles(dirPath, fileList = []) {
       }
     } else if (entry.isFile()) {
       const ext = extname(entry.name).toLowerCase();
-      if (SCANNABLE_EXTENSIONS.has(ext)) {
+      if (entry.name.startsWith(".env") || SCANNABLE_EXTENSIONS.has(ext)) {
         fileList.push(fullPath);
       }
     }
@@ -167,7 +180,9 @@ export function scanContent(content, filePath) {
     // Skip comments in source maps or schema descriptions
     if (line.trim().startsWith("//") && line.includes("eslint-disable")) continue;
 
+    const isEnvironmentFile = /(^|\/)\.env(?:\.[^/]+)?$/.test(filePath);
     for (const rule of LEAK_RULES) {
+      if (rule.id === "ENV_SECRET_ASSIGNMENT" && !isEnvironmentFile) continue;
       if (rule.regex.test(line)) {
         const match = line.match(rule.regex);
         const matchedSnippet = match ? match[0] : line.trim();
@@ -198,11 +213,15 @@ export async function runLeakScanner(customDirs) {
     await collectFiles(resolved, allFiles);
   }
 
+  // Overlapping roots and symlinks/aliases must never inflate coverage or
+  // cause a file to be scanned more than once.
+  const uniqueFiles = [...new Set(allFiles)];
   const allFindings = [];
 
-  for (const filePath of allFiles) {
-    // Skip self scanner script file
-    if (filePath.includes("leak-scanner")) continue;
+  for (const filePath of uniqueFiles) {
+    // Skip only this scanner implementation; its tests and all other scripts
+    // remain in scope so credentials cannot hide in test or automation code.
+    if (basename(filePath) === "leak-scanner.mjs") continue;
 
     try {
       const stats = await stat(filePath);
@@ -220,7 +239,7 @@ export async function runLeakScanner(customDirs) {
   }
 
   return {
-    scannedFilesCount: allFiles.length,
+    scannedFilesCount: uniqueFiles.length,
     findings: allFindings,
   };
 }
@@ -229,12 +248,12 @@ export async function runLeakScanner(customDirs) {
 if (process.argv[1] && process.argv[1].endsWith("leak-scanner.mjs")) {
   console.log("=================================================");
   console.log("🔒 AUTOMATED SECRET LEAK SCANNER");
-  console.log("Pre-deployment client-bundle security scan");
+  console.log("Pre-deployment repository and asset security scan");
   console.log("=================================================");
 
   runLeakScanner().then(({ scannedFilesCount, findings }) => {
     if (findings.length > 0) {
-      console.error("\n❌ [BUILD FAILURE] Detected secret or credential leaks in client-accessible assets!");
+      console.error("\n❌ [BUILD FAILURE] Detected secret or credential leaks in first-party source or deployment assets!");
       console.error(`Total violations: ${findings.length}\n`);
 
       findings.forEach((f, idx) => {
@@ -243,10 +262,10 @@ if (process.argv[1] && process.argv[1].endsWith("leak-scanner.mjs")) {
         console.error(`     Preview: ${f.preview}\n`);
       });
 
-      console.error("FATAL: Deployment aborted. Never leak private keys, tokens, or credentials to client bundles.");
+      console.error("FATAL: Deployment aborted. Never commit or ship private keys, tokens, or credentials.");
       process.exit(1);
     } else {
-      console.log(`\n✔ [LEAK SCAN PASSED] Clean! Scanned ${scannedFilesCount} client assets & generated files.`);
+      console.log(`\n✔ [LEAK SCAN PASSED] Clean! Scanned ${scannedFilesCount} unique source files and deployment assets.`);
       console.log("✔ 0 private keys, webhook secrets, or service-account credentials detected.\n");
       process.exit(0);
     }

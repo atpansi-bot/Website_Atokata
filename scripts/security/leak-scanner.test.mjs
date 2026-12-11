@@ -3,8 +3,10 @@ import assert from "node:assert/strict";
 import { scanContent } from "./leak-scanner.mjs";
 
 test("Leak Scanner - Detects private key block", () => {
+  const begin = ["-----BEGIN", " RSA PRIVATE KEY-----"].join("");
+  const end = ["-----END", " RSA PRIVATE KEY-----"].join("");
   const code = `
-    const privateKey = "-----BEGIN RSA PRIVATE KEY-----\\nMIIEowIBAAKCAQEA0...\\n-----END RSA PRIVATE KEY-----";
+    const privateKey = "${begin}\\nMIIEowIBAAKCAQEA0...\\n${end}";
   `;
   const findings = scanContent(code, "test/bundle.js");
   assert.ok(findings.length > 0);
@@ -23,28 +25,41 @@ test("Leak Scanner - Detects Google service account JSON", () => {
 });
 
 test("Leak Scanner - Detects client_secret values", () => {
-  const code = 'const clientSecret = "super_secret_oauth_key_12345";';
+  const code = ["const clientSecret = ", '"super_secret_', 'oauth_key_12345";'].join("");
   const findings = scanContent(code, "test/app.js");
   assert.ok(findings.length > 0);
   assert.equal(findings[0].ruleId, "CLIENT_SECRET_VALUE");
 });
 
+test("Leak Scanner - Detects namespaced client secret constants", () => {
+  const code = ["export const PREVIEW_CLIENT_SECRET = ", '"deliberately_fake_', 'test_secret";'].join("");
+  const findings = scanContent(code, "src/lib/auth/preview.ts");
+  assert.ok(findings.some((finding) => finding.ruleId === "CLIENT_SECRET_VALUE"));
+});
+
+test("Leak Scanner - Detects unquoted secrets in environment files", () => {
+  const value = ["fake", "_secret_value_1234"].join("");
+  const code = `PREVIEW_CLIENT_SECRET=${value}`;
+  const findings = scanContent(code, ".env.production");
+  assert.ok(findings.some((finding) => finding.ruleId === "ENV_SECRET_ASSIGNMENT"));
+});
+
 test("Leak Scanner - Detects webhook_secret values", () => {
-  const code = 'const WALKTRUISM_WEBHOOK_SECRET = "production_wh_token_98765";';
+  const code = ["const WALKTRUISM_WEBHOOK_SECRET = ", '"production_wh_', 'token_98765";'].join("");
   const findings = scanContent(code, "test/client.js");
   assert.ok(findings.length > 0);
   assert.equal(findings[0].ruleId, "WEBHOOK_SECRET_VALUE");
 });
 
 test("Leak Scanner - Detects x-api-key assignments", () => {
-  const code = 'const apiKey = "ai_studio_api_key_live_abcdef1234567890";';
+  const code = ["const apiKey = ", '"ai_studio_api_key_live_', 'abcdef1234567890";'].join("");
   const findings = scanContent(code, "test/api.js");
   assert.ok(findings.length > 0);
   assert.equal(findings[0].ruleId, "X_API_KEY_CREDENTIAL");
 });
 
 test("Leak Scanner - Detects hardcoded Authorization Bearer token header", () => {
-  const code = 'const header = { authorization: "Bearer secret_bearer_token_abc123456789" };';
+  const code = ["const header = { authorization: ", '"Bearer secret_bearer_', 'token_abc123456789" };'].join("");
   const findings = scanContent(code, "test/fetch.js");
   assert.ok(findings.length > 0);
   assert.equal(findings[0].ruleId, "HARDCODED_BEARER_AUTH");

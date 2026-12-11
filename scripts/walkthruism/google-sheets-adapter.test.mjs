@@ -136,7 +136,7 @@ test("Google Sheets - Adapter constructs and supports in-memory multiTab data", 
 });
 
 test("Google Sheets Webhook - Authentication and sync handler verification", async () => {
-  process.env.WALKTRUISM_WEBHOOK_SECRET = "test-secret-token-12345";
+  process.env.WALKTRUISM_WEBHOOK_SECRET = ["test-secret-", "token-12345"].join("");
 
   // 1. Missing header
   const reqUnauth = new Request("http://localhost/api/walkthruism/sync-sheets", {
@@ -156,7 +156,7 @@ test("Google Sheets Webhook - Authentication and sync handler verification", asy
   // 3. Valid token
   const reqValid = new Request("http://localhost/api/walkthruism/sync-sheets", {
     method: "POST",
-    headers: { Authorization: "Bearer test-secret-token-12345" },
+    headers: { Authorization: ["Bearer ", "test-secret-", "token-12345"].join("") },
   });
   const authRes3 = verifyWebhookAuth(reqValid);
   assert.equal(authRes3.authorized, true);
