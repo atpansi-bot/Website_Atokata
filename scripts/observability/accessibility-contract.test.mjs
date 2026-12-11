@@ -4,11 +4,12 @@ import { readFile } from "node:fs/promises";
 
 const readSource = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-const [faq, footer, gameSearch, queryBuilder] = await Promise.all([
+const [faq, footer, gameSearch, queryBuilder, viteConfig] = await Promise.all([
   readSource("../../src/routes/help.faq.tsx"),
   readSource("../../src/components/layout/footer.tsx"),
   readSource("../../src/components/walkthruism/global-game-search.tsx"),
   readSource("../../src/components/walkthruism/advanced-query-builder.tsx"),
+  readSource("../../vite.config.ts"),
 ]);
 
 test("Help FAQ uses valid semantic question and answer structure", () => {
@@ -53,4 +54,14 @@ test("dynamic query-builder controls have explicit accessible names", () => {
 test("catalog status and business-model filters have accessible names", () => {
   assert.match(gameSearch, /aria-label="Filter by game status"/);
   assert.match(gameSearch, /aria-label="Filter by business model"/);
+});
+
+
+test("local QA preview allows only the owned Atokata hostnames", () => {
+  assert.match(viteConfig, /allowedHosts:\s*\[/);
+  assert.match(viteConfig, /"atokata\.my\.id"/);
+  assert.match(viteConfig, /"help\.atokata\.my\.id"/);
+  assert.match(viteConfig, /"botforge\.atokata\.my\.id"/);
+  assert.match(viteConfig, /"walkthruism\.atokata\.my\.id"/);
+  assert.doesNotMatch(viteConfig, /allowedHosts:\s*true/);
 });
