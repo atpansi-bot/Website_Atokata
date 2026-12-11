@@ -35,7 +35,11 @@ export function getRequestSiteContext(request: Request): RequestSiteContext {
     // Retain the request URL host if a proxy supplied a malformed Host header.
   }
 
-  const requestedVariant = url.searchParams.get("site");
+  // Vercel uses ?site= only for host-aware robots.txt and sitemap.xml rewrites.
+  // Restrict this override to those endpoints so public query parameters cannot
+  // alter the canonical identity of ordinary pages.
+  const isSeoEndpoint = url.pathname === "/robots.txt" || url.pathname === "/sitemap.xml";
+  const requestedVariant = isSeoEndpoint ? url.searchParams.get("site") : null;
   const variant =
     requestedVariant && VALID_VARIANTS.has(requestedVariant as SiteVariant)
       ? (requestedVariant as SiteVariant)
