@@ -16,7 +16,7 @@ export const Route = createFileRoute("/projects/")({
     ...pageHead({
       title: "Projects & Technical Breakdown",
       description:
-        "Active systems and architecture notes in the Atokata ecosystem: Walkthruism and Botforge.",
+        "Project notes, implementation details, and release status for Walkthruism and Botforge.",
       path: "/projects",
     }),
     scripts: [
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/projects/")({
           "@type": "CollectionPage",
           name: `Projects · ${siteConfig.name}`,
           description:
-            "Active systems maintained under Atokata.",
+            "Projects maintained under Atokata, with release stage stated per project.",
           url: `${siteConfig.canonicalUrl}/projects`,
           mainEntity: {
             "@type": "ItemList",
@@ -100,7 +100,7 @@ function ProjectsIndex() {
                       </Link>
                     </h3>
                   </div>
-                  <Badge tone="ok">{project.statusText}</Badge>
+                  <Badge tone={project.releaseStage === "experimental" ? "warn" : "ok"}>{project.releaseStageText}</Badge>
                 </div>
 
                 <p className="mt-4 text-sm leading-relaxed text-foreground/90">
