@@ -78,7 +78,7 @@ function PrivacyPage() {
           <p>
             Situs di-host melalui Vercel. Infrastruktur hosting dan keamanan dapat memproses
             metadata teknis seperti alamat jaringan, waktu permintaan, informasi peramban, dan
-            informasi diagnostik sesuai kebijakan penyedia. Situs tidak menggunakan kuki pelacak.
+            informasi diagnostik sesuai kebijakan penyedia. Situs tidak menetapkan kuki pelacak sendiri; embed Instagram dapat menggunakan kuki atau teknologi serupa sesuai kebijakan Meta.
             Cache statistik eksternal dan penghitung pembatasan laju aplikasi disimpan sementara di
             memori. Pesan yang diteruskan mengikuti kebijakan retensi endpoint tujuan; Atokata tidak
             mengendalikan penyimpanan pada layanan tujuan tersebut.
@@ -159,7 +159,7 @@ function PrivacyPage() {
           <p>
             The site is hosted on Vercel. Hosting and security infrastructure may process technical
             metadata such as network address, request time, browser information, and diagnostic
-            information under the provider's policies. This site does not use tracking cookies.
+            information under the provider's policies. The site does not set its own tracking cookies; Instagram embeds may use cookies or similar technologies under Meta's policies.
             External-stat caches and application rate-limit counters are kept temporarily in
             memory. Forwarded messages are subject to the retention policy of the destination
             endpoint; Atokata does not control storage on that external service.
