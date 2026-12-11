@@ -6,10 +6,10 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const outputDir = resolve(root, "reports/security");
 const domains = [
-  { name: "Atokata", url: "https://atokata.my.id" },
-  { name: "Help Center", url: "https://help.atokata.my.id" },
-  { name: "Botforge", url: "https://botforge.atokata.my.id" },
-  { name: "Walkthruism", url: "https://walkthruism.atokata.my.id" },
+  { name: "Atokata", url: "https://atokata.my.id", routes: ["/projects", "/privacy"] },
+  { name: "Help Center", url: "https://help.atokata.my.id", routes: ["/faq", "/contact"] },
+  { name: "Botforge", url: "https://botforge.atokata.my.id", routes: [] },
+  { name: "Walkthruism", url: "https://walkthruism.atokata.my.id", routes: ["/games", "/guides"] },
 ];
 
 function extractCanonical(html) {
@@ -49,6 +49,8 @@ for (const domain of domains) {
     const xfo = read("x-frame-options");
     const referrer = read("referrer-policy");
     const permissions = read("permissions-policy");
+    const coop = read("cross-origin-opener-policy");
+    const dnsPrefetch = read("x-dns-prefetch-control");
 
     if (response.status >= 200 && response.status < 400) check.passed.push("HTTPS homepage responds");
     else check.failures.push(`Homepage returned HTTP ${response.status}`);
@@ -62,14 +64,23 @@ for (const domain of domains) {
     if (xcto?.toLowerCase() === "nosniff") check.passed.push("X-Content-Type-Options is nosniff");
     else check.failures.push("X-Content-Type-Options missing or incorrect");
 
-    if (xfo?.toUpperCase() === "DENY" || /SAMEORIGIN/i.test(xfo || "")) check.passed.push("X-Frame-Options is present");
-    else check.warnings.push("X-Frame-Options absent; confirm CSP frame-ancestors protects this route");
+    if (xfo?.toUpperCase() === "DENY") check.passed.push("X-Frame-Options is DENY");
+    else check.failures.push("X-Frame-Options missing or not DENY");
 
-    if (referrer) check.passed.push("Referrer-Policy is present");
-    else check.failures.push("Referrer-Policy missing");
+    if (referrer === "strict-origin-when-cross-origin") check.passed.push("Referrer-Policy is strict-origin-when-cross-origin");
+    else check.failures.push("Referrer-Policy missing or too permissive");
 
-    if (permissions) check.passed.push("Permissions-Policy is present");
-    else check.warnings.push("Permissions-Policy missing");
+    if (permissions && /camera=\(\)/.test(permissions) && /microphone=\(\)/.test(permissions)) {
+      check.passed.push("Permissions-Policy disables unused sensitive capabilities");
+    } else {
+      check.failures.push("Permissions-Policy missing or incomplete");
+    }
+
+    if (coop === "same-origin-allow-popups") check.passed.push("Cross-Origin-Opener-Policy preserves intentional OAuth popups");
+    else check.failures.push("Cross-Origin-Opener-Policy missing or incompatible with OAuth popup flow");
+
+    if (dnsPrefetch === "off") check.passed.push("X-DNS-Prefetch-Control is off");
+    else check.failures.push("X-DNS-Prefetch-Control missing or not off");
 
     const contentType = read("content-type") || "";
     if (/text\/html/i.test(contentType)) {
@@ -84,6 +95,44 @@ for (const domain of domains) {
       if (/noindex/i.test(html)) check.warnings.push("Rendered HTML contains a noindex directive; confirm it is intentional");
     } else {
       check.warnings.push(`Expected HTML but received ${contentType || "unknown content type"}`);
+    }
+
+    check.routeChecks = [];
+    for (const route of domain.routes ?? []) {
+      const routeCheck = { path: route, passed: [], failures: [] };
+      try {
+        const page = await request(domain.url + route, { redirect: "manual" });
+        routeCheck.httpStatus = page.status;
+        const pageHeaders = page.headers;
+        if (page.status >= 200 && page.status < 400) routeCheck.passed.push("Route responds successfully");
+        else routeCheck.failures.push(`Route returned HTTP ${page.status}`);
+
+        const pageCsp = pageHeaders.get("content-security-policy") || "";
+        if (/default-src 'self'/i.test(pageCsp) && /frame-ancestors 'none'/i.test(pageCsp)) routeCheck.passed.push("CSP");
+        else routeCheck.failures.push("CSP missing or incomplete");
+        const pageHsts = pageHeaders.get("strict-transport-security") || "";
+        if (/max-age=(\d+)/i.test(pageHsts) && Number(pageHsts.match(/max-age=(\d+)/i)[1]) >= 31_536_000) routeCheck.passed.push("HSTS");
+        else routeCheck.failures.push("HSTS missing or below one year");
+        if (pageHeaders.get("x-content-type-options")?.toLowerCase() === "nosniff") routeCheck.passed.push("nosniff");
+        else routeCheck.failures.push("X-Content-Type-Options missing or incorrect");
+        if (pageHeaders.get("x-frame-options")?.toUpperCase() === "DENY") routeCheck.passed.push("frame protection");
+        else routeCheck.failures.push("X-Frame-Options missing or not DENY");
+        if (pageHeaders.get("referrer-policy") === "strict-origin-when-cross-origin") routeCheck.passed.push("Referrer-Policy");
+        else routeCheck.failures.push("Referrer-Policy missing or too permissive");
+        if (/camera=\(\)/.test(pageHeaders.get("permissions-policy") || "")) routeCheck.passed.push("Permissions-Policy");
+        else routeCheck.failures.push("Permissions-Policy missing or incomplete");
+        if (pageHeaders.get("cross-origin-opener-policy") === "same-origin-allow-popups") routeCheck.passed.push("COOP");
+        else routeCheck.failures.push("Cross-Origin-Opener-Policy missing or incorrect");
+        if (pageHeaders.get("x-dns-prefetch-control") === "off") routeCheck.passed.push("DNS prefetch policy");
+        else routeCheck.failures.push("X-DNS-Prefetch-Control missing or incorrect");
+        await page.body?.cancel();
+      } catch (error) {
+        routeCheck.failures.push(error instanceof Error ? error.message : String(error));
+      }
+      routeCheck.ok = routeCheck.failures.length === 0;
+      check.routeChecks.push(routeCheck);
+      if (routeCheck.ok) check.passed.push(`${route} security headers verified`);
+      else check.failures.push(`${route}: ${routeCheck.failures.join("; ")}`);
     }
 
     for (const endpoint of ["/robots.txt", "/sitemap.xml"]) {
