@@ -28,8 +28,8 @@ export const subdomains = {
     tagline: "Small bots maintained for everyday community tasks.",
   },
   help: {
-    host: "help.atokata.my.id",
-    url: "https://help.atokata.my.id",
+    host: "help.atokata.id",
+    url: "https://help.atokata.id",
     path: "/help",
     brand: "Help",
     tagline: "Guides, service status, and direct contact for Atokata.",
@@ -37,6 +37,13 @@ export const subdomains = {
 } as const;
 
 export type EcosystemSite = keyof typeof subdomains;
+
+/** Keep the previously deployed Help hostname working during the domain transition. */
+export const ecosystemHostAliases: Record<EcosystemSite, readonly string[]> = {
+  walkthruism: [],
+  botforge: [],
+  help: ["help.atokata.my.id"],
+};
 
 /** Layout / chrome variant for each logical site in the ecosystem. */
 export type SiteVariant = "main" | "walkthruism" | "botforge" | "help";
@@ -48,14 +55,14 @@ export function isCanonicalHost(hostname: string): boolean {
 
 export function isEcosystemHost(hostname: string, site: EcosystemSite): boolean {
   const host = hostname.toLowerCase().split(":")[0] ?? "";
-  return host === subdomains[site].host;
+  return host === subdomains[site].host || ecosystemHostAliases[site].includes(host);
 }
 
 export function detectSiteFromHost(hostname: string): SiteVariant {
   const host = hostname.toLowerCase().split(":")[0] ?? "";
   if (host === subdomains.walkthruism.host) return "walkthruism";
   if (host === subdomains.botforge.host) return "botforge";
-  if (host === subdomains.help.host) return "help";
+  if (isEcosystemHost(host, "help")) return "help";
   return "main";
 }
 
@@ -72,6 +79,7 @@ export function browserPathToAppPath(pathname: string, hostname: string): string
 
   const map: Record<string, string> = {
     [subdomains.help.host]: "/help",
+    "help.atokata.my.id": "/help",
     [subdomains.walkthruism.host]: "/walkthruism",
     [subdomains.botforge.host]: "/botforge",
   };
@@ -89,6 +97,7 @@ export function appPathToBrowserPath(pathname: string, hostname: string): string
 
   const map: Record<string, string> = {
     [subdomains.help.host]: "/help",
+    "help.atokata.my.id": "/help",
     [subdomains.walkthruism.host]: "/walkthruism",
     [subdomains.botforge.host]: "/botforge",
   };
@@ -116,7 +125,8 @@ export function ecosystemHref(site: EcosystemSite, path = "", hostname?: string)
     const onAtokata =
       host === siteConfig.canonicalHost ||
       host === `www.${siteConfig.canonicalHost}` ||
-      host.endsWith(`.${siteConfig.canonicalHost}`);
+      host.endsWith(`.${siteConfig.canonicalHost}`) ||
+      isAnyEcosystemHost(host);
     if (!onAtokata) {
       return sitePath(site, path);
     }
@@ -131,7 +141,10 @@ export function ecosystemAbsolute(site: EcosystemSite, path = ""): string {
 
 export function isAnyEcosystemHost(hostname: string): boolean {
   const host = hostname.toLowerCase().split(":")[0] ?? "";
-  return (Object.values(subdomains) as { host: string }[]).some((s) => s.host === host);
+  return (
+    (Object.values(subdomains) as { host: string }[]).some((s) => s.host === host) ||
+    Object.values(ecosystemHostAliases).some((hosts) => hosts.includes(host))
+  );
 }
 
 export function mainSiteAbsolute(path = "/"): string {
@@ -189,14 +202,12 @@ export function resolveNavHref(href: string, hostname?: string): string {
 }
 
 export const mainNav = [
-  { to: "/profile", label: "Profile" },
+  { to: "/profile", label: "About" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/projects", label: "Projects" },
   { to: "/logbook", label: "Logbook" },
-  { to: "/social", label: "Social" },
-  { to: "/hobbies", label: "Hobbies" },
+  { to: "/projects", label: "Projects" },
+  { to: "/help", label: "Help Center" },
   { to: "/games", label: "Games" },
-  { to: "/activity", label: "Activity" },
 ] as const;
 
 /** Help site navigation — only real routes that exist. */

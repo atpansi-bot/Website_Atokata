@@ -157,6 +157,7 @@ export default defineConfig(({ command, isPreview }) => ({
     // Keep Vite's DNS-rebinding protection enabled; do not use allowedHosts: true.
     allowedHosts: [
       "atokata.my.id",
+      "help.atokata.id",
       "help.atokata.my.id",
       "botforge.atokata.my.id",
       "walkthruism.atokata.my.id",

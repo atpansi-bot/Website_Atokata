@@ -45,47 +45,51 @@ function Home() {
 
   const copy = isId
     ? {
-        masthead: "SITUS PERSONAL / ARSIP KARYA",
-        heading: ["Alat web kecil,", "catatan game,", "dan gambar."],
-        introduction: profile.statementId,
-        work: "Lihat proyek",
-        art: "Buka arsip ATART",
-        index: "INDEKS",
-        indexTitle: "Yang sedang dikerjakan",
-        indexDescription: "Proyek, gambar, dan catatan yang dirawat di sini.",
-        archive: "ARSIP VISUAL",
-        archiveTitle: "Dari buku gambar",
-        archiveDescription: "Karya dari akun khusus @atart_tm. Tanggal dan tautan mengarah ke unggahan asli.",
-        notes: "CATATAN",
-        notesTitle: "Tulisan terbaru",
-        notesDescription: "Catatan teknis, perjalanan, dan hal-hal yang sedang dipelajari.",
-        about: "TENTANG ATOKATA",
-        aboutTitle: "Ruang kerja yang terus berjalan.",
+        tagline: "ALAT WEB KECIL, CATATAN GAME, DAN GAMBAR.",
+        about: "ARSIP PERSONAL",
+        aboutTitle: "Arsip Atokata",
+        aboutLead: "Praktik personal yang terus berjalan.",
         aboutDescription: profile.identityId,
-        aboutLink: "Profil lengkap",
+        aboutLink: "Baca profil",
         help: "Pusat bantuan",
+        gallery: "ARSIP VISUAL",
+        galleryTitle: "Galeri",
+        galleryDescription: "Dari buku gambar: karya dari akun khusus @atart_tm. Tanggal dan tautan mengarah ke unggahan asli.",
+        drawingArchive: "ARSIP GAMBAR",
+        galleryFeatureTitle: "Dari buku gambar",
+        viewOriginal: "Lihat karya asli",
+        allArtwork: "Lihat seluruh arsip gambar",
+        notes: "CATATAN LAPANGAN",
+        notesTitle: "Catatan terbaru",
+        notesDescription: "Catatan teknis, perjalanan, dan hal-hal yang sedang dipelajari.",
+        allNotes: "Semua catatan",
+        projects: "DALAM PENGERJAAN",
+        projectsTitle: "Proyek",
+        projectsDescription: "Perangkat kecil, katalog game, dan arsip visual.",
         open: "Buka",
       }
     : {
-        masthead: "PERSONAL SITE / WORKING ARCHIVE",
-        heading: ["Small web tools,", "game notes,", "& drawings."],
-        introduction: profile.statement,
-        work: "Selected projects",
-        art: "Open the ATART archive",
-        index: "INDEX",
-        indexTitle: "Work in progress",
-        indexDescription: "Projects, visual work, and notes kept in one place.",
-        archive: "VISUAL ARCHIVE",
-        archiveTitle: "From the sketchbook",
-        archiveDescription: "Work from the dedicated @atart_tm account. Dates and links point back to the original posts.",
+        tagline: "SMALL WEB TOOLS, GAME NOTES, & DRAWINGS.",
+        about: "PERSONAL ARCHIVE",
+        aboutTitle: "Atokata Archive",
+        aboutLead: "An ongoing personal practice.",
+        aboutDescription: profile.identity,
+        aboutLink: "Read the profile",
+        help: "Help Center",
+        gallery: "VISUAL ARCHIVE",
+        galleryTitle: "Gallery",
+        galleryDescription: "From the sketchbook: work from the dedicated @atart_tm account. Dates and links point back to the original posts.",
+        drawingArchive: "DRAWING ARCHIVE",
+        galleryFeatureTitle: "From the sketchbook",
+        viewOriginal: "View original",
+        allArtwork: "View the complete artwork archive",
         notes: "FIELD NOTES",
         notesTitle: "Recent writing",
         notesDescription: "Technical notes, journeys, and things currently being learned.",
-        about: "ABOUT ATOKATA",
-        aboutTitle: "An ongoing personal practice.",
-        aboutDescription: profile.identity,
-        aboutLink: "Read the profile",
-        help: "Help center",
+        allNotes: "All field notes",
+        projects: "WORK IN PROGRESS",
+        projectsTitle: "Projects",
+        projectsDescription: "A small set of tools, game references, and visual work.",
         open: "Open",
       };
 
@@ -117,107 +121,79 @@ function Home() {
     <SiteShell>
       <div className="studio-home">
         <div className="studio-masthead">
-          <span>{copy.masthead}</span>
+          <span>{copy.tagline}</span>
           <a href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener">
             @ATART_TM <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
 
-        <section className="studio-intro" aria-labelledby="studio-title">
-          <div className="studio-intro__copy">
-            <p className="studio-eyebrow">ATOKATA <span>—</span> {isId ? "ARSIP PERSONAL" : "PERSONAL ARCHIVE"}</p>
-            <h1 id="studio-title">
-              {copy.heading[0]}<br />
-              {copy.heading[1]}<br />
-              <em>{copy.heading[2]}</em>
-            </h1>
-            <p className="studio-intro__description">{copy.introduction}</p>
-            <div className="studio-intro__links">
-              <a href="#work-index">{copy.work}<ArrowUpRight aria-hidden="true" /></a>
-              <a href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener">{copy.art}<ArrowUpRight aria-hidden="true" /></a>
-            </div>
-            <p className="studio-intro__note">
-              <span>01—03</span>
-              {isId ? "PROYEK · VISUAL · CATATAN" : "PROJECTS · VISUALS · NOTES"}
-            </p>
+        <section className="studio-about" aria-labelledby="studio-about-title">
+          <div className="studio-about__heading">
+            <span className="studio-section-number">01 / {copy.about}</span>
+            <h1 id="studio-about-title">{copy.aboutTitle}</h1>
           </div>
-
-          <figure className="studio-cover">
-            <div className="studio-cover__media">
-              <ArtworkFrame artwork={leadArtwork} priority className="studio-artwork-frame" />
-            </div>
-            <figcaption>
-              <span>{leadArtwork.figureCode} / {leadArtwork.displayDate}</span>
-              <a href={leadArtwork.sourceUrl} target="_blank" rel="noreferrer noopener">
-                {leadArtwork.displayTitle}<ArrowUpRight aria-hidden="true" />
-              </a>
-            </figcaption>
-          </figure>
-        </section>
-
-        <section className="studio-index" id="work-index" aria-labelledby="studio-index-title">
-          <div className="studio-section-heading">
+          <div className="studio-about__body">
+            <p className="studio-about__lead">{copy.aboutLead}</p>
             <div>
-              <span className="studio-section-number">01 / {copy.index}</span>
-              <h2 id="studio-index-title">{copy.indexTitle}</h2>
-            </div>
-            <p>{copy.indexDescription}</p>
-          </div>
-
-          <div className="studio-index__rows">
-            {[...projectRows, artRow].map((item) => (
-              <div className="studio-index-row" key={item.key}>
-                <span className="studio-index-row__number">{item.number}</span>
-                <span className="studio-index-row__type">{item.type}</span>
-                <div className="studio-index-row__detail">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-                {item.external ? (
-                  <a href={item.href} target="_blank" rel="noreferrer noopener" aria-label={copy.open + " " + item.title}>
-                    <ArrowUpRight aria-hidden="true" />
-                  </a>
-                ) : (
-                  <Link to="/gallery" aria-label={copy.open + " " + item.title}>
-                    <ArrowUpRight aria-hidden="true" />
-                  </Link>
-                )}
+              <p>{copy.aboutDescription}</p>
+              <div className="studio-about__links">
+                <Link to="/profile">{copy.aboutLink}<ArrowUpRight aria-hidden="true" /></Link>
+                <a href="https://help.atokata.id/" target="_blank" rel="noreferrer noopener">
+                  {copy.help}<ArrowUpRight aria-hidden="true" />
+                </a>
               </div>
-            ))}
+            </div>
           </div>
         </section>
 
         <section className="studio-archive" aria-labelledby="studio-archive-title">
           <div className="studio-section-heading">
             <div>
-              <span className="studio-section-number">02 / {copy.archive}</span>
-              <h2 id="studio-archive-title">{copy.archiveTitle}</h2>
+              <span className="studio-section-number">02 / {copy.gallery}</span>
+              <h2 id="studio-archive-title">{copy.galleryTitle}</h2>
             </div>
             <div className="studio-archive__intro">
-              <p>{copy.archiveDescription}</p>
+              <p>{copy.galleryDescription}</p>
               <a href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener">
                 @ATART_TM <ArrowUpRight aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <div className="studio-archive__grid">
-            {selectedArtworks.map((artwork) => (
-              <figure className="studio-archive-piece" key={artwork.id}>
-                <div className="studio-archive-piece__media">
-                  <ArtworkFrame artwork={artwork} className="studio-artwork-frame" />
-                </div>
-                <figcaption>
-                  <span>{artwork.figureCode} / {artwork.displayDate}</span>
+          <div className="studio-gallery-layout">
+            <figure className="studio-gallery-feature">
+              <div className="studio-gallery-feature__media">
+                <ArtworkFrame artwork={leadArtwork} priority className="studio-artwork-frame" />
+              </div>
+              <figcaption>
+                <span>{leadArtwork.figureCode} / {copy.drawingArchive}</span>
+                <h3>{copy.galleryFeatureTitle}</h3>
+                <p>ATART · {leadArtwork.displayDate}</p>
+                <a href={leadArtwork.sourceUrl} target="_blank" rel="noreferrer noopener">
+                  {copy.viewOriginal}<ArrowUpRight aria-hidden="true" />
+                </a>
+              </figcaption>
+            </figure>
+
+            <div className="studio-gallery-list">
+              {selectedArtworks.map((artwork) => (
+                <article className="studio-gallery-row" key={artwork.id}>
+                  <div className="studio-gallery-row__meta">
+                    <span>{artwork.figureCode} / {copy.drawingArchive}</span>
+                    <span>{artwork.displayDate}</span>
+                  </div>
+                  <h3>{artwork.displayTitle}</h3>
+                  <p>{isId ? "Unggahan asli dari akun @atart_tm." : "Original post from the @atart_tm account."}</p>
                   <a href={artwork.sourceUrl} target="_blank" rel="noreferrer noopener">
-                    {artwork.displayTitle}<ArrowUpRight aria-hidden="true" />
+                    {copy.viewOriginal}<ArrowUpRight aria-hidden="true" />
                   </a>
-                </figcaption>
-              </figure>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
+
           <div className="studio-archive__all">
-            <Link to="/gallery">{isId ? "Lihat seluruh arsip gambar" : "View the complete artwork archive"}<ArrowUpRight aria-hidden="true" /></Link>
+            <Link to="/gallery">{copy.allArtwork}<ArrowUpRight aria-hidden="true" /></Link>
           </div>
         </section>
 
@@ -246,21 +222,41 @@ function Home() {
             ))}
           </div>
           <div className="studio-notes__all">
-            <Link to="/logbook">{isId ? "Semua catatan" : "All field notes"}<ArrowUpRight aria-hidden="true" /></Link>
+            <Link to="/logbook">{copy.allNotes}<ArrowUpRight aria-hidden="true" /></Link>
           </div>
         </section>
 
-        <section className="studio-colophon" aria-labelledby="studio-colophon-title">
-          <div>
-            <span className="studio-section-number">04 / {copy.about}</span>
-            <h2 id="studio-colophon-title">{copy.aboutTitle}</h2>
-          </div>
-          <div className="studio-colophon__text">
-            <p>{copy.aboutDescription}</p>
+        <section className="studio-index" aria-labelledby="studio-index-title">
+          <div className="studio-section-heading">
             <div>
-              <Link to="/profile">{copy.aboutLink}<ArrowUpRight aria-hidden="true" /></Link>
-              <a href="https://help.atokata.my.id">{copy.help}<ArrowUpRight aria-hidden="true" /></a>
+              <span className="studio-section-number">04 / {copy.projects}</span>
+              <h2 id="studio-index-title">{copy.projectsTitle}</h2>
             </div>
+            <p>{copy.projectsDescription}</p>
+          </div>
+
+          <div className="studio-index__rows">
+            {[...projectRows, artRow].map((item) => (
+              <article className="studio-index-row" key={item.key}>
+                <div className="studio-index-row__meta">
+                  <span className="studio-index-row__number">{item.number}</span>
+                  <span className="studio-index-row__type">{item.type}</span>
+                </div>
+                <div className="studio-index-row__detail">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+                {item.external ? (
+                  <a href={item.href} target="_blank" rel="noreferrer noopener" aria-label={copy.open + " " + item.title}>
+                    <ArrowUpRight aria-hidden="true" />
+                  </a>
+                ) : (
+                  <Link to="/gallery" aria-label={copy.open + " " + item.title}>
+                    <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                )}
+              </article>
+            ))}
           </div>
         </section>
       </div>

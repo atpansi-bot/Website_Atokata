@@ -1,7 +1,12 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { parseHref } from "@tanstack/history";
-import { browserPathToAppPath, appPathToBrowserPath } from "../../data/site.ts";
+import {
+  browserPathToAppPath,
+  appPathToBrowserPath,
+  detectSiteFromHost,
+  isEcosystemHost,
+} from "../../data/site.ts";
 
 describe("Subdomain path mapping", () => {
   describe("browserPathToAppPath", () => {
@@ -14,6 +19,10 @@ describe("Subdomain path mapping", () => {
       assert.equal(browserPathToAppPath("/search", "help.atokata.my.id"), "/help/search");
       assert.equal(browserPathToAppPath("/", "help.atokata.my.id"), "/help");
       assert.equal(browserPathToAppPath("", "help.atokata.my.id"), "/help");
+      assert.equal(browserPathToAppPath("/faq", "help.atokata.id"), "/help/faq");
+      assert.equal(browserPathToAppPath("/", "help.atokata.id"), "/help");
+      assert.equal(detectSiteFromHost("help.atokata.id"), "help");
+      assert.equal(isEcosystemHost("help.atokata.id", "help"), true);
     });
 
     it("does not double-prefix if already prefixed on help subdomain", () => {
@@ -51,6 +60,8 @@ describe("Subdomain path mapping", () => {
       assert.equal(appPathToBrowserPath("/help/search", "help.atokata.my.id"), "/search");
       assert.equal(appPathToBrowserPath("/help", "help.atokata.my.id"), "/");
       assert.equal(appPathToBrowserPath("/help/", "help.atokata.my.id"), "/");
+      assert.equal(appPathToBrowserPath("/help/faq", "help.atokata.id"), "/faq");
+      assert.equal(appPathToBrowserPath("/help/contact", "help.atokata.id"), "/contact");
     });
 
     it("maps walkthruism app paths to clean browser paths on walkthruism subdomain", () => {
