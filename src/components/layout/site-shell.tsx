@@ -3,6 +3,7 @@ import "@/styles/creative-studio.css";
 import "@/styles/help-center.css";
 import "@/styles/botforge-console.css";
 import "@/styles/walkthruism-atlas.css";
+import "@/styles/monochrome-refresh.css";
 import { BackToTop } from "./back-to-top";
 import { Footer } from "./footer";
 import { Header } from "./header";
