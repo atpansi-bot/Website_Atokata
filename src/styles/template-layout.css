@@ -204,3 +204,10 @@
  .template-help-actions{grid-template-columns:1fr;padding-inline:17px}
 }
 @media(prefers-reduced-motion:reduce){.template-project-card{transition:none}.template-project-card:hover{transform:none}}
+
+/* The desktop pill navigation replaces the old fixed mobile bar on these two template pages. */
+.site-shell--main [aria-label="Main mobile navigation"],
+.site-shell--help [aria-label="Help Center mobile navigation"] {
+  display: none !important;
+}
+
