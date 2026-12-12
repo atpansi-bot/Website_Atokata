@@ -46,78 +46,51 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
         ];
       default:
         return [
-          { to: "/", label: t.nav.home },
-          { to: "/gallery", label: t.nav.gallery },
-          { to: "/projects", label: t.nav.projects },
-          { to: "/logbook", label: t.nav.logbook },
-          { to: "/games", label: t.nav.games },
+          { href: "/#about", label: "ABOUT" },
+          { href: "/#gallery", label: "GALLERY" },
+          { href: "/#logbook", label: "LOGBOOK" },
+          { href: "/#projects", label: "PROJECTS" },
+          { href: subdomains.help.url, label: "HELP CENTER ↗" },
+          { to: "/games", label: "GAMES" },
+          { to: "/", label: "HOME" },
         ];
     }
   })();
 
   const crossLink = variant === "help"
     ? { href: siteConfig.canonicalUrl, label: t.nav.mainHub }
-    : { href: subdomains.help.url, label: t.nav.help };
-  const statusLabel = t.help.statusButton;
-  const showGlobalSearch = variant === "main" || variant === "walkthruism";
+    : variant === "main"
+      ? null
+      : { href: subdomains.help.url, label: t.nav.help };
+  const showGlobalSearch = variant === "walkthruism";
 
   return (
     <header className="site-header" data-header-site={variant}>
       <div className="site-header__inner">
         <Link to={brand.to} className="site-brand" aria-label={brand.aria}>
           <span className="site-brand__mark" aria-hidden="true">{variant === "walkthruism" || variant === "botforge" ? <><i /><i /><i /></> : "a"}</span>
-          <span className="site-brand__wording">
-            <strong>{brand.label}</strong>
-            <small>{brand.descriptor}</small>
-          </span>
+          <span className="site-brand__wording"><strong>{brand.label}</strong><small>{brand.descriptor}</small></span>
         </Link>
-
-        <nav className="site-header__nav" aria-label={
-          variant === "help" ? "Help Center Navigation" :
-          variant === "walkthruism" ? "Walkthruism Navigation" :
-          variant === "botforge" ? "Botforge Navigation" : "Main Navigation"
-        }>
+        <nav className="site-header__nav" aria-label={variant === "help" ? "Help Center Navigation" : variant === "walkthruism" ? "Walkthruism Navigation" : variant === "botforge" ? "Botforge Navigation" : "Main Navigation"}>
           {items.map((item) => {
             const active = item.to
-              ? item.to === "/"
-                ? pathname === item.to
-                : pathname === item.to || pathname.startsWith(item.to + "/")
+              ? item.to === "/" ? pathname === "/" : pathname === item.to || pathname.startsWith(item.to + "/")
               : false;
             return item.href ? (
-              <a key={item.href} href={item.href} className="site-header__nav-link">
-                {item.label}
-              </a>
+              <a key={item.href + item.label} href={item.href} className="site-header__nav-link">{item.label}</a>
             ) : (
-              <Link
-                key={item.to}
-                to={item.to!}
-                className={"site-header__nav-link" + (active ? " is-active" : "")}
-                aria-current={active ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
+              <Link key={item.to} to={item.to!} className={"site-header__nav-link" + (active ? " is-active" : "")} aria-current={active ? "page" : undefined}>{item.label}</Link>
             );
           })}
         </nav>
-
         <div className="site-header__tools">
           {showGlobalSearch ? (
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              aria-keyshortcuts="/ Control+K"
-              aria-label={t.common.searchPrompt}
-              className="site-header__search"
-            >
+            <button type="button" onClick={() => setSearchOpen(true)} aria-keyshortcuts="/ Control+K" aria-label={t.common.searchPrompt} className="site-header__search">
               <Search aria-hidden="true" /><span>{t.common.searchPrompt}</span><kbd>/</kbd>
             </button>
           ) : null}
-          <a className="site-header__crosslink" href={crossLink.href}>
-            <span>{crossLink.label}</span><ArrowUpRight aria-hidden="true" />
-          </a>
-          {variant === "help" ? (
-            <Link to="/help/status" className="site-header__status">{statusLabel}</Link>
-          ) : null}
+          {crossLink ? <a className="site-header__crosslink" href={crossLink.href}><span>{crossLink.label}</span><ArrowUpRight aria-hidden="true" /></a> : null}
+          {variant === "help" ? <Link to="/help/status" className="site-header__status">{t.help.statusButton}</Link> : null}
           <LanguageSwitcher />
           <ThemeToggle />
         </div>

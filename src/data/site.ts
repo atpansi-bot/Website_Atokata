@@ -208,6 +208,7 @@ export const mainNav = [
   { to: "/projects", label: "Projects" },
   { to: "/help", label: "Help Center" },
   { to: "/games", label: "Games" },
+  { to: "/", label: "Home" },
 ] as const;
 
 /** Help site navigation — only real routes that exist. */

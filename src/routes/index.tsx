@@ -1,7 +1,6 @@
 import { Link, createFileRoute, redirect } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { SiteShell } from "@/components/layout/site-shell";
-import { ArtworkFrame } from "@/components/gallery/artwork-frame";
 import { galleryArtworks, localizeGalleryArtwork } from "@/data/gallery";
 import { filterLogbookEntries, localizeLogbookEntry } from "@/data/logbook";
 import { profile } from "@/data/profile";
@@ -36,227 +35,197 @@ export const Route = createFileRoute("/")({
 function Home() {
   const { lang } = useI18n();
   const isId = lang === "id";
-  const leadArtwork = localizeGalleryArtwork(galleryArtworks[0], lang);
-  const selectedArtworks = galleryArtworks.slice(1, 3).map((art) => localizeGalleryArtwork(art, lang));
-  const latestNotes = filterLogbookEntries({ includeArchived: false })
-    .slice(0, 3)
-    .map((entry) => localizeLogbookEntry(entry, lang));
+  const art = galleryArtworks.slice(0, 3).map((entry) => localizeGalleryArtwork(entry, lang));
+  const notes = filterLogbookEntries({ includeArchived: false }).slice(0, 3).map((entry) => localizeLogbookEntry(entry, lang));
   const localizedProjects = projects.map((project) => localizeProject(project, lang));
+  const walkthruism = localizedProjects.find((project) => project.slug === "walkthruism")!;
+  const botforge = localizedProjects.find((project) => project.slug === "botforge")!;
 
-  const copy = isId
-    ? {
-        tagline: "ALAT WEB KECIL, CATATAN GAME, DAN GAMBAR.",
-        about: "ARSIP PERSONAL",
-        aboutTitle: "Arsip Atokata",
-        aboutLead: "Praktik personal yang terus berjalan.",
-        aboutDescription: profile.identityId,
-        aboutLink: "Baca profil",
-        help: "Pusat bantuan",
-        gallery: "ARSIP VISUAL",
-        galleryTitle: "Galeri",
-        galleryDescription: "Dari buku gambar: karya dari akun khusus @atart_tm. Tanggal dan tautan mengarah ke unggahan asli.",
-        drawingArchive: "ARSIP GAMBAR",
-        galleryFeatureTitle: "Dari buku gambar",
-        viewOriginal: "Lihat karya asli",
-        allArtwork: "Lihat seluruh arsip gambar",
-        notes: "CATATAN LAPANGAN",
-        notesTitle: "Catatan terbaru",
-        notesDescription: "Catatan teknis, perjalanan, dan hal-hal yang sedang dipelajari.",
-        allNotes: "Semua catatan",
-        projects: "DALAM PENGERJAAN",
-        projectsTitle: "Proyek",
-        projectsDescription: "Perangkat kecil, katalog game, dan arsip visual.",
-        open: "Buka",
-      }
-    : {
-        tagline: "SMALL WEB TOOLS, GAME NOTES, & DRAWINGS.",
-        about: "PERSONAL ARCHIVE",
-        aboutTitle: "Atokata Archive",
-        aboutLead: "An ongoing personal practice.",
-        aboutDescription: profile.identity,
-        aboutLink: "Read the profile",
-        help: "Help Center",
-        gallery: "VISUAL ARCHIVE",
-        galleryTitle: "Gallery",
-        galleryDescription: "From the sketchbook: work from the dedicated @atart_tm account. Dates and links point back to the original posts.",
-        drawingArchive: "DRAWING ARCHIVE",
-        galleryFeatureTitle: "From the sketchbook",
-        viewOriginal: "View original",
-        allArtwork: "View the complete artwork archive",
-        notes: "FIELD NOTES",
-        notesTitle: "Recent writing",
-        notesDescription: "Technical notes, journeys, and things currently being learned.",
-        allNotes: "All field notes",
-        projects: "WORK IN PROGRESS",
-        projectsTitle: "Projects",
-        projectsDescription: "A small set of tools, game references, and visual work.",
-        open: "Open",
-      };
-
-  const projectRows = localizedProjects.map((project, index) => ({
-    key: project.slug,
-    number: String(index + 1).padStart(2, "0"),
-    type: index === 0
-      ? (isId ? "KATALOG GAME" : "GAME CATALOG")
-      : (isId ? "ALAT KOMUNITAS" : "COMMUNITY TOOLS"),
-    title: project.name,
-    description: project.displayDescription,
-    href: project.subdomain,
-    external: true,
-  }));
-
-  const artRow = {
-    key: "atart",
-    number: String(projectRows.length + 1).padStart(2, "0"),
-    type: isId ? "ARSIP GAMBAR" : "DRAWING ARCHIVE",
-    title: "ATART",
-    description: isId
-      ? "Arsip unggahan dari akun gambar @atart_tm."
-      : "A post archive from the @atart_tm drawing account.",
-    href: "/gallery",
-    external: false,
+  const copy = isId ? {
+    tagline: "Alat web kecil, catatan game, dan gambar.",
+    walkTitle: "Temukan game-nya.",
+    walkEmphasis: "Pahami detailnya.",
+    walkDescription: "Katalog game dan panduan terstruktur yang mudah dicari, dibaca, dan diverifikasi.",
+    botTitle: "Atur pesan.",
+    botEmphasis: "Tentukan aksesnya.",
+    botDescription: "Ruang kerja untuk menyusun pesan Discord, menghitung izin, dan merawat utilitas komunitas.",
+    indexed: "game terindeks", browse: "Jelajahi katalog", guides: "Baca panduan",
+    permission: "Kalkulator izin", permissionSub: "Hitung permission Discord",
+    embed: "Penyusun embed", embedSub: "Rancang pesan yang terstruktur",
+    workspace: "Buka workspace", how: "Lihat cara kerja",
+    aboutKicker: "ARSIP PERSONAL", aboutLead: "Praktik personal yang terus berjalan.",
+    profile: "BACA PROFIL", galleryKicker: "ARSIP VISUAL", galleryDescription: "Dari buku gambar: karya dari akun khusus @atart_tm.",
+    drawing: "ARSIP GAMBAR", sketchbook: "Dari buku gambar", original: "LIHAT KARYA ASLI",
+    logbookKicker: "CATATAN LAPANGAN", logbookIntro: "Catatan teknis, perjalanan, dan hal-hal yang sedang dipelajari.",
+    logbookSub: "Tulisan terbaru dari logbook Atokata. Kode, perjalanan solo, dan studi visual.",
+    allNotes: "SEMUA CATATAN", projectsKicker: "DALAM PENGERJAAN", allProjects: "SEMUA PROYEK",
+    walkShort: "Katalog game dan arsip panduan yang terstruktur.",
+    botShort: "Bot yang praktis dan dapat diandalkan untuk kebutuhan komunitas.",
+    artShort: "Arsip unggahan dari akun gambar @atart_tm.",
+    fieldNotes: "CATATAN LAPANGAN",
+  } : {
+    tagline: "Small web tools, game notes, & drawings.",
+    walkTitle: "Find the game.",
+    walkEmphasis: "Know the details.",
+    walkDescription: "A structured game catalog and guide archive, built for quick lookup, reading, and verification.",
+    botTitle: "Shape the message.",
+    botEmphasis: "Set the access.",
+    botDescription: "A workspace for composing Discord messages, calculating permissions, and maintaining community utilities.",
+    indexed: "indexed games", browse: "Browse the catalog", guides: "Read the guides",
+    permission: "Permission calculator", permissionSub: "Calculate Discord permissions",
+    embed: "Embed composer", embedSub: "Design structured messages",
+    workspace: "Open workspace", how: "How it works",
+    aboutKicker: "PERSONAL ARCHIVE", aboutLead: "An ongoing personal practice.",
+    profile: "READ THE PROFILE", galleryKicker: "VISUAL ARCHIVE",
+    galleryDescription: "From the sketchbook: work from the dedicated @atart_tm account.",
+    drawing: "DRAWING ARCHIVE", sketchbook: "From the sketchbook", original: "VIEW ORIGINAL",
+    logbookKicker: "FIELD NOTES", logbookIntro: "Technical notes, journeys, and things currently being learned.",
+    logbookSub: "Recent writing from the Atokata logbook. Code, solo trips, and visual studies.",
+    allNotes: "ALL FIELD NOTES", projectsKicker: "WORK IN PROGRESS", allProjects: "ALL PROJECTS",
+    walkShort: "A structured game catalog and guide archive.",
+    botShort: "Dependable bots for everyday community tasks.",
+    artShort: "A post archive from the @atart_tm account.",
+    fieldNotes: "FIELD NOTES",
   };
 
   return (
-    <SiteShell>
-      <div className="studio-home">
-        <div className="studio-masthead">
-          <span>{copy.tagline}</span>
-          <a href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener">
-            @ATART_TM <ArrowUpRight aria-hidden="true" />
-          </a>
-        </div>
+    <SiteShell variant="main">
+      <div className="template-page template-main">
+        <section className="template-art-hero" aria-label="Artwork by ATART">
+          <img src="/images/atart-header-collage.webp" alt="Four illustrations from the @atart_tm drawing archive" width="1024" height="228" fetchPriority="high" />
+        </section>
+        <div className="template-tagline"><p>{copy.tagline}</p></div>
 
-        <section className="studio-about" aria-labelledby="studio-about-title">
-          <div className="studio-about__heading">
-            <span className="studio-section-number">01 / {copy.about}</span>
-            <h1 id="studio-about-title">{copy.aboutTitle}</h1>
-          </div>
-          <div className="studio-about__body">
-            <p className="studio-about__lead">{copy.aboutLead}</p>
-            <div>
-              <p>{copy.aboutDescription}</p>
-              <div className="studio-about__links">
-                <Link to="/profile">{copy.aboutLink}<ArrowUpRight aria-hidden="true" /></Link>
-                <a href="https://help.atokata.id/" target="_blank" rel="noreferrer noopener">
-                  {copy.help}<ArrowUpRight aria-hidden="true" />
-                </a>
+        <section className="template-showcases" aria-label={isId ? "Proyek utama" : "Featured projects"}>
+          <article className="template-showcase template-showcase--walk">
+            <div className="template-showcase__copy">
+              <span className="template-overline">{isId ? "KATALOG GAME / ARSIP PANDUAN" : "GAME CATALOG / GUIDE ARCHIVE"}</span>
+              <h1>{copy.walkTitle}<br /><em>{copy.walkEmphasis}</em></h1>
+              <p>{copy.walkDescription}</p>
+              <div className="template-showcase__actions">
+                <a className="template-button template-button--light" href={walkthruism.subdomain}>{copy.browse}<ArrowUpRight aria-hidden="true" /></a>
+                <a className="template-text-link" href={walkthruism.subdomain + "/guides"}>{copy.guides}<ArrowUpRight aria-hidden="true" /></a>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="studio-archive" aria-labelledby="studio-archive-title">
-          <div className="studio-section-heading">
-            <div>
-              <span className="studio-section-number">02 / {copy.gallery}</span>
-              <h2 id="studio-archive-title">{copy.galleryTitle}</h2>
-            </div>
-            <div className="studio-archive__intro">
-              <p>{copy.galleryDescription}</p>
-              <a href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener">
-                @ATART_TM <ArrowUpRight aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="studio-gallery-layout">
-            <figure className="studio-gallery-feature">
-              <div className="studio-gallery-feature__media">
-                <ArtworkFrame artwork={leadArtwork} priority className="studio-artwork-frame" />
+            <div className="template-walk-stats">
+              <div className="template-walk-stats__head"><span>CATALOG SNAPSHOT</span><span>01 / 02</span></div>
+              <div className="template-walk-stats__count"><strong>65</strong><span>{copy.indexed}</span></div>
+              <div className="template-walk-stats__grid">
+                <div><strong>36</strong><span>{isId ? "genre" : "genres"}</span></div>
+                <div><strong>10</strong><span>{isId ? "platform" : "platforms"}</span></div>
+                <div><strong>11</strong><span>{isId ? "panduan" : "guides"}</span></div>
               </div>
-              <figcaption>
-                <span>{leadArtwork.figureCode} / {copy.drawingArchive}</span>
-                <h3>{copy.galleryFeatureTitle}</h3>
-                <p>ATART · {leadArtwork.displayDate}</p>
-                <a href={leadArtwork.sourceUrl} target="_blank" rel="noreferrer noopener">
-                  {copy.viewOriginal}<ArrowUpRight aria-hidden="true" />
-                </a>
-              </figcaption>
-            </figure>
-
-            <div className="studio-gallery-list">
-              {selectedArtworks.map((artwork) => (
-                <article className="studio-gallery-row" key={artwork.id}>
-                  <div className="studio-gallery-row__meta">
-                    <span>{artwork.figureCode} / {copy.drawingArchive}</span>
-                    <span>{artwork.displayDate}</span>
-                  </div>
-                  <h3>{artwork.displayTitle}</h3>
-                  <p>{isId ? "Unggahan asli dari akun @atart_tm." : "Original post from the @atart_tm account."}</p>
-                  <a href={artwork.sourceUrl} target="_blank" rel="noreferrer noopener">
-                    {copy.viewOriginal}<ArrowUpRight aria-hidden="true" />
-                  </a>
-                </article>
-              ))}
+              <a href={walkthruism.subdomain + "/games"}>{isId ? "Buka indeks game" : "Open the game index"}<ArrowUpRight aria-hidden="true" /></a>
             </div>
-          </div>
+          </article>
 
-          <div className="studio-archive__all">
-            <Link to="/gallery">{copy.allArtwork}<ArrowUpRight aria-hidden="true" /></Link>
-          </div>
-        </section>
-
-        <section className="studio-notes" aria-labelledby="studio-notes-title">
-          <div className="studio-section-heading">
-            <div>
-              <span className="studio-section-number">03 / {copy.notes}</span>
-              <h2 id="studio-notes-title">{copy.notesTitle}</h2>
+          <article className="template-showcase template-showcase--bot">
+            <div className="template-showcase__copy">
+              <span className="template-overline">{isId ? "BOT KOMUNITAS / RUANG KERJA" : "COMMUNITY BOTS / WORKSPACE"}</span>
+              <h2>{copy.botTitle}<br /><em>{copy.botEmphasis}</em></h2>
+              <p>{copy.botDescription}</p>
+              <div className="template-showcase__actions">
+                <a className="template-button template-button--light" href={botforge.subdomain}>{copy.workspace}<ArrowUpRight aria-hidden="true" /></a>
+                <Link className="template-text-link" to="/botforge">{copy.how}<ArrowUpRight aria-hidden="true" /></Link>
+              </div>
             </div>
-            <p>{copy.notesDescription}</p>
-          </div>
-
-          <div className="studio-notes__list">
-            {latestNotes.map((entry) => (
-              <Link
-                key={entry.slug}
-                to="/logbook/$slug"
-                params={{ slug: entry.slug }}
-                className="studio-note-row"
-              >
-                <time dateTime={entry.date}>{formatDate(entry.date, lang)}</time>
-                <span className="studio-note-row__category">{entry.categoryLabel}</span>
-                <span className="studio-note-row__title">{entry.displayTitle}</span>
+            <div className="template-bot-window" aria-label="Botforge workspace preview">
+              <div className="template-bot-window__head"><span>WORKSPACE PREVIEW</span><span>02 / 02</span></div>
+              <div className="template-bot-tool">
+                <span className="template-bot-tool__icon">01</span>
+                <span><strong>{copy.permission}</strong><small>{copy.permissionSub}</small></span>
                 <ArrowUpRight aria-hidden="true" />
-              </Link>
-            ))}
-          </div>
-          <div className="studio-notes__all">
-            <Link to="/logbook">{copy.allNotes}<ArrowUpRight aria-hidden="true" /></Link>
-          </div>
+              </div>
+              <div className="template-bot-tool">
+                <span className="template-bot-tool__icon">02</span>
+                <span><strong>{copy.embed}</strong><small>{copy.embedSub}</small></span>
+                <ArrowUpRight aria-hidden="true" />
+              </div>
+              <div className="template-bot-window__foot"><span>TOOLS / DISCORD</span><span>OPEN WORKSPACE ↗</span></div>
+            </div>
+          </article>
         </section>
 
-        <section className="studio-index" aria-labelledby="studio-index-title">
-          <div className="studio-section-heading">
-            <div>
-              <span className="studio-section-number">04 / {copy.projects}</span>
-              <h2 id="studio-index-title">{copy.projectsTitle}</h2>
-            </div>
-            <p>{copy.projectsDescription}</p>
-          </div>
+        <section id="about" className="template-about" aria-labelledby="template-about-title">
+          <div className="template-about__watermark" aria-hidden="true">Atokata Archive</div>
+          <span className="template-section-kicker">— 01 / {copy.aboutKicker} —</span>
+          <h2 id="template-about-title">ABOUT</h2>
+          <h3>{copy.aboutLead}</h3>
+          <p>{isId ? profile.statementId : profile.statement}</p>
+          <Link className="template-button template-button--dark" to="/profile">{copy.profile}<ArrowUpRight aria-hidden="true" /></Link>
+        </section>
 
-          <div className="studio-index__rows">
-            {[...projectRows, artRow].map((item) => (
-              <article className="studio-index-row" key={item.key}>
-                <div className="studio-index-row__meta">
-                  <span className="studio-index-row__number">{item.number}</span>
-                  <span className="studio-index-row__type">{item.type}</span>
+        <section id="gallery" className="template-section template-gallery" aria-labelledby="template-gallery-title">
+          <header className="template-section__header">
+            <div>
+              <span className="template-section-kicker">02 / {copy.galleryKicker}</span>
+              <h2 id="template-gallery-title">GALLERY</h2>
+              <p>{copy.galleryDescription}</p>
+            </div>
+            <a className="template-section__aside-link" href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener">@ATART_TM <ArrowUpRight aria-hidden="true" /></a>
+          </header>
+          <article className="template-gallery-feature">
+            <div className="template-gallery-feature__copy">
+              <span className="template-gallery-meta">{art[0].figureCode} / {copy.drawing}</span>
+              <h3>{copy.sketchbook}</h3>
+              <p>ATART · {art[0].displayDate}</p>
+              <a className="template-button template-button--dark" href={art[0].sourceUrl} target="_blank" rel="noreferrer noopener">{copy.original}<ArrowUpRight aria-hidden="true" /></a>
+            </div>
+            <a className="template-art-preview template-art-preview--one" href={art[0].sourceUrl} target="_blank" rel="noreferrer noopener" aria-label={copy.original + " " + art[0].displayTitle}><span>{art[0].figureCode}</span></a>
+          </article>
+          <div className="template-gallery-rows">
+            {art.slice(1, 3).map((entry, index) => (
+              <article className="template-gallery-row" key={entry.id}>
+                <a className={"template-gallery-thumb template-gallery-thumb--" + (index + 2)} href={entry.sourceUrl} target="_blank" rel="noreferrer noopener" aria-label={copy.original + " " + entry.displayTitle} />
+                <div className="template-gallery-row__copy">
+                  <span className="template-gallery-meta">{entry.figureCode} / {copy.drawing}</span>
+                  <h3>{entry.displayTitle}</h3>
                 </div>
-                <div className="studio-index-row__detail">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-                {item.external ? (
-                  <a href={item.href} target="_blank" rel="noreferrer noopener" aria-label={copy.open + " " + item.title}>
-                    <ArrowUpRight aria-hidden="true" />
-                  </a>
-                ) : (
-                  <Link to="/gallery" aria-label={copy.open + " " + item.title}>
-                    <ArrowUpRight aria-hidden="true" />
-                  </Link>
-                )}
+                <a className="template-gallery-row__link" href={entry.sourceUrl} target="_blank" rel="noreferrer noopener">{copy.original}<ArrowUpRight aria-hidden="true" /></a>
               </article>
             ))}
+          </div>
+          <div className="template-section__footer-link"><Link to="/gallery">{isId ? "LIHAT SELURUH ARSIP" : "VIEW THE FULL ARCHIVE"}<ArrowUpRight aria-hidden="true" /></Link></div>
+        </section>
+
+        <section id="logbook" className="template-section template-logbook" aria-labelledby="template-logbook-title">
+          <header className="template-section__header">
+            <div><span className="template-section-kicker">03 / {copy.logbookKicker}</span><h2 id="template-logbook-title">LOGBOOK</h2></div>
+          </header>
+          <div className="template-field-panel">
+            <div className="template-field-brand"><span>Field Notes</span><small>ATOKATA LOGBOOK</small></div>
+            <div className="template-field-content">
+              <div className="template-field-intro"><strong>{copy.logbookIntro}</strong><p>{copy.logbookSub}</p></div>
+              <div className="template-field-list">
+                {notes.map((entry) => (
+                  <Link key={entry.slug} to="/logbook/$slug" params={{ slug: entry.slug }} className="template-field-row">
+                    <span>{entry.displayTitle}</span><small>{formatDate(entry.date, lang)}</small><ArrowUpRight aria-hidden="true" />
+                  </Link>
+                ))}
+              </div>
+              <Link className="template-inline-link" to="/logbook">{copy.allNotes}<ArrowUpRight aria-hidden="true" /></Link>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="template-section template-projects" aria-labelledby="template-projects-title">
+          <header className="template-section__header template-section__header--projects">
+            <div><span className="template-section-kicker">04 / {copy.projectsKicker}</span><h2 id="template-projects-title">PROJECTS</h2></div>
+            <Link className="template-outline-link" to="/projects">{copy.allProjects}<ArrowUpRight aria-hidden="true" /></Link>
+          </header>
+          <div className="template-project-grid">
+            <a className="template-project-card" href={walkthruism.subdomain}>
+              <div className="template-project-card__brand"><span className="template-project-mark template-project-mark--walk">W</span><strong>Walkthruism</strong></div>
+              <div className="template-project-card__copy"><strong>Walkthruism</strong><p>{copy.walkShort}</p><ArrowUpRight aria-hidden="true" /></div>
+            </a>
+            <a className="template-project-card" href={botforge.subdomain}>
+              <div className="template-project-card__brand"><span className="template-project-mark template-project-mark--bot">B</span><strong>Botforge</strong></div>
+              <div className="template-project-card__copy"><strong>Botforge</strong><p>{copy.botShort}</p><ArrowUpRight aria-hidden="true" /></div>
+            </a>
+            <a className="template-project-card" href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener">
+              <div className="template-project-card__brand"><span className="template-project-mark template-project-mark--art">A</span><strong>ATART</strong></div>
+              <div className="template-project-card__copy"><strong>ATART</strong><p>{copy.artShort}</p><ArrowUpRight aria-hidden="true" /></div>
+            </a>
           </div>
         </section>
       </div>

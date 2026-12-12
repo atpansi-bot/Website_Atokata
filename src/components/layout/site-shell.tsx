@@ -3,7 +3,7 @@ import "@/styles/creative-studio.css";
 import "@/styles/help-center.css";
 import "@/styles/botforge-console.css";
 import "@/styles/walkthruism-atlas.css";
-import "@/styles/monochrome-refresh.css";
+import "@/styles/template-layout.css";
 import { BackToTop } from "./back-to-top";
 import { Footer } from "./footer";
 import { Header } from "./header";
@@ -15,33 +15,16 @@ import { SkipLink } from "./skip-link";
 import { CommandPalette } from "@/components/search/command-palette";
 import type { SiteVariant } from "@/data/site";
 
-export function SiteShell({
-  children,
-  variant = "main",
-}: {
-  children: ReactNode;
-  variant?: SiteVariant;
-}) {
-  const showMobileNav =
-    variant === "main" ||
-    variant === "help" ||
-    variant === "walkthruism" ||
-    variant === "botforge";
-
+export function SiteShell({ children, variant = "main" }: { children: ReactNode; variant?: SiteVariant }) {
+  const showMobileNav = variant === "main" || variant === "help" || variant === "walkthruism" || variant === "botforge";
   return (
     <div data-site={variant} className={`site-shell site-shell--${variant} min-h-dvh bg-background text-foreground`}>
-      <HostGuard />
-      <HostPathSync />
-      <SkipLink />
-      <ScrollProgress />
+      <HostGuard /><HostPathSync /><SkipLink /><ScrollProgress />
       <Header variant={variant} />
-      <main id="main" className="site-main page-enter mx-auto w-full max-w-6xl px-5 py-10 md:px-8 md:py-14">
-        {children}
-      </main>
+      <main id="main" className="site-main page-enter mx-auto w-full max-w-6xl px-5 py-10 md:px-8 md:py-14">{children}</main>
       <Footer variant={variant} />
       {showMobileNav ? <MobileNav variant={variant} /> : null}
-      <BackToTop />
-      <CommandPalette />
+      <BackToTop /><CommandPalette />
     </div>
   );
 }
