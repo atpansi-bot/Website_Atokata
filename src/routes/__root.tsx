@@ -38,13 +38,13 @@ export const Route = createRootRoute({
           "Personal site of Atokata: projects, field notes, visual gallery, game rankings, and direct documentation.",
       },
       { name: "twitter:image", content: "/og.jpg" },
-      { name: "theme-color", content: "#f3f0e8" },
+      { name: "theme-color", content: "#111110" },
       { name: "application-name", content: APP_NAME },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
-      { rel: "apple-touch-icon", href: "/icon-192.png" },
+      { rel: "apple-touch-icon", href: "/images/atokata-favicon.png" },
     ],
     scripts: [
       {

@@ -48,10 +48,10 @@ function Home() {
         <section className="clean-hero" aria-labelledby="home-title">
           <div className="clean-hero__visual">
             <img
-              src="/images/atart-header-collage.webp"
-              alt="Selected drawings from the ATART archive"
-              width="1200"
-              height="360"
+              src="/images/atokata-mascot.webp"
+              alt="Atokata black cat mascot in white line art"
+              width="192"
+              height="192"
               fetchPriority="high"
             />
           </div>

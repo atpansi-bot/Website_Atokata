@@ -27,7 +27,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
       case "help":
         return [
           { to: "/help/faq", label: "FAQ" },
-          { to: "/help/status", label: isIndonesian ? "Status" : "Status" },
+          { to: "/help/status", label: "Status" },
           { to: "/help/contact", label: isIndonesian ? "Kontak" : "Contact" },
         ];
       case "walkthruism":
@@ -65,7 +65,11 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
     <header className="site-header" data-header-site={variant}>
       <div className="site-header__inner">
         <Link to={brand.to} className="site-brand" aria-label={brand.aria}>
-          <span className="site-brand__mark" aria-hidden="true">{variant === "walkthruism" || variant === "botforge" ? <><i /><i /><i /></> : "a"}</span>
+          <span className="site-brand__mark" aria-hidden="true">
+            {variant === "walkthruism" || variant === "botforge" ? <><i /><i /><i /></> : (
+              <img className="site-brand__mascot" src="/images/atokata-mascot-compact.webp" alt="" width={32} height={32} />
+            )}
+          </span>
           <span className="site-brand__wording"><strong>{brand.label}</strong><small>{brand.descriptor}</small></span>
         </Link>
         <nav className="site-header__nav" aria-label={variant === "help" ? "Help Center Navigation" : variant === "walkthruism" ? "Walkthruism Navigation" : variant === "botforge" ? "Botforge Navigation" : "Main Navigation"}>
