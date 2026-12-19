@@ -14,6 +14,7 @@ const [
   accessibilityAudit,
   mobileNav,
   siteShell,
+  cleanArchiveStyles,
 ] = await Promise.all([
   readSource("../../src/routes/help.faq.tsx"),
   readSource("../../src/components/layout/footer.tsx"),
@@ -24,6 +25,7 @@ const [
   readSource("./accessibility-audit.mjs"),
   readSource("../../src/components/layout/mobile-nav.tsx"),
   readSource("../../src/components/layout/site-shell.tsx"),
+  readSource("../../src/styles/clean-archive.css"),
 ]);
 
 test("Help FAQ uses valid semantic question and answer structure", () => {
@@ -32,13 +34,13 @@ test("Help FAQ uses valid semantic question and answer structure", () => {
   assert.match(faq, /<p\b/);
 });
 
-test("all ecosystem footer links remain distinguishable without color", () => {
-  const linkClasses = footer.match(/className="[^"]*text-foreground\/90[^"]*"/g) ?? [];
-  assert.ok(linkClasses.length >= 16, "expected ecosystem links in both footer variants");
-  for (const className of linkClasses) {
-    assert.match(className, /\bunderline\b/, className);
-  }
-  assert.doesNotMatch(footer, /text-foreground\/90 hover:text-primary/);
+test("compact ecosystem footer keeps navigation links distinguishable without color", () => {
+  assert.match(footer, /className="clean-footer__links"/);
+  assert.match(footer, /subdomains\.walkthruism\.url/);
+  assert.match(footer, /subdomains\.botforge\.url/);
+  assert.match(footer, /subdomains\.help\.url/);
+  assert.match(cleanArchiveStyles, /\.clean-footer__links a,[\s\S]*?text-decoration:\s*underline/);
+  assert.match(cleanArchiveStyles, /\.clean-footer__legal a[\s\S]*?text-decoration:\s*underline/);
 });
 
 test("catalog result count uses the normal text contrast token", () => {

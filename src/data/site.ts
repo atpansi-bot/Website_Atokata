@@ -28,8 +28,8 @@ export const subdomains = {
     tagline: "Small bots maintained for everyday community tasks.",
   },
   help: {
-    host: "help.atokata.id",
-    url: "https://help.atokata.id",
+    host: "help.atokata.my.id",
+    url: "https://help.atokata.my.id",
     path: "/help",
     brand: "Help",
     tagline: "Guides, service status, and direct contact for Atokata.",
@@ -42,7 +42,7 @@ export type EcosystemSite = keyof typeof subdomains;
 export const ecosystemHostAliases: Record<EcosystemSite, readonly string[]> = {
   walkthruism: [],
   botforge: [],
-  help: ["help.atokata.my.id"],
+  help: ["help.atokata.id"],
 };
 
 /** Layout / chrome variant for each logical site in the ecosystem. */
@@ -79,7 +79,7 @@ export function browserPathToAppPath(pathname: string, hostname: string): string
 
   const map: Record<string, string> = {
     [subdomains.help.host]: "/help",
-    "help.atokata.my.id": "/help",
+    "help.atokata.id": "/help",
     [subdomains.walkthruism.host]: "/walkthruism",
     [subdomains.botforge.host]: "/botforge",
   };
@@ -97,7 +97,7 @@ export function appPathToBrowserPath(pathname: string, hostname: string): string
 
   const map: Record<string, string> = {
     [subdomains.help.host]: "/help",
-    "help.atokata.my.id": "/help",
+    "help.atokata.id": "/help",
     [subdomains.walkthruism.host]: "/walkthruism",
     [subdomains.botforge.host]: "/botforge",
   };

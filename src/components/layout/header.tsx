@@ -11,7 +11,8 @@ type NavItem = { to?: string; href?: string; label: string };
 export function Header({ variant = "main" }: { variant?: SiteVariant }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const setSearchOpen = useUiStore((state) => state.setSearchOpen);
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const isIndonesian = lang === "id";
 
   const brand = variant === "help"
     ? { label: "Atokata", descriptor: "HELP CENTER", to: "/help", aria: "Atokata Help Center" }
@@ -25,10 +26,9 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
     switch (variant) {
       case "help":
         return [
-          { to: "/help", label: t.nav.home },
-          { to: "/help/faq", label: t.nav.faq },
-          { to: "/help/troubleshooting", label: t.nav.troubleshooting },
-          { to: "/help/contact", label: t.nav.contact },
+          { to: "/help/faq", label: "FAQ" },
+          { to: "/help/status", label: isIndonesian ? "Status" : "Status" },
+          { to: "/help/contact", label: isIndonesian ? "Kontak" : "Contact" },
         ];
       case "walkthruism":
         return [
@@ -46,19 +46,16 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
         ];
       default:
         return [
-          { href: "/#about", label: "ABOUT" },
-          { href: "/#gallery", label: "GALLERY" },
-          { href: "/#logbook", label: "LOGBOOK" },
-          { href: "/#projects", label: "PROJECTS" },
-          { href: subdomains.help.url, label: "HELP CENTER ↗" },
-          { to: "/games", label: "GAMES" },
-          { to: "/", label: "HOME" },
+          { href: "/#projects", label: isIndonesian ? "Proyek" : "Projects" },
+          { href: "/#gallery", label: isIndonesian ? "Gambar" : "Drawings" },
+          { href: "/#logbook", label: isIndonesian ? "Catatan" : "Notes" },
+          { href: subdomains.help.url, label: "Help" },
         ];
     }
   })();
 
   const crossLink = variant === "help"
-    ? { href: siteConfig.canonicalUrl, label: t.nav.mainHub }
+    ? { href: siteConfig.canonicalUrl, label: "Atokata" }
     : variant === "main"
       ? null
       : { href: subdomains.help.url, label: t.nav.help };
@@ -90,7 +87,6 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
             </button>
           ) : null}
           {crossLink ? <a className="site-header__crosslink" href={crossLink.href}><span>{crossLink.label}</span><ArrowUpRight aria-hidden="true" /></a> : null}
-          {variant === "help" ? <Link to="/help/status" className="site-header__status">{t.help.statusButton}</Link> : null}
           <LanguageSwitcher />
           <ThemeToggle />
         </div>
