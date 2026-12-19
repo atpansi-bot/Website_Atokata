@@ -29,4 +29,5 @@ test("main and Help branding use the cat mascot and shared favicon", async () =>
   assert.ok(styles.includes(".site-brand__mascot"));
   assert.ok(favicon.includes("atokata-mascot-compact.webp"));
   assert.ok(document.includes("/images/atokata-favicon.png"));
+  assert.ok(document.includes("type: \"image/png\""));
 });

@@ -907,12 +907,12 @@
   background: #090909;
 }
 .clean-hero__visual img {
-  width: min(34%, 260px);
+  width: min(34%, 160px);
   height: auto;
   max-height: 88%;
   object-fit: contain;
 }
 @media (max-width: 760px) {
   .clean-hero__visual { min-height: 180px; }
-  .clean-hero__visual img { width: min(48%, 210px); }
+  .clean-hero__visual img { width: min(48%, 140px); }
 }

@@ -43,6 +43,7 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", href: "/images/atokata-favicon.png", sizes: "96x96" },
       { rel: "stylesheet", href: appCss },
       { rel: "apple-touch-icon", href: "/images/atokata-favicon.png" },
     ],
