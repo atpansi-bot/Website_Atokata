@@ -24,7 +24,7 @@ export function LanguageSwitcher() {
   const activeOption = languages.find((l) => l.code === lang) || languages[0];
 
   return (
-    <div className="relative inline-block text-left" ref={containerRef}>
+    <div className="language-switcher relative inline-block text-left" ref={containerRef}>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}

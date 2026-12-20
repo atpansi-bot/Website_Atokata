@@ -86,6 +86,9 @@
 .site-shell--main .site-header__tools button,
 .site-shell--help .site-header__tools a,
 .site-shell--help .site-header__tools button { color:var(--foreground); font-size:.92rem; }
+/* The compact language pill stays paper-white in both themes; keep its code legible. */
+.site-shell--main .site-header__tools .language-switcher > button > span,
+.site-shell--help .site-header__tools .language-switcher > button > span { color:#171717; }
 .site-shell--main .site-header__search,
 .site-shell--main .site-header__crosslink,
 .site-shell--help .site-header__crosslink,

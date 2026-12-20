@@ -29,7 +29,6 @@ const publicSearch = join(root, "public/walkthruism/data/search");
 const publicData = join(root, "public/walkthruism/data");
 
 const CHUNK_THRESHOLD = 80; // documents per type before letter-chunking
-const CHUNK_SIZE_SOFT = 40;
 
 async function exists(p) {
   try {

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Code2, Copy, ShieldCheck } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/layout/site-shell";
@@ -7,6 +7,7 @@ import { getProject, localizeProject } from "@/data/projects";
 import { createProjectJsonLd, pageHead } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
+import { getNextBotforgeTab } from "@/lib/botforge/tab-navigation";
 
 const rawProject = getProject("botforge")!;
 
@@ -229,7 +230,7 @@ function BotforgeWorkbench({ lang }: { lang: string }) {
   const isId = lang === "id";
 
   const handleTabKeyDown = (
-    event: KeyboardEvent<HTMLButtonElement>,
+    event: ReactKeyboardEvent<HTMLButtonElement>,
     currentTool: "permissions" | "embed",
   ) => {
     const nextTool = getNextBotforgeTab(currentTool, event.key);

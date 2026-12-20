@@ -35,19 +35,6 @@ function reqInt(v, field) {
   return n;
 }
 
-async function loadSource() {
-  const modPath = join(root, "src/data/walkthruism/source.ts");
-  // Compile-free: prefer companion JSON if present, else dynamic import via ts strip
-  const jsonPath = join(root, "src/data/walkthruism/source.json");
-  if (existsSync(jsonPath)) {
-    return JSON.parse(readFileSync(jsonPath, "utf8"));
-  }
-  // Fallback: evaluate source.ts by converting export default
-  if (!existsSync(modPath)) throw new Error("Missing source.ts / source.json");
-  // Node cannot import TS without strip; require source.json to be generated once from TS by this script's sibling
-  throw new Error("source.json required — write catalog source first");
-}
-
 function validate(source) {
   const genres = source.genres ?? [];
   const platforms = source.platforms ?? [];
