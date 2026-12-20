@@ -33,4 +33,44 @@ export function LanguageSwitcher() {
         aria-expanded={open}
       >
         <Globe className="size-3.5 text-muted-foreground" aria-hidden="true" />
-        <span className="font-mono text-[11px] font-medium uppercase tracking-wider">{activeOpti¶»§q«^
+        <span className="font-mono text-[11px] font-medium uppercase tracking-wider">{activeOption.code}</span>
+      </button>
+
+      {open && (
+        <div className="absolute right-0 z-50 mt-2 w-44 origin-top-right rounded-lg border border-border bg-popover p-1 shadow-md">
+          <div className="px-2 py-1 font-mono text-[10px] text-muted-foreground">
+            Bahasa / Language
+          </div>
+          <div className="space-y-0.5">
+            {languages.map((item) => {
+              const isSelected = item.code === lang;
+              return (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => {
+                    setLang(item.code as Language);
+                    setOpen(false);
+                  }}
+                  className={`flex min-h-9 w-full items-center justify-between rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                    isSelected
+                      ? "bg-secondary text-primary font-semibold"
+                      : "text-foreground hover:bg-secondary"
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[10px] uppercase text-muted-foreground">
+                      {item.code}
+                    </span>
+                    <span>{item.nativeLabel}</span>
+                  </div>
+                  {isSelected ? <Check className="size-3.5 text-primary" /> : null}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
