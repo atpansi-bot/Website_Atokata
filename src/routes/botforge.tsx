@@ -228,6 +228,20 @@ function BotforgeWorkbench({ lang }: { lang: string }) {
   const [activeTool, setActiveTool] = useState<"permissions" | "embed">("permissions");
   const isId = lang === "id";
 
+  const handleTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    currentTool: "permissions" | "embed",
+  ) => {
+    const nextTool = getNextBotforgeTab(currentTool, event.key);
+    if (!nextTool) return;
+
+    event.preventDefault();
+    setActiveTool(nextTool);
+    window.requestAnimationFrame(() => {
+      document.getElementById("botforge-tab-" + nextTool)?.focus({ preventScroll: true });
+    });
+  };
+
   return (
     <section className="botforge-workbench" aria-labelledby="botforge-workbench-title">
       <div className="botforge-workbench__top">
@@ -237,12 +251,12 @@ function BotforgeWorkbench({ lang }: { lang: string }) {
             {isId ? "Pilih alat yang akan digunakan" : "Choose a utility"}
           </h3>
         </div>
-        <div className="botforge-tabs" role="tablist" aria-label={isId ? "Alat Botforge" : "Botforge tools"}>
-          <button id="botforge-tab-permissions" type="button" role="tab" aria-selected={activeTool === "permissions"} aria-controls="botforge-panel-permissions" onClick={() => setActiveTool("permissions")}>
+        <div className="botforge-tabs" role="tablist" aria-orientation="horizontal" aria-label={isId ? "Alat Botforge" : "Botforge tools"}>
+          <button id="botforge-tab-permissions" type="button" role="tab" tabIndex={activeTool === "permissions" ? 0 : -1} aria-selected={activeTool === "permissions"} aria-controls="botforge-panel-permissions" onClick={() => setActiveTool("permissions")} onKeyDown={(event) => handleTabKeyDown(event, "permissions")}>
             <ShieldCheck aria-hidden="true" />
             {isId ? "Izin Discord" : "Permissions"}
           </button>
-          <button id="botforge-tab-embed" type="button" role="tab" aria-selected={activeTool === "embed"} aria-controls="botforge-panel-embed" onClick={() => setActiveTool("embed")}>
+          <button id="botforge-tab-embed" type="button" role="tab" tabIndex={activeTool === "embed" ? 0 : -1} aria-selected={activeTool === "embed"} aria-controls="botforge-panel-embed" onClick={() => setActiveTool("embed")} onKeyDown={(event) => handleTabKeyDown(event, "embed")}>
             <Code2 aria-hidden="true" />
             Embed composer
           </button>

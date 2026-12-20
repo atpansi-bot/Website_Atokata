@@ -72,3 +72,10 @@
   color: #fff !important;
   transition: none !important;
 }
+
+.site-shell--botforge .botforge-tabs button[aria-selected="false"] {
+  border-color: #545d83 !important;
+  background: #202126 !important;
+  color: #e0e2e9 !important;
+  transition: none !important;
+}

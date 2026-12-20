@@ -7,7 +7,7 @@ import { chromium } from "playwright";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const outputDir = resolve(root, "reports/accessibility");
 const axeUrl = "https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.3/axe.min.js";
-const auditLocal = process.env.AUDIT_LOCAL === "true";
+const auditLocal = process.env.AUDIT_LOCAL === "true" || process.argv.includes("--local");
 const auditPort = Number.parseInt(process.env.AUDIT_LOCAL_PORT ?? "8081", 10);
 if (!Number.isInteger(auditPort) || auditPort < 1 || auditPort > 65535) {
   throw new Error("AUDIT_LOCAL_PORT must be a valid TCP port");
