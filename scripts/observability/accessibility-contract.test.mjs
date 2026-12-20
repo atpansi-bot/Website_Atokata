@@ -13,6 +13,7 @@ const [
   headerAudit,
   accessibilityAudit,
   mobileNav,
+  navigationCopy,
   siteShell,
   cleanArchiveStyles,
 ] = await Promise.all([
@@ -24,6 +25,7 @@ const [
   readSource("../security/public-header-audit.mjs"),
   readSource("./accessibility-audit.mjs"),
   readSource("../../src/components/layout/mobile-nav.tsx"),
+  readSource("../../src/lib/navigation-copy.ts"),
   readSource("../../src/components/layout/site-shell.tsx"),
   readSource("../../src/styles/clean-archive.css"),
 ]);
@@ -111,5 +113,7 @@ test("Walkthruism exposes all primary destinations in mobile navigation", () => 
   }
   assert.match(siteShell, /variant === "walkthruism"/);
   assert.match(mobileNav, /item\.to === "\/walkthruism"/);
-  assert.match(mobileNav, /Walkthruism mobile navigation/);
+  assert.match(mobileNav, /copy\.mobileNavigation\[variant\]/);
+  assert.match(mobileNav, /getSiteNavigationCopy\(lang\)/);
+  assert.match(navigationCopy, /walkthruism: "Walkthruism mobile navigation"/);
 });
