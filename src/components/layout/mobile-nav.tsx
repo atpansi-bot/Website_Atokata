@@ -17,19 +17,39 @@ import {
 } from "lucide-react";
 import type { SiteVariant } from "@/data/site";
 import { useI18n } from "@/lib/i18n";
+import { getSiteNavigationCopy } from "@/lib/navigation-copy";
 import { cn } from "@/lib/utils";
 
 export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const copy = getSiteNavigationCopy(lang);
 
   if (variant === "botforge") {
     return (
-      <nav aria-label="Botforge mobile navigation" className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden">
+      <nav
+        aria-label={copy.mobileNavigation.botforge}
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
+      >
         <ul className="grid grid-cols-3">
-          <li><a href="#toolbox"><Wrench aria-hidden="true" /><span>Workspace</span></a></li>
-          <li><a href="#principles"><ShieldCheck aria-hidden="true" /><span>Guidelines</span></a></li>
-          <li><a href="#project-notes"><Code2 aria-hidden="true" /><span>Project</span></a></li>
+          <li>
+            <a href="#toolbox">
+              <Wrench aria-hidden="true" />
+              <span>{copy.botforge.workspace}</span>
+            </a>
+          </li>
+          <li>
+            <a href="#principles">
+              <ShieldCheck aria-hidden="true" />
+              <span>{copy.botforge.guidelines}</span>
+            </a>
+          </li>
+          <li>
+            <a href="#project-notes">
+              <Code2 aria-hidden="true" />
+              <span>{copy.botforge.project}</span>
+            </a>
+          </li>
         </ul>
       </nav>
     );
@@ -66,16 +86,9 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
         ? walkthruismItems
         : mainItems;
 
-  const navigationLabel =
-    variant === "help"
-      ? "Help Center mobile navigation"
-      : variant === "walkthruism"
-        ? "Walkthruism mobile navigation"
-        : "Main mobile navigation";
-
   return (
     <nav
-      aria-label={navigationLabel}
+      aria-label={copy.mobileNavigation[variant]}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xs lg:hidden"
     >
       <ul className="grid grid-cols-5">
