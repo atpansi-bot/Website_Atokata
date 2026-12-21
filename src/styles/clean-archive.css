@@ -916,3 +916,29 @@
   .clean-hero__visual { min-height: 180px; }
   .clean-hero__visual img { width: min(48%, 140px); }
 }
+
+
+/* The main Atokata wordmark is the supplied logotype, not typeset text. */
+.site-shell--main .site-brand__wordmark {
+  display: block;
+  width: 128px;
+  height: auto;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+:root[data-theme="dark"] .site-shell--main .site-brand__wordmark {
+  filter: invert(1);
+}
+
+@media (max-width: 760px) {
+  .site-shell--main .site-brand__wordmark {
+    width: 116px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-shell--main .site-brand__wordmark {
+    width: 106px;
+  }
+}
