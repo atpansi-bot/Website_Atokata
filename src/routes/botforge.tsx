@@ -8,6 +8,7 @@ import { createProjectJsonLd, pageHead } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { getNextBotforgeTab } from "@/lib/botforge/tab-navigation";
+import { FlowSketcher } from "@/components/botforge/flow-sketcher";
 
 const rawProject = getProject("botforge")!;
 
@@ -81,7 +82,7 @@ function BotforgeSite() {
           <aside className="bf-console" aria-label={isId ? "Indeks alat" : "Tool index"}>
             <div className="bf-console__top">
               <span>{isId ? "INDEKS WORKSPACE" : "WORKSPACE INDEX"}</span>
-              <span>02 / 02</span>
+              <span>03 / 03</span>
             </div>
             <a href="#toolbox" className="bf-console__row">
               <span className="bf-console__number">01</span>
@@ -91,6 +92,11 @@ function BotforgeSite() {
             <a href="#toolbox" className="bf-console__row">
               <span className="bf-console__number">02</span>
               <span><strong>Embed composer</strong><small>{isId ? "Edit payload dan pratinjau pesan" : "Edit payloads and preview messages"}</small></span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#flow-sketcher" className="bf-console__row">
+              <span className="bf-console__number">03</span>
+              <span><strong>Flow sketcher</strong><small>{isId ? "Rangkai, simulasikan, ekspor" : "Sketch, simulate, export"}</small></span>
               <span aria-hidden="true">↗</span>
             </a>
             <div className="bf-console__meta">
@@ -117,6 +123,8 @@ function BotforgeSite() {
           </div>
           <BotforgeWorkbench lang={lang} />
         </section>
+
+        <FlowSketcher lang={lang} />
 
         <section id="principles" className="bf-principles" aria-labelledby="bf-principles-heading">
           <div className="bf-principles__intro">

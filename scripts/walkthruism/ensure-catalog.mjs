@@ -14,6 +14,25 @@ async function main() {
   const catalogPath = join(root, "src/data/walkthruism/generated/catalog.json");
   console.log("[walkthruism:ensure] catalog", catalogPath);
   const catalog = JSON.parse(await readFile(catalogPath, "utf8"));
+  try {
+    const freshness = JSON.parse(await readFile(join(dataRoot, "freshness.json"), "utf8"));
+    catalog.meta = {
+      ...(catalog.meta || {}),
+      ...(Object.prototype.hasOwnProperty.call(freshness, "sourceUpdatedAt")
+        ? { sourceUpdatedAt: freshness.sourceUpdatedAt }
+        : {}),
+      freshness: typeof freshness.freshness === "string" ? freshness.freshness : null,
+      freshnessWindowDays: typeof freshness.freshnessWindowDays === "number" ? freshness.freshnessWindowDays : 14,
+      isSnapshotFallback: freshness.isSnapshotFallback === true,
+      sourceStatus: typeof freshness.sourceStatus === "string" ? freshness.sourceStatus : null,
+      ingestionSource: typeof freshness.primarySource === "string" ? freshness.primarySource : null,
+      freshnessWarning: typeof freshness.warning === "string" ? freshness.warning : null,
+    };
+    await writeFile(catalogPath, JSON.stringify(catalog));
+    console.log(`[walkthruism:ensure] lineage ${catalog.meta.freshness || "unknown"} / ${catalog.meta.ingestionSource || "unknown source"}`);
+  } catch {
+    console.warn("[walkthruism:ensure] freshness metadata unavailable; catalog lineage stays partial");
+  }
   const games = Array.isArray(catalog.games) ? catalog.games : [];
   const guides = Array.isArray(catalog.guides) ? catalog.guides : [];
 

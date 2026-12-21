@@ -5,6 +5,7 @@
 import { getDatabase, getGameBySlug, listReleasesForGame, listVersionsForGame } from "./client";
 import { buildGameRelationshipGraph, type GameRelationshipGraph } from "./graph";
 import type { Game, Genre, Platform, Developer, Publisher, Engine, Studio, Tag, Release, Version } from "./schema";
+import { normalizeCatalogProvenance, type CatalogProvenance } from "@/lib/walkthruism/provenance";
 
 export type RelatedGameLink = { slug: string; title: string; reason: string };
 
@@ -28,6 +29,7 @@ export type GameDetailView = {
   contentDescriptors: string[];
   ageRatings: { system: string; code: string; descriptors?: string[] }[];
   graph: GameRelationshipGraph;
+  catalogProvenance: CatalogProvenance | null;
 };
 
 function entityMap<T extends { id: string }>(arr: T[]): Map<string, T> {
@@ -146,6 +148,7 @@ export function getGameDetailView(slug: string): GameDetailView | null {
     contentDescriptors,
     ageRatings: game.ageRatings || [],
     graph: buildGameRelationshipGraph(slug)!,
+    catalogProvenance: null,
   };
 }
 
@@ -164,6 +167,7 @@ export async function getGameDetailViewWithGuides(slug: string): Promise<GameDet
       title: g.title,
       summary: g.summary || "",
     }));
+    view.catalogProvenance = normalizeCatalogProvenance(catalog.meta);
   } catch {
     /* catalog optional */
   }

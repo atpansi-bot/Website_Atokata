@@ -1,0 +1,268 @@
+/* Flow Sketcher — a compact node canvas, not a pretend live bot runner. */
+.bf-flow {
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: 90px;
+}
+.bf-flow__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.62fr);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 1.35rem;
+}
+.bf-flow__heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.bf-flow__heading > p {
+  max-width: 46ch;
+  margin: 0;
+  color: var(--color-muted-foreground);
+  font-size: 0.76rem;
+  line-height: 1.75;
+}
+.bf-flow__canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-card) 78%, transparent);
+}
+.bf-flow-node {
+  min-width: 0;
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-left: 3px solid #8b9a8f;
+  background: var(--color-background);
+}
+.bf-flow-node--condition {
+  border-left-color: #b59a6a;
+}
+.bf-flow-node--action {
+  border-left-color: var(--color-primary);
+}
+.bf-flow-node > span,
+.bf-flow__simulator-head {
+  color: var(--color-muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.bf-flow-node strong {
+  overflow-wrap: anywhere;
+  color: var(--color-foreground);
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+.bf-flow-node small {
+  overflow-wrap: anywhere;
+  color: var(--color-muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+}
+.bf-flow__arrow {
+  width: 16px;
+  color: var(--color-muted-foreground);
+}
+.bf-flow__editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 0.84fr);
+  border: 1px solid var(--color-border);
+  border-top: 0;
+}
+.bf-flow__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 1rem;
+  padding: 1.1rem;
+}
+.bf-flow__field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.38rem;
+  color: var(--color-foreground);
+  font-size: 0.67rem;
+  font-weight: 650;
+}
+.bf-flow__field input,
+.bf-flow__field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 0.65rem 0.72rem;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font: 500 0.74rem/1.55 var(--font-sans);
+}
+.bf-flow__field textarea {
+  resize: vertical;
+}
+.bf-flow__field input:focus-visible,
+.bf-flow__field textarea:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.bf-flow__field [aria-invalid="true"] {
+  border-color: #bd7265;
+}
+.bf-flow__field--wide {
+  grid-column: 1 / -1;
+}
+.bf-flow__error {
+  color: #c77c6e;
+  font-size: 0.6rem;
+  font-weight: 500;
+}
+.bf-flow__hint {
+  color: var(--color-muted-foreground);
+  font: 0.58rem var(--font-mono);
+  text-align: right;
+}
+.bf-flow__simulator {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.1rem;
+  border-left: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-card) 60%, transparent);
+}
+.bf-flow__simulator-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.bf-flow__simulator-head span:last-child {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.bf-flow__run,
+.bf-flow__export-actions button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  padding: 0.5rem 0.8rem;
+  color: var(--color-foreground);
+  font-size: 0.65rem;
+  font-weight: 700;
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease;
+}
+.bf-flow__run {
+  align-self: flex-start;
+  border-color: var(--color-foreground);
+  background: var(--color-foreground);
+  color: var(--color-background);
+  /* Avoid an intermediate low-contrast colour while disabled state hydrates. */
+  transition: border-color 0.16s ease;
+}
+.bf-flow__run:hover {
+  border-color: var(--color-primary);
+}
+.bf-flow__run:disabled {
+  cursor: not-allowed;
+  border-color: #586477;
+  background: #303b4a;
+  color: #ffffff;
+  opacity: 1;
+}
+.bf-flow__export-actions button:disabled {
+  cursor: not-allowed;
+  border-color: var(--color-border);
+  background: var(--color-card);
+  color: var(--color-foreground);
+  opacity: 1;
+}
+.bf-flow__result {
+  min-height: 66px;
+  padding: 0.7rem 0.8rem;
+  border: 1px dashed var(--color-border);
+  color: var(--color-muted-foreground);
+}
+.bf-flow__result strong {
+  color: var(--color-foreground);
+  font-size: 0.68rem;
+}
+.bf-flow__result p {
+  margin: 0.25rem 0 0;
+  overflow-wrap: anywhere;
+  font-size: 0.67rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+.bf-flow__result.is-match {
+  border-style: solid;
+  border-left: 3px solid #8b9a8f;
+}
+.bf-flow__result.is-no-match {
+  border-style: solid;
+  border-left: 3px solid #b59a6a;
+}
+.bf-flow__export {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-border);
+  border-top: 0;
+}
+.bf-flow__export > div:first-child {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-muted-foreground);
+  font-size: 0.64rem;
+}
+.bf-flow__export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.bf-flow__export-actions button:hover:not(:disabled) {
+  border-color: var(--color-foreground);
+  background: var(--color-secondary);
+}
+.bf-flow__disclaimer {
+  margin: 0.65rem 0 0;
+  color: var(--color-muted-foreground);
+  font-size: 0.6rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .bf-flow__heading, .bf-flow__editor { grid-template-columns: 1fr; }
+  .bf-flow__simulator { border-top: 1px solid var(--color-border); border-left: 0; }
+}
+@media (max-width: 540px) {
+  .bf-flow__canvas { grid-template-columns: 1fr; gap: .45rem; }
+  .bf-flow__arrow { transform: rotate(90deg); justify-self: center; }
+  .bf-flow__fields { grid-template-columns: 1fr; padding: .85rem; }
+  .bf-flow__field--wide { grid-column: auto; }
+  .bf-flow__simulator { padding: .85rem; }
+  .bf-flow__export { align-items: stretch; }
+  .bf-flow__export-actions { width: 100%; }
+  .bf-flow__export-actions button { flex: 1; }
+}
