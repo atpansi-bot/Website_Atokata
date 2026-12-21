@@ -8,6 +8,7 @@ import { createProjectJsonLd, pageHead } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { getNextBotforgeTab } from "@/lib/botforge/tab-navigation";
+import { calculateChannelPermissions, maskFromPermissionIds, overwriteFromStates, type PermissionOverrideState } from "@/lib/botforge/permission-calculator";
 import { FlowSketcher } from "@/components/botforge/flow-sketcher";
 
 const rawProject = getProject("botforge")!;
@@ -196,9 +197,18 @@ const permissionGroups: { id: string; titleId: string; titleEn: string; permissi
     titleId: "Suara",
     titleEn: "Voice",
     permissions: [
+      { id: "priority_speaker", labelId: "Pembicara prioritas", labelEn: "Priority speaker", detailId: "Menggunakan prioritas audio di kanal suara.", detailEn: "Use priority speaker in voice channels.", value: 1n << 8n },
       { id: "connect", labelId: "Hubungkan", labelEn: "Connect", detailId: "Bergabung dengan kanal suara.", detailEn: "Join voice channels.", value: 1n << 20n },
       { id: "speak", labelId: "Berbicara", labelEn: "Speak", detailId: "Mengirim audio ke kanal suara.", detailEn: "Send audio in voice channels.", value: 1n << 21n },
       { id: "stream", labelId: "Video & streaming", labelEn: "Video & stream", detailId: "Berbagi video atau melakukan Go Live.", detailEn: "Share video or go live.", value: 1n << 9n },
+      { id: "mute_members", labelId: "Mute anggota", labelEn: "Mute members", detailId: "Membisukan anggota di kanal suara.", detailEn: "Mute members in voice channels.", value: 1n << 22n },
+      { id: "deafen_members", labelId: "Deafen anggota", labelEn: "Deafen members", detailId: "Mengaktifkan deafen untuk anggota.", detailEn: "Deafen members in voice channels.", value: 1n << 23n },
+      { id: "move_members", labelId: "Pindahkan anggota", labelEn: "Move members", detailId: "Memindahkan anggota antar kanal suara.", detailEn: "Move members between voice channels.", value: 1n << 24n },
+      { id: "use_vad", labelId: "Aktivitas suara", labelEn: "Use voice activity", detailId: "Menggunakan deteksi suara otomatis.", detailEn: "Use voice activity detection.", value: 1n << 25n },
+      { id: "request_to_speak", labelId: "Minta bicara", labelEn: "Request to speak", detailId: "Meminta giliran bicara di Stage.", detailEn: "Request to speak in Stage channels.", value: 1n << 32n },
+      { id: "use_soundboard", labelId: "Gunakan soundboard", labelEn: "Use soundboard", detailId: "Memainkan suara dari soundboard.", detailEn: "Use sounds from the soundboard.", value: 1n << 42n },
+      { id: "use_external_sounds", labelId: "Suara eksternal", labelEn: "External sounds", detailId: "Menggunakan suara dari server lain.", detailEn: "Use sounds from other servers.", value: 1n << 45n },
+      { id: "set_voice_channel_status", labelId: "Atur status suara", labelEn: "Set voice channel status", detailId: "Mengubah status kanal suara.", detailEn: "Set voice channel status.", value: 1n << 48n },
     ],
   },
   {
@@ -224,9 +234,88 @@ const permissionGroups: { id: string; titleId: string; titleEn: string; permissi
       { id: "administrator", labelId: "Administrator", labelEn: "Administrator", detailId: "Memberikan seluruh izin dan melewati channel overwrite.", detailEn: "Grants all permissions and bypasses channel overwrites.", value: 1n << 3n },
     ],
   },
+  {
+    id: "community",
+    titleId: "Komunitas & thread",
+    titleEn: "Community & threads",
+    permissions: [
+      { id: "create_invite", labelId: "Buat undangan", labelEn: "Create invites", detailId: "Membuat undangan server atau kanal.", detailEn: "Create guild or channel invites.", value: 1n << 0n },
+      { id: "mention_everyone", labelId: "Mention @everyone", labelEn: "Mention @everyone", detailId: "Menyebut @everyone dan @here.", detailEn: "Mention @everyone and @here.", value: 1n << 17n },
+      { id: "use_external_emojis", labelId: "Emoji eksternal", labelEn: "External emojis", detailId: "Menggunakan emoji dari server lain.", detailEn: "Use emojis from other servers.", value: 1n << 18n },
+      { id: "use_application_commands", labelId: "Gunakan slash command", labelEn: "Use application commands", detailId: "Menggunakan slash command dan context menu.", detailEn: "Use slash commands and context menus.", value: 1n << 31n },
+      { id: "manage_threads", labelId: "Kelola thread", labelEn: "Manage threads", detailId: "Menghapus atau mengarsipkan thread.", detailEn: "Delete or archive threads.", value: 1n << 34n },
+      { id: "create_public_threads", labelId: "Buat thread publik", labelEn: "Create public threads", detailId: "Membuat thread publik.", detailEn: "Create public threads.", value: 1n << 35n },
+      { id: "create_private_threads", labelId: "Buat thread privat", labelEn: "Create private threads", detailId: "Membuat thread privat.", detailEn: "Create private threads.", value: 1n << 36n },
+      { id: "use_external_stickers", labelId: "Stiker eksternal", labelEn: "External stickers", detailId: "Menggunakan stiker dari server lain.", detailEn: "Use stickers from other servers.", value: 1n << 37n },
+      { id: "send_messages_in_threads", labelId: "Kirim pesan di thread", labelEn: "Send in threads", detailId: "Mengirim pesan di dalam thread.", detailEn: "Send messages in threads.", value: 1n << 38n },
+      { id: "send_polls", labelId: "Kirim polling", labelEn: "Send polls", detailId: "Membuat polling di pesan.", detailEn: "Create polls in messages.", value: 1n << 49n },
+      { id: "use_external_apps", labelId: "Aplikasi eksternal", labelEn: "External apps", detailId: "Mengizinkan respons publik aplikasi user-install.", detailEn: "Allow public responses from user-installed apps.", value: 1n << 50n },
+      { id: "pin_messages", labelId: "Sematkan pesan", labelEn: "Pin messages", detailId: "Menyematkan atau melepas pesan.", detailEn: "Pin and unpin messages.", value: 1n << 51n },
+      { id: "bypass_slowmode", labelId: "Lewati slowmode", labelEn: "Bypass slowmode", detailId: "Melewati batas slowmode kanal.", detailEn: "Bypass channel slowmode.", value: 1n << 52n },
+      { id: "send_voice_messages", labelId: "Kirim voice message", labelEn: "Send voice messages", detailId: "Mengirim pesan suara.", detailEn: "Send voice messages.", value: 1n << 46n },
+    ],
+  },
+  {
+    id: "profile-events",
+    titleId: "Profil & acara",
+    titleEn: "Profile & events",
+    permissions: [
+      { id: "change_nickname", labelId: "Ubah nickname sendiri", labelEn: "Change own nickname", detailId: "Mengubah nickname sendiri.", detailEn: "Change your own nickname.", value: 1n << 26n },
+      { id: "manage_nicknames", labelId: "Kelola nickname", labelEn: "Manage nicknames", detailId: "Mengubah nickname anggota lain.", detailEn: "Change other members' nicknames.", value: 1n << 27n },
+      { id: "manage_events", labelId: "Kelola acara", labelEn: "Manage events", detailId: "Mengubah dan menghapus acara terjadwal.", detailEn: "Edit and delete scheduled events.", value: 1n << 33n },
+      { id: "create_events", labelId: "Buat acara", labelEn: "Create events", detailId: "Membuat acara terjadwal.", detailEn: "Create scheduled events.", value: 1n << 44n },
+      { id: "view_guild_insights", labelId: "Lihat insight server", labelEn: "View server insights", detailId: "Melihat analitik server.", detailEn: "View server insights.", value: 1n << 19n },
+      { id: "manage_guild_expressions", labelId: "Kelola emoji & stiker", labelEn: "Manage emojis & stickers", detailId: "Mengelola ekspresi server.", detailEn: "Manage server expressions.", value: 1n << 30n },
+      { id: "create_guild_expressions", labelId: "Buat emoji & stiker", labelEn: "Create emojis & stickers", detailId: "Membuat ekspresi server.", detailEn: "Create server expressions.", value: 1n << 43n },
+      { id: "use_embedded_activities", labelId: "Gunakan Activities", labelEn: "Use Activities", detailId: "Menggunakan aplikasi embedded di kanal.", detailEn: "Use embedded activities in channels.", value: 1n << 39n },
+    ],
+  },
 ];
 
 const allPermissions = permissionGroups.flatMap((group) => group.permissions);
+const channelPermissionIds = new Set([
+  "create_invite",
+  "add_reactions",
+  "priority_speaker",
+  "stream",
+  "view_channel",
+  "send_messages",
+  "send_tts_messages",
+  "manage_messages",
+  "embed_links",
+  "attach_files",
+  "read_history",
+  "mention_everyone",
+  "use_external_emojis",
+  "connect",
+  "speak",
+  "mute_members",
+  "deafen_members",
+  "move_members",
+  "use_vad",
+  "manage_channels",
+  "manage_roles",
+  "manage_webhooks",
+  "use_application_commands",
+  "manage_threads",
+  "create_public_threads",
+  "create_private_threads",
+  "use_external_stickers",
+  "send_messages_in_threads",
+  "use_embedded_activities",
+  "use_soundboard",
+  "request_to_speak",
+  "use_external_sounds",
+  "send_voice_messages",
+  "set_voice_channel_status",
+  "send_polls",
+  "use_external_apps",
+  "pin_messages",
+  "bypass_slowmode",
+]);
+const channelPermissionDefinitions = allPermissions.filter((permission) => channelPermissionIds.has(permission.id));
+const permissionMask = allPermissions.reduce((mask, permission) => mask | permission.value, 0n);
+const administratorBit = 1n << 3n;
 const permissionPresets = [
   { id: "reader", labelId: "Pembaca", labelEn: "Reader", ids: ["view_channel", "read_history"] },
   { id: "community", labelId: "Komunitas", labelEn: "Community", ids: ["view_channel", "send_messages", "read_history", "add_reactions", "embed_links", "attach_files"] },
@@ -281,18 +370,58 @@ function BotforgeWorkbench({ lang }: { lang: string }) {
 function PermissionsCalculator({ isId }: { isId: boolean }) {
   const [selected, setSelected] = useState<string[]>(["view_channel", "send_messages", "read_history", "embed_links"]);
   const [copyState, setCopyState] = useState<"idle" | "success" | "error">("idle");
+  const [channelCopyState, setChannelCopyState] = useState<"idle" | "success" | "error">("idle");
   const [decodeInput, setDecodeInput] = useState("");
   const [decodeMessage, setDecodeMessage] = useState("");
+  const [unknownBits, setUnknownBits] = useState(0n);
   const [clientId, setClientId] = useState("");
   const [inviteState, setInviteState] = useState<"idle" | "success" | "error">("idle");
+  const [everyoneStates, setEveryoneStates] = useState<Record<string, PermissionOverrideState>>({});
+  const [roleAllowIds, setRoleAllowIds] = useState<string[]>([]);
+  const [roleDenyIds, setRoleDenyIds] = useState<string[]>([]);
+  const [memberStates, setMemberStates] = useState<Record<string, PermissionOverrideState>>({});
 
   const total = useMemo(
-    () => allPermissions.filter((permission) => selected.includes(permission.id)).reduce((value, permission) => value | permission.value, 0n),
-    [selected],
+    () => maskFromPermissionIds(selected, allPermissions) | unknownBits,
+    [selected, unknownBits],
   );
   const decimal = total.toString();
   const hexadecimal = "0x" + total.toString(16).toUpperCase();
-  const hasAdministrator = selected.includes("administrator");
+  const hasAdministrator = (total & administratorBit) === administratorBit;
+  const everyoneOverwrite = useMemo(
+    () => overwriteFromStates(everyoneStates, channelPermissionDefinitions),
+    [everyoneStates],
+  );
+  const roleOverwrites = useMemo(
+    () => ({
+      allow: maskFromPermissionIds(roleAllowIds, channelPermissionDefinitions),
+      deny: maskFromPermissionIds(roleDenyIds, channelPermissionDefinitions),
+    }),
+    [roleAllowIds, roleDenyIds],
+  );
+  const memberOverwrite = useMemo(
+    () => overwriteFromStates(memberStates, channelPermissionDefinitions),
+    [memberStates],
+  );
+  const channelResult = useMemo(
+    () => calculateChannelPermissions({
+      basePermissions: total,
+      everyone: everyoneOverwrite,
+      roleOverwrites,
+      member: memberOverwrite,
+      modeledPermissionsMask: permissionMask,
+      administratorBit,
+    }),
+    [total, everyoneOverwrite, roleOverwrites, memberOverwrite],
+  );
+  const channelDecimal = channelResult.effectivePermissions.toString();
+  const channelHex = "0x" + channelResult.effectivePermissions.toString(16).toUpperCase();
+  const allowedChannelPermissions = channelPermissionDefinitions.filter(
+    (permission) => (channelResult.effectivePermissions & permission.value) === permission.value,
+  );
+  const deniedChannelPermissions = channelPermissionDefinitions.filter(
+    (permission) => (channelResult.effectivePermissions & permission.value) !== permission.value,
+  );
   const validClientId = /^\d{17,20}$/.test(clientId.trim());
   const inviteUrl = validClientId
     ? "https://discord.com/oauth2/authorize?client_id=" + encodeURIComponent(clientId.trim()) + "&scope=bot%20applications.commands&permissions=" + decimal
@@ -315,9 +444,9 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
           ? BigInt(normalized)
           : -1n;
       if (value < 0n) throw new Error("Invalid bitfield");
-      const mask = allPermissions.reduce((current, permission) => current | permission.value, 0n);
+      setUnknownBits(value & ~permissionMask);
       setSelected(allPermissions.filter((permission) => (value & permission.value) === permission.value).map((permission) => permission.id));
-      setDecodeMessage((value & ~mask) !== 0n
+      setDecodeMessage((value & ~permissionMask) !== 0n
         ? (isId ? "Izin yang dikenal sudah dipilih; nilai juga berisi bit yang belum tercakup alat ini." : "Known permissions were selected; this value also contains bits not covered by this tool.")
         : (isId ? "Permission berhasil diuraikan." : "Permission bitfield decoded."));
     } catch {
@@ -331,15 +460,20 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
         <div className="bf-presets" aria-label={isId ? "Preset permission" : "Permission presets"}>
           <span>{isId ? "MULAI DARI PRESET" : "START WITH A PRESET"}</span>
           {permissionPresets.map((preset) => (
-            <button key={preset.id} type="button" onClick={() => { setSelected(preset.ids); setCopyState("idle"); }}>
+            <button key={preset.id} type="button" onClick={() => { setSelected(preset.ids); setUnknownBits(0n); setCopyState("idle"); }}>
               {isId ? preset.labelId : preset.labelEn}
             </button>
           ))}
-          <button type="button" className="bf-presets__clear" onClick={() => { setSelected([]); setCopyState("idle"); }}>
+          <button type="button" className="bf-presets__clear" onClick={() => { setSelected([]); setUnknownBits(0n); setCopyState("idle"); }}>
             {isId ? "Kosongkan" : "Clear all"}
           </button>
         </div>
 
+        <p className="bf-permission-scope-note">
+          {isId
+            ? "CHECKLIST DASAR · Gabungan permission @everyone dan semua role yang dimiliki anggota. Preset hanya mengubah bitfield ini."
+            : "BASE PERMISSIONS · Combined @everyone and assigned-role permissions. Presets only change this guild-level bitfield."}
+        </p>
         <div className="botforge-permission-groups">
           {permissionGroups.map((group) => (
             <section key={group.id} className="botforge-permission-group" aria-labelledby={"permission-group-" + group.id}>
@@ -368,6 +502,90 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
           ))}
         </div>
 
+        <details className="bf-overwrite-editor" open>
+          <summary>
+            <span>{isId ? "CHANNEL OVERWRITES" : "CHANNEL OVERWRITES"}</span>
+            <small>{isId ? "Atur izin khusus untuk kanal ini" : "Set permissions for this channel"}</small>
+          </summary>
+          <p className="bf-overwrite-editor__note">
+            {isId
+              ? "Urutan Discord: deny/allow @everyone → deny semua role → allow semua role → deny/allow anggota. Role deny dan allow digabung terpisah."
+              : "Discord order: @everyone deny/allow → all role denies → all role allows → member deny/allow. Role denies and allows are aggregated separately."}
+          </p>
+          <div className="bf-overwrite-editor__scroll">
+            <table className="bf-overwrite-table">
+              <thead>
+                <tr>
+                  <th scope="col">{isId ? "Permission" : "Permission"}</th>
+                  <th scope="col">@everyone</th>
+                  <th scope="col">{isId ? "Role deny" : "Role deny"}</th>
+                  <th scope="col">{isId ? "Role allow" : "Role allow"}</th>
+                  <th scope="col">Member</th>
+                </tr>
+              </thead>
+              <tbody>
+                {channelPermissionDefinitions.map((permission) => (
+                  <tr key={permission.id}>
+                    <th scope="row">{isId ? permission.labelId : permission.labelEn}</th>
+                    <td>
+                      <select
+                        aria-label={"@everyone — " + (isId ? permission.labelId : permission.labelEn)}
+                        value={everyoneStates[permission.id] ?? "inherit"}
+                        onChange={(event) => setEveryoneStates((current) => ({
+                          ...current,
+                          [permission.id]: event.target.value as PermissionOverrideState,
+                        }))}
+                      >
+                        <option value="inherit">{isId ? "Warisan" : "Inherit"}</option>
+                        <option value="allow">{isId ? "Izinkan" : "Allow"}</option>
+                        <option value="deny">{isId ? "Tolak" : "Deny"}</option>
+                      </select>
+                    </td>
+                    <td>
+                      <label className="bf-overwrite-toggle">
+                        <input
+                          type="checkbox"
+                          checked={roleDenyIds.includes(permission.id)}
+                          onChange={() => setRoleDenyIds((current) => current.includes(permission.id)
+                            ? current.filter((id) => id !== permission.id)
+                            : [...current, permission.id])}
+                        />
+                        <span>{isId ? "Tolak" : "Deny"}</span>
+                      </label>
+                    </td>
+                    <td>
+                      <label className="bf-overwrite-toggle">
+                        <input
+                          type="checkbox"
+                          checked={roleAllowIds.includes(permission.id)}
+                          onChange={() => setRoleAllowIds((current) => current.includes(permission.id)
+                            ? current.filter((id) => id !== permission.id)
+                            : [...current, permission.id])}
+                        />
+                        <span>{isId ? "Izinkan" : "Allow"}</span>
+                      </label>
+                    </td>
+                    <td>
+                      <select
+                        aria-label={(isId ? "Anggota — " : "Member — ") + (isId ? permission.labelId : permission.labelEn)}
+                        value={memberStates[permission.id] ?? "inherit"}
+                        onChange={(event) => setMemberStates((current) => ({
+                          ...current,
+                          [permission.id]: event.target.value as PermissionOverrideState,
+                        }))}
+                      >
+                        <option value="inherit">{isId ? "Warisan" : "Inherit"}</option>
+                        <option value="allow">{isId ? "Izinkan" : "Allow"}</option>
+                        <option value="deny">{isId ? "Tolak" : "Deny"}</option>
+                      </select>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+
         <div className="bf-decode">
           <label htmlFor="bf-decode-input">{isId ? "URAIKAN INTEGER YANG ADA" : "DECODE AN EXISTING INTEGER"}</label>
           <div className="bf-decode__row">
@@ -388,6 +606,40 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
           </button>
         </div>
         {copyState === "error" ? <p role="status" className="bf-inline-status">{isId ? "Clipboard tidak tersedia. Pilih angka di atas untuk menyalinnya." : "Clipboard unavailable. Select the value above to copy it."}</p> : null}
+        <section className="bf-effective-channel" aria-labelledby="bf-effective-channel-title">
+          <div className="bf-effective-channel__heading">
+            <div>
+              <p>{isId ? "HASIL SETELAH OVERWRITE" : "AFTER CHANNEL OVERWRITES"}</p>
+              <h4 id="bf-effective-channel-title">{isId ? "Permission efektif di kanal" : "Effective channel permissions"}</h4>
+            </div>
+            <span>{allowedChannelPermissions.length}/{channelPermissionDefinitions.length} {isId ? "aktif" : "allowed"}</span>
+          </div>
+          <output className="bf-effective-channel__value">{channelDecimal}</output>
+          <div className="bf-effective-channel__meta">
+            <span>{isId ? "Heksadesimal" : "Hexadecimal"}</span>
+            <strong>{channelHex}</strong>
+          </div>
+          <button type="button" onClick={() => copyText(channelDecimal, setChannelCopyState)}>
+            {channelCopyState === "success" ? (isId ? "Tersalin" : "Copied") : (isId ? "Salin hasil kanal" : "Copy channel result")}
+          </button>
+          {channelCopyState === "error" ? (
+            <p role="status">{isId ? "Clipboard tidak tersedia." : "Clipboard unavailable."}</p>
+          ) : null}
+          <div className="bf-effective-channel__permissions">
+            <div>
+              <strong>{isId ? "Diizinkan" : "Allowed"}</strong>
+              <p>{allowedChannelPermissions.length
+                ? allowedChannelPermissions.map((permission) => isId ? permission.labelId : permission.labelEn).join(", ")
+                : (isId ? "Tidak ada flag kanal yang aktif." : "No modeled channel flags are allowed.")}</p>
+            </div>
+            <div>
+              <strong>{isId ? "Tidak diizinkan" : "Not allowed"}</strong>
+              <p>{deniedChannelPermissions.length
+                ? deniedChannelPermissions.map((permission) => isId ? permission.labelId : permission.labelEn).join(", ")
+                : (isId ? "Semua flag kanal yang dimodelkan aktif." : "All modeled channel flags are allowed.")}</p>
+            </div>
+          </div>
+        </section>
         <div className="bf-invite">
           <label htmlFor="bf-client-id">{isId ? "APPLICATION CLIENT ID" : "APPLICATION CLIENT ID"}</label>
           <input id="bf-client-id" value={clientId} onChange={(event) => { setClientId(event.target.value.replace(/\D/g, "").slice(0, 20)); setInviteState("idle"); }} inputMode="numeric" placeholder="123456789012345678" />
@@ -401,9 +653,16 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
         </div>
         <p className="botforge-tool-note">
           {hasAdministrator
-            ? (isId ? "Administrator memberikan seluruh permission dan melewati channel overwrite. Hindari izin ini kecuali benar-benar diperlukan." : "Administrator grants every permission and bypasses channel overwrites. Avoid it unless it is genuinely required.")
-            : (isId ? "Perhitungan ini hanya mencakup permission dasar role. Channel overwrite, hirarki role, dan aturan implisit tidak dihitung." : "This covers base role permissions only. Channel overwrites, role hierarchy, and implicit rules are not modeled.")}
+            ? (isId ? "Administrator melewati semua channel overwrite dan membuka semua permission yang dimodelkan. Gunakan hanya jika benar-benar diperlukan." : "Administrator bypasses channel overwrites and grants every modeled permission. Use it only when genuinely necessary.")
+            : (isId ? "Bitfield dasar mewakili gabungan @everyone dan role. Kolom role deny/allow mewakili mask gabungan seluruh overwrite role. Kalkulasi menerapkan urutan overwrite Discord, tetapi tidak memeriksa hierarki tindakan role, ownership, timeout, aturan implisit per tipe kanal, atau permission aplikasi." : "The base bitfield represents combined @everyone and assigned roles. Role deny/allow columns represent aggregated role overwrites. Discord overwrite order is modeled; action role hierarchy, ownership, timeouts, channel-type implicit rules, and application-specific checks are not evaluated.")}
         </p>
+        {channelResult.unknownBaseBits !== 0n ? (
+          <p className="bf-inline-status" role="status">
+            {isId ? "Bit yang belum dikenal tetap dipertahankan dalam hasil." : "Unrecognized decoded bits are preserved in the result."}
+            {" "}
+            <button type="button" onClick={() => setUnknownBits(0n)}>{isId ? "Hapus bit tambahan" : "Clear unknown bits"}</button>
+          </p>
+        ) : null}
       </aside>
     </div>
   );
