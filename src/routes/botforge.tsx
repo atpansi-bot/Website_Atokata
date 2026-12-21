@@ -8,7 +8,7 @@ import { createProjectJsonLd, pageHead } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { getNextBotforgeTab } from "@/lib/botforge/tab-navigation";
-import { calculateChannelPermissions, maskFromPermissionIds, overwriteFromStates, type PermissionOverrideState } from "@/lib/botforge/permission-calculator";
+import { calculateChannelPermissions, maskFromPermissionIds, overwriteFromStates, type DiscordChannelKind, type PermissionOverrideState } from "@/lib/botforge/permission-calculator";
 import { FlowSketcher } from "@/components/botforge/flow-sketcher";
 
 const rawProject = getProject("botforge")!;
@@ -185,6 +185,7 @@ const permissionGroups: { id: string; titleId: string; titleEn: string; permissi
     permissions: [
       { id: "view_channel", labelId: "Lihat kanal", labelEn: "View channels", detailId: "Melihat kanal dan membaca pesan.", detailEn: "View channels and read messages.", value: 1n << 10n },
       { id: "send_messages", labelId: "Kirim pesan", labelEn: "Send messages", detailId: "Mengirim pesan dan membuat thread forum.", detailEn: "Send messages and create forum threads.", value: 1n << 11n },
+      { id: "send_tts_messages", labelId: "Kirim TTS", labelEn: "Send TTS messages", detailId: "Mengirim pesan Text-to-Speech di kanal.", detailEn: "Send Text-to-Speech messages in a channel.", value: 1n << 12n },
       { id: "read_history", labelId: "Baca riwayat pesan", labelEn: "Read message history", detailId: "Membaca pesan yang dikirim sebelumnya.", detailEn: "Read messages sent before joining.", value: 1n << 16n },
       { id: "add_reactions", labelId: "Tambah reaksi", labelEn: "Add reactions", detailId: "Menambahkan reaksi baru.", detailEn: "Add new reactions to messages.", value: 1n << 6n },
       { id: "embed_links", labelId: "Sematkan tautan", labelEn: "Embed links", detailId: "Menampilkan pratinjau tautan.", detailEn: "Show rich link previews.", value: 1n << 14n },
@@ -273,47 +274,33 @@ const permissionGroups: { id: string; titleId: string; titleEn: string; permissi
 ];
 
 const allPermissions = permissionGroups.flatMap((group) => group.permissions);
-const channelPermissionIds = new Set([
-  "create_invite",
-  "add_reactions",
-  "priority_speaker",
-  "stream",
-  "view_channel",
-  "send_messages",
-  "send_tts_messages",
-  "manage_messages",
-  "embed_links",
-  "attach_files",
-  "read_history",
-  "mention_everyone",
-  "use_external_emojis",
-  "connect",
-  "speak",
-  "mute_members",
-  "deafen_members",
-  "move_members",
-  "use_vad",
-  "manage_channels",
-  "manage_roles",
-  "manage_webhooks",
-  "use_application_commands",
-  "manage_threads",
-  "create_public_threads",
-  "create_private_threads",
-  "use_external_stickers",
-  "send_messages_in_threads",
-  "use_embedded_activities",
-  "use_soundboard",
-  "request_to_speak",
-  "use_external_sounds",
-  "send_voice_messages",
-  "set_voice_channel_status",
-  "send_polls",
-  "use_external_apps",
-  "pin_messages",
-  "bypass_slowmode",
-]);
-const channelPermissionDefinitions = allPermissions.filter((permission) => channelPermissionIds.has(permission.id));
+const channelPermissionIdsByType: Record<DiscordChannelKind, ReadonlySet<string>> = {
+  text: new Set([
+    "create_invite", "manage_channels", "add_reactions", "view_channel", "send_messages",
+    "send_tts_messages", "manage_messages", "embed_links", "attach_files", "read_history",
+    "mention_everyone", "use_external_emojis", "manage_roles", "manage_webhooks",
+    "use_application_commands", "manage_threads", "create_public_threads", "create_private_threads",
+    "use_external_stickers", "send_messages_in_threads", "use_embedded_activities",
+    "send_voice_messages", "send_polls", "use_external_apps", "pin_messages", "bypass_slowmode",
+  ]),
+  voice: new Set([
+    "create_invite", "manage_channels", "add_reactions", "priority_speaker", "stream",
+    "view_channel", "send_messages", "send_tts_messages", "manage_messages", "embed_links",
+    "attach_files", "read_history", "mention_everyone", "use_external_emojis", "connect", "speak",
+    "mute_members", "deafen_members", "move_members", "use_vad", "manage_roles", "manage_webhooks",
+    "use_application_commands", "manage_events", "use_external_stickers", "use_embedded_activities",
+    "use_soundboard", "create_events", "use_external_sounds", "send_voice_messages",
+    "set_voice_channel_status", "send_polls", "use_external_apps", "bypass_slowmode",
+  ]),
+  stage: new Set([
+    "create_invite", "manage_channels", "add_reactions", "stream", "view_channel", "send_messages",
+    "send_tts_messages", "manage_messages", "embed_links", "attach_files", "read_history",
+    "mention_everyone", "use_external_emojis", "connect", "mute_members", "move_members",
+    "manage_roles", "manage_webhooks", "use_application_commands", "request_to_speak",
+    "manage_events", "use_external_stickers", "use_embedded_activities", "create_events",
+    "send_voice_messages", "send_polls", "use_external_apps", "bypass_slowmode",
+  ]),
+};
 const permissionMask = allPermissions.reduce((mask, permission) => mask | permission.value, 0n);
 const administratorBit = 1n << 3n;
 const permissionPresets = [
@@ -376,6 +363,7 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
   const [unknownBits, setUnknownBits] = useState(0n);
   const [clientId, setClientId] = useState("");
   const [inviteState, setInviteState] = useState<"idle" | "success" | "error">("idle");
+  const [channelType, setChannelType] = useState<DiscordChannelKind>("text");
   const [everyoneStates, setEveryoneStates] = useState<Record<string, PermissionOverrideState>>({});
   const [roleAllowIds, setRoleAllowIds] = useState<string[]>([]);
   const [roleDenyIds, setRoleDenyIds] = useState<string[]>([]);
@@ -388,20 +376,38 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
   const decimal = total.toString();
   const hexadecimal = "0x" + total.toString(16).toUpperCase();
   const hasAdministrator = (total & administratorBit) === administratorBit;
+  const channelPermissionDefinitions = useMemo(
+    () => allPermissions.filter((permission) => channelPermissionIdsByType[channelType].has(permission.id)),
+    [channelType],
+  );
+  const channelPermissionMask = useMemo(
+    () => channelPermissionDefinitions.reduce((mask, permission) => mask | permission.value, 0n),
+    [channelPermissionDefinitions],
+  );
+  const implicitRules = useMemo(() => ({
+    channelKind: channelType,
+    channelPermissionMask,
+    viewChannelBit: 1n << 10n,
+    sendMessagesBit: 1n << 11n,
+    sendMessagesDependentMask: (1n << 12n) | (1n << 14n) | (1n << 15n) | (1n << 17n),
+    connectBit: 1n << 20n,
+    connectDependentMask: 1n << 4n,
+  }), [channelType, channelPermissionMask]);
+
   const everyoneOverwrite = useMemo(
     () => overwriteFromStates(everyoneStates, channelPermissionDefinitions),
-    [everyoneStates],
+    [everyoneStates, channelPermissionDefinitions],
   );
   const roleOverwrites = useMemo(
     () => ({
       allow: maskFromPermissionIds(roleAllowIds, channelPermissionDefinitions),
       deny: maskFromPermissionIds(roleDenyIds, channelPermissionDefinitions),
     }),
-    [roleAllowIds, roleDenyIds],
+    [roleAllowIds, roleDenyIds, channelPermissionDefinitions],
   );
   const memberOverwrite = useMemo(
     () => overwriteFromStates(memberStates, channelPermissionDefinitions),
-    [memberStates],
+    [memberStates, channelPermissionDefinitions],
   );
   const channelResult = useMemo(
     () => calculateChannelPermissions({
@@ -411,8 +417,9 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
       member: memberOverwrite,
       modeledPermissionsMask: permissionMask,
       administratorBit,
+      implicitRules,
     }),
-    [total, everyoneOverwrite, roleOverwrites, memberOverwrite],
+    [total, everyoneOverwrite, roleOverwrites, memberOverwrite, implicitRules],
   );
   const channelDecimal = channelResult.effectivePermissions.toString();
   const channelHex = "0x" + channelResult.effectivePermissions.toString(16).toUpperCase();
@@ -421,6 +428,9 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
   );
   const deniedChannelPermissions = channelPermissionDefinitions.filter(
     (permission) => (channelResult.effectivePermissions & permission.value) !== permission.value,
+  );
+  const implicitlyDeniedPermissions = channelPermissionDefinitions.filter(
+    (permission) => (channelResult.implicitDeniedBits & permission.value) === permission.value,
   );
   const validClientId = /^\d{17,20}$/.test(clientId.trim());
   const inviteUrl = validClientId
@@ -507,10 +517,21 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
             <span>{isId ? "CHANNEL OVERWRITES" : "CHANNEL OVERWRITES"}</span>
             <small>{isId ? "Atur izin khusus untuk kanal ini" : "Set permissions for this channel"}</small>
           </summary>
+          <div className="bf-overwrite-editor__toolbar">
+            <label>
+              <span>{isId ? "Tipe kanal" : "Channel type"}</span>
+              <select value={channelType} onChange={(event) => setChannelType(event.target.value as DiscordChannelKind)}>
+                <option value="text">{isId ? "Teks / Forum / Media" : "Text / Forum / Media"}</option>
+                <option value="voice">Voice</option>
+                <option value="stage">Stage</option>
+              </select>
+            </label>
+            <span>{channelPermissionDefinitions.length} {isId ? "izin yang berlaku" : "applicable permissions"}</span>
+          </div>
           <p className="bf-overwrite-editor__note">
             {isId
-              ? "Urutan Discord: deny/allow @everyone → deny semua role → allow semua role → deny/allow anggota. Role deny dan allow digabung terpisah."
-              : "Discord order: @everyone deny/allow → all role denies → all role allows → member deny/allow. Role denies and allows are aggregated separately."}
+              ? "Urutan Discord: deny/allow @everyone → deny semua role → allow semua role → deny/allow anggota. Daftar disaring menurut tipe kanal. Izin implisit diterapkan pada View Channel, Send Messages (teks), dan Connect (voice/stage)."
+              : "Discord order: @everyone deny/allow → all role denies → all role allows → member deny/allow. Flags are filtered by channel type. Implicit rules are applied to View Channel, Send Messages (text), and Connect (voice/stage)."}
           </p>
           <div className="bf-overwrite-editor__scroll">
             <table className="bf-overwrite-table">
@@ -625,6 +646,13 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
           {channelCopyState === "error" ? (
             <p role="status">{isId ? "Clipboard tidak tersedia." : "Clipboard unavailable."}</p>
           ) : null}
+          {implicitlyDeniedPermissions.length > 0 ? (
+            <p className="bf-effective-channel__implicit" role="status">
+              {isId ? "Izin yang dinonaktifkan oleh aturan implisit:" : "Permissions masked by implicit rules:"}
+              {" "}
+              {implicitlyDeniedPermissions.map((permission) => isId ? permission.labelId : permission.labelEn).join(", ")}
+            </p>
+          ) : null}
           <div className="bf-effective-channel__permissions">
             <div>
               <strong>{isId ? "Diizinkan" : "Allowed"}</strong>
@@ -654,7 +682,7 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
         <p className="botforge-tool-note">
           {hasAdministrator
             ? (isId ? "Administrator melewati semua channel overwrite dan membuka semua permission yang dimodelkan. Gunakan hanya jika benar-benar diperlukan." : "Administrator bypasses channel overwrites and grants every modeled permission. Use it only when genuinely necessary.")
-            : (isId ? "Bitfield dasar mewakili gabungan @everyone dan role. Kolom role deny/allow mewakili mask gabungan seluruh overwrite role. Kalkulasi menerapkan urutan overwrite Discord, tetapi tidak memeriksa hierarki tindakan role, ownership, timeout, aturan implisit per tipe kanal, atau permission aplikasi." : "The base bitfield represents combined @everyone and assigned roles. Role deny/allow columns represent aggregated role overwrites. Discord overwrite order is modeled; action role hierarchy, ownership, timeouts, channel-type implicit rules, and application-specific checks are not evaluated.")}
+            : (isId ? "Bitfield dasar mewakili gabungan @everyone dan role. Kolom role deny/allow adalah mask gabungan overwrite semua role. Urutan overwrite dan aturan implisit View Channel, Send Messages (teks), serta Connect → Manage Channels (voice/stage) dihitung. Hierarki tindakan, kepemilikan server, timeout, dan pembatasan aplikasi belum dimodelkan." : "The base bitfield represents combined @everyone and assigned roles. Role deny/allow columns are aggregated masks across role overwrites. Overwrite order and the documented View Channel, Send Messages (text), and Connect → Manage Channels (voice/stage) implicit rules are applied. Action hierarchy, guild ownership, timeouts, and application-specific restrictions are not modeled.")}
         </p>
         {channelResult.unknownBaseBits !== 0n ? (
           <p className="bf-inline-status" role="status">

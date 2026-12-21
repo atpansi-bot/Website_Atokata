@@ -3,6 +3,19 @@ export type PermissionOverwrite = {
   deny: bigint;
 };
 
+export type DiscordChannelKind = "text" | "voice" | "stage";
+
+export type ChannelImplicitRules = {
+  channelKind: DiscordChannelKind;
+  channelPermissionMask: bigint;
+  viewChannelBit: bigint;
+  sendMessagesBit: bigint;
+  sendMessagesDependentMask: bigint;
+  connectBit: bigint;
+  /** Only the documented CONNECT → MANAGE_CHANNELS implicit dependency. */
+  connectDependentMask: bigint;
+};
+
 export type ChannelPermissionInput = {
   /** Guild permissions already OR-combined from @everyone and assigned roles. */
   basePermissions: bigint;
@@ -13,6 +26,8 @@ export type ChannelPermissionInput = {
   /** Mask of permission flags understood by this calculator. */
   modeledPermissionsMask: bigint;
   administratorBit?: bigint;
+  /** Optional type-aware Discord implicit permission rules. */
+  implicitRules?: ChannelImplicitRules;
 };
 
 export type ChannelPermissionResult = {
@@ -20,6 +35,7 @@ export type ChannelPermissionResult = {
   afterEveryone: bigint;
   afterRoles: bigint;
   effectivePermissions: bigint;
+  implicitDeniedBits: bigint;
   administratorBypass: boolean;
   unknownBaseBits: bigint;
 };
@@ -29,9 +45,9 @@ export type ChannelPermissionResult = {
  * @everyone deny → @everyone allow → combined role deny → combined role allow
  * → member deny → member allow.
  *
- * Role deny and allow are separate aggregate masks because different assigned
- * roles may explicitly deny and allow the same flag. Discord applies the
- * aggregate role allows after all aggregate role denies.
+ * The role allow and deny masks are aggregated separately before applying,
+ * matching Discord's rule that all role denies are applied before all role allows.
+ * Optional implicit rules then mask permissions whose parent action is unavailable.
  */
 export function calculateChannelPermissions(
   input: ChannelPermissionInput,
@@ -43,6 +59,7 @@ export function calculateChannelPermissions(
     member = { allow: 0n, deny: 0n },
     modeledPermissionsMask,
     administratorBit = 1n << 3n,
+    implicitRules,
   } = input;
 
   const unknownBaseBits = basePermissions & ~modeledPermissionsMask;
@@ -55,6 +72,7 @@ export function calculateChannelPermissions(
       afterEveryone: allModeled,
       afterRoles: allModeled,
       effectivePermissions: allModeled,
+      implicitDeniedBits: 0n,
       administratorBypass: true,
       unknownBaseBits,
     };
@@ -72,11 +90,34 @@ export function calculateChannelPermissions(
   permissions &= ~member.deny;
   permissions |= member.allow;
 
+  let implicitDeniedBits = 0n;
+  if (implicitRules) {
+    const canViewChannel = (permissions & implicitRules.viewChannelBit) === implicitRules.viewChannelBit;
+    if (!canViewChannel) {
+      implicitDeniedBits |= implicitRules.channelPermissionMask & ~implicitRules.viewChannelBit;
+    } else if (
+      implicitRules.channelKind === "text" &&
+      (permissions & implicitRules.sendMessagesBit) !== implicitRules.sendMessagesBit
+    ) {
+      implicitDeniedBits |= implicitRules.sendMessagesDependentMask;
+    }
+
+    if (
+      (implicitRules.channelKind === "voice" || implicitRules.channelKind === "stage") &&
+      (permissions & implicitRules.connectBit) !== implicitRules.connectBit
+    ) {
+      implicitDeniedBits |= implicitRules.connectDependentMask;
+    }
+  }
+
+  permissions &= ~implicitDeniedBits;
+
   return {
     basePermissions,
     afterEveryone,
     afterRoles,
     effectivePermissions: permissions,
+    implicitDeniedBits,
     administratorBypass: false,
     unknownBaseBits,
   };
