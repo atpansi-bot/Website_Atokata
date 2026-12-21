@@ -1,5 +1,5 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import {
   helpArticles,
@@ -9,8 +9,10 @@ import {
 } from "@/data/help";
 import { pageHead } from "@/lib/seo";
 import { useI18n } from "@/lib/i18n";
+import { normalizeHelpQuery, validateHelpSearchParams } from "@/lib/help/search-params";
 
 export const Route = createFileRoute("/help/")({
+  validateSearch: validateHelpSearchParams,
   head: () =>
     pageHead({
       title: "Help — Atokata",
@@ -23,8 +25,28 @@ export const Route = createFileRoute("/help/")({
 function HelpHome() {
   const { lang } = useI18n();
   const isId = lang === "id";
-  const [query, setQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("all");
+  const search = Route.useSearch();
+  const navigate = useNavigate({ from: "/help/" });
+  const [query, setQuery] = useState(search.q ?? "");
+  const activeCategory = search.category;
+
+  useEffect(() => {
+    setQuery(search.q ?? "");
+  }, [search.q]);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      void navigate({
+        search: (previous) => ({
+          ...previous,
+          q: normalizeHelpQuery(query) || undefined,
+        }),
+        replace: true,
+      });
+    }, 250);
+
+    return () => window.clearTimeout(timeout);
+  }, [navigate, query]);
 
   const articles = useMemo(
     () => helpArticles.map((article) => localizeHelpArticle(article, lang)),
@@ -67,6 +89,7 @@ function HelpHome() {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            maxLength={120}
             placeholder={isId ? "Cari panduan..." : "Search help..."}
             aria-label={isId ? "Cari panduan" : "Search help"}
           />
@@ -88,7 +111,7 @@ function HelpHome() {
             type="button"
             className={activeCategory === "all" ? "is-active" : ""}
             aria-pressed={activeCategory === "all"}
-            onClick={() => setActiveCategory("all")}
+            onClick={() => void navigate({ search: (previous) => ({ ...previous, category: "all" }) })}
           >
             {isId ? "Semua" : "All"}
           </button>
@@ -98,7 +121,7 @@ function HelpHome() {
               key={category.id}
               className={activeCategory === category.id ? "is-active" : ""}
               aria-pressed={activeCategory === category.id}
-              onClick={() => setActiveCategory(category.id)}
+              onClick={() => void navigate({ search: (previous) => ({ ...previous, category: category.id }) })}
             >
               {category.displayName}
             </button>

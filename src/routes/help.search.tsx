@@ -1,13 +1,15 @@
-import { Link, createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { Input } from "@/components/ui/input";
 import { resolveLocalized, useI18n } from "@/lib/i18n";
 import { searchItems } from "@/lib/search";
 import { pageHead } from "@/lib/seo";
+import { normalizeHelpQuery, validateHelpSearchParams } from "@/lib/help/search-params";
 
 export const Route = createFileRoute("/help/search")({
+  validateSearch: validateHelpSearchParams,
   head: () =>
     pageHead({
       title: "Search Help",
@@ -19,7 +21,28 @@ export const Route = createFileRoute("/help/search")({
 
 function HelpSearchPage() {
   const { lang, t } = useI18n();
-  const [query, setQuery] = useState("");
+  const search = Route.useSearch();
+  const navigate = useNavigate({ from: "/help/search" });
+  const [query, setQuery] = useState(search.q ?? "");
+
+  useEffect(() => {
+    setQuery(search.q ?? "");
+  }, [search.q]);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      void navigate({
+        search: (previous) => ({
+          ...previous,
+          q: normalizeHelpQuery(query) || undefined,
+        }),
+        replace: true,
+      });
+    }, 250);
+
+    return () => window.clearTimeout(timeout);
+  }, [navigate, query]);
+
   const results = useMemo(() => {
     const all = searchItems(query, { limit: 40 });
     return all.filter((item) => item.category === "help" || item.category === "faq");
