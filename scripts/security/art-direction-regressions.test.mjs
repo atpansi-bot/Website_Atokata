@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+
+const read = (path) => readFileSync(path, "utf8");
+
+test("the active art-direction layer has no gradient or glass treatments", () => {
+  const css = read("src/styles/art-direction.css");
+  assert.doesNotMatch(css, /(?:radial|linear|conic)-gradient\s*\(/i);
+  assert.doesNotMatch(css, /backdrop-filter\s*:\s*blur/i);
+  assert.match(css, /site-shell::before[\s\S]*?display:\s*none/i);
+  assert.match(css, /site-shell--botforge\s*\{[\s\S]*?--color-primary:\s*#8c5037/i);
+  assert.match(css, /site-shell--walkthruism\s*\{[\s\S]*?--color-primary:\s*#50644c/i);
+});
+
+test("the active art-direction stylesheet is loaded after the product styles", () => {
+  const shell = read("src/components/layout/site-shell.tsx");
+  assert.ok(shell.indexOf('import "@/styles/art-direction.css"') > shell.indexOf('import "@/styles/accessible-controls.css"'));
+  assert.doesNotMatch(shell, /template-layout\.css/);
+});
+
+test("first visit is light in both server rendering and the pre-hydration script", () => {
+  const theme = read("src/lib/theme.ts");
+  const root = read("src/routes/__root.tsx");
+  assert.match(theme, /if \(typeof window === "undefined"\) return "light"/);
+  assert.match(theme, /useState<Theme>\("light"\)/);
+  assert.match(theme, /useState<ResolvedTheme>\("light"\)/);
+  assert.doesNotMatch(root, /s==="dark"\|\|!s/);
+});
+
+test("BotForge no longer presents a fake terminal index", () => {
+  const bot = read("src/routes/botforge.tsx");
+  assert.ok(bot.includes("bf-tool-index"));
+  assert.doesNotMatch(bot, /bf-console|WORKSPACE INDEX|bf-status-dot/);
+  assert.ok(bot.includes('href="#toolbox"'));
+  assert.ok(bot.includes('href="#flow-sketcher"'));
+});
+
+test("Walkthruism home directs visitors by task rather than showing a numbered stats strip", () => {
+  const walk = read("src/routes/walkthruism.index.tsx");
+  assert.ok(walk.includes("wt-start-here"));
+  assert.doesNotMatch(walk, /wt-catalog-card|wt-entry-points|wt-game-list__number/);
+  assert.ok(walk.includes('to="/walkthruism/games"'));
+  assert.ok(walk.includes('to="/walkthruism/guides"'));
+  assert.ok(walk.includes('to="/walkthruism/updates"'));
+});
+
+test("Hub and Help keep the shared monochrome header and footer", () => {
+  const css = read("src/styles/clean-archive.css");
+  assert.match(css, /\.site-shell--main \.site-header[\s\S]*?background:\s*#fff\s*!important/);
+  assert.match(css, /\.site-shell--help \.site-header[\s\S]*?background:\s*#fff\s*!important/);
+  assert.match(css, /\.site-shell--main \.site-footer\.clean-footer[\s\S]*?background:\s*#0b0b0b\s*!important/);
+  assert.match(css, /\.site-shell--help \.site-footer\.clean-footer[\s\S]*?background:\s*#0b0b0b\s*!important/);
+});

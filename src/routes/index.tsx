@@ -57,9 +57,9 @@ function Home() {
           </div>
           <div className="clean-hero__copy">
             <div>
-              <p className="clean-eyebrow">PERSONAL ARCHIVE</p>
+              
               <h1 id="home-title">Atokata<span>.</span></h1>
-              <p>{isId ? "Proyek. Gambar. Catatan." : "Projects. Drawings. Notes."}</p>
+              <p>{isId ? "Proyek, gambar, dan catatan." : "Projects, drawings and notes."}</p>
             </div>
             <Link to="/profile" className="clean-profile-link" aria-label={isId ? "Buka profil" : "Open profile"}>{isId ? "Profil" : "Profile"}</Link>
           </div>
@@ -72,13 +72,13 @@ function Home() {
           </header>
           <ContentCarousel label={isId ? "Proyek Atokata" : "Atokata projects"} className="clean-project-carousel">
             <a className="content-carousel__item clean-project-card clean-project-card--walk" href={walkthruism.subdomain}>
-              <div className="clean-project-card__top"><span>01</span></div>
+              
               <h3>Walkthruism</h3>
               <p>{isId ? "Katalog game dan panduan." : "Game catalog and guides."}</p>
               <span className="clean-card-action">{isId ? "Jelajahi" : "Explore"} </span>
             </a>
             <a className="content-carousel__item clean-project-card clean-project-card--bot" href={botforge.subdomain}>
-              <div className="clean-project-card__top"><span>02</span></div>
+              undefined
               <h3>Botforge</h3>
               <p>{isId ? "Alat Discord untuk komunitas." : "Discord tools for communities."}</p>
               <span className="clean-card-action">{isId ? "Buka workspace" : "Open workspace"} </span>

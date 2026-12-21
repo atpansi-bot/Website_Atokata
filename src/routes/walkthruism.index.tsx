@@ -46,79 +46,64 @@ function WalkthruismHome() {
   const isId = lang === "id";
 
   const directoryLinks = [
-    { to: "/walkthruism/genres", label: t.walkthruism.genresCount, code: "GEN" },
-    { to: "/walkthruism/platforms", label: t.nav.platforms, code: "PLT" },
-    { to: "/walkthruism/developers", label: t.nav.developers, code: "DEV" },
-    { to: "/walkthruism/publishers", label: t.nav.publishers, code: "PUB" },
-    { to: "/walkthruism/studios", label: t.walkthruism.studiosLabel, code: "STD" },
-    { to: "/walkthruism/engines", label: t.nav.engines, code: "ENG" },
-    { to: "/walkthruism/releases", label: t.nav.releases, code: "REL" },
-    { to: "/walkthruism/updates", label: t.nav.updates, code: "UPD" },
+    { to: "/walkthruism/genres", label: t.walkthruism.genresCount },
+    { to: "/walkthruism/platforms", label: t.nav.platforms },
+    { to: "/walkthruism/developers", label: t.nav.developers },
+    { to: "/walkthruism/publishers", label: t.nav.publishers },
+    { to: "/walkthruism/studios", label: t.walkthruism.studiosLabel },
+    { to: "/walkthruism/engines", label: t.nav.engines },
+    { to: "/walkthruism/releases", label: t.nav.releases },
+    { to: "/walkthruism/updates", label: t.nav.updates },
   ] as const;
 
   return (
     <div className="wt-home">
       <div className="wt-masthead">
-        <span>WALKTHRUISM <i aria-hidden="true">/</i> GAME REFERENCE</span>
-        <span>{stats.datasetVersion ? "DATASET " + stats.datasetVersion : (isId ? "KATALOG TERSTRUKTUR" : "STRUCTURED CATALOG")}</span>
+        <span>Walkthruism / Game reference</span>
+        <span>{stats.generatedAt ? (isId ? "Data diperbarui " : "Data updated ") + formatDate(stats.generatedAt, lang) : (isId ? "Katalog game" : "Game catalog")}</span>
       </div>
 
       <section className="wt-hero" aria-labelledby="wt-home-title">
         <div className="wt-hero__copy">
-          <p className="wt-eyebrow">{isId ? "ARSIP GAME · PANDUAN · DATA" : "GAME ARCHIVE · GUIDES · DATA"}</p>
           <h1 id="wt-home-title">
-            {isId ? <>Temukan game.<br /><em>Pahami detailnya.</em></> : <>Find the game.<br /><em>Know the details.</em></>}
+            {isId ? <>Informasi game,<br /><em>di satu tempat.</em></> : <>Game reference,<br /><em>in one place.</em></>}
           </h1>
           <p className="wt-hero__description">
             {isId
-              ? "Indeks game untuk menjelajahi katalog, membaca panduan, memeriksa pembaruan, dan menggunakan alat yang relevan—disusun agar informasi mudah ditemukan."
-              : "A working index for exploring the catalog, reading practical guides, checking updates, and using game-specific tools—with information arranged to be found."}
+              ? "Cari judul, telusuri studio dan platform, baca walkthrough, atau buka data karakter dan item untuk game yang sudah memiliki entri."
+              : "Find a title, browse studios and platforms, read walkthroughs, or inspect character and item data for games with published entries."}
           </p>
-          <div className="wt-hero__actions">
-            <Link to="/walkthruism/games" className="wt-button wt-button--primary">
-              {isId ? "Jelajahi katalog" : "Browse the catalog"} 
-            </Link>
-            <Link to="/walkthruism/guides" className="wt-button wt-button--secondary">
-              {isId ? "Buka panduan" : "Read the guides"} 
-            </Link>
-          </div>
-          <div className="wt-hero__caption">
-            <span>{isId ? "INDEKS YANG DAPAT DITELUSURI" : "A SEARCHABLE REFERENCE INDEX"}</span>
-            <span>{stats.generatedAt ? (isId ? "Data diperbarui " : "Data updated ") + formatDate(stats.generatedAt, lang) : (isId ? "Katalog terstruktur" : "Structured catalog")}</span>
-          </div>
+          <Link to="/walkthruism/games" className="wt-heading-link">
+            {isId ? "Cari dalam katalog game" : "Search the game catalog"} <span aria-hidden="true">→</span>
+          </Link>
         </div>
 
-        <aside className="wt-catalog-card" aria-label={isId ? "Ringkasan katalog" : "Catalog overview"}>
-          <div className="wt-catalog-card__top">
-            <span>{isId ? "RINGKASAN KATALOG" : "CATALOG SNAPSHOT"}</span>
-            <span>01 / 04</span>
-          </div>
-          <div className="wt-catalog-card__primary">
-            <strong>{stats.games.toLocaleString(lang === "id" ? "id-ID" : "en-US")}</strong>
-            <span>{isId ? "game terindeks" : "indexed games"}</span>
-          </div>
-          <dl className="wt-catalog-card__counts">
-            <div><dt>{isId ? "Genre" : "Genres"}</dt><dd>{stats.genres.toLocaleString()}</dd></div>
-            <div><dt>{isId ? "Platform" : "Platforms"}</dt><dd>{stats.platforms.toLocaleString()}</dd></div>
-            <div><dt>{isId ? "Panduan" : "Guides"}</dt><dd>{stats.guides.toLocaleString()}</dd></div>
-          </dl>
-          <Link to="/walkthruism/games" className="wt-catalog-card__link">
-            {isId ? "Buka indeks game" : "Open the game index"} 
-          </Link>
+        <aside className="wt-start-here" aria-labelledby="wt-start-heading">
+          <h2 id="wt-start-heading">{isId ? "Mulai dari kebutuhanmu" : "Start with what you need"}</h2>
+          <nav aria-label={isId ? "Jalur penelusuran" : "Browse by task"}>
+            <Link to="/walkthruism/games">
+              <strong>{isId ? "Cari game" : "Find a game"}</strong>
+              <span>{isId ? "Judul, studio, genre, dan platform." : "Titles, studios, genres and platforms."}</span>
+            </Link>
+            <Link to="/walkthruism/guides">
+              <strong>{isId ? "Baca walkthrough" : "Read a walkthrough"}</strong>
+              <span>{isId ? "Panduan langkah demi langkah." : "Step-by-step game guides."}</span>
+            </Link>
+            <Link to="/walkthruism/updates">
+              <strong>{isId ? "Lihat perubahan" : "Check game updates"}</strong>
+              <span>{isId ? "Patch, rilis, dan perubahan katalog." : "Patches, releases and catalog changes."}</span>
+            </Link>
+            <Link to="/walkthruism/calculator">
+              <strong>{isId ? "Gunakan kalkulator" : "Use a calculator"}</strong>
+              <span>{isId ? "Alat yang tersedia untuk game terkait." : "Tools available for supported games."}</span>
+            </Link>
+          </nav>
         </aside>
-      </section>
-
-      <section className="wt-entry-points" aria-label={isId ? "Jalur penelusuran" : "Explore by task"}>
-        <Link to="/walkthruism/games"><span>01</span><strong>{isId ? "Cari game" : "Find a game"}</strong><small>{isId ? "Judul, studio, genre, platform" : "Title, studio, genre, platform"}</small></Link>
-        <Link to="/walkthruism/guides"><span>02</span><strong>{isId ? "Baca panduan" : "Read a guide"}</strong><small>{isId ? "Langkah dan referensi praktis" : "Walkthroughs and practical notes"}</small></Link>
-        <Link to="/walkthruism/updates"><span>03</span><strong>{isId ? "Periksa pembaruan" : "Check updates"}</strong><small>{isId ? "Rilis, patch, dan perubahan" : "Releases, patches and changes"}</small></Link>
-        <Link to="/walkthruism/calculator"><span>04</span><strong>{isId ? "Gunakan alat" : "Use a tool"}</strong><small>{isId ? "Kalkulator sesuai game" : "Game-specific calculators"}</small></Link>
       </section>
 
       <section className="wt-directory" aria-labelledby="wt-directory-heading">
         <div className="wt-section-heading">
           <div>
-            <p className="wt-eyebrow">{isId ? "INDEKS TAKSONOMI" : "REFERENCE INDEX"}</p>
             <h2 id="wt-directory-heading">{t.walkthruism.directoryHeading}</h2>
           </div>
           <p>{isId
@@ -128,7 +113,7 @@ function WalkthruismHome() {
         <div className="wt-directory__list">
           {directoryLinks.map((item) => (
             <Link key={item.to} to={item.to}>
-              <span className="wt-directory__code">{item.code}</span>
+              
               <strong>{item.label}</strong>
               
             </Link>
@@ -142,7 +127,6 @@ function WalkthruismHome() {
       <section className="wt-featured" aria-labelledby="wt-featured-heading">
         <div className="wt-section-heading">
           <div>
-            <p className="wt-eyebrow">{isId ? "PILIHAN KATALOG" : "FROM THE CATALOG"}</p>
             <h2 id="wt-featured-heading">{t.walkthruism.featuredHeading}</h2>
           </div>
           <Link className="wt-heading-link" to="/walkthruism/games">{t.walkthruism.allGamesLink} </Link>
@@ -153,16 +137,16 @@ function WalkthruismHome() {
           <ContentCarousel label={isId ? "Game pilihan" : "Featured games"} className="wt-game-carousel">
             {highlights.map((game, index) => (
               <article key={game.slug} className="content-carousel__item wt-game-list__card">
-                <span className="wt-game-list__number">{String(index + 1).padStart(2, "0")}</span>
+                
                 <div className="wt-game-list__detail">
                   <Link to="/walkthruism/games/$slug" params={{ slug: game.slug }}>{game.title}</Link>
-                  <p>{game.developer} <span aria-hidden="true">·</span> {game.release_year}</p>
+                  <p>{game.developer} <span aria-hidden="true">,</span> {game.release_year}</p>
                 </div>
                 {game.metacritic != null ? (
                   <span className="wt-game-list__score" aria-label={"Metacritic " + game.metacritic + " / 100"}>
-                    <strong>{game.metacritic}</strong><small>METACRITIC</small>
+                    <strong>{game.metacritic}</strong><small>Metacritic</small>
                   </span>
-                ) : <span className="wt-game-list__score wt-game-list__score--empty">—</span>}
+                ) : null}
                 <Link className="wt-game-list__open" to="/walkthruism/games/$slug" params={{ slug: game.slug }} aria-label={(isId ? "Buka " : "Open ") + game.title}>{isId ? "Buka" : "Open"}</Link>
               </article>
             ))}
@@ -173,7 +157,6 @@ function WalkthruismHome() {
       <section className="wt-latest" aria-labelledby="wt-latest-heading">
         <div className="wt-section-heading">
           <div>
-            <p className="wt-eyebrow">{isId ? "CATATAN KATALOG" : "CATALOG LOG"}</p>
             <h2 id="wt-latest-heading">{t.walkthruism.recentActivityHeading}</h2>
           </div>
           <Link className="wt-heading-link" to="/walkthruism/updates">{t.nav.updates} </Link>
@@ -196,7 +179,6 @@ function WalkthruismHome() {
 
       <section className="wt-method" aria-labelledby="wt-method-heading">
         <div>
-          <p className="wt-eyebrow">{isId ? "CATATAN METODOLOGI" : "DATA NOTES"}</p>
           <h2 id="wt-method-heading">{isId ? "Katalog yang bisa ditelusuri." : "A catalog you can inspect."}</h2>
           <p>{isId
             ? "Data disiapkan melalui pipeline build, divalidasi, dinormalisasi, lalu diterbitkan sebagai aset terstruktur. Halaman indeks menggunakan data tersebut untuk pencarian dan penelusuran."

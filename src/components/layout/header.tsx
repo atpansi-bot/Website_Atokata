@@ -65,7 +65,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
           ) : (
             <>
               <span className="site-brand__mark" aria-hidden="true">
-                {variant === "walkthruism" || variant === "botforge" ? <><i /><i /><i /></> : (
+                {variant === "walkthruism" ? "W" : variant === "botforge" ? "B" : (
                   <img
                     className="site-brand__mascot"
                     src="/images/atokata-mascot-compact.webp"

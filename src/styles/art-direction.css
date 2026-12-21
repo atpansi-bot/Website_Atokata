@@ -1,0 +1,1224 @@
+/*
+ * Art direction for the Atokata product family.
+ * Loaded after product styles so the active cascade has one clear owner.
+ */
+
+.site-shell {
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: var(--color-background) !important;
+  background-image: none !important;
+  color: var(--color-foreground);
+}
+
+.site-shell::before,
+.site-shell::after {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+
+.site-shell--main,
+.site-shell--help {
+  --color-background: #f3f1eb;
+  --color-foreground: #191a17;
+  --color-card: #fbfaf6;
+  --color-card-foreground: #191a17;
+  --color-popover: #fbfaf6;
+  --color-popover-foreground: #191a17;
+  --color-primary: #242520;
+  --color-primary-foreground: #fbfaf6;
+  --color-secondary: #e8e6df;
+  --color-secondary-foreground: #282923;
+  --color-muted: #eae8e1;
+  --color-muted-foreground: #5c5c55;
+  --color-accent: #e1ded5;
+  --color-accent-foreground: #282923;
+  --color-border: #d2d0c7;
+  --color-input: #bdbbb1;
+  --color-ring: #34362e;
+  --color-ok: #42644a;
+  --color-warn: #8b5a30;
+}
+
+.site-shell--botforge {
+  --color-background: #f0efe9;
+  --color-foreground: #20241f;
+  --color-card: #fbfaf6;
+  --color-card-foreground: #20241f;
+  --color-popover: #fbfaf6;
+  --color-popover-foreground: #20241f;
+  --color-primary: #8c5037;
+  --color-primary-foreground: #fffaf4;
+  --color-secondary: #e6e5dc;
+  --color-secondary-foreground: #30352e;
+  --color-muted: #e7e6de;
+  --color-muted-foreground: #5d6259;
+  --color-accent: #e5d9ce;
+  --color-accent-foreground: #6e3f2e;
+  --color-border: #d0d1c7;
+  --color-input: #b9bdb2;
+  --color-ring: #85503a;
+  --color-ok: #42694d;
+  --color-warn: #8a5d32;
+}
+
+.site-shell--walkthruism {
+  --color-background: #f2f0e6;
+  --color-foreground: #252d26;
+  --color-card: #fbfaf4;
+  --color-card-foreground: #252d26;
+  --color-popover: #fbfaf4;
+  --color-popover-foreground: #252d26;
+  --color-primary: #50644c;
+  --color-primary-foreground: #fffdf5;
+  --color-secondary: #e8e5d9;
+  --color-secondary-foreground: #343b31;
+  --color-muted: #e8e6db;
+  --color-muted-foreground: #62675e;
+  --color-accent: #eee3d7;
+  --color-accent-foreground: #764d36;
+  --color-border: #d0d2c5;
+  --color-input: #b8c0b2;
+  --color-ring: #50644c;
+  --color-ok: #3f684c;
+  --color-warn: #98633b;
+}
+
+/* Dark mode is an explicit choice. First visit uses the light appearance. */
+:root[data-theme="dark"] .site-shell--main,
+:root[data-theme="dark"] .site-shell--help {
+  --color-background: #171715;
+  --color-foreground: #f1efe8;
+  --color-card: #20201d;
+  --color-card-foreground: #f1efe8;
+  --color-popover: #20201d;
+  --color-popover-foreground: #f1efe8;
+  --color-primary: #f1efe8;
+  --color-primary-foreground: #171715;
+  --color-secondary: #2a2925;
+  --color-secondary-foreground: #f1efe8;
+  --color-muted: #252521;
+  --color-muted-foreground: #c2bfb4;
+  --color-accent: #34332d;
+  --color-accent-foreground: #f1efe8;
+  --color-border: #45443c;
+  --color-input: #56554c;
+  --color-ring: #eee9db;
+  --color-ok: #91b89a;
+  --color-warn: #d6a47b;
+}
+
+:root[data-theme="dark"] .site-shell--botforge {
+  --color-background: #191c18;
+  --color-foreground: #efeee7;
+  --color-card: #232821;
+  --color-card-foreground: #efeee7;
+  --color-popover: #232821;
+  --color-popover-foreground: #efeee7;
+  --color-primary: #d69a78;
+  --color-primary-foreground: #211913;
+  --color-secondary: #2a3029;
+  --color-secondary-foreground: #e9e9df;
+  --color-muted: #252b24;
+  --color-muted-foreground: #c0c2b5;
+  --color-accent: #3a3029;
+  --color-accent-foreground: #ead7c7;
+  --color-border: #424a3f;
+  --color-input: #596252;
+  --color-ring: #d69a78;
+  --color-ok: #91b89a;
+  --color-warn: #d6a47b;
+}
+
+:root[data-theme="dark"] .site-shell--walkthruism {
+  --color-background: #191e19;
+  --color-foreground: #eeeee4;
+  --color-card: #232b24;
+  --color-card-foreground: #eeeee4;
+  --color-popover: #232b24;
+  --color-popover-foreground: #eeeee4;
+  --color-primary: #a9b995;
+  --color-primary-foreground: #192018;
+  --color-secondary: #2c342b;
+  --color-secondary-foreground: #e8e9de;
+  --color-muted: #252d25;
+  --color-muted-foreground: #c0c5b6;
+  --color-accent: #41372d;
+  --color-accent-foreground: #ecd6bd;
+  --color-border: #465044;
+  --color-input: #596756;
+  --color-ring: #a9b995;
+  --color-ok: #91b89a;
+  --color-warn: #d6a47b;
+}
+
+/* Solid navigation surfaces; no glass layer or floating shadow. */
+.site-shell > header,
+.site-shell .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-card);
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.site-shell .site-header__inner {
+  min-height: 66px;
+  height: auto;
+}
+
+.site-shell .site-header__nav-link {
+  border-radius: 0;
+  color: var(--color-muted-foreground);
+  letter-spacing: 0;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.site-shell .site-header__nav-link:hover,
+.site-shell .site-header__nav-link.is-active {
+  color: var(--color-foreground);
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-shell .site-header__tools button,
+.site-shell .site-header__crosslink {
+  border-radius: 2px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* The Hub and Help share this fixed black-and-white navigation treatment. */
+.site-shell--main .site-header,
+.site-shell--help .site-header {
+  background: #fff !important;
+  color: #111 !important;
+  border-bottom: 1px solid #d6d6d2 !important;
+}
+
+.site-shell--main .site-header a,
+.site-shell--main .site-header button,
+.site-shell--help .site-header a,
+.site-shell--help .site-header button {
+  color: #151515 !important;
+}
+
+.site-shell--main .site-header__nav-link,
+.site-shell--help .site-header__nav-link {
+  color: #555 !important;
+}
+
+.site-shell--main .site-header__nav-link:hover,
+.site-shell--main .site-header__nav-link.is-active,
+.site-shell--help .site-header__nav-link:hover,
+.site-shell--help .site-header__nav-link.is-active {
+  color: #000 !important;
+}
+
+.site-shell--main .site-header__crosslink,
+.site-shell--help .site-header__crosslink {
+  border: 1px solid #d4d4d0 !important;
+  border-radius: 2px !important;
+  background: #fff !important;
+}
+
+.site-shell--main .site-footer.clean-footer,
+.site-shell--help .site-footer.clean-footer {
+  border-top: 1px solid #292929;
+  background: #090909 !important;
+  color: #fff !important;
+}
+
+.site-shell--main .clean-footer__brand,
+.site-shell--help .clean-footer__brand {
+  color: #fff !important;
+}
+
+.site-shell--main .clean-footer__links a,
+.site-shell--main .clean-footer__legal a,
+.site-shell--main .clean-footer__year,
+.site-shell--help .clean-footer__links a,
+.site-shell--help .clean-footer__legal a,
+.site-shell--help .clean-footer__year {
+  color: #d0d0d0 !important;
+}
+
+.site-shell--main .clean-footer__links a:hover,
+.site-shell--main .clean-footer__legal a:hover,
+.site-shell--help .clean-footer__links a:hover,
+.site-shell--help .clean-footer__legal a:hover {
+  color: #fff !important;
+}
+
+.site-shell--main [aria-label$="mobile navigation"],
+.site-shell--help [aria-label$="mobile navigation"] {
+  border: 1px solid #d7d7d2;
+  background: #fff !important;
+  color: #171717 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.site-shell--main [aria-label$="mobile navigation"] a,
+.site-shell--help [aria-label$="mobile navigation"] a {
+  color: #272727;
+}
+
+.site-shell--botforge .site-header__inner,
+.site-shell--walkthruism .site-header__inner {
+  gap: 1.1rem;
+  padding-inline: clamp(1rem, 2.8vw, 2.25rem);
+}
+
+.site-shell--botforge .site-brand__mark,
+.site-shell--walkthruism .site-brand__mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid var(--color-foreground);
+  border-radius: 2px;
+  background: var(--color-foreground);
+  color: var(--color-background);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.site-shell--botforge .site-brand__wording small,
+.site-shell--walkthruism .site-brand__wording small {
+  font-family: var(--font-sans);
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+.site-shell--botforge .site-header__nav-link,
+.site-shell--walkthruism .site-header__nav-link {
+  min-height: 66px;
+  font-size: .74rem;
+}
+
+/* Keep all route content readable and remove the universal floating-card treatment. */
+.site-shell .site-main {
+  width: min(100%, 1260px);
+  max-width: 1260px;
+  padding: clamp(1.6rem, 3vw, 2.8rem) clamp(1rem, 2.6vw, 2rem) 5rem;
+}
+
+.site-shell .site-main h1,
+.site-shell .site-main h2,
+.site-shell .site-main h3 {
+  text-wrap: balance;
+}
+
+.site-shell .site-main .rounded-xl.border.border-border.bg-card,
+.site-shell .site-main .rounded-xl.border.border-border.bg-background,
+.site-shell .site-main .rounded-lg.border.border-border.bg-card,
+.site-shell .site-main .rounded-lg.border.border-border.bg-background {
+  border-radius: 3px !important;
+  background: var(--color-card) !important;
+  box-shadow: none !important;
+}
+
+.site-shell .site-main .shadow,
+.site-shell .site-main .shadow-sm,
+.site-shell .site-main .shadow-md,
+.site-shell .site-main .shadow-lg,
+.site-shell .site-main .shadow-xl,
+.site-shell .site-main .shadow-2xl {
+  box-shadow: none !important;
+}
+
+.site-shell .site-main input:not([type="checkbox"]):not([type="radio"]),
+.site-shell .site-main select,
+.site-shell .site-main textarea {
+  border-radius: 2px;
+  background: var(--color-card);
+  color: var(--color-foreground);
+}
+
+.site-shell .site-main button[class*="rounded-full"],
+.site-shell .site-main a[class*="rounded-full"] {
+  border-radius: 2px;
+}
+
+.site-shell .site-main [class*="backdrop-blur"],
+.site-shell [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.site-shell footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Atokata: the real drawing archive is the visual material. */
+.site-shell--main .site-main {
+  width: min(100%, 1160px);
+  max-width: 1160px;
+  padding-top: 2.1rem;
+}
+
+.site-shell--main .clean-page {
+  width: 100%;
+  padding-top: 1.2rem;
+}
+
+.site-shell--main .clean-hero {
+  gap: 1.1rem;
+}
+
+.site-shell--main .clean-hero__visual {
+  min-height: 250px;
+  aspect-ratio: 3.5 / 1;
+  border-radius: 2px;
+  background: #090909;
+}
+
+.site-shell--main .clean-hero__visual img {
+  width: min(30%, 150px);
+  max-height: 90%;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.site-shell--main .clean-hero__copy {
+  align-items: end;
+  padding: .5rem 0 0;
+}
+
+.site-shell--main .clean-hero__copy h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.8rem, 8vw, 7rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: .96;
+}
+
+.site-shell--main .clean-hero__copy h1 span {
+  color: var(--color-foreground);
+}
+
+.site-shell--main .clean-hero__copy > div > p:last-child {
+  margin-top: .6rem;
+  color: var(--color-muted-foreground);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+.site-shell--main .clean-section {
+  margin-top: clamp(3.5rem, 6vw, 5.6rem);
+}
+
+.site-shell--main .clean-section__head {
+  align-items: baseline;
+  margin-bottom: 1rem;
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-shell--main .clean-section__head h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+
+.site-shell--main .clean-section__head > a,
+.site-shell--main .clean-section__foot a {
+  color: var(--color-foreground);
+  font-size: .78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-shell--main .clean-project-carousel .clean-project-card {
+  min-height: 205px;
+  padding: 1.1rem;
+  border-radius: 2px;
+  background: var(--color-card);
+  box-shadow: none;
+}
+
+.site-shell--main .clean-project-card h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+
+.site-shell--main .clean-project-card p {
+  color: var(--color-muted-foreground);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.site-shell--main .clean-project-card:hover {
+  transform: none;
+  border-color: var(--color-foreground);
+}
+
+.site-shell--main .clean-art-carousel .clean-art-card {
+  min-height: 250px;
+  border-radius: 2px;
+  background-size: 300% 100%;
+}
+
+.site-shell--main .clean-art-card > span {
+  border-radius: 0;
+  border-color: rgba(255,255,255,.55);
+  background: rgba(0,0,0,.35);
+  font-variant-numeric: tabular-nums;
+}
+
+.site-shell--main .clean-art-card:hover {
+  background-size: 300% 100%;
+}
+
+.site-shell--main .clean-note-list,
+.site-shell--main .clean-note-row {
+  border-color: var(--color-border);
+}
+
+.site-shell--main .clean-note-row {
+  min-height: 68px;
+}
+
+.site-shell--main .clean-note-row > span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  font-weight: 400;
+  white-space: normal;
+}
+
+.site-shell--main .clean-note-row:hover {
+  padding-right: 0;
+  color: var(--color-foreground);
+}
+
+/* Help: search and article lists are the main interface. */
+.site-shell--help .site-main {
+  width: min(100%, 1160px);
+  max-width: 1160px;
+  padding-top: 2.1rem;
+}
+
+.site-shell--help .clean-page {
+  width: 100%;
+  max-width: 980px;
+  padding-top: 1.2rem;
+}
+
+.site-shell--help .clean-help-hero {
+  padding: 1.4rem 0 2.1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-shell--help .clean-help-hero h1 {
+  margin-bottom: .4rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.2rem, 7vw, 5.3rem);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+
+.site-shell--help .clean-help-intro {
+  max-width: 58ch;
+  margin: .6rem 0 1.5rem;
+  color: var(--color-muted-foreground);
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.site-shell--help .clean-help-search {
+  min-height: 56px;
+  border-radius: 2px;
+  background: var(--color-card);
+}
+
+.site-shell--help .clean-help-search button {
+  border-radius: 2px;
+}
+
+.site-shell--help .clean-section {
+  margin-top: 2rem;
+}
+
+.site-shell--help .clean-section__head h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: -.03em;
+}
+
+.site-shell--help .clean-help-topic {
+  border-radius: 2px;
+  background: transparent;
+  text-align: left;
+}
+
+.site-shell--help .clean-help-topic strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.site-shell--help .clean-help-topic small {
+  font-size: .75rem;
+  line-height: 1.5;
+}
+
+.site-shell--help .clean-help-topic:hover,
+.site-shell--help .clean-help-topic.is-active {
+  border-color: var(--color-foreground);
+  background: var(--color-card);
+}
+
+.site-shell--help .clean-help-row {
+  min-height: 82px;
+  border-color: var(--color-border);
+}
+
+.site-shell--help .clean-help-row__copy strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.site-shell--help .clean-help-row__copy small {
+  font-size: .78rem;
+}
+
+.site-shell--help .clean-help-shortcuts a {
+  min-height: 38px;
+  border-radius: 2px;
+}
+
+/* BotForge: a technical workbench with tools as content, not a fake terminal. */
+.site-shell--botforge .site-main {
+  width: min(100%, 1280px);
+  max-width: 1280px;
+  padding-top: 1.5rem;
+}
+
+.site-shell--botforge .bf-site {
+  font-family: Arial, "Helvetica Neue", sans-serif;
+}
+
+.site-shell--botforge .bf-masthead {
+  min-height: 42px;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.site-shell--botforge .bf-masthead i {
+  color: var(--color-muted-foreground);
+}
+
+.site-shell--botforge .bf-hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .85fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2.8rem, 5.4vw, 4.8rem) 0 3.2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-shell--botforge .bf-eyebrow {
+  margin-bottom: .8rem;
+  color: var(--color-muted-foreground);
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.site-shell--botforge .bf-hero h1 {
+  max-width: 13ch;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.01;
+}
+
+.site-shell--botforge .bf-hero h1 em {
+  color: var(--color-primary);
+  font-style: normal;
+}
+
+.site-shell--botforge .bf-hero__description {
+  max-width: 60ch;
+  color: var(--color-muted-foreground);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.site-shell--botforge .bf-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid var(--color-foreground);
+  color: var(--color-foreground);
+  font-size: .85rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.site-shell--botforge .bf-text-link:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.site-shell--botforge .bf-hero__scope {
+  max-width: 62ch;
+  margin: 1.2rem 0 0;
+  color: var(--color-muted-foreground);
+  font-size: .78rem;
+  line-height: 1.6;
+}
+
+.site-shell--botforge .bf-tool-index {
+  align-self: stretch;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-shell--botforge .bf-tool-index h2 {
+  margin: 0;
+  padding: .8rem 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: .92rem;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.site-shell--botforge .bf-tool-index a {
+  display: grid;
+  gap: .35rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  text-decoration: none;
+}
+
+.site-shell--botforge .bf-tool-index a:last-child {
+  border-bottom: 0;
+}
+
+.site-shell--botforge .bf-tool-index a strong {
+  font-size: .92rem;
+  font-weight: 650;
+}
+
+.site-shell--botforge .bf-tool-index a span {
+  color: var(--color-muted-foreground);
+  font-size: .78rem;
+  line-height: 1.5;
+}
+
+.site-shell--botforge .bf-tool-index a:hover strong {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-shell--botforge .bf-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-bottom: .9rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-shell--botforge .bf-section-heading h2,
+.site-shell--botforge .bf-principles__intro h2,
+.site-shell--botforge .bf-project-record h2 {
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: clamp(1.75rem, 3.2vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+
+.site-shell--botforge .bf-section-heading > p {
+  max-width: 52ch;
+  color: var(--color-muted-foreground);
+  font-size: .82rem;
+  line-height: 1.6;
+}
+
+.site-shell--botforge .bf-principles {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-shell--botforge .bf-principles__intro > p:last-child {
+  max-width: 48ch;
+  color: var(--color-muted-foreground);
+  font-size: .85rem;
+  line-height: 1.7;
+}
+
+.site-shell--botforge .bf-principles__list article {
+  display: block;
+  padding: .9rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-shell--botforge .bf-principles__list article:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.site-shell--botforge .bf-principles__list article > span {
+  display: none;
+}
+
+.site-shell--botforge .bf-principles__list h3 {
+  margin: 0;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.site-shell--botforge .bf-principles__list p {
+  margin: .3rem 0 0;
+  color: var(--color-muted-foreground);
+  font-size: .78rem;
+  line-height: 1.6;
+}
+
+.site-shell--botforge .bf-project-record {
+  padding: 2.6rem 0 1rem;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-shell--botforge .bf-project-record > div:first-child > p:last-of-type {
+  max-width: 65ch;
+  color: var(--color-muted-foreground);
+  font-size: .85rem;
+  line-height: 1.7;
+}
+
+.site-shell--botforge .bf-record__notes {
+  border: 1px solid var(--color-border);
+  border-radius: 2px;
+  background: var(--color-card);
+  box-shadow: none;
+}
+
+.site-shell--botforge .bf-button,
+.site-shell--botforge .botforge-workbench button,
+.site-shell--botforge .bf-flow__preset {
+  border-radius: 2px;
+}
+
+/* Walkthruism: a browsable almanac, organized around game lookup tasks. */
+.site-shell--walkthruism .site-main {
+  width: min(100%, 1320px);
+  max-width: 1320px;
+  padding-top: 1.5rem;
+}
+
+.site-shell--walkthruism .wt-masthead {
+  min-height: 42px;
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.site-shell--walkthruism .wt-masthead i {
+  color: var(--color-muted-foreground);
+}
+
+.site-shell--walkthruism .wt-hero {
+  grid-template-columns: minmax(0, 1.12fr) minmax(280px, .82fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2.8rem, 5.2vw, 4.8rem) 0 3rem;
+}
+
+.site-shell--walkthruism .wt-eyebrow {
+  margin-bottom: .8rem;
+  color: var(--color-muted-foreground);
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: .86rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.site-shell--walkthruism .wt-hero h1 {
+  max-width: 13ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 6vw, 5.6rem);
+  font-weight: 400;
+  letter-spacing: -.05em;
+  line-height: 1;
+}
+
+.site-shell--walkthruism .wt-hero h1 em {
+  color: var(--color-foreground);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.site-shell--walkthruism .wt-hero__description {
+  max-width: 62ch;
+  color: var(--color-muted-foreground);
+  font-size: .95rem;
+  line-height: 1.75;
+}
+
+.site-shell--walkthruism .wt-hero__copy > a {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: 1rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid var(--color-foreground);
+  color: var(--color-foreground);
+  font-size: .82rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.site-shell--walkthruism .wt-hero__copy > a:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.site-shell--walkthruism .wt-start-here {
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-shell--walkthruism .wt-start-here h2 {
+  margin: 0;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.site-shell--walkthruism .wt-start-here nav {
+  display: grid;
+}
+
+.site-shell--walkthruism .wt-start-here nav a {
+  display: grid;
+  gap: .3rem;
+  padding: .95rem 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  text-decoration: none;
+}
+
+.site-shell--walkthruism .wt-start-here nav a:last-child {
+  border-bottom: 0;
+}
+
+.site-shell--walkthruism .wt-start-here nav strong {
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.site-shell--walkthruism .wt-start-here nav span {
+  color: var(--color-muted-foreground);
+  font-size: .76rem;
+  line-height: 1.5;
+}
+
+.site-shell--walkthruism .wt-start-here nav a:hover strong {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-shell--walkthruism .wt-directory,
+.site-shell--walkthruism .wt-featured,
+.site-shell--walkthruism .wt-latest {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+}
+
+.site-shell--walkthruism .wt-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: .8rem;
+  padding-bottom: .7rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-shell--walkthruism .wt-section-heading h2,
+.site-shell--walkthruism .wt-method h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+
+.site-shell--walkthruism .wt-section-heading > p {
+  max-width: 54ch;
+  color: var(--color-muted-foreground);
+  font-size: .82rem;
+  line-height: 1.6;
+}
+
+.site-shell--walkthruism .wt-directory__list {
+  border-top: 1px solid var(--color-border);
+}
+
+.site-shell--walkthruism .wt-directory__list a {
+  min-height: 52px;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+}
+
+.site-shell--walkthruism .wt-directory__code {
+  display: none;
+}
+
+.site-shell--walkthruism .wt-directory__list strong {
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.site-shell--walkthruism .wt-featured .wt-game-list__card {
+  min-height: 150px;
+  align-content: space-between;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  padding: .8rem 0;
+  box-shadow: none;
+}
+
+.site-shell--walkthruism .wt-game-list__number {
+  display: none;
+}
+
+.site-shell--walkthruism .wt-game-list__detail a {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.site-shell--walkthruism .wt-game-list__detail p {
+  color: var(--color-muted-foreground);
+  font-size: .75rem;
+}
+
+.site-shell--walkthruism .wt-game-list__score {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .4rem;
+  color: var(--color-foreground);
+}
+
+.site-shell--walkthruism .wt-game-list__score small {
+  color: var(--color-muted-foreground);
+  font-size: .68rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.site-shell--walkthruism .wt-game-list__open {
+  width: auto;
+  min-width: 52px;
+  height: 32px;
+  padding: 0 .45rem;
+  border-radius: 2px;
+  color: var(--color-foreground);
+  font-size: .72rem;
+}
+
+.site-shell--walkthruism .wt-activity-list {
+  border-top: 1px solid var(--color-border);
+}
+
+.site-shell--walkthruism .wt-activity-list li {
+  padding: .9rem 0;
+  border-color: var(--color-border);
+}
+
+.site-shell--walkthruism .wt-activity-list time,
+.site-shell--walkthruism .wt-activity-list__kind {
+  color: var(--color-muted-foreground);
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: .74rem;
+  text-transform: none;
+}
+
+.site-shell--walkthruism .wt-activity-list__kind {
+  color: var(--color-primary);
+}
+
+.site-shell--walkthruism .wt-activity-list a,
+.site-shell--walkthruism .wt-activity-list strong {
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.site-shell--walkthruism .wt-activity-list p {
+  color: var(--color-muted-foreground);
+  font-size: .8rem;
+}
+
+.site-shell--walkthruism .wt-method {
+  gap: 2rem;
+  padding-top: 2.8rem;
+}
+
+.site-shell--walkthruism .wt-method h2 {
+  max-width: 15ch;
+}
+
+.site-shell--walkthruism .wt-method > div > p:last-child {
+  max-width: 68ch;
+  color: var(--color-muted-foreground);
+  font-size: .82rem;
+  line-height: 1.7;
+}
+
+/* Shared route headings and compact surfaces across all product pages. */
+.site-shell--main .site-main > header,
+.site-shell--help .site-main > header,
+.site-shell--botforge .site-main > header,
+.site-shell--walkthruism .site-main > header {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-shell--main .site-main > header h1,
+.site-shell--help .site-main > header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 4.8vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+
+.site-shell--botforge .site-main > header h1,
+.site-shell--botforge .site-main > article > header h1 {
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+
+.site-shell--walkthruism .site-main > header h1,
+.site-shell--walkthruism .site-main > article > header h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 4.3vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+
+.site-shell--walkthruism .site-main h2 {
+  font-weight: 500;
+}
+
+.site-shell--botforge .site-main button,
+.site-shell--walkthruism .site-main button {
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .site-shell--botforge .bf-hero,
+  .site-shell--botforge .bf-principles,
+  .site-shell--walkthruism .wt-hero,
+  .site-shell--walkthruism .wt-method {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .site-shell--main .clean-hero__visual {
+    min-height: 180px;
+    aspect-ratio: 2.4 / 1;
+  }
+
+  .site-shell--main .clean-hero__copy {
+    align-items: start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .site-shell--main .clean-art-carousel .clean-art-card {
+    min-height: 190px;
+  }
+
+  .site-shell--botforge .bf-hero,
+  .site-shell--walkthruism .wt-hero {
+    gap: 1.5rem;
+    padding: 2rem 0;
+  }
+
+  .site-shell--botforge .site-main,
+  .site-shell--walkthruism .site-main {
+    padding-inline: 1rem;
+  }
+
+  .site-shell--walkthruism .wt-section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .site-shell--walkthruism .wt-method {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell *,
+  .site-shell *::before,
+  .site-shell *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

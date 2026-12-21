@@ -11,7 +11,7 @@ export function getSystemTheme(): ResolvedTheme {
 }
 
 export function getStoredTheme(): Theme {
-  if (typeof window === "undefined") return "system";
+  if (typeof window === "undefined") return "light";
   try {
     const val = window.localStorage.getItem(THEME_KEY);
     if (val === "light" || val === "dark" || val === "system") {
@@ -20,7 +20,7 @@ export function getStoredTheme(): Theme {
   } catch {
     /* ignore storage access error */
   }
-  return "dark";
+  return "light";
 }
 
 export function applyTheme(theme: Theme): ResolvedTheme {
@@ -46,8 +46,8 @@ export function applyTheme(theme: Theme): ResolvedTheme {
 }
 
 export function useTheme() {
-  const [theme, setThemeState] = useState<Theme>("dark");
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>("light");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -101,7 +101,7 @@ export function useTheme() {
 
   return {
     theme,
-    resolvedTheme: mounted ? resolvedTheme : "dark",
+    resolvedTheme: mounted ? resolvedTheme : "light",
     isDark: resolvedTheme === "dark",
     setTheme,
     toggleTheme,
