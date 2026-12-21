@@ -625,3 +625,14 @@
   font-size: .6rem;
   line-height: 1.55;
 }
+
+
+.bf-permission-scope-note {
+  margin: -.2rem 0 .75rem;
+  padding: .6rem .7rem;
+  border-left: 2px solid var(--color-primary);
+  background: var(--color-card);
+  color: var(--color-muted-foreground);
+  font-size: .62rem;
+  line-height: 1.55;
+}
