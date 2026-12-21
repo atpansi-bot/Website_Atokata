@@ -19,16 +19,14 @@ test("preserves a valid category and normalized query from the URL", () => {
   });
 });
 
+test("omits default search fields so existing /help redirects remain valid", () => {
+  assert.deepEqual(validateHelpSearchParams({}), {});
+  assert.deepEqual(validateHelpSearchParams({ category: "all" }), {});
+});
+
 test("defaults missing, malformed, and unknown values safely", () => {
-  assert.deepEqual(validateHelpSearchParams({}), { q: undefined, category: "all" });
-  assert.deepEqual(validateHelpSearchParams({ q: 42, category: "unknown" }), {
-    q: undefined,
-    category: "all",
-  });
-  assert.deepEqual(validateHelpSearchParams({ q: "   ", category: ["game"] }), {
-    q: undefined,
-    category: "all",
-  });
+  assert.deepEqual(validateHelpSearchParams({ q: 42, category: "unknown" }), {});
+  assert.deepEqual(validateHelpSearchParams({ q: "   ", category: ["game"] }), {});
 });
 
 test("keeps only the bounded portion of an oversized URL query", () => {

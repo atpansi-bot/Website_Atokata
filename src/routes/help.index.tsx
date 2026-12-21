@@ -28,7 +28,7 @@ function HelpHome() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/help/" });
   const [query, setQuery] = useState(search.q ?? "");
-  const activeCategory = search.category;
+  const activeCategory = search.category ?? "all";
 
   useEffect(() => {
     setQuery(search.q ?? "");

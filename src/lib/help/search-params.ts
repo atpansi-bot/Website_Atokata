@@ -2,8 +2,8 @@ import { helpCategories } from "../../data/help.ts";
 
 export type HelpCategoryFilter = "all" | (typeof helpCategories)[number]["id"];
 export type HelpSearchParams = {
-  q: string | undefined;
-  category: HelpCategoryFilter;
+  q?: string;
+  category?: HelpCategoryFilter;
 };
 
 export const HELP_SEARCH_MAX_LENGTH = 120;
@@ -24,7 +24,7 @@ export function validateHelpSearchParams(
     : "all";
 
   return {
-    q: query || undefined,
-    category,
+    ...(query ? { q: query } : {}),
+    ...(category !== "all" ? { category } : {}),
   };
 }
