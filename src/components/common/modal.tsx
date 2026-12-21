@@ -64,7 +64,7 @@ export function Modal({
       aria-modal="true"
       aria-labelledby="modal-title"
       aria-describedby={description ? "modal-desc" : undefined}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 transition-opacity"
     >
       {/* Backdrop click to dismiss */}
       <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
@@ -72,7 +72,7 @@ export function Modal({
       {/* Modal Card */}
       <div
         ref={modalRef}
-        className={`relative z-10 w-full rounded-2xl border border-border/80 bg-background shadow-2xl overflow-hidden animate-in fade-in-0 zoom-in-95 duration-200 ${sizeClasses[size]} ${className}`}
+        className={`relative z-10 w-full rounded-sm border border-border bg-background shadow-none overflow-hidden ${sizeClasses[size]} ${className}`}
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border/60 px-6 py-4">
@@ -90,7 +90,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Tutup jendela"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <X className="h-5 w-5" />
           </button>

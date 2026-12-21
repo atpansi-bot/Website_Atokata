@@ -1222,3 +1222,53 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Shared interaction surfaces: square corners and solid panels, without glass or floating shadows. */
+.site-shell .site-main [class*="rounded-xl"],
+.site-shell .site-main [class*="rounded-2xl"],
+.site-shell .site-main [class*="rounded-3xl"] {
+  border-radius: 3px !important;
+}
+
+.site-shell .site-main [class*="shadow-"] {
+  box-shadow: none !important;
+}
+
+.site-shell .site-main [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.site-shell .site-main button,
+.site-shell .site-main input,
+.site-shell .site-main select,
+.site-shell .site-main textarea {
+  transition-property: color, background-color, border-color, outline-color;
+  transition-duration: 140ms;
+}
+
+.site-shell .site-main button:focus-visible,
+.site-shell .site-main a:focus-visible,
+.site-shell .site-main input:focus-visible,
+.site-shell .site-main select:focus-visible,
+.site-shell .site-main textarea:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+.site-shell .site-main [role="dialog"],
+.site-shell .site-main [role="listbox"] {
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell .site-main button,
+  .site-shell .site-main a,
+  .site-shell .site-main [role="listbox"],
+  .site-shell .site-main [role="dialog"] {
+    transition: none !important;
+    animation: none !important;
+  }
+}

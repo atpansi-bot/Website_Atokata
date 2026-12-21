@@ -87,15 +87,15 @@ export function ExportModal({
         </div>
 
         {/* Canvas Image Preview */}
-        <div className="rounded-2xl border border-border/80 bg-background/50 p-2 overflow-hidden shadow-inner">
+        <div className="rounded-sm border border-border bg-background p-2 overflow-hidden shadow-none">
           {dataUrl ? (
             <div className="relative group">
               <img
                 src={dataUrl}
                 alt="Export Summary Preview"
-                className="w-full h-auto rounded-xl object-contain max-h-[360px] mx-auto border border-border/40"
+                className="w-full h-auto rounded-sm object-contain max-h-[360px] mx-auto border border-border/40"
               />
-              <div className="absolute bottom-3 right-3 bg-black/75 backdrop-blur-xs text-[10px] font-mono text-white/90 px-2.5 py-1 rounded-md border border-white/10">
+              <div className="absolute bottom-3 right-3 bg-black text-[10px] font-mono text-white/90 px-2.5 py-1 rounded-md border-0">
                 1200 × 750 PNG • Dataset v{DATASET_VERSION}
               </div>
             </div>

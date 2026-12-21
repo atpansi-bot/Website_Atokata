@@ -91,7 +91,7 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
   return (
     <nav
       aria-label={copy.mobileNavigation[variant]}
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xs lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className={cn("grid", variant === "walkthruism" ? "grid-cols-6" : "grid-cols-5")}>
         {items.map((item) => {

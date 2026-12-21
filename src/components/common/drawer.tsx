@@ -63,7 +63,7 @@ export function Drawer({
       aria-modal="true"
       aria-labelledby="drawer-title"
       aria-describedby={description ? "drawer-desc" : undefined}
-      className="fixed inset-0 z-50 flex bg-black/60 backdrop-blur-xs transition-opacity"
+      className="fixed inset-0 z-50 flex bg-black/60 transition-opacity"
     >
       {/* Backdrop click to dismiss */}
       <div className="absolute inset-0" onClick={onClose} aria-hidden="true" />
@@ -71,7 +71,7 @@ export function Drawer({
       {/* Drawer content */}
       <div
         ref={drawerRef}
-        className={`relative z-10 flex flex-col bg-background border-border shadow-2xl overflow-hidden ${positionClasses[position]} ${className}`}
+        className={`relative z-10 flex flex-col bg-background border-border shadow-none overflow-hidden ${positionClasses[position]} ${className}`}
       >
         {position === "bottom" && (
           <div className="w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mt-3 shrink-0" aria-hidden="true" />
@@ -93,7 +93,7 @@ export function Drawer({
             type="button"
             onClick={onClose}
             aria-label="Tutup panel"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm text-muted-foreground hover:bg-secondary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <X className="h-5 w-5" />
           </button>

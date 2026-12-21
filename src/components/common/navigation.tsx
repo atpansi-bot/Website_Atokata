@@ -47,14 +47,14 @@ export function Navigation({ brand, items, actions, className = "" }: Navigation
   }, [mobileMenuOpen]);
 
   return (
-    <header className={`sticky top-0 z-40 w-full border-b border-border/80 bg-background/95 backdrop-blur-md ${className}`}>
+    <header className={`sticky top-0 z-40 w-full border-b border-border bg-background ${className}`}>
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 md:px-6">
         {/* Brand */}
         {brand && (
           <div className="flex items-center gap-2">
             <Link
               to={brand.href as any}
-              className="flex items-baseline gap-2 font-serif text-lg font-bold tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xs"
+              className="flex items-baseline gap-2 font-serif text-lg font-bold tracking-tight text-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
             >
               <span>{brand.name}</span>
               {brand.subtitle && (
@@ -110,7 +110,7 @@ export function Navigation({ brand, items, actions, className = "" }: Navigation
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-            className="md:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-border/80 bg-card text-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="md:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm border border-border bg-card text-foreground hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -121,7 +121,7 @@ export function Navigation({ brand, items, actions, className = "" }: Navigation
       {mobileMenuOpen && (
         <div
           id="mobile-nav-menu"
-          className="md:hidden border-b border-border bg-background p-4 shadow-lg animate-in slide-in-from-top-2 duration-200"
+          className="md:hidden border-b border-border bg-background p-4 shadow-none"
         >
           <nav aria-label="Navigasi Menu Mobile" className="flex flex-col space-y-1">
             {items.map((item) => {
@@ -134,7 +134,7 @@ export function Navigation({ brand, items, actions, className = "" }: Navigation
                   href={item.href}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  className="flex min-h-[44px] items-center gap-2.5 rounded-sm px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"
                 >
                   {Icon && <Icon className="h-4 w-4" />}
                   <span>{item.label}</span>
@@ -143,7 +143,7 @@ export function Navigation({ brand, items, actions, className = "" }: Navigation
                 <Link
                   key={item.href}
                   to={item.href as any}
-                  className={`flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+                  className={`flex min-h-[44px] items-center gap-2.5 rounded-sm px-3 py-2 text-sm font-medium transition-colors ${
                     isActive
                       ? "bg-secondary text-primary font-semibold"
                       : "text-muted-foreground hover:bg-secondary hover:text-foreground"

@@ -60,7 +60,7 @@ export function SortMenu<T extends string = string>({
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-label={`${label}, saat ini: ${activeOption?.label || activeSort}`}
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border/80 bg-card px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-2xs"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-border bg-card px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
       >
         <ArrowDownUp className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
         <span>{label}:</span>
@@ -71,7 +71,7 @@ export function SortMenu<T extends string = string>({
         <div
           role="listbox"
           aria-label={label}
-          className="absolute right-0 top-full mt-2 z-40 w-48 rounded-2xl border border-border/80 bg-card p-1.5 shadow-xl backdrop-blur-md animate-in fade-in-50 zoom-in-95 duration-150"
+          className="absolute right-0 top-full mt-2 z-40 w-48 rounded-sm border border-border bg-card p-1 shadow-none"
         >
           {options.map((opt) => {
             const isSelected = opt.id === activeSort;
@@ -85,7 +85,7 @@ export function SortMenu<T extends string = string>({
                   onChange(opt.id);
                   setOpen(false);
                 }}
-                className={`flex w-full min-h-[44px] items-center justify-between rounded-xl px-3 py-2 text-xs font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`flex w-full min-h-[44px] items-center justify-between rounded-sm px-3 py-2 text-xs font-medium transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   isSelected ? "bg-secondary text-primary font-semibold" : "text-foreground"
                 }`}
               >
