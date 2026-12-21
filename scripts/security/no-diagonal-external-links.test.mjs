@@ -43,3 +43,16 @@ test("main Hub and Help share one wordmark and the same monochrome header/footer
   assert.ok(styles.includes("background: #0b0b0b !important"));
   assert.ok(styles.includes("background: #fff !important"));
 });
+
+
+test("icon-only destinations have visible labels after decorative icons are removed", () => {
+  const root = process.cwd();
+  const files = [...sourceFiles(join(root, "src/routes")), ...sourceFiles(join(root, "src/components"))];
+  const emptyAnchors = [];
+  const pattern = /<(?:Link|a)\b[^>]*>\s*<\/(?:Link|a)>/m;
+  for (const file of files) {
+    const content = readFileSync(file, "utf8");
+    if (pattern.test(content)) emptyAnchors.push(relative(root, file));
+  }
+  assert.deepEqual(emptyAnchors, []);
+});

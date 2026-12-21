@@ -1,4 +1,5 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { WikimediaMediaCarousel } from "@/components/walkthruism/wikimedia-media-carousel";
 import { useI18n } from "@/lib/i18n";
 import { getGameBySlug } from "@/lib/walkthruism/db/client";
 import { getWeapon, listWeaponsForGame } from "@/lib/walkthruism/weapons";
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/walkthruism/games/$slug/weapons/$weaponSl
 
 function WeaponDetail() {
   const { game, weapon, prevWeapon, nextWeapon } = Route.useLoaderData();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
 
   return (
     <article className="space-y-8">
@@ -70,6 +71,8 @@ function WeaponDetail() {
         </h1>
         <p className="mt-2 font-mono text-xs text-muted-foreground">{game.title}</p>
       </div>
+
+      <WikimediaMediaCarousel searchTerm={weapon.name + " " + game.title} entityLabel={weapon.name} lang={lang} />
 
       <section className="rounded-xl border border-border bg-card p-6">
         <h2 className="text-lg font-bold tracking-tight text-foreground">{t.walkthruism.attributesHeading}</h2>

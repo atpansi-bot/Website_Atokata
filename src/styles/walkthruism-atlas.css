@@ -404,3 +404,47 @@
 @media (prefers-reduced-motion: reduce) {
   .wt-library * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Featured game records: horizontal index cards with actual title metadata. */
+.wt-game-carousel .wt-game-list__card {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-content: space-between;
+  gap: .8rem;
+  min-height: 188px;
+  padding: .9rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+}
+.wt-game-carousel .wt-game-list__number { grid-column: 1; align-self: start; }
+.wt-game-carousel .wt-game-list__detail { grid-column: 2; }
+.wt-game-carousel .wt-game-list__detail a { font-size: 1.25rem; }
+.wt-game-carousel .wt-game-list__score {
+  grid-column: 2;
+  justify-self: start;
+  justify-items: start;
+  display: flex;
+  align-items: baseline;
+  gap: .4rem;
+}
+.wt-game-carousel .wt-game-list__score small { font-size: .52rem; }
+.wt-game-carousel .wt-game-list__open {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  padding: .35rem .6rem;
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  text-decoration: none;
+}
+.wt-game-carousel .wt-game-list__open:hover {
+  border-color: var(--color-foreground);
+  background: transparent;
+}
