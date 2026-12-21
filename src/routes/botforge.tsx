@@ -395,18 +395,18 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
 
   const everyoneOverwrite = useMemo(
     () => overwriteFromStates(everyoneStates, channelPermissionDefinitions),
-    [everyoneStates],
+    [everyoneStates, channelPermissionDefinitions],
   );
   const roleOverwrites = useMemo(
     () => ({
       allow: maskFromPermissionIds(roleAllowIds, channelPermissionDefinitions),
       deny: maskFromPermissionIds(roleDenyIds, channelPermissionDefinitions),
     }),
-    [roleAllowIds, roleDenyIds],
+    [roleAllowIds, roleDenyIds, channelPermissionDefinitions],
   );
   const memberOverwrite = useMemo(
     () => overwriteFromStates(memberStates, channelPermissionDefinitions),
-    [memberStates],
+    [memberStates, channelPermissionDefinitions],
   );
   const channelResult = useMemo(
     () => calculateChannelPermissions({
@@ -681,7 +681,7 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
         <p className="botforge-tool-note">
           {hasAdministrator
             ? (isId ? "Administrator melewati semua channel overwrite dan membuka semua permission yang dimodelkan. Gunakan hanya jika benar-benar diperlukan." : "Administrator bypasses channel overwrites and grants every modeled permission. Use it only when genuinely necessary.")
-            : (isId ? "Bitfield dasar mewakili gabungan @everyone dan role. Kolom role deny/allow mewakili mask gabungan seluruh overwrite role. Kalkulasi menerapkan urutan overwrite Discord, tetapi tidak memeriksa hierarki tindakan role, ownership, timeout, aturan implisit per tipe kanal, atau permission aplikasi." : "The base bitfield represents combined @everyone and assigned roles. Role deny/allow columns represent aggregated role overwrites. Discord overwrite order is modeled; action role hierarchy, ownership, timeouts, channel-type implicit rules, and application-specific checks are not evaluated.")}
+            : (isId ? "Bitfield dasar mewakili gabungan @everyone dan role. Kolom role deny/allow adalah mask gabungan overwrite semua role. Urutan overwrite dan aturan implisit View Channel, Send Messages (teks), serta Connect → Manage Channels (voice/stage) dihitung. Hierarki tindakan, kepemilikan server, timeout, dan pembatasan aplikasi belum dimodelkan." : "The base bitfield represents combined @everyone and assigned roles. Role deny/allow columns are aggregated masks across role overwrites. Overwrite order and the documented View Channel, Send Messages (text), and Connect → Manage Channels (voice/stage) implicit rules are applied. Action hierarchy, guild ownership, timeouts, and application-specific restrictions are not modeled.")}
         </p>
         {channelResult.unknownBaseBits !== 0n ? (
           <p className="bf-inline-status" role="status">
