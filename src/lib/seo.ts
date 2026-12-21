@@ -2,6 +2,18 @@ import { siteConfig, subdomains } from "../data/site.ts";
 
 type SeoSiteContext = { name: string; url: string; prefix: string };
 
+/** Truncate search/social descriptions without leaving a visibly broken word. */
+export function truncateMetaDescription(value: string, maxLength = 155): string {
+  if (!Number.isInteger(maxLength) || maxLength < 1) return "";
+  const normalized = value.replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxLength) return normalized;
+  if (maxLength === 1) return "…";
+  const candidate = normalized.slice(0, maxLength - 1);
+  const boundary = candidate.lastIndexOf(" ");
+  if (boundary < 0) return normalized.split(" ", 1)[0] ?? "";
+  return `${candidate.slice(0, boundary).trimEnd()}…`;
+}
+
 function resolveSeoSite(path: string): SeoSiteContext {
   const candidates: SeoSiteContext[] = [
     { name: subdomains.help.brand, url: subdomains.help.url, prefix: subdomains.help.path },
@@ -32,18 +44,19 @@ export function pageHead({
   const imageUrl = image.startsWith("http")
     ? image
     : `${site.url}${image.startsWith("/") ? image : `/${image}`}`;
+  const pageDescription = truncateMetaDescription(description);
 
   return {
     meta: [
       { title: pageTitle },
-      { name: "description", content: description },
+      { name: "description", content: pageDescription },
       { name: "theme-color", content: "#0c0d0c" },
       { name: "application-name", content: site.name },
 
       // Open Graph
       { property: "og:type", content: type },
       { property: "og:title", content: pageTitle },
-      { property: "og:description", content: description },
+      { property: "og:description", content: pageDescription },
       { property: "og:url", content: url },
       { property: "og:site_name", content: site.name },
       { property: "og:locale", content: "en_US" },
@@ -52,7 +65,7 @@ export function pageHead({
       // Twitter / X
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: pageTitle },
-      { name: "twitter:description", content: description },
+      { name: "twitter:description", content: pageDescription },
       { name: "twitter:image", content: imageUrl },
     ],
     links: [{ rel: "canonical", href: url }],
@@ -210,11 +223,10 @@ export function gameDetailHead(game: GameSeoInput) {
 
   const developerOrStudio = game.developer || game.studio || "";
   const platformList = game.platforms?.length ? ` Available on ${game.platforms.join(", ")}.` : "";
-  const rawDesc = game.description
-    ? game.description.length > 155
-      ? `${game.description.slice(0, 152)}...`
-      : game.description
-    : `Details, build notes, and reference data for ${game.title}${developerOrStudio ? ` by ${developerOrStudio}` : ""}.${platformList}`;
+  const rawDesc = truncateMetaDescription(
+    game.description ||
+      `Details, build notes, and reference data for ${game.title}${developerOrStudio ? ` by ${developerOrStudio}` : ""}.${platformList}`,
+  );
 
   const imageUrl = game.image?.startsWith("http")
     ? game.image

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/botforge")({
     ...pageHead({
       title: "Botforge · Discord tools",
       description:
-        "A small set of browser-based Discord utilities for message embeds and permission planning.",
+        "Browser-based Discord tools for embeds, permission planning, and simulation-only message-flow sketches.",
       path: "/botforge",
       type: "website",
     }),
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/botforge")({
         children: JSON.stringify(
           createProjectJsonLd({
             ...rawProject,
-            description: rawProject.descriptionEn,
+            description: "Browser-based Discord tools for embeds, permission planning, and simulation-only message-flow sketches.",
           }),
         ),
       },
@@ -60,8 +60,8 @@ function BotforgeSite() {
             </h1>
             <p className="bf-hero__description">
               {isId
-                ? "Perangkat kecil untuk menyiapkan embed dan menghitung permission Discord. Ubah nilainya, periksa hasilnya, lalu salin payload yang dibutuhkan."
-                : "A focused set of tools for composing Discord embeds and calculating permission bitfields. Edit the inputs, inspect the result, and copy only what you need."}
+                ? "Susun embed, periksa cakupan izin, dan simulasikan alur pesan sederhana. Semua proses berjalan di browser; sketsa alur hanya mengekspor kode awal, bukan bot yang terhubung ke Discord."
+                : "Compose embeds, inspect permission scope, and simulate simple message flows. Everything runs in your browser; flow sketches export starter code, not a bot connected to Discord."}
             </p>
             <div className="bf-hero__actions">
               <a href="#toolbox" className="bf-button bf-button--primary">

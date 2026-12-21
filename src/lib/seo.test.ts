@@ -1,7 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { gameDetailHead, createGameJsonLd, pageHead } from "./seo.ts";
+import { gameDetailHead, createGameJsonLd, pageHead, truncateMetaDescription } from "./seo.ts";
 import { games } from "../data/games.ts";
+
+test("Meta descriptions normalize whitespace and truncate at a complete word", () => {
+  assert.equal(
+    truncateMetaDescription("A concise description ends cleanly", 28),
+    "A concise description ends…",
+  );
+  assert.equal(truncateMetaDescription("  One   tidy line  ", 40), "One tidy line");
+  assert.equal(truncateMetaDescription("supercalifragilistic rest", 10), "supercalifragilistic");
+  assert.equal(truncateMetaDescription("anything", 0), "");
+  assert.equal(truncateMetaDescription("too long", 1), "…");
+});
 
 test("Game Detail SEO - generates comprehensive metadata and OpenGraph with actual data", () => {
   const sampleGame = games[0]!;
@@ -85,6 +96,23 @@ test("Game Detail SEO - createGameJsonLd produces valid Schema.org VideoGame str
     (jsonLd.aggregateRating as { ratingValue: number }).ratingValue,
     92,
   );
+});
+
+test("Shared page metadata applies the same word-safe description to search and social snippets", () => {
+  const description =
+    "A thoughtful page description that should not stop halfway through a word and should remain clear to readers. ".repeat(3);
+  const head = pageHead({ title: "Profile", description, path: "/profile" });
+  const contentOf = (item: (typeof head.meta)[number] | undefined) =>
+    item && "content" in item ? item.content : undefined;
+  const values = [
+    contentOf(head.meta.find((item) => "name" in item && item.name === "description")),
+    contentOf(head.meta.find((item) => "property" in item && item.property === "og:description")),
+    contentOf(head.meta.find((item) => "name" in item && item.name === "twitter:description")),
+  ];
+  assert.equal(new Set(values).size, 1);
+  assert.ok(values[0]!.length <= 155);
+  assert.ok(values[0]!.endsWith("…"));
+  assert.ok(description.startsWith(`${values[0]!.slice(0, -1)} `));
 });
 
 test("Product pages use their own canonical hostname and brand metadata", () => {

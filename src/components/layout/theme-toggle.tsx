@@ -42,7 +42,7 @@ export function ThemeToggle({ className = "" }: ThemeToggleProps) {
   ];
 
   const currentIcon = () => {
-    if (!mounted) return <span className="size-4 opacity-0" />;
+    if (!mounted) return <Monitor className="size-4 text-muted-foreground" aria-hidden="true" />;;
     if (theme === "system") return <Monitor className="size-4 text-muted-foreground" />;
     if (theme === "dark") return <Moon className="size-4 text-primary" />;
     return <Sun className="size-4 text-primary" />;

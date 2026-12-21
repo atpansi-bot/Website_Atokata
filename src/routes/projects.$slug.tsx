@@ -26,7 +26,7 @@ export const Route = createFileRoute("/projects/$slug")({
     }
 
     const dynamicTitle = `${project.name} · ${project.category}`;
-    const dynamicDesc = `${project.descriptionEn} ${project.purposeEn}`.trim().slice(0, 155);
+    const dynamicDesc = `${project.descriptionEn} ${project.purposeEn}`.trim();
 
     return {
       ...pageHead({

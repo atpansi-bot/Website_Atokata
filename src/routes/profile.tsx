@@ -14,7 +14,7 @@ export const Route = createFileRoute("/profile")({
   head: () => ({
     ...pageHead({
       title: "Profile",
-      description: `${profile.identity} ${profile.statement}`.slice(0, 155),
+      description: `${profile.identity} ${profile.statement}`,
       path: "/profile",
       type: "profile",
     }),
