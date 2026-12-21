@@ -89,27 +89,39 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
     <header className="site-header" data-header-site={variant}>
       <div className="site-header__inner">
         <Link to={brand.to} className="site-brand" aria-label={brand.aria}>
-          <span className="site-brand__mark" aria-hidden="true">
-            {variant === "walkthruism" || variant === "botforge" ? (
-              <>
-                <i />
-                <i />
-                <i />
-              </>
-            ) : (
-              <img
-                className="site-brand__mascot"
-                src="/images/atokata-mascot-compact.webp"
-                alt=""
-                width={32}
-                height={32}
-              />
-            )}
-          </span>
-          <span className="site-brand__wording">
-            <strong>{brand.label}</strong>
-            <small>{brand.descriptor}</small>
-          </span>
+          {variant === "main" ? (
+            <img
+              className="site-brand__wordmark"
+              src="/images/atokata-wordmark.webp"
+              alt=""
+              width={128}
+              height={27}
+            />
+          ) : (
+            <>
+              <span className="site-brand__mark" aria-hidden="true">
+                {variant === "walkthruism" || variant === "botforge" ? (
+                  <>
+                    <i />
+                    <i />
+                    <i />
+                  </>
+                ) : (
+                  <img
+                    className="site-brand__mascot"
+                    src="/images/atokata-mascot-compact.webp"
+                    alt=""
+                    width={32}
+                    height={32}
+                  />
+                )}
+              </span>
+              <span className="site-brand__wording">
+                <strong>{brand.label}</strong>
+                <small>{brand.descriptor}</small>
+              </span>
+            </>
+          )}
         </Link>
         <nav className="site-header__nav" aria-label={copy.headerNavigation[variant]}>
           {items.map((item) => {
