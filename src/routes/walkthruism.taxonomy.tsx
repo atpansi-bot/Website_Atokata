@@ -89,7 +89,7 @@ function TaxonomyPage() {
                       search={{ genre: item.id } as never}
                       className="mt-2 inline-block font-mono text-xs text-primary hover:underline"
                     >
-                      {t.walkthruism.filterInSearch} ↗
+                      {t.walkthruism.filterInSearch}
                     </Link>
                   ) : null}
                 </li>

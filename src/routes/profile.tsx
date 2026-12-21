@@ -1,5 +1,4 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
@@ -95,7 +94,7 @@ function ProfilePage() {
             <div className="flex items-baseline justify-between border-b border-border pb-3">
               <h2 className="text-base font-bold text-foreground">{t.profile.workingOnTitle}</h2>
               <Link to="/projects" className="font-mono text-xs text-primary hover:underline">
-                {t.profile.breakdownLink} ↗
+                {t.profile.breakdownLink}
               </Link>
             </div>
             <ul className="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
@@ -107,7 +106,7 @@ function ProfilePage() {
                   <span>Walkthruism</span>
                   <span className="inline-flex items-center gap-1 font-mono text-xs text-primary">
                     {t.common.viewDetails}
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    
                   </span>
                 </Link>
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
@@ -122,7 +121,7 @@ function ProfilePage() {
                   <span>Botforge</span>
                   <span className="inline-flex items-center gap-1 font-mono text-xs text-primary">
                     {t.common.viewDetails}
-                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                    
                   </span>
                 </Link>
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
@@ -165,7 +164,7 @@ function ProfilePage() {
             <div className="flex items-baseline justify-between border-b border-border/80 pb-3">
               <h2 className="text-sm font-bold text-foreground">{t.profile.hobbiesTitle}</h2>
               <Link to="/hobbies" className="font-mono text-[11px] text-primary hover:underline">
-                {t.profile.allHobbiesLink} ↗
+                {t.profile.allHobbiesLink}
               </Link>
             </div>
             <ul className="mt-3 space-y-2 text-xs">

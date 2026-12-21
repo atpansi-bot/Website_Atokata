@@ -97,7 +97,7 @@ function PublisherDetail() {
           search={{ publisher: org.id } as never}
           className="mt-6 inline-flex min-h-10 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground hover:opacity-90"
         >
-          {t.walkthruism.filterGames} ↗
+          {t.walkthruism.filterGames}
         </Link>
       </section>
     </>

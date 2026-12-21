@@ -69,7 +69,7 @@ function BotforgeSite() {
               </a>
               <a href="#principles" className="bf-text-link">
                 {isId ? "Cara kerja dan batasan" : "How it works"}
-                <span aria-hidden="true">↗</span>
+                
               </a>
             </div>
             <ul className="bf-hero__facts" aria-label={isId ? "Karakteristik alat" : "Tool characteristics"}>
@@ -87,17 +87,17 @@ function BotforgeSite() {
             <a href="#toolbox" className="bf-console__row">
               <span className="bf-console__number">01</span>
               <span><strong>{isId ? "Permission calculator" : "Permission calculator"}</strong><small>{isId ? "Susun dan uraikan permission integer" : "Build and decode permission integers"}</small></span>
-              <span aria-hidden="true">↗</span>
+              
             </a>
             <a href="#toolbox" className="bf-console__row">
               <span className="bf-console__number">02</span>
               <span><strong>Embed composer</strong><small>{isId ? "Edit payload dan pratinjau pesan" : "Edit payloads and preview messages"}</small></span>
-              <span aria-hidden="true">↗</span>
+              
             </a>
             <a href="#flow-sketcher" className="bf-console__row">
               <span className="bf-console__number">03</span>
               <span><strong>Flow sketcher</strong><small>{isId ? "Rangkai, simulasikan, ekspor" : "Sketch, simulate, export"}</small></span>
-              <span aria-hidden="true">↗</span>
+              
             </a>
             <div className="bf-console__meta">
               <div><span>{isId ? "Status proyek" : "Project status"}</span><strong>{project.statusText}</strong></div>
@@ -149,8 +149,8 @@ function BotforgeSite() {
               ? "Botforge masih eksperimental. Belum ada bot produksi, statistik penggunaan, atau uptime publik yang diklaim. Implementasi yang dapat diperiksa saat ini adalah normalizer payload teks berbasis allowlist."
               : "Botforge remains experimental. No production bot, usage statistics, or public uptime are claimed. The currently inspectable implementation is an allowlisted text-payload normalizer."}</p>
             <div className="bf-record__links">
-              <a href="https://github.com/atpansi-bot/Website_Atokata/blob/main/src/lib/botforge/payload-sanitizer.ts" target="_blank" rel="noopener noreferrer">{isId ? "Lihat implementasi" : "Inspect implementation"} ↗</a>
-              <a href="https://github.com/atpansi-bot/Website_Atokata/blob/main/scripts/security/botforge-payload-sanitizer.test.mjs" target="_blank" rel="noopener noreferrer">{isId ? "Lihat pengujian" : "Inspect tests"} ↗</a>
+              <a href="https://github.com/atpansi-bot/Website_Atokata/blob/main/src/lib/botforge/payload-sanitizer.ts" target="_blank" rel="noopener noreferrer">{isId ? "Lihat implementasi" : "Inspect implementation"}</a>
+              <a href="https://github.com/atpansi-bot/Website_Atokata/blob/main/scripts/security/botforge-payload-sanitizer.test.mjs" target="_blank" rel="noopener noreferrer">{isId ? "Lihat pengujian" : "Inspect tests"}</a>
             </div>
           </div>
           <div className="bf-record__notes">
@@ -393,7 +393,7 @@ function PermissionsCalculator({ isId }: { isId: boolean }) {
           <input id="bf-client-id" value={clientId} onChange={(event) => { setClientId(event.target.value.replace(/\D/g, "").slice(0, 20)); setInviteState("idle"); }} inputMode="numeric" placeholder="123456789012345678" />
           {inviteUrl ? (
             <div className="bf-invite__actions">
-              <a href={inviteUrl} target="_blank" rel="noopener noreferrer">{isId ? "Buka tautan invite" : "Open invite URL"} ↗</a>
+              <a href={inviteUrl} target="_blank" rel="noopener noreferrer">{isId ? "Buka tautan invite" : "Open invite URL"}</a>
               <button type="button" onClick={() => copyText(inviteUrl, setInviteState)}>{inviteState === "success" ? (isId ? "Tersalin" : "Copied") : (isId ? "Salin tautan" : "Copy URL")}</button>
             </div>
           ) : <p>{isId ? "Masukkan Client ID Discord 17–20 digit untuk membuat OAuth2 URL." : "Enter a 17–20 digit Discord client ID to generate an OAuth2 URL."}</p>}

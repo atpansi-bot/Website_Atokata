@@ -44,7 +44,7 @@ function EnginesIndex() {
               search={{ engine: e.id } as never}
               className="mt-2 inline-block font-mono text-xs text-primary hover:underline"
             >
-              {t.walkthruism.filterGames} ↗
+              {t.walkthruism.filterGames}
             </Link>
           </li>
         ))}

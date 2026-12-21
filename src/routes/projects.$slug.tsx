@@ -1,5 +1,4 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { MakerContextBlock } from "@/components/common/maker-context-block";
@@ -133,7 +132,7 @@ function ProjectDetail() {
                       className="inline-flex min-h-9 items-center gap-1 font-mono text-xs text-primary hover:underline shrink-0"
                     >
                       <span>{t.common.open}</span>
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                      
                     </Link>
                   ) : null}
                 </div>
@@ -177,7 +176,7 @@ function ProjectDetail() {
                 className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-4 font-mono text-xs text-foreground hover:bg-secondary"
               >
                 <span>{project.subdomain.replace("https://", "")}</span>
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                
               </a>
             </div>
           </section>

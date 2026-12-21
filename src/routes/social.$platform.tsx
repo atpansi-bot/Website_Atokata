@@ -1,5 +1,4 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
@@ -49,7 +48,7 @@ function SocialDetail() {
         actions={
           <Button asChild>
             <a href={platform.url} target="_blank" rel="noopener noreferrer">
-              {resolveLocalized(lang, "Open Profile", "Buka Profil")} <ArrowUpRight className="size-4" />
+              {resolveLocalized(lang, "Open Profile", "Buka Profil")} 
             </a>
           </Button>
         }

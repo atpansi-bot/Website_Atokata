@@ -1,5 +1,4 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { createProjectJsonLd, pageHead } from "@/lib/seo";
 import { wtStats } from "@/lib/walkthruism/functions";
 import { highlightGames, recentActivity } from "@/data/walkthruism/activity-log";
@@ -76,10 +75,10 @@ function WalkthruismHome() {
           </p>
           <div className="wt-hero__actions">
             <Link to="/walkthruism/games" className="wt-button wt-button--primary">
-              {isId ? "Jelajahi katalog" : "Browse the catalog"} <ArrowUpRight aria-hidden="true" />
+              {isId ? "Jelajahi katalog" : "Browse the catalog"} 
             </Link>
             <Link to="/walkthruism/guides" className="wt-button wt-button--secondary">
-              {isId ? "Buka panduan" : "Read the guides"} <ArrowUpRight aria-hidden="true" />
+              {isId ? "Buka panduan" : "Read the guides"} 
             </Link>
           </div>
           <div className="wt-hero__caption">
@@ -103,16 +102,16 @@ function WalkthruismHome() {
             <div><dt>{isId ? "Panduan" : "Guides"}</dt><dd>{stats.guides.toLocaleString()}</dd></div>
           </dl>
           <Link to="/walkthruism/games" className="wt-catalog-card__link">
-            {isId ? "Buka indeks game" : "Open the game index"} <ArrowUpRight aria-hidden="true" />
+            {isId ? "Buka indeks game" : "Open the game index"} 
           </Link>
         </aside>
       </section>
 
       <section className="wt-entry-points" aria-label={isId ? "Jalur penelusuran" : "Explore by task"}>
-        <Link to="/walkthruism/games"><span>01</span><strong>{isId ? "Cari game" : "Find a game"}</strong><small>{isId ? "Judul, studio, genre, platform" : "Title, studio, genre, platform"}</small><ArrowUpRight aria-hidden="true" /></Link>
-        <Link to="/walkthruism/guides"><span>02</span><strong>{isId ? "Baca panduan" : "Read a guide"}</strong><small>{isId ? "Langkah dan referensi praktis" : "Walkthroughs and practical notes"}</small><ArrowUpRight aria-hidden="true" /></Link>
-        <Link to="/walkthruism/updates"><span>03</span><strong>{isId ? "Periksa pembaruan" : "Check updates"}</strong><small>{isId ? "Rilis, patch, dan perubahan" : "Releases, patches and changes"}</small><ArrowUpRight aria-hidden="true" /></Link>
-        <Link to="/walkthruism/calculator"><span>04</span><strong>{isId ? "Gunakan alat" : "Use a tool"}</strong><small>{isId ? "Kalkulator sesuai game" : "Game-specific calculators"}</small><ArrowUpRight aria-hidden="true" /></Link>
+        <Link to="/walkthruism/games"><span>01</span><strong>{isId ? "Cari game" : "Find a game"}</strong><small>{isId ? "Judul, studio, genre, platform" : "Title, studio, genre, platform"}</small></Link>
+        <Link to="/walkthruism/guides"><span>02</span><strong>{isId ? "Baca panduan" : "Read a guide"}</strong><small>{isId ? "Langkah dan referensi praktis" : "Walkthroughs and practical notes"}</small></Link>
+        <Link to="/walkthruism/updates"><span>03</span><strong>{isId ? "Periksa pembaruan" : "Check updates"}</strong><small>{isId ? "Rilis, patch, dan perubahan" : "Releases, patches and changes"}</small></Link>
+        <Link to="/walkthruism/calculator"><span>04</span><strong>{isId ? "Gunakan alat" : "Use a tool"}</strong><small>{isId ? "Kalkulator sesuai game" : "Game-specific calculators"}</small></Link>
       </section>
 
       <section className="wt-directory" aria-labelledby="wt-directory-heading">
@@ -130,12 +129,12 @@ function WalkthruismHome() {
             <Link key={item.to} to={item.to}>
               <span className="wt-directory__code">{item.code}</span>
               <strong>{item.label}</strong>
-              <ArrowUpRight aria-hidden="true" />
+              
             </Link>
           ))}
         </div>
         <p className="wt-directory__footnote">
-          <Link to="/walkthruism/taxonomy">{isId ? "Lihat definisi dan struktur taksonomi" : "Review taxonomy definitions and structure"} ↗</Link>
+          <Link to="/walkthruism/taxonomy">{isId ? "Lihat definisi dan struktur taksonomi" : "Review taxonomy definitions and structure"}</Link>
         </p>
       </section>
 
@@ -145,7 +144,7 @@ function WalkthruismHome() {
             <p className="wt-eyebrow">{isId ? "PILIHAN KATALOG" : "FROM THE CATALOG"}</p>
             <h2 id="wt-featured-heading">{t.walkthruism.featuredHeading}</h2>
           </div>
-          <Link className="wt-heading-link" to="/walkthruism/games">{t.walkthruism.allGamesLink} <ArrowUpRight aria-hidden="true" /></Link>
+          <Link className="wt-heading-link" to="/walkthruism/games">{t.walkthruism.allGamesLink} </Link>
         </div>
         {highlights.length === 0 ? (
           <p className="wt-empty">{t.walkthruism.noFeatured}</p>
@@ -163,7 +162,7 @@ function WalkthruismHome() {
                     <strong>{game.metacritic}</strong><small>METACRITIC</small>
                   </span>
                 ) : <span className="wt-game-list__score wt-game-list__score--empty">—</span>}
-                <Link className="wt-game-list__open" to="/walkthruism/games/$slug" params={{ slug: game.slug }} aria-label={(isId ? "Buka " : "Open ") + game.title}><ArrowUpRight aria-hidden="true" /></Link>
+                <Link className="wt-game-list__open" to="/walkthruism/games/$slug" params={{ slug: game.slug }} aria-label={(isId ? "Buka " : "Open ") + game.title}></Link>
               </li>
             ))}
           </ol>
@@ -176,7 +175,7 @@ function WalkthruismHome() {
             <p className="wt-eyebrow">{isId ? "CATATAN KATALOG" : "CATALOG LOG"}</p>
             <h2 id="wt-latest-heading">{t.walkthruism.recentActivityHeading}</h2>
           </div>
-          <Link className="wt-heading-link" to="/walkthruism/updates">{t.nav.updates} <ArrowUpRight aria-hidden="true" /></Link>
+          <Link className="wt-heading-link" to="/walkthruism/updates">{t.nav.updates} </Link>
         </div>
         <ol className="wt-activity-list">
           {activity.map((entry) => (
@@ -207,7 +206,7 @@ function WalkthruismHome() {
           <p>{isId
             ? "Sumber dimuat saat build, divalidasi, dinormalisasi, dihubungkan ke genre dan platform, kemudian disiapkan untuk distribusi. Versi dataset dan waktu pembaruan ditampilkan ketika tersedia."
             : "Sources are loaded during build, validated, normalized, linked to genres and platforms, and prepared for distribution. Dataset version and update time are shown when available."}</p>
-          <Link to="/walkthruism/taxonomy">{isId ? "Buka dokumentasi taksonomi" : "Open taxonomy documentation"} ↗</Link>
+          <Link to="/walkthruism/taxonomy">{isId ? "Buka dokumentasi taksonomi" : "Open taxonomy documentation"}</Link>
         </details>
       </section>
     </div>

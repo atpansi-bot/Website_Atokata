@@ -43,7 +43,7 @@ function StudiosIndex() {
                 search={{ studio: o.id } as never}
                 className="mt-2 block font-mono text-xs text-primary hover:underline"
               >
-                {t.walkthruism.filterGames} ↗
+                {t.walkthruism.filterGames}
               </Link>
             </li>
           ))}

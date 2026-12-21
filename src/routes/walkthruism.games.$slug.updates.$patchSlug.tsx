@@ -91,7 +91,7 @@ function PatchDetail() {
                     rel="noopener noreferrer"
                     target="_blank"
                   >
-                    {s.label} ↗
+                    {s.label}
                   </a>
                 ) : (
                   s.label

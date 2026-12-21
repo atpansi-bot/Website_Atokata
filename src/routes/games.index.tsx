@@ -1,5 +1,4 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { rankingCategories, games } from "@/data/games";
@@ -62,7 +61,7 @@ function GamesIndex() {
           </p>
           <p className="mt-2">
             <a href={catalogUrl} className="font-mono text-xs font-medium text-primary hover:underline">
-              {t.games.walkthruismCatalogButton} ↗
+              {t.games.walkthruismCatalogButton}
             </a>
           </p>
         </div>
@@ -92,7 +91,7 @@ function GamesIndex() {
           className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-secondary px-4 text-xs font-medium text-secondary-foreground hover:border-foreground/30"
         >
           <span>{t.games.walkthruismCatalogButton}</span>
-          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          
         </a>
       </div>
 

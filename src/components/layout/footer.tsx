@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { siteConfig, subdomains, type SiteVariant } from "@/data/site";
 import { socialPlatforms } from "@/data/social";
 import { useI18n } from "@/lib/i18n";
@@ -6,41 +5,43 @@ import { useI18n } from "@/lib/i18n";
 export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
   const year = new Date().getFullYear();
   const { t } = useI18n();
+  const isHub = variant === "main" || variant === "help";
 
-  if (variant === "main" || variant === "help") {
-    const isHelp = variant === "help";
+  if (isHub) {
+    const links: { href: string; label: string; external?: boolean }[] = [
+      { href: siteConfig.canonicalUrl, label: "Atokata" },
+      { href: siteConfig.canonicalUrl + "/projects", label: t.nav.projects },
+      { href: siteConfig.canonicalUrl + "/gallery", label: t.nav.gallery },
+      { href: siteConfig.canonicalUrl + "/logbook", label: t.nav.logbook },
+      { href: subdomains.help.url, label: t.nav.help },
+      { href: subdomains.help.url + "/help/faq", label: t.nav.faq },
+      { href: subdomains.help.url + "/help/status", label: t.nav.status },
+      { href: subdomains.help.url + "/help/contact", label: t.nav.contact },
+      { href: subdomains.walkthruism.url, label: "Walkthruism" },
+      { href: subdomains.botforge.url, label: "Botforge" },
+      { href: socialPlatforms.find((item) => item.id === "instagram-art")!.url, label: "Instagram", external: true },
+    ];
+
     return (
-      <footer className="site-footer clean-footer">
+      <footer className="site-footer clean-footer" data-footer-site="hub">
         <div className="clean-footer__inner">
-          <Link
-            to={isHelp ? "/help" : "/"}
-            className="clean-footer__brand"
-          >
-            {isHelp ? "Atokata Help" : "Atokata"}
-          </Link>
-          <nav className="clean-footer__links" aria-label="Footer">
-            {isHelp ? (
-              <>
-                <Link to="/help/faq">FAQ</Link>
-                <Link to="/help/status">{t.nav.status}</Link>
-                <Link to="/help/contact">{t.nav.contact}</Link>
-                <a href={siteConfig.canonicalUrl}>Atokata</a>
-                <a href={subdomains.walkthruism.url}>Walkthruism</a>
-                <a href={subdomains.botforge.url}>Botforge</a>
-              </>
-            ) : (
-              <>
-                <Link to="/profile">{t.nav.profile}</Link>
-                <a href={subdomains.help.url}>Help</a>
-                <a href={subdomains.walkthruism.url}>Walkthruism</a>
-                <a href={subdomains.botforge.url}>Botforge</a>
-                <a href={socialPlatforms.find((item) => item.id === "instagram-art")!.url} target="_blank" rel="noreferrer noopener">Instagram</a>
-              </>
-            )}
+          <a href={siteConfig.canonicalUrl} className="clean-footer__brand">Atokata</a>
+          <nav className="clean-footer__links" aria-label="Atokata navigation">
+            {links.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noreferrer noopener" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
           </nav>
           <div className="clean-footer__legal">
             <span className="clean-footer__year">© {year}</span>
-            {!isHelp ? <><Link to="/privacy">{t.nav.privacy}</Link><Link to="/terms">{t.nav.terms}</Link></> : null}
+            <a href={siteConfig.canonicalUrl + "/privacy"}>{t.nav.privacy}</a>
+            <a href={siteConfig.canonicalUrl + "/terms"}>{t.nav.terms}</a>
           </div>
         </div>
       </footer>

@@ -942,3 +942,102 @@
     width: 106px;
   }
 }
+
+
+/* Shared monochrome Hub identity for both the main site and Help Center. */
+.site-shell--main .site-header,
+.site-shell--help .site-header {
+  background: #fff !important;
+  color: #111 !important;
+  border-bottom: 1px solid #d8d8d8 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.site-shell--main .site-brand,
+.site-shell--help .site-brand {
+  color: #111 !important;
+}
+
+.site-shell--main .site-brand__wordmark,
+.site-shell--help .site-brand__wordmark {
+  display: block;
+  width: 128px;
+  height: auto;
+  flex: 0 0 auto;
+  object-fit: contain;
+  filter: none !important;
+}
+
+.site-shell--main .site-header__nav-link,
+.site-shell--help .site-header__nav-link {
+  color: #555 !important;
+}
+
+.site-shell--main .site-header__nav-link:hover,
+.site-shell--main .site-header__nav-link.is-active,
+.site-shell--help .site-header__nav-link:hover,
+.site-shell--help .site-header__nav-link.is-active {
+  color: #000 !important;
+}
+
+.site-shell--main .site-header__tools button,
+.site-shell--help .site-header__tools button {
+  color: #111 !important;
+}
+
+.site-shell--main .site-header__crosslink,
+.site-shell--help .site-header__crosslink {
+  color: #111 !important;
+  border-color: #d8d8d8 !important;
+  border-radius: 3px !important;
+  background: #fff !important;
+}
+
+.site-shell--main .site-footer.clean-footer,
+.site-shell--help .site-footer.clean-footer {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #222;
+  background: #0b0b0b !important;
+  color: #fff !important;
+}
+
+.site-shell--main .clean-footer__brand,
+.site-shell--help .clean-footer__brand {
+  color: #fff !important;
+  letter-spacing: .02em;
+}
+
+.site-shell--main .clean-footer__links a,
+.site-shell--main .clean-footer__legal a,
+.site-shell--main .clean-footer__year,
+.site-shell--help .clean-footer__links a,
+.site-shell--help .clean-footer__legal a,
+.site-shell--help .clean-footer__year {
+  color: #c7c7c7 !important;
+}
+
+.site-shell--main .clean-footer__links a:hover,
+.site-shell--main .clean-footer__legal a:hover,
+.site-shell--help .clean-footer__links a:hover,
+.site-shell--help .clean-footer__legal a:hover {
+  color: #fff !important;
+}
+
+@media (max-width: 760px) {
+  .site-shell--main .site-brand__wordmark,
+  .site-shell--help .site-brand__wordmark {
+    width: 116px;
+  }
+  .site-shell--main .site-header__nav,
+  .site-shell--help .site-header__nav {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .site-shell--main .site-brand__wordmark,
+  .site-shell--help .site-brand__wordmark {
+    width: 106px;
+  }
+}
