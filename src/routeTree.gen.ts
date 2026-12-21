@@ -55,6 +55,7 @@ import { Route as WalkthruismCalculatorRouteImport } from './routes/walkthruism.
 import { Route as WalkthruismGamesRouteImport } from './routes/walkthruism.games'
 import { Route as WalkthruismGenresRouteImport } from './routes/walkthruism.genres'
 import { Route as WalkthruismGuidesRouteImport } from './routes/walkthruism.guides'
+import { Route as WalkthruismLibraryRouteImport } from './routes/walkthruism.library'
 import { Route as WalkthruismPlatformsRouteImport } from './routes/walkthruism.platforms'
 import { Route as WalkthruismReleasesRouteImport } from './routes/walkthruism.releases'
 import { Route as WalkthruismTaxonomyRouteImport } from './routes/walkthruism.taxonomy'
@@ -325,6 +326,11 @@ const WalkthruismGenresRoute = WalkthruismGenresRouteImport.update({
 const WalkthruismGuidesRoute = WalkthruismGuidesRouteImport.update({
   id: '/guides',
   path: '/guides',
+  getParentRoute: () => WalkthruismRoute,
+} as any)
+const WalkthruismLibraryRoute = WalkthruismLibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
   getParentRoute: () => WalkthruismRoute,
 } as any)
 const WalkthruismPlatformsRoute = WalkthruismPlatformsRouteImport.update({
@@ -602,6 +608,7 @@ export interface FileRoutesByFullPath {
   '/walkthruism/games': typeof WalkthruismGamesRouteWithChildren
   '/walkthruism/genres': typeof WalkthruismGenresRouteWithChildren
   '/walkthruism/guides': typeof WalkthruismGuidesRouteWithChildren
+  '/walkthruism/library': typeof WalkthruismLibraryRoute
   '/walkthruism/platforms': typeof WalkthruismPlatformsRouteWithChildren
   '/walkthruism/releases': typeof WalkthruismReleasesRoute
   '/walkthruism/taxonomy': typeof WalkthruismTaxonomyRoute
@@ -682,6 +689,7 @@ export interface FileRoutesByTo {
   '/projects/$slug': typeof ProjectsSlugRoute
   '/social/$platform': typeof SocialPlatformRoute
   '/walkthruism/calculator': typeof WalkthruismCalculatorRoute
+  '/walkthruism/library': typeof WalkthruismLibraryRoute
   '/walkthruism/releases': typeof WalkthruismReleasesRoute
   '/walkthruism/taxonomy': typeof WalkthruismTaxonomyRoute
   '/walkthruism/updates': typeof WalkthruismUpdatesRoute
@@ -764,6 +772,7 @@ export interface FileRoutesById {
   '/walkthruism/games': typeof WalkthruismGamesRouteWithChildren
   '/walkthruism/genres': typeof WalkthruismGenresRouteWithChildren
   '/walkthruism/guides': typeof WalkthruismGuidesRouteWithChildren
+  '/walkthruism/library': typeof WalkthruismLibraryRoute
   '/walkthruism/platforms': typeof WalkthruismPlatformsRouteWithChildren
   '/walkthruism/releases': typeof WalkthruismReleasesRoute
   '/walkthruism/taxonomy': typeof WalkthruismTaxonomyRoute
@@ -855,6 +864,7 @@ export interface FileRouteTypes {
     | '/walkthruism/games'
     | '/walkthruism/genres'
     | '/walkthruism/guides'
+    | '/walkthruism/library'
     | '/walkthruism/platforms'
     | '/walkthruism/releases'
     | '/walkthruism/taxonomy'
@@ -935,6 +945,7 @@ export interface FileRouteTypes {
     | '/projects/$slug'
     | '/social/$platform'
     | '/walkthruism/calculator'
+    | '/walkthruism/library'
     | '/walkthruism/releases'
     | '/walkthruism/taxonomy'
     | '/walkthruism/updates'
@@ -1016,6 +1027,7 @@ export interface FileRouteTypes {
     | '/walkthruism/games'
     | '/walkthruism/genres'
     | '/walkthruism/guides'
+    | '/walkthruism/library'
     | '/walkthruism/platforms'
     | '/walkthruism/releases'
     | '/walkthruism/taxonomy'
@@ -1413,6 +1425,13 @@ declare module '@tanstack/react-router' {
       path: '/guides'
       fullPath: '/walkthruism/guides'
       preLoaderRoute: typeof WalkthruismGuidesRouteImport
+      parentRoute: typeof WalkthruismRoute
+    }
+    '/walkthruism/library': {
+      id: '/walkthruism/library'
+      path: '/library'
+      fullPath: '/walkthruism/library'
+      preLoaderRoute: typeof WalkthruismLibraryRouteImport
       parentRoute: typeof WalkthruismRoute
     }
     '/walkthruism/platforms': {
@@ -1981,6 +2000,7 @@ interface WalkthruismRouteChildren {
   WalkthruismGamesRoute: typeof WalkthruismGamesRouteWithChildren
   WalkthruismGenresRoute: typeof WalkthruismGenresRouteWithChildren
   WalkthruismGuidesRoute: typeof WalkthruismGuidesRouteWithChildren
+  WalkthruismLibraryRoute: typeof WalkthruismLibraryRoute
   WalkthruismPlatformsRoute: typeof WalkthruismPlatformsRouteWithChildren
   WalkthruismReleasesRoute: typeof WalkthruismReleasesRoute
   WalkthruismTaxonomyRoute: typeof WalkthruismTaxonomyRoute
@@ -2001,6 +2021,7 @@ const WalkthruismRouteChildren: WalkthruismRouteChildren = {
   WalkthruismGamesRoute: WalkthruismGamesRouteWithChildren,
   WalkthruismGenresRoute: WalkthruismGenresRouteWithChildren,
   WalkthruismGuidesRoute: WalkthruismGuidesRouteWithChildren,
+  WalkthruismLibraryRoute: WalkthruismLibraryRoute,
   WalkthruismPlatformsRoute: WalkthruismPlatformsRouteWithChildren,
   WalkthruismReleasesRoute: WalkthruismReleasesRoute,
   WalkthruismTaxonomyRoute: WalkthruismTaxonomyRoute,

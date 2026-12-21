@@ -10,6 +10,7 @@ import {
   House,
   Image as ImageIcon,
   LifeBuoy,
+  Library,
   Search,
   ShieldCheck,
   Tags,
@@ -77,6 +78,7 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
     { to: "/walkthruism/guides", label: t.walkthruism.guidesButton, icon: BookText },
     { to: "/walkthruism/calculator", label: t.nav.calculator, icon: Calculator },
     { to: "/walkthruism/taxonomy", label: t.nav.taxonomy, icon: Tags },
+    { to: "/walkthruism/library", label: t.nav.library, icon: Library },
   ] as const;
 
   const items =
@@ -91,7 +93,7 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
       aria-label={copy.mobileNavigation[variant]}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xs lg:hidden"
     >
-      <ul className="grid grid-cols-5">
+      <ul className={cn("grid", variant === "walkthruism" ? "grid-cols-6" : "grid-cols-5")}>
         {items.map((item) => {
           const Icon = item.icon;
           const exactOnly =
@@ -104,7 +106,8 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
               <Link
                 to={item.to}
                 className={cn(
-                  "flex min-h-13 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
+                  "flex min-h-13 flex-col items-center justify-center gap-1 font-medium transition-colors",
+                  variant === "walkthruism" ? "text-[9px]" : "text-[11px]",
                   active ? "text-primary" : "text-muted-foreground hover:text-foreground",
                 )}
                 aria-current={active ? "page" : undefined}

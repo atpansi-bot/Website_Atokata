@@ -15,7 +15,14 @@ if (!Number.isInteger(auditPort) || auditPort < 1 || auditPort > 65535) {
 function auditUrl(publicUrl) {
   if (!auditLocal) return publicUrl;
   const parsed = new URL(publicUrl);
-  return `http://${parsed.hostname}:${auditPort}${parsed.pathname}${parsed.search}`;
+  const host = parsed.hostname.split(".")[0];
+  const prefix = {
+    help: "/help",
+    botforge: "/botforge",
+    walkthruism: "/walkthruism",
+  }[host] ?? "";
+  const pathname = parsed.pathname === "/" ? prefix || "/" : `${prefix}${parsed.pathname}`;
+  return `http://127.0.0.1:${auditPort}${pathname}${parsed.search}`;
 }
 
 async function installLocalStylesheetBundles(page) {
@@ -65,6 +72,7 @@ const targets = [
   { name: "Walkthruism homepage", url: "https://walkthruism.atokata.my.id/" },
   { name: "Walkthruism catalog", url: "https://walkthruism.atokata.my.id/games" },
   { name: "Walkthruism game detail", url: "https://walkthruism.atokata.my.id/games/elden-ring" },
+  { name: "Walkthruism personal library", url: "https://walkthruism.atokata.my.id/library" },
   { name: "Walkthruism guides", url: "https://walkthruism.atokata.my.id/guides" },
 ];
 

@@ -56,6 +56,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
         return [
           { to: "/walkthruism/games", label: t.nav.search },
           { to: "/walkthruism/guides", label: t.walkthruism.guidesButton },
+          { to: "/walkthruism/library", label: t.nav.library },
           { to: "/walkthruism/updates", label: t.nav.updates },
           { to: "/walkthruism/calculator", label: t.nav.calculator },
           { to: "/walkthruism/taxonomy", label: t.nav.taxonomy },

@@ -10,6 +10,7 @@ import { resolveCapabilities, activeCapabilities } from "@/lib/walkthruism/capab
 import { CapabilityGate } from "@/components/walkthruism/capability-gate";
 import { DamageCalculator } from "@/components/walkthruism/damage-calculator";
 import { DataProvenancePanel } from "@/components/walkthruism/data-provenance-panel";
+import { LibraryGameControl } from "@/components/walkthruism/personal-library";
 
 export const Route = createFileRoute("/walkthruism/games/$slug/")({
   loader: async ({ params }) => {
@@ -135,6 +136,10 @@ function GameDetailPage() {
       {game.description ? (
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">{game.description}</p>
       ) : null}
+
+      <div className="mt-5">
+        <LibraryGameControl slug={game.slug} title={game.title} />
+      </div>
 
       {/* Module Doorways */}
       <div className="mt-6 flex flex-wrap gap-2">
