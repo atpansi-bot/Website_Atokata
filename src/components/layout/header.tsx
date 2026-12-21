@@ -157,7 +157,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
               <ArrowUpRight aria-hidden="true" />
             </a>
           ) : null}
-          <LanguageSwitcher />
+          <LanguageSwitcher variant={variant} />
           <ThemeToggle />
         </div>
       </div>

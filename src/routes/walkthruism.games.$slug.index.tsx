@@ -9,6 +9,7 @@ import { getModuleForGame } from "@/lib/walkthruism/universal";
 import { resolveCapabilities, activeCapabilities } from "@/lib/walkthruism/capabilities";
 import { CapabilityGate } from "@/components/walkthruism/capability-gate";
 import { DamageCalculator } from "@/components/walkthruism/damage-calculator";
+import { DataProvenancePanel } from "@/components/walkthruism/data-provenance-panel";
 
 export const Route = createFileRoute("/walkthruism/games/$slug/")({
   loader: async ({ params }) => {
@@ -71,6 +72,7 @@ function GameDetailPage() {
     contentDescriptors,
     ageRatings,
     graph,
+    catalogProvenance,
   } = detail;
 
   const gameModule = getModuleForGame(game.id) || getModuleForGame(game.slug);
@@ -320,7 +322,7 @@ function GameDetailPage() {
                   <Link
                     to="/walkthruism/platforms/$slug"
                     params={{ slug: r.platformId }}
-                    className="text-primary hover:underline"
+                    className="inline-flex min-h-6 items-center text-primary hover:underline"
                   >
                     {r.platformId}
                   </Link>
@@ -365,6 +367,13 @@ function GameDetailPage() {
           </ul>
         ) : null}
       </Section>
+
+      <DataProvenancePanel
+        provenance={catalogProvenance}
+        recordUpdatedAt={game.updatedAt}
+        ratingSource={game.rating?.source}
+        lang={lang}
+      />
 
       {contentDescriptors.length > 0 ? (
         <Section title={t.walkthruism.descriptorsHeading} className="mt-6">

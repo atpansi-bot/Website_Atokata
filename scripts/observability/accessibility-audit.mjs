@@ -64,6 +64,7 @@ const targets = [
   { name: "Botforge", url: "https://botforge.atokata.my.id/" },
   { name: "Walkthruism homepage", url: "https://walkthruism.atokata.my.id/" },
   { name: "Walkthruism catalog", url: "https://walkthruism.atokata.my.id/games" },
+  { name: "Walkthruism game detail", url: "https://walkthruism.atokata.my.id/games/elden-ring" },
   { name: "Walkthruism guides", url: "https://walkthruism.atokata.my.id/guides" },
 ];
 

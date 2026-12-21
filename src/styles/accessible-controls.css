@@ -4,7 +4,9 @@
   background: var(--support-panel);
   color: var(--support-ink);
 }
-.site-shell--help .site-header__tools .site-header__crosslink > span { color: inherit; }
+.site-shell--help .site-header__tools .site-header__crosslink > span {
+  color: inherit;
+}
 @media (max-width: 760px) {
   .site-shell--help .site-header__crosslink > span,
   .site-shell--botforge .site-header__crosslink > span,
@@ -32,15 +34,25 @@
 }
 
 .site-shell--botforge .botforge-tabs button[aria-selected="true"] {
-  border-color: #40486f !important;
-  background: #40486f !important;
+  border-color: #343c61 !important;
+  background: #343c61 !important;
+  color: #fff !important;
+  transition: none !important;
+}
+.site-shell--botforge .botforge-output__actions button {
+  transition: none !important;
+}
+.site-shell--botforge .botforge-output__actions button:not(:first-child) {
+  border-color: #343c61 !important;
+  background: #343c61 !important;
   color: #fff !important;
 }
 .site-shell--botforge .botforge-output__actions button:first-child,
 .site-shell--botforge .bf-presets__clear {
-  border-color: #454d79 !important;
-  background: #454d79 !important;
+  border-color: #343c61 !important;
+  background: #343c61 !important;
   color: #fff !important;
+  transition: none !important;
 }
 .site-shell--botforge .bf-button--primary {
   border-color: #40486f !important;
@@ -64,7 +76,9 @@
   background: var(--color-card) !important;
   color: var(--color-foreground) !important;
 }
-.site-shell--walkthruism .site-header__search > span { color: inherit !important; }
+.site-shell--walkthruism .site-header__search > span {
+  color: inherit !important;
+}
 .site-shell--walkthruism .site-main button.bg-foreground.text-background,
 .site-shell--walkthruism .site-main button[aria-pressed="true"] {
   border-color: #704024 !important;

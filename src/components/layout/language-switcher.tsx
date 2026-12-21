@@ -1,8 +1,9 @@
 import { useState, useRef, useEffect } from "react";
 import { Globe, Check } from "lucide-react";
 import { useI18n, type Language } from "@/lib/i18n";
+import type { SiteVariant } from "@/data/site";
 
-export function LanguageSwitcher() {
+export function LanguageSwitcher({ variant }: { variant?: SiteVariant }) {
   const { lang, setLang, languages } = useI18n();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -33,7 +34,7 @@ export function LanguageSwitcher() {
         aria-expanded={open}
       >
         <Globe className="size-3.5 text-muted-foreground" aria-hidden="true" />
-        <span className="font-mono text-[11px] font-medium uppercase tracking-wider">{activeOption.code}</span>
+        <span className={`font-mono text-[11px] font-medium uppercase tracking-wider ${variant === "help" || variant === "main" ? "text-[#171717]" : "text-foreground"}`}>{activeOption.code}</span>
       </button>
 
       {open && (
