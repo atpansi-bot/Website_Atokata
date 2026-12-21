@@ -37,6 +37,14 @@ test("round-trips a valid flow and test message without adding unknown fields", 
   assert.deepEqual(parseFlowDraft(serialized), draft);
 });
 
+test("preserves incomplete drafts while the user is editing", () => {
+  const draft = {
+    flow: { name: "", keyword: "!help", reply: "" },
+    sampleMessage: "",
+  };
+  assert.deepEqual(parseFlowDraft(serializeFlowDraft(draft)), draft);
+});
+
 test("ignores absent, malformed, and unsupported draft versions", () => {
   assert.equal(parseFlowDraft(null), null);
   assert.equal(parseFlowDraft(""), null);
@@ -45,23 +53,19 @@ test("ignores absent, malformed, and unsupported draft versions", () => {
   assert.equal(parseFlowDraft(JSON.stringify({ version: 1, flow: [] })), null);
 });
 
-test("rejects invalid flow fields and oversized or unsafe test messages", () => {
+test("rejects oversized persisted fields without discarding valid drafts", () => {
   const valid = createDefaultFlowDraft();
   assert.equal(
-    parseFlowDraft(JSON.stringify({ version: 1, ...valid, flow: { ...valid.flow, keyword: " " } })),
+    parseFlowDraft(JSON.stringify({ version: 1, ...valid, flow: { ...valid.flow, keyword: "k".repeat(81) } })),
     null,
   );
   assert.equal(
     parseFlowDraft(JSON.stringify({ version: 1, ...valid, sampleMessage: "x".repeat(2_001) })),
     null,
   );
-  assert.equal(
-    parseFlowDraft(JSON.stringify({ version: 1, ...valid, sampleMessage: "unsafe\u0000value" })),
-    null,
-  );
   assert.throws(
-    () => serializeFlowDraft({ ...valid, flow: { ...valid.flow, reply: "" } }),
-    /invalid BotForge flow draft/i,
+    () => serializeFlowDraft({ ...valid, flow: { ...valid.flow, reply: "r".repeat(2_001) } }),
+    /oversized BotForge flow draft/i,
   );
 });
 

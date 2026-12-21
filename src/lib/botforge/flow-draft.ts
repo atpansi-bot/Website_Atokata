@@ -1,4 +1,4 @@
-import { validateFlowSketch, type FlowSketchInput } from "./flow-compiler.ts";
+import type { FlowSketchInput } from "./flow-compiler.ts";
 
 export const BOTFORGE_FLOW_DRAFT_KEY = "botforge.flow-sketcher.v1";
 
@@ -8,13 +8,21 @@ export type FlowDraft = {
 };
 
 const MAX_DRAFT_LENGTH = 12_288;
-const MAX_SAMPLE_LENGTH = 2_000;
-const INVALID_CONTROL_CHARACTERS = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/;
+const FIELD_LIMITS = {
+  name: 60,
+  keyword: 80,
+  reply: 2_000,
+  sampleMessage: 2_000,
+} as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/**
+ * Keep drafts in progress, including temporarily empty fields. Validation for
+ * execution remains in flow-compiler; persistence only enforces safe bounds.
+ */
 function normalizeDraft(value: unknown): FlowDraft | null {
   if (!isRecord(value) || !isRecord(value.flow)) return null;
 
@@ -30,16 +38,19 @@ function normalizeDraft(value: unknown): FlowDraft | null {
     return null;
   }
 
-  const flow = { name, keyword, reply };
-  if (Object.keys(validateFlowSketch(flow)).length > 0) return null;
   if (
-    sampleMessage.length > MAX_SAMPLE_LENGTH ||
-    INVALID_CONTROL_CHARACTERS.test(sampleMessage)
+    name.length > FIELD_LIMITS.name ||
+    keyword.length > FIELD_LIMITS.keyword ||
+    reply.length > FIELD_LIMITS.reply ||
+    sampleMessage.length > FIELD_LIMITS.sampleMessage
   ) {
     return null;
   }
 
-  return { flow, sampleMessage };
+  return {
+    flow: { name, keyword, reply },
+    sampleMessage,
+  };
 }
 
 export function createDefaultFlowDraft(): FlowDraft {
@@ -66,11 +77,11 @@ export function parseFlowDraft(raw: string | null): FlowDraft | null {
   }
 }
 
-/** Serialize an allow-listed draft after validating every persisted field. */
+/** Serialize a bounded, allow-listed local draft, including work in progress. */
 export function serializeFlowDraft(draft: FlowDraft): string {
   const normalized = normalizeDraft(draft);
   if (!normalized) {
-    throw new Error("Cannot save an invalid BotForge flow draft.");
+    throw new Error("Cannot save a malformed or oversized BotForge flow draft.");
   }
 
   return JSON.stringify({
