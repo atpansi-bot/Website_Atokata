@@ -69,7 +69,7 @@ function BotforgeSite() {
               </a>
               <a href="#principles" className="bf-text-link">
                 {isId ? "Cara kerja dan batasan" : "How it works"}
-                <span aria-hidden="true"></span>
+                
               </a>
             </div>
             <ul className="bf-hero__facts" aria-label={isId ? "Karakteristik alat" : "Tool characteristics"}>
@@ -87,17 +87,17 @@ function BotforgeSite() {
             <a href="#toolbox" className="bf-console__row">
               <span className="bf-console__number">01</span>
               <span><strong>{isId ? "Permission calculator" : "Permission calculator"}</strong><small>{isId ? "Susun dan uraikan permission integer" : "Build and decode permission integers"}</small></span>
-              <span aria-hidden="true"></span>
+              
             </a>
             <a href="#toolbox" className="bf-console__row">
               <span className="bf-console__number">02</span>
               <span><strong>Embed composer</strong><small>{isId ? "Edit payload dan pratinjau pesan" : "Edit payloads and preview messages"}</small></span>
-              <span aria-hidden="true"></span>
+              
             </a>
             <a href="#flow-sketcher" className="bf-console__row">
               <span className="bf-console__number">03</span>
               <span><strong>Flow sketcher</strong><small>{isId ? "Rangkai, simulasikan, ekspor" : "Sketch, simulate, export"}</small></span>
-              <span aria-hidden="true"></span>
+              
             </a>
             <div className="bf-console__meta">
               <div><span>{isId ? "Status proyek" : "Project status"}</span><strong>{project.statusText}</strong></div>
