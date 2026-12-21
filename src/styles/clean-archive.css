@@ -1041,3 +1041,68 @@
     width: 106px;
   }
 }
+
+
+/* Archive rails: square editorial surfaces, not another dashboard tile grid. */
+.clean-profile-link {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.clean-profile-link:hover { border-color: var(--foreground); }
+.clean-project-carousel .clean-project-card {
+  height: 100%;
+  min-height: 224px;
+  border-radius: 2px;
+}
+.clean-art-carousel .clean-art-card {
+  min-height: 230px;
+  border-radius: 2px;
+}
+.clean-help-topic {
+  display: grid;
+  min-height: 112px;
+  align-content: space-between;
+  gap: .65rem;
+  padding: .85rem .9rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--foreground);
+  text-align: left;
+  scroll-snap-align: start;
+}
+.clean-help-topic strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.clean-help-topic small {
+  color: var(--muted-foreground);
+  font-size: .65rem;
+  line-height: 1.45;
+}
+.clean-help-topic:hover,
+.clean-help-topic.is-active {
+  border-color: var(--foreground);
+  background: var(--card);
+}
+.clean-help-topics .content-carousel__item { flex-basis: clamp(190px, 23%, 270px); }
+@media (max-width: 760px) {
+  .clean-help-topics .content-carousel__item { flex-basis: min(76%, 270px); }
+  .clean-art-carousel .clean-art-card { min-height: 190px; }
+}
+
+@media (min-width: 761px) {
+  .clean-project-carousel .content-carousel__item {
+    flex-basis: clamp(320px, 47%, 560px);
+  }
+}

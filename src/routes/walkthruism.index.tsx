@@ -1,4 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { ContentCarousel } from "@/components/common/content-carousel";
 import { createProjectJsonLd, pageHead } from "@/lib/seo";
 import { wtStats } from "@/lib/walkthruism/functions";
 import { highlightGames, recentActivity } from "@/data/walkthruism/activity-log";
@@ -149,9 +150,9 @@ function WalkthruismHome() {
         {highlights.length === 0 ? (
           <p className="wt-empty">{t.walkthruism.noFeatured}</p>
         ) : (
-          <ol className="wt-game-list">
+          <ContentCarousel label={isId ? "Game pilihan" : "Featured games"} className="wt-game-carousel">
             {highlights.map((game, index) => (
-              <li key={game.slug}>
+              <article key={game.slug} className="content-carousel__item wt-game-list__card">
                 <span className="wt-game-list__number">{String(index + 1).padStart(2, "0")}</span>
                 <div className="wt-game-list__detail">
                   <Link to="/walkthruism/games/$slug" params={{ slug: game.slug }}>{game.title}</Link>
@@ -162,10 +163,10 @@ function WalkthruismHome() {
                     <strong>{game.metacritic}</strong><small>METACRITIC</small>
                   </span>
                 ) : <span className="wt-game-list__score wt-game-list__score--empty">—</span>}
-                <Link className="wt-game-list__open" to="/walkthruism/games/$slug" params={{ slug: game.slug }} aria-label={(isId ? "Buka " : "Open ") + game.title}></Link>
-              </li>
+                <Link className="wt-game-list__open" to="/walkthruism/games/$slug" params={{ slug: game.slug }} aria-label={(isId ? "Buka " : "Open ") + game.title}>{isId ? "Buka" : "Open"}</Link>
+              </article>
             ))}
-          </ol>
+          </ContentCarousel>
         )}
       </section>
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { WikimediaMediaCarousel } from "@/components/walkthruism/wikimedia-media-carousel";
 import { useI18n } from "@/lib/i18n";
 import { gameDetailHead } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
@@ -136,6 +137,8 @@ function GameDetailPage() {
       {game.description ? (
         <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">{game.description}</p>
       ) : null}
+
+      <WikimediaMediaCarousel searchTerm={game.title} entityLabel={game.title} lang={lang} />
 
       <div className="mt-5">
         <LibraryGameControl slug={game.slug} title={game.title} />

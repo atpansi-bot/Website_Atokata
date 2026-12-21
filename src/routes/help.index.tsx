@@ -1,4 +1,5 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
+import { ContentCarousel } from "@/components/common/content-carousel";
 import { useEffect, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import {
@@ -106,27 +107,29 @@ function HelpHome() {
       </section>
 
       <section className="clean-section clean-help-content" aria-labelledby="help-results-title">
-        <div className="clean-filter-row" aria-label={isId ? "Filter kategori" : "Category filters"}>
+        <ContentCarousel label={isId ? "Kategori bantuan" : "Help topics"} className="clean-help-topics">
           <button
             type="button"
-            className={activeCategory === "all" ? "is-active" : ""}
+            className={"content-carousel__item clean-help-topic" + (activeCategory === "all" ? " is-active" : "")}
             aria-pressed={activeCategory === "all"}
             onClick={() => void navigate({ search: (previous) => ({ ...previous, category: "all" }) })}
           >
-            {isId ? "Semua" : "All"}
+            <strong>{isId ? "Semua panduan" : "All guides"}</strong>
+            <small>{isId ? "Jelajahi seluruh artikel bantuan." : "Browse every help article."}</small>
           </button>
           {categories.map((category) => (
             <button
               type="button"
               key={category.id}
-              className={activeCategory === category.id ? "is-active" : ""}
+              className={"content-carousel__item clean-help-topic" + (activeCategory === category.id ? " is-active" : "")}
               aria-pressed={activeCategory === category.id}
               onClick={() => void navigate({ search: (previous) => ({ ...previous, category: category.id }) })}
             >
-              {category.displayName}
+              <strong>{category.displayName}</strong>
+              <small>{category.displayDescription}</small>
             </button>
           ))}
-        </div>
+        </ContentCarousel>
 
         <header className="clean-section__head">
           <h2 id="help-results-title">{isId ? "Panduan" : "Guides"}</h2>

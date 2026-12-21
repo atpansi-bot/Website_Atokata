@@ -1,4 +1,5 @@
 import { Link, createFileRoute, redirect } from "@tanstack/react-router";
+import { ContentCarousel } from "@/components/common/content-carousel";
 import { SiteShell } from "@/components/layout/site-shell";
 import { galleryArtworks, localizeGalleryArtwork } from "@/data/gallery";
 import { filterLogbookEntries, localizeLogbookEntry } from "@/data/logbook";
@@ -60,9 +61,7 @@ function Home() {
               <h1 id="home-title">Atokata<span>.</span></h1>
               <p>{isId ? "Proyek. Gambar. Catatan." : "Projects. Drawings. Notes."}</p>
             </div>
-            <Link to="/profile" className="clean-icon-link" aria-label={isId ? "Buka profil" : "Open profile"}>
-              
-            </Link>
+            <Link to="/profile" className="clean-profile-link" aria-label={isId ? "Buka profil" : "Open profile"}>{isId ? "Profil" : "Profile"}</Link>
           </div>
         </section>
 
@@ -71,20 +70,20 @@ function Home() {
             <h2 id="projects-title">{isId ? "Proyek" : "Projects"}</h2>
             <Link to="/projects">{isId ? "Semua proyek" : "All projects"} </Link>
           </header>
-          <div className="clean-project-grid">
-            <a className="clean-project-card clean-project-card--walk" href={walkthruism.subdomain}>
+          <ContentCarousel label={isId ? "Proyek Atokata" : "Atokata projects"} className="clean-project-carousel">
+            <a className="content-carousel__item clean-project-card clean-project-card--walk" href={walkthruism.subdomain}>
               <div className="clean-project-card__top"><span>01</span></div>
               <h3>Walkthruism</h3>
               <p>{isId ? "Katalog game dan panduan." : "Game catalog and guides."}</p>
               <span className="clean-card-action">{isId ? "Jelajahi" : "Explore"} </span>
             </a>
-            <a className="clean-project-card clean-project-card--bot" href={botforge.subdomain}>
+            <a className="content-carousel__item clean-project-card clean-project-card--bot" href={botforge.subdomain}>
               <div className="clean-project-card__top"><span>02</span></div>
               <h3>Botforge</h3>
               <p>{isId ? "Alat Discord untuk komunitas." : "Discord tools for communities."}</p>
               <span className="clean-card-action">{isId ? "Buka workspace" : "Open workspace"} </span>
             </a>
-          </div>
+          </ContentCarousel>
         </section>
 
         <section id="gallery" className="clean-section" aria-labelledby="gallery-title">
@@ -94,10 +93,10 @@ function Home() {
               @atart_tm 
             </a>
           </header>
-          <div className="clean-art-grid">
+          <ContentCarousel label={isId ? "Galeri gambar Atokata" : "Atokata drawing gallery"} className="clean-art-carousel">
             {art.map((entry, index) => (
               <a
-                className={"clean-art-card clean-art-card--" + (index + 1)}
+                className={"content-carousel__item clean-art-card clean-art-card--" + (index + 1)}
                 key={entry.id}
                 href={entry.sourceUrl}
                 target="_blank"
@@ -109,7 +108,7 @@ function Home() {
                 
               </a>
             ))}
-          </div>
+          </ContentCarousel>
           <div className="clean-section__foot">
             <Link to="/gallery">{isId ? "Buka arsip gambar" : "Open drawing archive"} </Link>
           </div>

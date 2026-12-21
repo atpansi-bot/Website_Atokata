@@ -1,5 +1,6 @@
 import "@/styles/botforge-flow-sketcher.css";
 import { useEffect, useMemo, useState } from "react";
+import { ContentCarousel } from "@/components/common/content-carousel";
 import { ArrowRight, Download, Play, Workflow } from "lucide-react";
 import {
   BOTFORGE_FLOW_DRAFT_KEY,
@@ -19,6 +20,58 @@ import {
 type Props = { lang: string };
 
 type ExportKind = "json" | "typescript";
+
+type FlowPreset = {
+  id: string;
+  titleId: string;
+  titleEn: string;
+  descriptionId: string;
+  descriptionEn: string;
+  flow: FlowSketchInput;
+  sampleMessage: string;
+};
+
+const FLOW_PRESETS: FlowPreset[] = [
+  {
+    id: "support",
+    titleId: "Serah-terima bantuan",
+    titleEn: "Support handoff",
+    descriptionId: "Arahkan pertanyaan ke informasi yang dibutuhkan moderator.",
+    descriptionEn: "Collect context before a moderator follows up.",
+    flow: {
+      name: "Support handoff",
+      keyword: "!help",
+      reply: "Please describe the issue and include the steps that led to it. A moderator can follow up from there.",
+    },
+    sampleMessage: "Could someone help me with !HELP?",
+  },
+  {
+    id: "rules",
+    titleId: "Pengingat aturan",
+    titleEn: "Rules reminder",
+    descriptionId: "Arahkan anggota ke panduan server tanpa mengarang isi kebijakan.",
+    descriptionEn: "Point members to your rules without inventing server policy.",
+    flow: {
+      name: "Rules reminder",
+      keyword: "!rules",
+      reply: "Please read the server guidelines before posting. Ask a moderator if anything is unclear.",
+    },
+    sampleMessage: "Where can I find !RULES?",
+  },
+  {
+    id: "event",
+    titleId: "Info acara",
+    titleEn: "Event information",
+    descriptionId: "Arahkan anggota ke kanal pengumuman untuk detail acara terbaru.",
+    descriptionEn: "Direct members to your announcement channel for current event details.",
+    flow: {
+      name: "Event information",
+      keyword: "!event",
+      reply: "Please check the #announcements channel for the current event schedule and details.",
+    },
+    sampleMessage: "When is the next !EVENT?",
+  },
+];
 
 function downloadText(filename: string, content: string, mimeType: string) {
   const blob = new Blob([content], { type: `${mimeType};charset=utf-8` });
@@ -158,6 +211,32 @@ export function FlowSketcher({ lang }: Props) {
         <button type="button" onClick={resetDraft}>
           {isId ? "Reset draf" : "Reset draft"}
         </button>
+      </div>
+
+      <div className="bf-flow__preset-section">
+        <div className="bf-flow__preset-heading">
+          <span>{isId ? "MULAI DARI TEMPLATE" : "START FROM A TEMPLATE"}</span>
+          <p>{isId ? "Pilih pola yang paling dekat, lalu sesuaikan." : "Choose a close starting point, then adapt it."}</p>
+        </div>
+        <ContentCarousel label={isId ? "Template alur BotForge" : "BotForge flow templates"} className="bf-flow__presets">
+          {FLOW_PRESETS.map((preset, index) => (
+            <button
+              key={preset.id}
+              type="button"
+              className="content-carousel__item bf-flow__preset"
+              onClick={() => {
+                setFlow(preset.flow);
+                setSampleMessage(preset.sampleMessage);
+                setSimulation(null);
+              }}
+            >
+              <span>{String(index + 1).padStart(2, "0")} / TEMPLATE</span>
+              <strong>{isId ? preset.titleId : preset.titleEn}</strong>
+              <small>{isId ? preset.descriptionId : preset.descriptionEn}</small>
+              <em>{isId ? "Gunakan template" : "Use template"}</em>
+            </button>
+          ))}
+        </ContentCarousel>
       </div>
 
       <div
