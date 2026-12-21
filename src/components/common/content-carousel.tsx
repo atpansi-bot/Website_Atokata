@@ -53,7 +53,7 @@ export function ContentCarousel({ label, children, className = "" }: ContentCaro
 
   return (
     <section className={["content-carousel", className].filter(Boolean).join(" ")}>
-      <div className="content-carousel__controls" aria-label={label + " controls"}>
+      <div className="content-carousel__controls" role="group" aria-label={label + " controls"}>
         <button type="button" aria-label={"Previous items: " + label} aria-controls={id} disabled={!canScrollBack} onClick={() => move(-1)}>
           <ChevronLeft aria-hidden="true" />
         </button>

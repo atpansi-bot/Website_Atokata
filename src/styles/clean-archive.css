@@ -1100,3 +1100,9 @@
   .clean-help-topics .content-carousel__item { flex-basis: min(76%, 270px); }
   .clean-art-carousel .clean-art-card { min-height: 190px; }
 }
+
+@media (min-width: 761px) {
+  .clean-project-carousel .content-carousel__item {
+    flex-basis: clamp(320px, 47%, 560px);
+  }
+}
