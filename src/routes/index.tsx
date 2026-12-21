@@ -1,5 +1,4 @@
 import { Link, createFileRoute, redirect } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { SiteShell } from "@/components/layout/site-shell";
 import { galleryArtworks, localizeGalleryArtwork } from "@/data/gallery";
 import { filterLogbookEntries, localizeLogbookEntry } from "@/data/logbook";

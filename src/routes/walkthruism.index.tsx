@@ -1,5 +1,4 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 import { createProjectJsonLd, pageHead } from "@/lib/seo";
 import { wtStats } from "@/lib/walkthruism/functions";
 import { highlightGames, recentActivity } from "@/data/walkthruism/activity-log";

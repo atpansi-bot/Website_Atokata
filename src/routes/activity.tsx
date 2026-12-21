@@ -86,7 +86,7 @@ function ActivityPage() {
           )}
           <p className="mt-4 font-mono text-xs">
             <Link to="/social/$platform" params={{ platform: "github" }} className="text-primary hover:underline">
-              {t.activity.githubLink} ↗
+              {t.activity.githubLink}
             </Link>
           </p>
         </section>
