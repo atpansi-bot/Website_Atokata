@@ -46,7 +46,7 @@ function SocialIndex() {
                   </p>
                 </div>
                 <span className="mt-4 font-mono text-[11px] text-primary">
-                  {t.common.viewDetails} ↗
+                  {t.common.viewDetails}
                 </span>
               </Link>
             </li>

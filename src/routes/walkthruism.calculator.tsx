@@ -36,7 +36,7 @@ function CalculatorPage() {
       </p>
       <p className="mt-3 font-mono text-xs text-muted-foreground">
         <Link to="/walkthruism/games" className="text-primary hover:underline">
-          {t.walkthruism.searchButton} ↗
+          {t.walkthruism.searchButton}
         </Link>
       </p>
       <div className="mt-8">

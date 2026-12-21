@@ -103,7 +103,7 @@ function GalleryPage() {
           rel="noopener noreferrer"
           className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90"
         >
-          {lang === "id" ? "Buka Instagram ATART ↗" : "Open ATART on Instagram ↗"}
+          {lang === "id" ? "Buka Instagram ATART" : "Open ATART on Instagram"}
         </a>
       </section>
 
@@ -221,14 +221,14 @@ function GalleryPage() {
                   rel="noopener noreferrer"
                   className="font-medium text-primary hover:underline"
                 >
-                  {lang === "id" ? "Postingan asli ↗" : "Original post ↗"}
+                  {lang === "id" ? "Postingan asli" : "Original post"}
                 </a>
                 <button
                   type="button"
                   onClick={() => setActiveArtworkId(artwork.id)}
                   className="font-medium text-primary hover:underline"
                 >
-                  {t.gallery.enlarge} ↗
+                  {t.gallery.enlarge}
                 </button>
               </div>
             </article>
@@ -344,7 +344,7 @@ function GalleryPage() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-10 items-center font-mono text-xs font-medium text-primary hover:underline"
               >
-                {lang === "id" ? "Lihat postingan asli di Instagram ↗" : "View original Instagram post ↗"}
+                {lang === "id" ? "Lihat postingan asli di Instagram" : "View original Instagram post"}
               </a>
               <span className="font-mono text-[11px] text-muted-foreground tabular-nums shrink-0">
                 {t.gallery.seriesPrefix}: {activeArtwork.displaySeries} · {activeArtwork.year}

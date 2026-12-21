@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { EcosystemLink } from "@/components/layout/ecosystem-link";
 import { PageHeader } from "@/components/layout/page-header";
@@ -62,7 +62,7 @@ function ProjectsIndex() {
             to="/logbook"
             className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-4 text-xs font-medium text-foreground hover:border-foreground/35 whitespace-nowrap shrink-0"
           >
-            {t.projects.logbookButton} ↗
+            {t.projects.logbookButton}
           </Link>
         }
       />
@@ -132,7 +132,7 @@ function ProjectsIndex() {
                   className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-background px-4 text-xs font-medium text-foreground hover:bg-secondary whitespace-nowrap shrink-0"
                 >
                   <span>{t.common.openSite}</span>
-                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  
                 </EcosystemLink>
               </div>
             </article>

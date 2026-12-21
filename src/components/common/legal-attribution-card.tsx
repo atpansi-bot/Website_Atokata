@@ -1,4 +1,4 @@
-import { ExternalLink, ShieldCheck, Scale, Database, Clock, Info } from "lucide-react";
+import { ShieldCheck, Scale, Database, Clock, Info } from "lucide-react";
 import type { LegalContentMetadata } from "@/lib/attribution/schema";
 import { DATASET_VERSION } from "@/lib/attribution/versioning";
 
@@ -71,7 +71,7 @@ export function LegalAttributionCard({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline"
             >
-              Situs Resmi <ExternalLink className="h-3 w-3" />
+              Situs Resmi 
             </a>
           )}
         </div>
@@ -118,7 +118,7 @@ export function LegalAttributionCard({
               rel="noopener noreferrer"
               className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-primary hover:underline font-medium"
             >
-              Kunjungi Situs Resmi Game <ExternalLink className="h-3 w-3" />
+              Kunjungi Situs Resmi Game 
             </a>
           )}
         </div>
@@ -137,7 +137,7 @@ export function LegalAttributionCard({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-primary hover:underline font-medium"
               >
-                Tautan Sumber Data <ExternalLink className="h-3 w-3" />
+                Tautan Sumber Data 
               </a>
             ) : (
               <span className="text-muted-foreground">Dokumentasi Terbuka</span>

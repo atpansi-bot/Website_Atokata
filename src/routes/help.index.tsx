@@ -1,6 +1,6 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import {
   helpArticles,
   helpCategories,
@@ -146,7 +146,7 @@ function HelpHome() {
                   <strong>{article.displayTitle}</strong>
                   <small>{article.displaySummary}</small>
                 </span>
-                <ArrowUpRight aria-hidden="true" />
+                
               </Link>
             ))}
           </div>
@@ -158,9 +158,9 @@ function HelpHome() {
       </section>
 
       <nav className="clean-help-shortcuts" aria-label={isId ? "Tautan bantuan" : "Help links"}>
-        <Link to="/help/faq">{isId ? "FAQ" : "FAQ"} <ArrowUpRight aria-hidden="true" /></Link>
-        <Link to="/help/status">{isId ? "Status layanan" : "Service status"} <ArrowUpRight aria-hidden="true" /></Link>
-        <Link to="/help/contact">{isId ? "Kontak" : "Contact"} <ArrowUpRight aria-hidden="true" /></Link>
+        <Link to="/help/faq">{isId ? "FAQ" : "FAQ"} </Link>
+        <Link to="/help/status">{isId ? "Status layanan" : "Service status"} </Link>
+        <Link to="/help/contact">{isId ? "Kontak" : "Contact"} </Link>
       </nav>
     </div>
   );

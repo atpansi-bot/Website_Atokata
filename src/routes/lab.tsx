@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { SiteShell } from "@/components/layout/site-shell";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
@@ -152,7 +152,7 @@ function LabPage() {
             to="/projects"
             className="inline-flex min-h-11 items-center rounded-lg border border-border bg-card px-4 text-xs font-medium text-foreground transition-colors hover:border-foreground/35 whitespace-nowrap shrink-0"
           >
-            {t.lab.backToShowcase} ↗
+            {t.lab.backToShowcase}
           </Link>
         }
       />
@@ -292,7 +292,7 @@ function LabPage() {
                           className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90 whitespace-nowrap shrink-0"
                         >
                           <span>{t.lab.openTool}</span>
-                          <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                          
                         </Link>
                       ) : null}
 

@@ -108,7 +108,7 @@ export function ArtworkFrame({
     width: "100%",
   };
 
-  const linkLabel = isId ? "Lihat karya asli di Instagram ↗" : "View original artwork on Instagram ↗";
+  const linkLabel = isId ? "Lihat karya asli di Instagram" : "View original artwork on Instagram";
 
   return (
     <div

@@ -5,7 +5,6 @@ import {
   BookOpen,
   Box,
   CornerDownLeft,
-  ExternalLink,
   FolderGit2,
   Gamepad2,
   Heart,
@@ -584,7 +583,7 @@ export function CommandPalette() {
                         </p>
                       </div>
                     </div>
-                    <ExternalLink className="size-4 shrink-0 text-muted-foreground/60 transition-transform group-hover:text-primary" />
+                    
                   </Command.Item>
                 ))}
               </Command.Group>

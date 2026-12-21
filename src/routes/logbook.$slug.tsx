@@ -1,5 +1,5 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { getLogbookEntry, localizeLogbookEntry, logbookEntries } from "@/data/logbook";
@@ -102,7 +102,7 @@ function LogbookEntryPage() {
                 <span>
                   {t.logbook.relatedProjectPrefix}: {relatedProject.name}
                 </span>
-                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                
               </Link>
             </div>
           </section>

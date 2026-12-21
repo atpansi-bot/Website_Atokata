@@ -62,7 +62,7 @@ function Home() {
               <p>{isId ? "Proyek. Gambar. Catatan." : "Projects. Drawings. Notes."}</p>
             </div>
             <Link to="/profile" className="clean-icon-link" aria-label={isId ? "Buka profil" : "Open profile"}>
-              <ArrowUpRight aria-hidden="true" />
+              
             </Link>
           </div>
         </section>
@@ -70,20 +70,20 @@ function Home() {
         <section id="projects" className="clean-section" aria-labelledby="projects-title">
           <header className="clean-section__head">
             <h2 id="projects-title">{isId ? "Proyek" : "Projects"}</h2>
-            <Link to="/projects">{isId ? "Semua proyek" : "All projects"} <ArrowUpRight aria-hidden="true" /></Link>
+            <Link to="/projects">{isId ? "Semua proyek" : "All projects"} </Link>
           </header>
           <div className="clean-project-grid">
             <a className="clean-project-card clean-project-card--walk" href={walkthruism.subdomain}>
-              <div className="clean-project-card__top"><span>01</span><ArrowUpRight aria-hidden="true" /></div>
+              <div className="clean-project-card__top"><span>01</span></div>
               <h3>Walkthruism</h3>
               <p>{isId ? "Katalog game dan panduan." : "Game catalog and guides."}</p>
-              <span className="clean-card-action">{isId ? "Jelajahi" : "Explore"} <ArrowUpRight aria-hidden="true" /></span>
+              <span className="clean-card-action">{isId ? "Jelajahi" : "Explore"} </span>
             </a>
             <a className="clean-project-card clean-project-card--bot" href={botforge.subdomain}>
-              <div className="clean-project-card__top"><span>02</span><ArrowUpRight aria-hidden="true" /></div>
+              <div className="clean-project-card__top"><span>02</span></div>
               <h3>Botforge</h3>
               <p>{isId ? "Alat Discord untuk komunitas." : "Discord tools for communities."}</p>
-              <span className="clean-card-action">{isId ? "Buka workspace" : "Open workspace"} <ArrowUpRight aria-hidden="true" /></span>
+              <span className="clean-card-action">{isId ? "Buka workspace" : "Open workspace"} </span>
             </a>
           </div>
         </section>
@@ -92,7 +92,7 @@ function Home() {
           <header className="clean-section__head">
             <h2 id="gallery-title">{isId ? "Gambar" : "Drawings"}</h2>
             <a href="https://www.instagram.com/atart_tm/" target="_blank" rel="noreferrer noopener">
-              @atart_tm <ArrowUpRight aria-hidden="true" />
+              @atart_tm 
             </a>
           </header>
           <div className="clean-art-grid">
@@ -107,26 +107,26 @@ function Home() {
               >
                 <span>{entry.figureCode}</span>
                 <strong>{entry.displayTitle}</strong>
-                <ArrowUpRight aria-hidden="true" />
+                
               </a>
             ))}
           </div>
           <div className="clean-section__foot">
-            <Link to="/gallery">{isId ? "Buka arsip gambar" : "Open drawing archive"} <ArrowUpRight aria-hidden="true" /></Link>
+            <Link to="/gallery">{isId ? "Buka arsip gambar" : "Open drawing archive"} </Link>
           </div>
         </section>
 
         <section id="logbook" className="clean-section clean-notes" aria-labelledby="notes-title">
           <header className="clean-section__head">
             <h2 id="notes-title">{isId ? "Catatan" : "Notes"}</h2>
-            <Link to="/logbook">{isId ? "Semua catatan" : "All notes"} <ArrowUpRight aria-hidden="true" /></Link>
+            <Link to="/logbook">{isId ? "Semua catatan" : "All notes"} </Link>
           </header>
           <div className="clean-note-list">
             {notes.map((entry) => (
               <Link key={entry.slug} to="/logbook/$slug" params={{ slug: entry.slug }} className="clean-note-row">
                 <span>{entry.displayTitle}</span>
                 <time dateTime={entry.date}>{formatDate(entry.date, lang)}</time>
-                <ArrowUpRight aria-hidden="true" />
+                
               </Link>
             ))}
           </div>

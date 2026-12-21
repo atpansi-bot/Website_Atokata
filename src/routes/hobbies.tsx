@@ -66,7 +66,7 @@ function HobbiesPage() {
                       to="/games"
                       className="inline-flex items-center gap-1 font-mono text-xs font-medium text-primary hover:underline"
                     >
-                      {t.hobbies.openGameProfile} ↗
+                      {t.hobbies.openGameProfile}
                     </Link>
                   ) : null}
                 </div>

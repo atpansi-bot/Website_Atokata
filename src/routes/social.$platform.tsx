@@ -49,7 +49,7 @@ function SocialDetail() {
         actions={
           <Button asChild>
             <a href={platform.url} target="_blank" rel="noopener noreferrer">
-              {resolveLocalized(lang, "Open Profile", "Buka Profil")} <ArrowUpRight className="size-4" />
+              {resolveLocalized(lang, "Open Profile", "Buka Profil")} 
             </a>
           </Button>
         }

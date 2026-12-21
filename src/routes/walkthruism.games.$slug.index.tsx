@@ -397,7 +397,7 @@ function GameDetailPage() {
                   rel="noopener noreferrer"
                   target="_blank"
                 >
-                  {l.label} ↗
+                  {l.label}
                 </a>
               </li>
             ))}
