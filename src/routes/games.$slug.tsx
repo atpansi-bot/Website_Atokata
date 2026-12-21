@@ -10,7 +10,7 @@ import { gameDetailHead } from "@/lib/seo";
 import { getEntityLegalMetadata } from "@/data/attribution";
 import { ExportModal, LegalAttributionCard } from "@/components/common";
 import { resolveLocalized, useI18n } from "@/lib/i18n";
-import { ArrowLeft, ArrowRight, BookOpen, Layers, Sparkles, Building2, Download } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Layers, Building2, Download } from "lucide-react";
 
 export const Route = createFileRoute("/games/$slug")({
   loader: ({ params }) => {
@@ -152,8 +152,7 @@ function GameDetail() {
           {(characters.length > 0 || bosses.length > 0 || weapons.length > 0) && (
             <section className="rounded-xl border border-border bg-card p-6">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-primary" />
-                <h2 className="text-lg font-bold tracking-tight text-foreground">
+                                <h2 className="text-lg font-bold tracking-tight text-foreground">
                   {resolveLocalized(lang, "Archive Modules", "Modul Arsip")}
                 </h2>
               </div>

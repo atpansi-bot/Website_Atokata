@@ -76,7 +76,7 @@ export function SchemaFilterBar({
             value={typeof currentVal === "string" ? currentVal : ""}
             onChange={(e) => updateField(def.id, e.target.value || undefined)}
             placeholder={def.placeholder || `Cari ${def.label}...`}
-            className="min-h-[44px] w-full rounded-xl border border-border/80 bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            className="min-h-[44px] w-full rounded-sm border border-border bg-background pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
           />
         </div>
       );
@@ -214,13 +214,13 @@ export function SchemaFilterBar({
 
       {/* Mobile Sticky Trigger Bar */}
       <div className="lg:hidden sticky bottom-4 z-30 mx-auto max-w-sm px-2">
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card/95 p-2 shadow-xl backdrop-blur-md">
+        <div className="flex items-center justify-between gap-2 rounded-sm border border-border bg-card p-2 shadow-none">
           <button
             type="button"
             onClick={() => setMobileDrawerOpen(true)}
             aria-expanded={mobileDrawerOpen}
             aria-controls="mobile-filter-drawer"
-            className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-background transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-sm bg-foreground px-4 py-2 text-sm font-semibold text-background transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <SlidersHorizontal className="h-4 w-4" />
             <span>Filters</span>
@@ -236,7 +236,7 @@ export function SchemaFilterBar({
               type="button"
               onClick={onReset}
               aria-label="Reset filters"
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg border border-border bg-secondary text-secondary-foreground text-xs hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-sm border border-border bg-secondary text-secondary-foreground text-xs hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <RotateCcw className="h-4 w-4" />
             </button>
@@ -251,7 +251,7 @@ export function SchemaFilterBar({
           role="dialog"
           aria-modal="true"
           aria-label="Panel filter mobile"
-          className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end bg-black/60 backdrop-blur-xs transition-opacity"
+          className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end bg-black/60 transition-opacity"
         >
           {/* Backdrop click to dismiss */}
           <div
@@ -261,7 +261,7 @@ export function SchemaFilterBar({
           />
 
           {/* Bottom sheet container */}
-          <div className="relative z-10 max-h-[85vh] w-full rounded-t-3xl bg-background border-t border-border flex flex-col shadow-2xl overflow-hidden animate-in slide-in-from-bottom duration-300">
+          <div className="relative z-10 max-h-[85vh] w-full rounded-t-sm bg-background border-t border-border flex flex-col shadow-none overflow-hidden">
             {/* Sheet Handle */}
             <div className="w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mt-3" />
 
@@ -292,7 +292,7 @@ export function SchemaFilterBar({
             </div>
 
             {/* Sheet Footer / Sticky Action Bar */}
-            <div className="p-4 border-t border-border/60 bg-card/80 backdrop-blur-md flex items-center gap-3">
+            <div className="p-4 border-t border-border/60 bg-card flex items-center gap-3">
               {activeCount > 0 && (
                 <button
                   type="button"
@@ -307,7 +307,7 @@ export function SchemaFilterBar({
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(false)}
-                className="flex-1 min-h-[44px] rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="flex-1 min-h-[44px] rounded-sm bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-xs hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 Terapkan Filter {totalResultsCount !== undefined ? `(${totalResultsCount} item)` : ""}
               </button>

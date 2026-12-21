@@ -180,7 +180,7 @@ export function SearchBox({
           aria-expanded={isOpen}
           aria-autocomplete="list"
           aria-controls="instant-search-results"
-          className="min-h-[44px] w-full rounded-2xl border border-border/80 bg-background pl-10 pr-10 text-sm text-foreground placeholder:text-muted-foreground shadow-xs transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="min-h-[44px] w-full rounded-sm border border-border bg-background pl-10 pr-10 text-sm text-foreground placeholder:text-muted-foreground shadow-none transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
         />
 
         {/* Clear or loading indicator */}
@@ -196,7 +196,7 @@ export function SearchBox({
                 inputRef.current?.focus();
               }}
               aria-label="Clear search query"
-              className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
+              className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-sm text-muted-foreground hover:text-foreground"
             >
               <X className="h-4 w-4" />
             </button>
@@ -209,14 +209,14 @@ export function SearchBox({
         <div
           id="instant-search-results"
           role="listbox"
-          className="absolute left-0 right-0 top-full mt-2 z-50 max-h-[70vh] overflow-y-auto rounded-2xl border border-border/80 bg-card p-2 shadow-2xl backdrop-blur-md animate-in fade-in-0 zoom-in-98 duration-150"
+          className="absolute left-0 right-0 top-full mt-2 z-50 max-h-[70vh] overflow-y-auto rounded-sm border border-border bg-card p-2 shadow-none"
         >
           {/* 1. If user typed query and has results */}
           {query.trim() && results.length > 0 && (
             <div className="space-y-1">
-              <div className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground flex justify-between items-center">
+              <div className="px-3 py-1.5 text-[11px] font-semibold text-muted-foreground flex justify-between items-center">
                 <span>Search Results ({results.length})</span>
-                <span className="font-mono text-[10px] text-muted-foreground">↑↓ navigate · ↵ open</span>
+                <span className="font-mono text-[10px] text-muted-foreground">Use ↑/↓ to navigate; Enter to open</span>
               </div>
               {results.map((hit, idx) => {
                 const isSelected = idx === selectedIndex;
@@ -227,7 +227,7 @@ export function SearchBox({
                     aria-selected={isSelected}
                     onClick={() => handleSelectHit(hit)}
                     onMouseEnter={() => setSelectedIndex(idx)}
-                    className={`flex w-full items-start justify-between rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${
+                    className={`flex w-full items-start justify-between rounded-sm px-3 py-2.5 text-left text-xs transition-colors ${
                       isSelected ? "bg-secondary text-primary font-medium" : "text-foreground hover:bg-secondary/60"
                     }`}
                   >

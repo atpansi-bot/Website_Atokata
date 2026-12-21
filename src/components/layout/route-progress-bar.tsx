@@ -144,15 +144,9 @@ export function RouteProgressBar() {
       <div className="relative h-[3px] w-full overflow-hidden bg-transparent">
         {/* Animated Progress Fill */}
         <div
-          className="h-full bg-gradient-to-r from-amber-500 via-primary to-rose-500 transition-all duration-200 ease-out relative"
-          style={{
-            width: `${progress}%`,
-            boxShadow: "0 0 10px rgba(255, 85, 51, 0.7), 0 0 5px rgba(255, 85, 51, 0.4)",
-          }}
-        >
-          {/* Glowing leading-edge spark */}
-          <div className="absolute top-0 right-0 bottom-0 w-8 bg-gradient-to-r from-transparent to-white opacity-80 shadow-[0_0_8px_#ffffff]" />
-        </div>
+          className="h-full bg-primary transition-[width] duration-200 ease-out"
+          style={{ width: `${progress}%` }}
+        />
       </div>
     </div>
   );
