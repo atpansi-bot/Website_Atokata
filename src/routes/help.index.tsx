@@ -82,8 +82,11 @@ function HelpHome() {
   return (
     <div className="clean-page clean-help">
       <section className="clean-help-hero" aria-labelledby="help-title">
-        <p className="clean-eyebrow">ATOKATA / HELP</p>
-        <h1 id="help-title">{isId ? "Bantuan." : "Help."}</h1>
+        
+        <h1 id="help-title">{isId ? "Pusat bantuan." : "Help center."}</h1>
+        <p className="clean-help-intro">
+          {isId ? "Panduan untuk Atokata, BotForge, dan Walkthruism." : "Guides for Atokata, BotForge and Walkthruism."}
+        </p>
         <div className="clean-help-search">
           <Search aria-hidden="true" />
           <input

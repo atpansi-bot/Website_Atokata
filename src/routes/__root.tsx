@@ -49,7 +49,7 @@ export const Route = createRootRoute({
     ],
     scripts: [
       {
-        children: `(function(){try{var r=document.documentElement;var s=localStorage.getItem("theme");var d=s==="dark"||!s||(s==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){r.classList.add("dark");r.setAttribute("data-theme","dark");r.style.colorScheme="dark";}else{r.classList.remove("dark");r.setAttribute("data-theme","light");r.style.colorScheme="light";}}catch(e){}})();`,
+        children: `(function(){try{var r=document.documentElement;var s=localStorage.getItem("theme");var d=s==="dark"||(s==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d){r.classList.add("dark");r.setAttribute("data-theme","dark");r.style.colorScheme="dark";}else{r.classList.remove("dark");r.setAttribute("data-theme","light");r.style.colorScheme="light";}}catch(e){}})();`,
       },
     ],
   }),

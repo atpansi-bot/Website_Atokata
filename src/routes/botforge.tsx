@@ -2,10 +2,8 @@ import { useMemo, useState, type KeyboardEvent as ReactKeyboardEvent } from "rea
 import { Code2, Copy, ShieldCheck } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteShell } from "@/components/layout/site-shell";
-import { Badge } from "@/components/ui/badge";
 import { getProject, localizeProject } from "@/data/projects";
 import { createProjectJsonLd, pageHead } from "@/lib/seo";
-import { formatDate } from "@/lib/utils";
 import { useI18n } from "@/lib/i18n";
 import { getNextBotforgeTab } from "@/lib/botforge/tab-navigation";
 import { calculateChannelPermissions, maskFromPermissionIds, overwriteFromStates, type DiscordChannelKind, type PermissionOverrideState } from "@/lib/botforge/permission-calculator";
@@ -46,78 +44,52 @@ function BotforgeSite() {
     <SiteShell variant="botforge">
       <div className="bf-site">
         <div className="bf-masthead">
-          <span>BOTFORGE <i aria-hidden="true">/</i> DISCORD UTILITIES</span>
-          <span className="bf-masthead__status">
-            <span aria-hidden="true" className="bf-status-dot" />
-            {isId ? "Berjalan di browser" : "Runs in your browser"}
-          </span>
+          <span>BotForge / Discord tools</span>
+          <span>{isId ? "Berjalan lokal di browser" : "Runs locally in your browser"}</span>
         </div>
 
         <section className="bf-hero" aria-labelledby="botforge-title">
           <div className="bf-hero__copy">
-            <p className="bf-eyebrow">{isId ? "WORKSPACE DISCORD · 01" : "DISCORD WORKSPACE · 01"}</p>
+            <p className="bf-eyebrow">{isId ? "Alat untuk pengelola server" : "Tools for server administrators"}</p>
             <h1 id="botforge-title">
-              {isId ? <>Rancang pesan.<br /><em>Atur izin.</em></> : <>Shape the message.<br /><em>Set the access.</em></>}
+              {isId ? <>Rancang pesan.<br /><em>Periksa izin.</em></> : <>Build messages.<br /><em>Check permissions.</em></>}
             </h1>
             <p className="bf-hero__description">
               {isId
-                ? "Susun embed, periksa cakupan izin, dan simulasikan alur pesan sederhana. Semua proses berjalan di browser; sketsa alur hanya mengekspor kode awal, bukan bot yang terhubung ke Discord."
-                : "Compose embeds, inspect permission scope, and simulate simple message flows. Everything runs in your browser; flow sketches export starter code, not a bot connected to Discord."}
+                ? "Buat embed Discord, hitung permission, dan uji contoh alur sebelum menerapkannya ke server. Input alat saat ini diproses di browser; Flow Sketcher menghasilkan kode awal, bukan bot yang berjalan."
+                : "Compose Discord embeds, calculate permissions, and test example flows before using them on a server. Tool inputs stay in your browser; Flow Sketcher exports starter code rather than a running bot."}
             </p>
-            <div className="bf-hero__actions">
-              <a href="#toolbox" className="bf-button bf-button--primary">
-                {isId ? "Buka workspace" : "Open workspace"} <span aria-hidden="true">↓</span>
-              </a>
-              <a href="#principles" className="bf-text-link">
-                {isId ? "Cara kerja dan batasan" : "How it works"}
-                
-              </a>
-            </div>
-            <ul className="bf-hero__facts" aria-label={isId ? "Karakteristik alat" : "Tool characteristics"}>
-              <li>{isId ? "Tanpa login" : "No account"}</li>
-              <li>{isId ? "Tanpa bot token" : "No bot token"}</li>
-              <li>{isId ? "Pemrosesan lokal" : "Local processing"}</li>
-            </ul>
+            <a href="#toolbox" className="bf-text-link">
+              {isId ? "Buka alat" : "Open the tools"} <span aria-hidden="true">↓</span>
+            </a>
+            <p className="bf-hero__scope">
+              {isId
+                ? "Tanpa akun dan tanpa bot token. Periksa hasil sebelum menyalin konfigurasi ke server."
+                : "No account or bot token. Review each result before applying a configuration to a server."}
+            </p>
           </div>
 
-          <aside className="bf-console" aria-label={isId ? "Indeks alat" : "Tool index"}>
-            <div className="bf-console__top">
-              <span>{isId ? "INDEKS WORKSPACE" : "WORKSPACE INDEX"}</span>
-              <span>03 / 03</span>
-            </div>
-            <a href="#toolbox" className="bf-console__row">
-              <span className="bf-console__number">01</span>
-              <span><strong>{isId ? "Permission calculator" : "Permission calculator"}</strong><small>{isId ? "Susun dan uraikan permission integer" : "Build and decode permission integers"}</small></span>
-              
+          <aside className="bf-tool-index" aria-label={isId ? "Daftar alat BotForge" : "BotForge tool directory"}>
+            <h2>{isId ? "Alat yang tersedia" : "Available tools"}</h2>
+            <a href="#toolbox">
+              <strong>Permission calculator</strong>
+              <span>{isId ? "Susun bitfield dan periksa izin efektif kanal." : "Build a bitfield and inspect effective channel permissions."}</span>
             </a>
-            <a href="#toolbox" className="bf-console__row">
-              <span className="bf-console__number">02</span>
-              <span><strong>Embed composer</strong><small>{isId ? "Edit payload dan pratinjau pesan" : "Edit payloads and preview messages"}</small></span>
-              
+            <a href="#toolbox">
+              <strong>Embed composer</strong>
+              <span>{isId ? "Edit isi pesan dan periksa JSON sebelum dikirim." : "Edit message content and inspect the JSON before sending."}</span>
             </a>
-            <a href="#flow-sketcher" className="bf-console__row">
-              <span className="bf-console__number">03</span>
-              <span><strong>Flow sketcher</strong><small>{isId ? "Rangkai, simulasikan, ekspor" : "Sketch, simulate, export"}</small></span>
-              
+            <a href="#flow-sketcher">
+              <strong>Flow Sketcher</strong>
+              <span>{isId ? "Simulasikan pemicu sederhana dan ekspor kode awal." : "Simulate simple triggers and export starter code."}</span>
             </a>
-            <div className="bf-console__meta">
-              <div><span>{isId ? "Status proyek" : "Project status"}</span><strong>{project.statusText}</strong></div>
-              <div><span>{isId ? "Pembaruan data" : "Project record"}</span><strong>{formatDate(project.lastUpdate, lang)}</strong></div>
-              <Badge tone={project.releaseStage === "released" ? "ok" : "warn"}>
-                {project.releaseStage === "experimental"
-                  ? (isId ? "Eksperimental" : "Experimental")
-                  : project.releaseStage === "released"
-                    ? (isId ? "Dirilis" : "Released")
-                    : (isId ? "Tersedia" : "Available")}
-              </Badge>
-            </div>
           </aside>
         </section>
 
         <section id="toolbox" className="bf-workbench-section" aria-labelledby="bf-workbench-heading">
           <div className="bf-section-heading">
             <div>
-              <p className="bf-eyebrow">{isId ? "ALAT · 01—02" : "TOOLS · 01—02"}</p>
+              <p className="bf-eyebrow">{isId ? "Alat interaktif" : "Interactive tools"}</p>
               <h2 id="bf-workbench-heading">{isId ? "Workspace" : "Workbench"}</h2>
             </div>
             <p>{isId ? "Kedua alat berjalan di sisi klien. Tidak ada data yang dikirim ke layanan Botforge." : "Both utilities run client-side. No inputs are sent to a Botforge service."}</p>
@@ -129,23 +101,23 @@ function BotforgeSite() {
 
         <section id="principles" className="bf-principles" aria-labelledby="bf-principles-heading">
           <div className="bf-principles__intro">
-            <p className="bf-eyebrow">{isId ? "PRINSIP PENGGUNAAN" : "WORKING PRINCIPLES"}</p>
-            <h2 id="bf-principles-heading">{isId ? "Alat bantu, bukan autopilot." : "Utilities, not autopilot."}</h2>
+            
+            <h2 id="bf-principles-heading">{isId ? "Periksa sebelum diterapkan." : "Review before applying."}</h2>
             <p>{isId
               ? "Botforge membantu menyiapkan konfigurasi. Keputusan akhir tetap berada pada pengelola server sebelum perubahan diterapkan."
               : "Botforge helps prepare configuration. Server owners remain responsible for reviewing and applying any changes."}</p>
           </div>
           <div className="bf-principles__list">
-            <article><span>01</span><div><h3>{isId ? "Periksa cakupan izin" : "Review permission scope"}</h3><p>{isId ? "Gunakan izin minimum yang diperlukan. Administrator sengaja tidak dipilih sebagai preset." : "Prefer the least privilege needed. Administrator is deliberately excluded from presets."}</p></div></article>
-            <article><span>02</span><div><h3>{isId ? "Periksa payload" : "Inspect the payload"}</h3><p>{isId ? "Pratinjau visual membantu, tetapi JSON akhir tetap harus diperiksa sebelum dikirim." : "The visual preview is a guide; inspect the generated JSON before sending it."}</p></div></article>
-            <article><span>03</span><div><h3>{isId ? "Jangan tempel rahasia" : "Keep secrets out"}</h3><p>{isId ? "Jangan masukkan token bot, kata sandi, atau kredensial privat ke kolom alat." : "Never enter bot tokens, passwords, or private credentials into these tools."}</p></div></article>
+            <article><div><h3>{isId ? "Periksa cakupan izin" : "Review permission scope"}</h3><p>{isId ? "Gunakan izin minimum yang diperlukan. Administrator sengaja tidak dipilih sebagai preset." : "Prefer the least privilege needed. Administrator is deliberately excluded from presets."}</p></div></article>
+            <article><div><h3>{isId ? "Periksa payload" : "Inspect the payload"}</h3><p>{isId ? "Pratinjau visual membantu, tetapi JSON akhir tetap harus diperiksa sebelum dikirim." : "The visual preview is a guide; inspect the generated JSON before sending it."}</p></div></article>
+            <article><div><h3>{isId ? "Jangan tempel rahasia" : "Keep secrets out"}</h3><p>{isId ? "Jangan masukkan token bot, kata sandi, atau kredensial privat ke kolom alat." : "Never enter bot tokens, passwords, or private credentials into these tools."}</p></div></article>
           </div>
         </section>
 
         <section id="project-notes" className="bf-project-record" aria-labelledby="bf-record-heading">
           <div>
-            <p className="bf-eyebrow">{isId ? "CATATAN PROYEK" : "PROJECT RECORD"}</p>
-            <h2 id="bf-record-heading">{isId ? "Eksperimen yang dapat diperiksa." : "An inspectable experiment."}</h2>
+            
+            <h2 id="bf-record-heading">{isId ? "Implementasi saat ini." : "Current implementation."}</h2>
             <p>{isId
               ? "Botforge masih eksperimental. Belum ada bot produksi, statistik penggunaan, atau uptime publik yang diklaim. Implementasi yang dapat diperiksa saat ini adalah normalizer payload teks berbasis allowlist."
               : "Botforge remains experimental. No production bot, usage statistics, or public uptime are claimed. The currently inspectable implementation is an allowlisted text-payload normalizer."}</p>
@@ -155,7 +127,7 @@ function BotforgeSite() {
             </div>
           </div>
           <div className="bf-record__notes">
-            <span>{isId ? "ARSITEKTUR" : "ARCHITECTURE"}</span>
+            <span>{isId ? "Catatan arsitektur" : "Architecture notes"}</span>
             <ol>
               {project.displayArchitectureNotes.map((note, index) => (
                 <li key={index}><b>{String(index + 1).padStart(2, "0")}</b><p>{note}</p></li>
