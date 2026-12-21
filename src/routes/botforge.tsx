@@ -185,6 +185,7 @@ const permissionGroups: { id: string; titleId: string; titleEn: string; permissi
     permissions: [
       { id: "view_channel", labelId: "Lihat kanal", labelEn: "View channels", detailId: "Melihat kanal dan membaca pesan.", detailEn: "View channels and read messages.", value: 1n << 10n },
       { id: "send_messages", labelId: "Kirim pesan", labelEn: "Send messages", detailId: "Mengirim pesan dan membuat thread forum.", detailEn: "Send messages and create forum threads.", value: 1n << 11n },
+      { id: "send_tts_messages", labelId: "Kirim TTS", labelEn: "Send TTS messages", detailId: "Mengirim pesan Text-to-Speech di kanal.", detailEn: "Send Text-to-Speech messages in a channel.", value: 1n << 12n },
       { id: "read_history", labelId: "Baca riwayat pesan", labelEn: "Read message history", detailId: "Membaca pesan yang dikirim sebelumnya.", detailEn: "Read messages sent before joining.", value: 1n << 16n },
       { id: "add_reactions", labelId: "Tambah reaksi", labelEn: "Add reactions", detailId: "Menambahkan reaksi baru.", detailEn: "Add new reactions to messages.", value: 1n << 6n },
       { id: "embed_links", labelId: "Sematkan tautan", labelEn: "Embed links", detailId: "Menampilkan pratinjau tautan.", detailEn: "Show rich link previews.", value: 1n << 14n },
