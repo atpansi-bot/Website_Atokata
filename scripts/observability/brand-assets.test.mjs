@@ -44,7 +44,7 @@ test("main Atokata header uses the supplied wordmark with dark-theme contrast", 
   assert.ok(header.includes('src="/images/atokata-wordmark.webp"'));
   assert.ok(header.includes('aria-label={brand.aria}'));
   assert.ok(styles.includes(".site-shell--main .site-brand__wordmark"));
-  assert.ok(styles.includes("filter: brightness(0) invert(1)"));
+  assert.ok(styles.includes("filter: invert(1)"));
   assert.equal(bytes.subarray(0, 4).toString("ascii"), "RIFF");
   assert.equal(bytes.subarray(8, 12).toString("ascii"), "WEBP");
   assert.ok(metadata.size < 20_000);

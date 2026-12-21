@@ -928,7 +928,7 @@
 }
 
 :root[data-theme="dark"] .site-shell--main .site-brand__wordmark {
-  filter: brightness(0) invert(1);
+  filter: invert(1);
 }
 
 @media (max-width: 760px) {
