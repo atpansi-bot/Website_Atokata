@@ -1,0 +1,70 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  BOTFORGE_FLOW_DRAFT_KEY,
+  createDefaultFlowDraft,
+  parseFlowDraft,
+  serializeFlowDraft,
+} from "../../src/lib/botforge/flow-draft.ts";
+
+test("uses a namespaced, versioned local-storage key and stable example values", () => {
+  assert.equal(BOTFORGE_FLOW_DRAFT_KEY, "botforge.flow-sketcher.v1");
+  assert.deepEqual(createDefaultFlowDraft(), {
+    flow: {
+      name: "Support handoff",
+      keyword: "!help",
+      reply: "Hi! Start here: https://help.atokata.my.id",
+    },
+    sampleMessage: "Could someone point me to !HELP?",
+  });
+});
+
+test("round-trips a valid flow and test message without adding unknown fields", () => {
+  const draft = {
+    flow: {
+      name: "Community support",
+      keyword: "!support",
+      reply: "Open the help centre.",
+    },
+    sampleMessage: "Please use !SUPPORT in this channel.",
+  };
+  const serialized = serializeFlowDraft(draft);
+
+  assert.deepEqual(JSON.parse(serialized), {
+    version: 1,
+    ...draft,
+  });
+  assert.deepEqual(parseFlowDraft(serialized), draft);
+});
+
+test("ignores absent, malformed, and unsupported draft versions", () => {
+  assert.equal(parseFlowDraft(null), null);
+  assert.equal(parseFlowDraft(""), null);
+  assert.equal(parseFlowDraft("{not json"), null);
+  assert.equal(parseFlowDraft(JSON.stringify({ version: 2 })), null);
+  assert.equal(parseFlowDraft(JSON.stringify({ version: 1, flow: [] })), null);
+});
+
+test("rejects invalid flow fields and oversized or unsafe test messages", () => {
+  const valid = createDefaultFlowDraft();
+  assert.equal(
+    parseFlowDraft(JSON.stringify({ version: 1, ...valid, flow: { ...valid.flow, keyword: " " } })),
+    null,
+  );
+  assert.equal(
+    parseFlowDraft(JSON.stringify({ version: 1, ...valid, sampleMessage: "x".repeat(2_001) })),
+    null,
+  );
+  assert.equal(
+    parseFlowDraft(JSON.stringify({ version: 1, ...valid, sampleMessage: "unsafe\u0000value" })),
+    null,
+  );
+  assert.throws(
+    () => serializeFlowDraft({ ...valid, flow: { ...valid.flow, reply: "" } }),
+    /invalid BotForge flow draft/i,
+  );
+});
+
+test("ignores unexpectedly large persisted values before parsing", () => {
+  assert.equal(parseFlowDraft(" ".repeat(12_289)), null);
+});
