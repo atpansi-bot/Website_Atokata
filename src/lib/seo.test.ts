@@ -118,7 +118,7 @@ test("Shared page metadata applies the same word-safe description to search and 
 test("Product pages use their own canonical hostname and brand metadata", () => {
   const cases = [
     { path: "/help/faq", canonical: "https://help.atokata.my.id/faq", brand: "Help" },
-    { path: "/botforge", canonical: "https://botforge.atokata.my.id", brand: "Botforge" },
+    { path: "/botforge", canonical: "https://botforge.atokata.my.id", brand: "BotForge" },
     { path: "/walkthruism/games", canonical: "https://walkthruism.atokata.my.id/games", brand: "Walkthruism" },
   ];
 
