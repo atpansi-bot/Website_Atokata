@@ -66,7 +66,7 @@ function WalkthruismHome() {
       <section className="wt-hero" aria-labelledby="wt-home-title">
         <div className="wt-hero__copy">
           <h1 id="wt-home-title">
-            {isId ? <>Panduan game,<br /><em>data, dan alat.</em></> : <>Game guides,<br /><em>data, and tools.</em>}
+            {isId ? <>Panduan game,<br /><em>data, dan alat.</em></> : <>Game guides,<br /><em>data, and tools.</em></>}
           </h1>
           <p className="wt-hero__description">
             {isId
