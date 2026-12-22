@@ -12,6 +12,7 @@ test("uses a namespaced, versioned local-storage key and stable example values",
   assert.deepEqual(createDefaultFlowDraft(), {
     flow: {
       name: "Support handoff",
+      platform: "discord",
       keyword: "!help",
       reply: "Hi! Start here: https://help.atokata.my.id",
     },
@@ -23,6 +24,7 @@ test("round-trips a valid flow and test message without adding unknown fields", 
   const draft = {
     flow: {
       name: "Community support",
+      platform: "discord",
       keyword: "!support",
       reply: "Open the help centre.",
     },
@@ -31,7 +33,7 @@ test("round-trips a valid flow and test message without adding unknown fields", 
   const serialized = serializeFlowDraft(draft);
 
   assert.deepEqual(JSON.parse(serialized), {
-    version: 1,
+    version: 2,
     ...draft,
   });
   assert.deepEqual(parseFlowDraft(serialized), draft);
@@ -39,10 +41,35 @@ test("round-trips a valid flow and test message without adding unknown fields", 
 
 test("preserves incomplete drafts while the user is editing", () => {
   const draft = {
-    flow: { name: "", keyword: "!help", reply: "" },
+    flow: { name: "", platform: "discord", keyword: "!help", reply: "" },
     sampleMessage: "",
   };
   assert.deepEqual(parseFlowDraft(serializeFlowDraft(draft)), draft);
+});
+
+test("migrates existing v1 drafts without a platform field to Discord", () => {
+  const legacy = {
+    version: 1,
+    flow: { name: "Legacy support", keyword: "!help", reply: "Read the guide." },
+    sampleMessage: "!HELP",
+  };
+
+  assert.deepEqual(parseFlowDraft(JSON.stringify(legacy)), {
+    flow: { ...legacy.flow, platform: "discord" },
+    sampleMessage: legacy.sampleMessage,
+  });
+});
+
+test("serializes legacy in-memory drafts as v2 without losing unfinished text", () => {
+  const legacy = {
+    flow: { name: "Legacy", keyword: "!help", reply: "" },
+    sampleMessage: "",
+  };
+  const serialized = JSON.parse(serializeFlowDraft(legacy));
+  assert.equal(serialized.version, 2);
+  assert.equal(serialized.flow.platform, "discord");
+  assert.equal(serialized.flow.reply, "");
+  assert.equal(serialized.sampleMessage, "");
 });
 
 test("ignores absent, malformed, and unsupported draft versions", () => {
