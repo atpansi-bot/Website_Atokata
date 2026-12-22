@@ -3,7 +3,6 @@ import test from "node:test";
 import {
   decodeDamageCalculatorState,
   encodeDamageCalculatorState,
-  type DamageCalculatorUrlState,
 } from "../../src/lib/walkthruism/calculator-url-state.ts";
 
 const validState: DamageCalculatorUrlState = {
@@ -64,7 +63,7 @@ test("rejects malformed numbers, unknown fields, and oversized text", () => {
   assert.equal(encodeDamageCalculatorState({ ...validState, atk: "12x" }), null);
   assert.equal(encodeDamageCalculatorState({ ...validState, weaponName: "w".repeat(121) }), null);
   assert.equal(
-    encodeDamageCalculatorState({ ...validState, extraToken: "secret" } as DamageCalculatorUrlState),
+    encodeDamageCalculatorState({ ...validState, extraToken: "secret" } ),
     null,
   );
 });
