@@ -3,9 +3,9 @@ import { describe, it } from "node:test";
 import { applyTheme, getStoredTheme, THEME_KEY } from "./theme.ts";
 
 describe("theme persistence and resolution", () => {
-  it("defaults to a light appearance on first visit", () => {
+  it("defaults to the ink-black appearance on first visit", () => {
     const theme = getStoredTheme();
-    assert.equal(theme, "light");
+    assert.equal(theme, "dark");
   });
 
   it("exposes expected theme key", () => {
