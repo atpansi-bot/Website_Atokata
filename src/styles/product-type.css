@@ -1,0 +1,28 @@
+/* Product-specific type systems. All stacks use local system fonts; no remote font request. */
+.site-shell--main {
+  --font-sans: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+.site-shell--help {
+  --font-sans: Tahoma, "Segoe UI", Arial, sans-serif;
+  --font-serif: Tahoma, "Segoe UI", Arial, sans-serif;
+}
+
+.site-shell--botforge {
+  --font-sans: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --font-serif: Arial, "Helvetica Neue", sans-serif;
+  --font-mono: Consolas, "SFMono-Regular", "Liberation Mono", monospace;
+}
+
+.site-shell--walkthruism {
+  --font-sans: Verdana, "Segoe UI", Arial, sans-serif;
+  --font-serif: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+/* Avoid scroll-reveal choreography; focus remains on content and task flow. */
+.site-shell .stagger-in {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}

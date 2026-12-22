@@ -52,3 +52,26 @@ test("Hub and Help keep the shared monochrome header and footer", () => {
   assert.match(css, /\.site-shell--main \.site-footer\.clean-footer[\s\S]*?background:\s*#0b0b0b\s*!important/);
   assert.match(css, /\.site-shell--help \.site-footer\.clean-footer[\s\S]*?background:\s*#0b0b0b\s*!important/);
 });
+
+
+test("shared page headings do not depend on scroll-reveal or micro-label styling", () => {
+  const header = read("src/components/layout/page-header.tsx");
+  assert.doesNotMatch(header, /stagger-in|font-mono.*tracking-wider/);
+  assert.match(header, /font-serif/);
+});
+
+test("each product family declares its own readable type pairing", () => {
+  const css = read("src/styles/product-type.css");
+  for (const product of ["main", "help", "botforge", "walkthruism"]) {
+    assert.match(css, new RegExp(`site-shell--${product}\\s*\\{[\\s\\S]*?--font-sans:`));
+  }
+  assert.match(css, /site-shell--main[\\s\\S]*?--font-serif:/);
+  assert.match(css, /site-shell--help[\\s\\S]*?--font-serif:/);
+  assert.match(css, /site-shell--botforge[\\s\\S]*?--font-mono:/);
+  assert.match(css, /site-shell--walkthruism[\\s\\S]*?--font-serif:/);
+});
+
+test("product typography loads after the shared art direction layer", () => {
+  const shell = read("src/components/layout/site-shell.tsx");
+  assert.ok(shell.indexOf('import "@/styles/product-type.css"') > shell.indexOf('import "@/styles/art-direction.css"'));
+});
