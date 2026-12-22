@@ -100,3 +100,22 @@ test("shared product styles contain no gradient, glow blur, or glass header trea
   const clean = read("src/styles/clean-archive.css");
   assert.ok(!clean.includes("border-radius: 999px"));
 });
+
+
+test("all four products inherit the same ink, paper and stone color system", () => {
+  const css = read("src/styles/product-type.css");
+  for (const value of ["#0c0d0c", "#141513", "#f0eee8", "#8f8d85", "#c8ccd4"]) {
+    assert.ok(css.includes(value), value);
+  }
+  for (const product of ["main", "help", "botforge", "walkthruism"]) {
+    assert.match(css, new RegExp(`\\.site-shell--${product}\\s*\\{[\\s\\S]*?--font-sans:`));
+  }
+  assert.doesNotMatch(css, /radial-gradient\\s*\\(|backdrop-filter:\\s*blur/);
+});
+
+test("the shared shell has no decorative left rail, floating shadow or reveal motion", () => {
+  const css = read("src/styles/product-type.css");
+  assert.match(css, /border-left-color:\s*var\\(--border\\)\\s*!important/);
+  assert.match(css, /box-shadow:\s*none\\s*!important/);
+  assert.match(css, /\.stagger-in[\\s\\S]*?animation:\s*none\\s*!important/);
+});
