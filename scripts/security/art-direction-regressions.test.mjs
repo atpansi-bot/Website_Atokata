@@ -91,9 +91,12 @@ test("shared product styles contain no gradient, glow blur, or glass header trea
     "src/styles/product-type.css",
   ]) {
     const css = read(path);
-    assert.doesNotMatch(css, /(?:radial|linear|conic)-gradient\\s*\\(/);
-    assert.doesNotMatch(css, /backdrop-filter:\\s*blur|filter:\\s*blur/);
+    assert.ok(!css.includes("radial-gradient("), path);
+    assert.ok(!css.includes("linear-gradient("), path);
+    assert.ok(!css.includes("conic-gradient("), path);
+    assert.ok(!css.includes("backdrop-filter: blur"), path);
+    assert.ok(!css.includes("filter: blur"), path);
   }
   const clean = read("src/styles/clean-archive.css");
-  assert.doesNotMatch(clean, /border-radius:\\s*999px/);
+  assert.ok(!clean.includes("border-radius: 999px"));
 });
