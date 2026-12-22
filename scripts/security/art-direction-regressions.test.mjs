@@ -81,3 +81,19 @@ test("product typography loads after the shared art direction layer", () => {
   const shell = read("src/components/layout/site-shell.tsx");
   assert.ok(shell.indexOf('import "@/styles/product-type.css"') > shell.indexOf('import "@/styles/art-direction.css"'));
 });
+
+
+test("shared product styles contain no gradient, glow blur, or glass header treatment", () => {
+  for (const path of [
+    "src/styles.css",
+    "src/styles/clean-archive.css",
+    "src/styles/monochrome-refresh.css",
+    "src/styles/product-type.css",
+  ]) {
+    const css = read(path);
+    assert.doesNotMatch(css, /(?:radial|linear|conic)-gradient\\s*\\(/);
+    assert.doesNotMatch(css, /backdrop-filter:\\s*blur|filter:\\s*blur/);
+  }
+  const clean = read("src/styles/clean-archive.css");
+  assert.doesNotMatch(clean, /border-radius:\\s*999px/);
+});

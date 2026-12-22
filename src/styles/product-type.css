@@ -26,3 +26,79 @@
   opacity: 1 !important;
   transform: none !important;
 }
+
+
+/* Flat, solid surfaces across every product route. */
+.site-shell,
+.site-shell--main,
+.site-shell--help,
+.site-shell--botforge,
+.site-shell--walkthruism {
+  background-image: none !important;
+}
+
+.site-shell::before,
+.site-shell::after,
+.site-shell--main::before,
+.site-shell--main::after,
+.site-shell--help::before,
+.site-shell--help::after,
+.site-shell--botforge::before,
+.site-shell--botforge::after,
+.site-shell--walkthruism::before,
+.site-shell--walkthruism::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+.site-shell .site-header,
+.site-shell--help .site-header {
+  background: var(--color-background, var(--background)) !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.site-shell .site-main [class*="rounded-"] {
+  border-radius: 2px !important;
+}
+
+.site-shell .site-main [class*="shadow-"] {
+  box-shadow: none !important;
+}
+
+.site-shell .site-main [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.site-shell .site-main .rounded-xl.border.border-border.bg-card,
+.site-shell .site-main .rounded-xl.border.border-border.bg-background,
+.site-shell .site-main .rounded-lg.border.border-border.bg-card,
+.site-shell .site-main .rounded-lg.border.border-border.bg-background {
+  background: var(--color-card, var(--card)) !important;
+  background-image: none !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.site-shell .site-main > header,
+.site-shell--main .site-main > section:first-child,
+.site-shell--help .site-main > header,
+.site-shell--botforge .site-main > header,
+.site-shell--walkthruism .site-main > header {
+  background: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.site-shell--walkthruism .site-main > section[aria-labelledby="highlights-heading"] li,
+.botforge-workbench,
+.botforge-output {
+  background: var(--color-card) !important;
+  background-image: none !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
