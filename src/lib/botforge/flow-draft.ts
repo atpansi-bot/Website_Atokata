@@ -20,7 +20,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /** Keep bounded in-progress drafts; execution validation stays in flow-compiler. */
-function normalizeDraft(value: unknown, version: 1 | 2): FlowDraft | null {
+function normalizeDraft(value: unknown): FlowDraft | null {
   if (!isRecord(value) || !isRecord(value.flow)) return null;
   const { name, keyword, reply } = value.flow;
   const { sampleMessage } = value;
@@ -66,14 +66,14 @@ export function parseFlowDraft(raw: string | null): FlowDraft | null {
   try {
     const value: unknown = JSON.parse(raw);
     if (!isRecord(value) || (value.version !== 1 && value.version !== 2)) return null;
-    return normalizeDraft(value, value.version);
+    return normalizeDraft(value);
   } catch {
     return null;
   }
 }
 
 export function serializeFlowDraft(draft: FlowDraft): string {
-  const normalized = normalizeDraft({ flow: draft.flow, sampleMessage: draft.sampleMessage }, 2);
+  const normalized = normalizeDraft({ flow: draft.flow, sampleMessage: draft.sampleMessage });
   if (!normalized) throw new Error("Cannot save a malformed or oversized BotForge flow draft.");
   return JSON.stringify({ version: 2, flow: normalized.flow, sampleMessage: normalized.sampleMessage });
 }
