@@ -52,8 +52,8 @@ export function GameCard({
             )}
           </div>
           {rating != null && (
-            <span className="text-xs font-semibold text-foreground shrink-0 tabular-nums">
-              Rating {rating}
+            <span className="font-mono text-xs font-semibold text-foreground shrink-0 tabular-nums">
+              ★ {rating}
             </span>
           )}
         </div>

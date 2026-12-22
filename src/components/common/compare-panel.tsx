@@ -39,9 +39,6 @@ export function ComparePanel({
         {/* Entity A */}
         <div className="rounded-sm border border-primary/40 bg-card p-5 shadow-none text-left flex flex-col justify-between">
           <div>
-            <div className="text-[11px] font-mono  text-primary font-bold">
-              Entitas A
-            </div>
             <h3 className="mt-1 font-serif text-xl sm:text-2xl font-bold text-foreground">
               {entityA.href ? (
                 <Link to={entityA.href as any} className="hover:text-primary transition-colors">
@@ -65,9 +62,6 @@ export function ComparePanel({
         {/* Entity B */}
         <div className="rounded-sm border border-border/80 bg-card p-5 shadow-none text-left flex flex-col justify-between">
           <div>
-            <div className="text-[11px] font-mono  text-muted-foreground font-bold">
-              Entitas B
-            </div>
             <h3 className="mt-1 font-serif text-xl sm:text-2xl font-bold text-foreground">
               {entityB.href ? (
                 <Link to={entityB.href as any} className="hover:text-primary transition-colors">
