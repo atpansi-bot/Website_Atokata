@@ -35,7 +35,7 @@
 .bf-flow__draft-status {
   margin: 0;
   color: var(--color-muted-foreground);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   line-height: 1.5;
 }
 .bf-flow__draft-bar button {
@@ -60,9 +60,9 @@
   grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr);
   align-items: center;
   gap: 0.5rem;
-  padding: 1rem;
-  border: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-card) 78%, transparent);
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 .bf-flow-node {
   min-width: 0;
@@ -73,22 +73,15 @@
   gap: 0.55rem;
   padding: 0.85rem 0.9rem;
   border: 1px solid var(--color-border);
-  border-left: 3px solid #8b9a8f;
-  background: var(--color-background);
-}
-.bf-flow-node--condition {
-  border-left-color: #b59a6a;
-}
-.bf-flow-node--action {
-  border-left-color: var(--color-primary);
+  background: var(--color-card);
 }
 .bf-flow-node > span,
 .bf-flow__simulator-head {
   color: var(--color-muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 0.54rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0;
 }
 .bf-flow-node strong {
   overflow-wrap: anywhere;
@@ -170,7 +163,7 @@
   gap: 0.8rem;
   padding: 1.1rem;
   border-left: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-card) 60%, transparent);
+  background: var(--color-card);
 }
 .bf-flow__simulator-head {
   display: flex;
@@ -243,11 +236,11 @@
 }
 .bf-flow__result.is-match {
   border-style: solid;
-  border-left: 3px solid #8b9a8f;
+  border-color: var(--color-ok);
 }
 .bf-flow__result.is-no-match {
   border-style: solid;
-  border-left: 3px solid #b59a6a;
+  border-color: var(--color-warn);
 }
 .bf-flow__export {
   display: flex;
@@ -313,14 +306,15 @@
 }
 .bf-flow__preset-heading > span {
   color: var(--color-muted-foreground);
-  font-family: var(--font-mono);
-  font-size: .58rem;
-  letter-spacing: .1em;
+  font-family: var(--font-sans);
+  font-size: .72rem;
+  font-weight: 650;
+  letter-spacing: 0;
 }
 .bf-flow__preset-heading p {
   margin: 0;
   color: var(--color-muted-foreground);
-  font-size: .66rem;
+  font-size: .7rem;
 }
 .bf-flow__preset {
   display: grid;
@@ -333,11 +327,6 @@
   background: transparent;
   color: var(--color-foreground);
   text-align: left;
-}
-.bf-flow__preset > span {
-  color: var(--color-muted-foreground);
-  font-family: var(--font-mono);
-  font-size: .55rem;
 }
 .bf-flow__preset strong {
   font-size: .85rem;

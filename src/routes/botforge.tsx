@@ -44,7 +44,7 @@ function BotforgeSite() {
     <SiteShell variant="botforge">
       <div className="bf-site">
         <div className="bf-masthead">
-          <span>BotForge / Discord tools</span>
+          <span>Discord tools</span>
           <span>{isId ? "Berjalan lokal di browser" : "Runs locally in your browser"}</span>
         </div>
 
@@ -128,11 +128,11 @@ function BotforgeSite() {
           </div>
           <div className="bf-record__notes">
             <span>{isId ? "Catatan arsitektur" : "Architecture notes"}</span>
-            <ol>
-              {project.displayArchitectureNotes.map((note, index) => (
-                <li key={index}><b>{String(index + 1).padStart(2, "0")}</b><p>{note}</p></li>
+            <ul>
+              {project.displayArchitectureNotes.map((note) => (
+                <li key={note}><p>{note}</p></li>
               ))}
-            </ol>
+            </ul>
           </div>
         </section>
       </div>
@@ -303,7 +303,7 @@ function BotforgeWorkbench({ lang }: { lang: string }) {
     <section className="botforge-workbench" aria-labelledby="botforge-workbench-title">
       <div className="botforge-workbench__top">
         <div>
-          <p className="botforge-workbench__eyebrow">{isId ? "BOTFORGE / ALAT 01—02" : "BOTFORGE / TOOLS 01—02"}</p>
+          <p className="botforge-workbench__eyebrow">{isId ? "Izin dan embed" : "Permissions and embeds"}</p>
           <h3 id="botforge-workbench-title" className="botforge-workbench__title">
             {isId ? "Pilih alat yang akan digunakan" : "Choose a utility"}
           </h3>
