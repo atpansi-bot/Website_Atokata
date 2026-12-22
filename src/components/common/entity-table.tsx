@@ -37,7 +37,7 @@ export function EntityTable<T>({
   className = "",
 }: EntityTableProps<T>) {
   return (
-    <div className={`w-full overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[var(--shadow-border)] ${className}`}>
+    <div className={`w-full overflow-hidden rounded-sm border border-border/80 bg-card shadow-[var(--shadow-border)] ${className}`}>
       <div className="w-full overflow-x-auto -webkit-overflow-scrolling-touch">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
@@ -59,7 +59,7 @@ export function EntityTable<T>({
                           : "descending"
                         : undefined
                     }
-                    className={`px-4 py-3.5 ${alignClass} font-semibold uppercase tracking-wider text-[11px]`}
+                    className={`px-4 py-3.5 ${alignClass} font-semibold text-xs`}
                   >
                     {col.sortable && onSort ? (
                       <button

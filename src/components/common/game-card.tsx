@@ -33,20 +33,20 @@ export function GameCard({
   summary,
   className = "",
 }: GameCardProps) {
-  const author = developer || studio || "Independent";
+  const author = developer || studio || publisher;
 
   return (
     <article
-      className={`group rounded-2xl border border-border/70 bg-card p-5 shadow-[var(--shadow-border)] transition-all hover:border-primary/50 hover:shadow-sm flex flex-col justify-between ${className}`}
+      className={`group border border-border bg-card p-5 transition-colors hover:border-primary/40 flex flex-col justify-between ${className}`}
     >
       <div>
         {/* Kicker & Rating */}
         <div className="flex items-baseline justify-between text-xs text-muted-foreground">
           <div className="flex items-center gap-1.5 font-medium truncate">
-            <span>{author}</span>
+            {author ? <span>{author}</span> : null}
             {year && (
               <>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true">,</span>
                 <span>{year}</span>
               </>
             )}
@@ -88,7 +88,7 @@ export function GameCard({
           ))}
           {platforms.length > 0 && (
             <>
-              <span aria-hidden="true" className="text-muted-foreground">·</span>
+              <span aria-hidden="true" className="text-muted-foreground">/</span>
               <span className="truncate max-w-[180px]">{platforms.slice(0, 2).join(", ")}</span>
             </>
           )}

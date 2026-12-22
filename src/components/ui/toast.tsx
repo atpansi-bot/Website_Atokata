@@ -119,12 +119,12 @@ export function Toaster() {
           <div
             key={t.id}
             role={isError ? "alert" : "status"}
-            className={`pointer-events-auto flex items-start gap-3 rounded-2xl border-2 p-4 shadow-lg transition-all transform duration-200 animate-in fade-in slide-in-from-bottom-5 ${
+            className={`pointer-events-auto flex items-start gap-3 rounded-sm border border-border p-4 shadow-none ${
               isSuccess
-                ? "border-emerald-500/40 bg-card text-card-foreground shadow-emerald-500/10"
+                ? "border-border bg-card text-card-foreground"
                 : isError
-                  ? "border-destructive/40 bg-card text-card-foreground shadow-destructive/10"
-                  : "border-primary/40 bg-card text-card-foreground shadow-primary/10"
+                  ? "border-border bg-card text-card-foreground"
+                  : "border-border bg-card text-card-foreground"
             }`}
           >
             <div className="mt-0.5 shrink-0">
@@ -149,7 +149,7 @@ export function Toaster() {
             <button
               type="button"
               onClick={() => dismiss(t.id)}
-              className="shrink-0 rounded-lg p-1 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+              className="shrink-0 rounded-sm p-1 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
               aria-label="Tutup notifikasi"
             >
               <X className="size-4" />
