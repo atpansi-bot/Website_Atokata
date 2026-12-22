@@ -1,50 +1,6 @@
 /* Walkthruism: editorial game index with database-grade navigation. */
 .site-shell--walkthruism {
-  --color-background: #111817;
-  --color-foreground: #edf0e9;
-  --color-card: #18211e;
-  --color-card-foreground: #edf0e9;
-  --color-popover: #18211e;
-  --color-popover-foreground: #edf0e9;
-  --color-primary: #d28a57;
-  --color-primary-foreground: #21160f;
-  --color-secondary: #202b26;
-  --color-secondary-foreground: #e5e9df;
-  --color-muted: #1c2622;
-  --color-muted-foreground: #a9b2a7;
-  --color-accent: #2d352e;
-  --color-accent-foreground: #eed9c7;
-  --color-border: #39443b;
-  --color-input: #536054;
-  --color-ring: #e4a16e;
-  --color-ok: #8cc69c;
-  --color-warn: #d9ae70;
-  --color-paper: #111817;
-  --color-ink: #edf0e9;
   background: var(--color-background);
-}
-:root[data-theme="light"] .site-shell--walkthruism {
-  --color-background: #f3f2ec;
-  --color-foreground: #242b27;
-  --color-card: #fbfaf6;
-  --color-card-foreground: #242b27;
-  --color-popover: #fbfaf6;
-  --color-popover-foreground: #242b27;
-  --color-primary: #a65c36;
-  --color-primary-foreground: #fffaf5;
-  --color-secondary: #eae8df;
-  --color-secondary-foreground: #343a32;
-  --color-muted: #e8e8df;
-  --color-muted-foreground: #626d63;
-  --color-accent: #efe4d8;
-  --color-accent-foreground: #70452e;
-  --color-border: #d7d8cd;
-  --color-input: #bfc5b8;
-  --color-ring: #a65c36;
-  --color-ok: #28744c;
-  --color-warn: #98601e;
-  --color-paper: #f3f2ec;
-  --color-ink: #242b27;
 }
 .site-shell--walkthruism::before,
 .site-shell--walkthruism::after { display: none !important; content: none !important; }

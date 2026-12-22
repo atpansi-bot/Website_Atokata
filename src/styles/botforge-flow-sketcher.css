@@ -122,6 +122,7 @@
   font-weight: 650;
 }
 .bf-flow__field input,
+.bf-flow__field select,
 .bf-flow__field textarea {
   width: 100%;
   min-width: 0;
@@ -136,9 +137,14 @@
   resize: vertical;
 }
 .bf-flow__field input:focus-visible,
+.bf-flow__field select:focus-visible,
 .bf-flow__field textarea:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+.bf-flow__field select {
+  appearance: auto;
+  min-height: 38px;
 }
 .bf-flow__field [aria-invalid="true"] {
   border-color: #bd7265;
@@ -151,6 +157,26 @@
   font-size: 0.6rem;
   font-weight: 500;
 }
+.bf-flow__adapter-note {
+  grid-column: 1 / -1;
+  padding: .8rem .9rem;
+  border-left: 2px solid var(--color-border);
+  background: var(--color-card);
+}
+.bf-flow__adapter-note strong {
+  display: block;
+  margin-bottom: .3rem;
+  color: var(--color-foreground);
+  font-size: .66rem;
+}
+.bf-flow__adapter-note p,
+.bf-flow__share-status {
+  margin: 0;
+  color: var(--color-muted-foreground);
+  font-size: .64rem;
+  line-height: 1.6;
+}
+.bf-flow__share-status { margin: .65rem 0 0; }
 .bf-flow__hint {
   color: var(--color-muted-foreground);
   font: 0.58rem var(--font-mono);

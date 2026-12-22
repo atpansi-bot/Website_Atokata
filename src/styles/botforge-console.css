@@ -1,50 +1,6 @@
 /* Botforge: a restrained Discord utility workspace. */
 .site-shell--botforge {
-  --color-background: #10161c;
-  --color-foreground: #e9eef2;
-  --color-card: #182129;
-  --color-card-foreground: #e9eef2;
-  --color-popover: #182129;
-  --color-popover-foreground: #e9eef2;
-  --color-primary: #8494f4;
-  --color-primary-foreground: #101528;
-  --color-secondary: #202b35;
-  --color-secondary-foreground: #dce4eb;
-  --color-muted: #202a33;
-  --color-muted-foreground: #a4b0ba;
-  --color-accent: #273447;
-  --color-accent-foreground: #e3e9ff;
-  --color-border: #34424e;
-  --color-input: #4a5a67;
-  --color-ring: #a5b2ff;
-  --color-ok: #83c9a4;
-  --color-warn: #d5ad70;
-  --color-paper: #10161c;
-  --color-ink: #e9eef2;
   background: var(--color-background);
-}
-:root[data-theme="light"] .site-shell--botforge {
-  --color-background: #f2f5f8;
-  --color-foreground: #202a33;
-  --color-card: #ffffff;
-  --color-card-foreground: #202a33;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #202a33;
-  --color-primary: #4d5fd5;
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #e9eef3;
-  --color-secondary-foreground: #283640;
-  --color-muted: #eaf0f4;
-  --color-muted-foreground: #586a77;
-  --color-accent: #e3e9f7;
-  --color-accent-foreground: #34448c;
-  --color-border: #d5dee5;
-  --color-input: #bdcad4;
-  --color-ring: #4d5fd5;
-  --color-ok: #28744c;
-  --color-warn: #9a641a;
-  --color-paper: #f2f5f8;
-  --color-ink: #202a33;
 }
 .site-shell--botforge::before,
 .site-shell--botforge::after {

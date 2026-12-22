@@ -14,9 +14,9 @@ const rawProject = getProject("botforge")!;
 export const Route = createFileRoute("/botforge")({
   head: () => ({
     ...pageHead({
-      title: "Botforge · Discord tools",
+      title: "BotForge · Multi-platform bot workbench",
       description:
-        "Browser-based Discord tools for embeds, permission planning, and simulation-only message-flow sketches.",
+        "A local-first bot workbench for designing message flows, simulating adapters, and exporting platform-neutral IR and TypeScript.",
       path: "/botforge",
       type: "website",
     }),
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/botforge")({
         children: JSON.stringify(
           createProjectJsonLd({
             ...rawProject,
-            description: "Browser-based Discord tools for embeds, permission planning, and simulation-only message-flow sketches.",
+            description: "A local-first bot workbench for designing message flows, simulating adapters, and exporting platform-neutral IR and TypeScript.",
           }),
         ),
       },
@@ -44,20 +44,20 @@ function BotforgeSite() {
     <SiteShell variant="botforge">
       <div className="bf-site">
         <div className="bf-masthead">
-          <span>Discord tools</span>
+          <span>{isId ? "Desain bot dan ekspor" : "Bot design and export"}</span>
           <span>{isId ? "Berjalan lokal di browser" : "Runs locally in your browser"}</span>
         </div>
 
         <section className="bf-hero" aria-labelledby="botforge-title">
           <div className="bf-hero__copy">
-            <p className="bf-eyebrow">{isId ? "Alat untuk pengelola server" : "Tools for server administrators"}</p>
+            <p className="bf-eyebrow">{isId ? "Perancang bot lintas platform" : "Multi-platform bot workbench"}</p>
             <h1 id="botforge-title">
-              {isId ? <>Rancang pesan.<br /><em>Periksa izin.</em></> : <>Build messages.<br /><em>Check permissions.</em></>}
+              {isId ? <>Rancang alur.<br /><em>Kendalikan runtime.</em></> : <>Design the flow.<br /><em>Own the runtime.</em></>}
             </h1>
             <p className="bf-hero__description">
               {isId
-                ? "Buat embed Discord, hitung permission, dan uji contoh alur sebelum menerapkannya ke server. Input alat saat ini diproses di browser; Flow Sketcher menghasilkan kode awal, bukan bot yang berjalan."
-                : "Compose Discord embeds, calculate permissions, and test example flows before using them on a server. Tool inputs stay in your browser; Flow Sketcher exports starter code rather than a running bot."}
+                ? "Rancang alur pesan untuk Discord, Telegram, dan WhatsApp Cloud API resmi. Simulasikan secara lokal lalu ekspor IR netral-platform atau TypeScript untuk runtime milik Anda. BotForge tidak menyimpan token dan tidak menjalankan bot untuk Anda."
+                : "Design message flows for Discord, Telegram, and the official WhatsApp Cloud API. Simulate locally, then export platform-neutral IR or TypeScript for a runtime you control. BotForge stores no tokens and does not run bots for you."}
             </p>
             <a href="#toolbox" className="bf-text-link">
               {isId ? "Buka alat" : "Open the tools"} <span aria-hidden="true">↓</span>
@@ -81,7 +81,7 @@ function BotforgeSite() {
             </a>
             <a href="#flow-sketcher">
               <strong>Flow Sketcher</strong>
-              <span>{isId ? "Simulasikan pemicu sederhana dan ekspor kode awal." : "Simulate simple triggers and export starter code."}</span>
+              <span>{isId ? "Uji adapter secara lokal, ekspor IR netral-platform atau TypeScript." : "Simulate adapters locally and export neutral IR or TypeScript."}</span>
             </a>
           </aside>
         </section>
@@ -92,7 +92,7 @@ function BotforgeSite() {
               <p className="bf-eyebrow">{isId ? "Alat interaktif" : "Interactive tools"}</p>
               <h2 id="bf-workbench-heading">{isId ? "Workspace" : "Workbench"}</h2>
             </div>
-            <p>{isId ? "Kedua alat berjalan di sisi klien. Tidak ada data yang dikirim ke layanan Botforge." : "Both utilities run client-side. No inputs are sent to a Botforge service."}</p>
+            <p>{isId ? "Kalkulator izin dan embed tetap khusus Discord. Flow Sketcher mengekspor IR netral-platform; semua perubahan berlangsung di browser." : "The permission calculator and embed composer remain Discord-specific. Flow Sketcher exports neutral IR; all edits stay in your browser."}</p>
           </div>
           <BotforgeWorkbench lang={lang} />
         </section>
@@ -104,8 +104,8 @@ function BotforgeSite() {
             
             <h2 id="bf-principles-heading">{isId ? "Periksa sebelum diterapkan." : "Review before applying."}</h2>
             <p>{isId
-              ? "Botforge membantu menyiapkan konfigurasi. Keputusan akhir tetap berada pada pengelola server sebelum perubahan diterapkan."
-              : "Botforge helps prepare configuration. Server owners remain responsible for reviewing and applying any changes."}</p>
+              ? "BotForge menyiapkan spesifikasi dan kode awal. Pemilik runtime bertanggung jawab meninjau serta menguji adapter sebelum deployment."
+              : "BotForge prepares specifications and starter code. Runtime owners remain responsible for reviewing and testing adapters before deployment."}</p>
           </div>
           <div className="bf-principles__list">
             <article><div><h3>{isId ? "Periksa cakupan izin" : "Review permission scope"}</h3><p>{isId ? "Gunakan izin minimum yang diperlukan. Administrator sengaja tidak dipilih sebagai preset." : "Prefer the least privilege needed. Administrator is deliberately excluded from presets."}</p></div></article>
@@ -119,11 +119,11 @@ function BotforgeSite() {
             
             <h2 id="bf-record-heading">{isId ? "Implementasi saat ini." : "Current implementation."}</h2>
             <p>{isId
-              ? "Botforge masih eksperimental. Belum ada bot produksi, statistik penggunaan, atau uptime publik yang diklaim. Implementasi yang dapat diperiksa saat ini adalah normalizer payload teks berbasis allowlist."
-              : "Botforge remains experimental. No production bot, usage statistics, or public uptime are claimed. The currently inspectable implementation is an allowlisted text-payload normalizer."}</p>
+              ? "BotForge masih eksperimental. Belum ada runtime bot produksi, statistik penggunaan, atau uptime publik yang diklaim. Implementasi saat ini mencakup utilitas Discord, normalizer payload, Flow IR v2 lintas-platform, simulasi lokal, dan ekspor starter TypeScript."
+              : "BotForge remains experimental. No production bot runtime, usage statistics, or public uptime are claimed. The current implementation includes Discord utilities, payload normalization, cross-platform Flow IR v2, local simulation, and TypeScript starter export."}</p>
             <div className="bf-record__links">
-              <a href="https://github.com/atpansi-bot/Website_Atokata/blob/main/src/lib/botforge/payload-sanitizer.ts" target="_blank" rel="noopener noreferrer">{isId ? "Lihat implementasi" : "Inspect implementation"}</a>
-              <a href="https://github.com/atpansi-bot/Website_Atokata/blob/main/scripts/security/botforge-payload-sanitizer.test.mjs" target="_blank" rel="noopener noreferrer">{isId ? "Lihat pengujian" : "Inspect tests"}</a>
+              <a href="https://github.com/atpansi-bot/Website_Atokata/blob/main/src/lib/botforge/flow-compiler.ts" target="_blank" rel="noopener noreferrer">{isId ? "Lihat implementasi" : "Inspect implementation"}</a>
+              <a href="https://github.com/atpansi-bot/Website_Atokata/blob/main/scripts/security/botforge-tabs.test.mjs" target="_blank" rel="noopener noreferrer">{isId ? "Lihat pengujian" : "Inspect tests"}</a>
             </div>
           </div>
           <div className="bf-record__notes">

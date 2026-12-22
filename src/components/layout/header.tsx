@@ -19,7 +19,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
   const brand = variant === "walkthruism"
     ? { label: "Walkthruism", to: "/walkthruism", aria: copy.brand.walkthruism.aria }
     : variant === "botforge"
-      ? { label: "Botforge", to: "/botforge", aria: copy.brand.botforge.aria }
+      ? { label: "BotForge", to: "/botforge", aria: copy.brand.botforge.aria }
       : variant === "help"
         ? { label: "Atokata", to: "/help", aria: copy.brand.help.aria }
         : { label: siteConfig.name, to: "/", aria: copy.brand.main.aria };

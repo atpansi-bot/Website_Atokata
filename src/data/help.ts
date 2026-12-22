@@ -110,15 +110,17 @@ export const helpArticles: HelpArticle[] = [
     title: "Botforge",
     titleEn: "Botforge",
     category: "proyek",
-    summary: "Ruang kerja untuk bot komunitas berfokus tunggal.",
-    summaryEn: "A quiet workshop for small single-purpose bots.",
+    summary: "Perancang alur pesan lintas platform dengan ekspor yang dapat dimiliki pengguna.",
+    summaryEn: "A local-first, multi-platform message-flow workbench with portable exports.",
     body: [
-      "Botforge tersedia di botforge.atokata.my.id dan di /botforge.",
-      "Tidak ada daftar bot fiktif. Modul hanya dicantumkan setelah melewati tahap uji yang stabil.",
+      "BotForge tersedia di botforge.atokata.my.id dan di /botforge.",
+      "Flow Sketcher mendukung simulasi lokal dan ekspor IR netral-platform serta TypeScript. Draf disimpan pada perangkat; tautan berbagi terenkripsi opsional tidak mengirim kunci ke server.",
+      "Adapter yang tersedia adalah Discord, Telegram Bot API resmi, dan WhatsApp Cloud API resmi. Editor belum menghubungkan akun atau menjalankan bot; token dan rahasia harus berada di runtime milik pengguna.",
     ],
     bodyEn: [
-      "Botforge lives at botforge.atokata.my.id and /botforge.",
-      "No placeholder bots are invented—modules appear in the public list only once tested and stable.",
+      "BotForge lives at botforge.atokata.my.id and /botforge.",
+      "Flow Sketcher supports local simulation and platform-neutral IR and TypeScript exports. Drafts stay on the device; optional encrypted share links keep the key out of server requests.",
+      "Available adapters are Discord, the official Telegram Bot API, and the official WhatsApp Cloud API. The editor does not connect accounts or run bots; tokens and secrets belong in a runtime you control.",
     ],
   },
   {
@@ -233,13 +235,13 @@ export const helpArticles: HelpArticle[] = [
     summary: "Membedakan dokumentasi eksperimen, prototipe yang diuji, dan bot produksi yang benar-benar dirilis.",
     summaryEn: "Distinguish experiment notes, tested prototypes, and bots that have actually been released.",
     body: [
-      "Botforge saat ini berada pada tahap eksperimental. Halaman proyek mencatat arah arsitektur dan utilitas yang sedang dikerjakan.",
+      "BotForge saat ini masih eksperimental. Flow Sketcher dapat merancang draf lokal untuk Discord, Telegram, dan WhatsApp Cloud API resmi, lalu mengekspor Flow IR netral-platform serta TypeScript.",
       "Entri berlabel eksperimen atau prototipe bukan layanan bot publik dan tidak menjamin uptime, dukungan, atau integrasi pihak ketiga.",
       "Bot hanya boleh diberi status Released setelah tersedia paket atau repository rilis, instruksi instalasi yang dapat diikuti, versi yang dapat diverifikasi, dan catatan perubahan.",
       "Gunakan halaman proyek untuk melihat status terbaru. Jangan mengirim token bot, webhook secret, atau credential ke formulir dukungan."
     ],
     bodyEn: [
-      "Botforge is currently experimental. Its project page documents architecture decisions and utilities under development.",
+      "BotForge is currently experimental. The editor can design local message-flow drafts for Discord, Telegram, and the official WhatsApp Cloud API, then export neutral Flow IR and TypeScript.",
       "An entry labeled experiment or prototype is not a public bot service and does not imply uptime, support, or a third-party integration.",
       "A bot should only be marked Released when a release package or repository, usable installation instructions, a verifiable version, and release notes are available.",
       "Use the project page for the current status. Never submit bot tokens, webhook secrets, or credentials through the support form."

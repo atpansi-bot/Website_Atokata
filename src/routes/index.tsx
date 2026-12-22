@@ -78,8 +78,8 @@ function Home() {
               <span className="clean-card-action">{isId ? "Jelajahi" : "Explore"} </span>
             </a>
             <a className="content-carousel__item clean-project-card clean-project-card--bot" href={botforge.subdomain}>
-              <h3>Botforge</h3>
-              <p>{isId ? "Alat Discord untuk komunitas." : "Discord tools for communities."}</p>
+              <h3>BotForge</h3>
+              <p>{isId ? "Perancang alur bot lintas platform." : "Multi-platform bot flow design and portable exports."}</p>
               <span className="clean-card-action">{isId ? "Buka workspace" : "Open workspace"} </span>
             </a>
           </ContentCarousel>

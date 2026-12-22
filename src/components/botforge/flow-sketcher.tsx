@@ -3,19 +3,22 @@ import { useEffect, useMemo, useState } from "react";
 import { ContentCarousel } from "@/components/common/content-carousel";
 import { ArrowRight, Download, Play } from "lucide-react";
 import {
-  BOTFORGE_FLOW_DRAFT_KEY,
   createDefaultFlowDraft,
   parseFlowDraft,
   serializeFlowDraft,
 } from "@/lib/botforge/flow-draft";
 import {
+  BOTFORGE_ADAPTERS,
   createFlowTypeScript,
+  isBotForgeAdapter,
   serializeFlowIR,
   simulateFlow,
   validateFlowSketch,
   type FlowSketchInput,
   type FlowSimulation,
 } from "@/lib/botforge/flow-compiler";
+import { loadFlowDraft, saveFlowDraft, type DraftStorage } from "@/lib/botforge/flow-draft-storage";
+import { decryptFlowShare, encryptFlowShare } from "@/lib/botforge/flow-share";
 
 type Props = { lang: string };
 
@@ -40,6 +43,7 @@ const FLOW_PRESETS: FlowPreset[] = [
     descriptionEn: "Collect context before a moderator follows up.",
     flow: {
       name: "Support handoff",
+      platform: "discord",
       keyword: "!help",
       reply: "Please describe the issue and include the steps that led to it. A moderator can follow up from there.",
     },
@@ -49,27 +53,29 @@ const FLOW_PRESETS: FlowPreset[] = [
     id: "rules",
     titleId: "Pengingat aturan",
     titleEn: "Rules reminder",
-    descriptionId: "Arahkan anggota ke panduan server tanpa mengarang isi kebijakan.",
-    descriptionEn: "Point members to your rules without inventing server policy.",
+    descriptionId: "Gunakan Bot API resmi Telegram dengan token di runtime milik sendiri.",
+    descriptionEn: "Start with the official Telegram Bot API and keep credentials in your own runtime.",
     flow: {
       name: "Rules reminder",
-      keyword: "!rules",
+      platform: "telegram",
+      keyword: "/help",
       reply: "Please read the server guidelines before posting. Ask a moderator if anything is unclear.",
     },
-    sampleMessage: "Where can I find !RULES?",
+    sampleMessage: "Can someone show me /HELP?",
   },
   {
     id: "event",
     titleId: "Info acara",
     titleEn: "Event information",
-    descriptionId: "Arahkan anggota ke kanal pengumuman untuk detail acara terbaru.",
-    descriptionEn: "Direct members to your announcement channel for current event details.",
+    descriptionId: "Contoh alur WhatsApp yang hanya menggunakan Cloud API resmi.",
+    descriptionEn: "A WhatsApp example limited to Meta's official Cloud API.",
     flow: {
       name: "Event information",
-      keyword: "!event",
-      reply: "Please check the #announcements channel for the current event schedule and details.",
+      platform: "whatsapp-cloud-api",
+      keyword: "event",
+      reply: "Please check the latest event details from our official information source.",
     },
-    sampleMessage: "When is the next !EVENT?",
+    sampleMessage: "Could you share the next event details?",
   },
 ];
 
@@ -93,36 +99,47 @@ export function FlowSketcher({ lang }: Props) {
   const [sampleMessage, setSampleMessage] = useState(initialDraft.sampleMessage);
   const [simulation, setSimulation] = useState<FlowSimulation | null>(null);
   const [draftReady, setDraftReady] = useState(false);
-  const [draftStatus, setDraftStatus] = useState<"loading" | "saved" | "unavailable">("loading");
+  const [draftStatus, setDraftStatus] = useState<"loading" | DraftStorage>("loading");
+  const [shareStatus, setShareStatus] = useState<"idle" | "working" | "copied" | "error" | "imported">("idle");
 
   useEffect(() => {
-    try {
-      const restored = parseFlowDraft(window.localStorage.getItem(BOTFORGE_FLOW_DRAFT_KEY));
-      if (restored) {
-        setFlow(restored.flow);
-        setSampleMessage(restored.sampleMessage);
+    let active = true;
+    const restoreDraft = async () => {
+      const sharedFragment = window.location.hash.startsWith("#bfshare=");
+      const shared = sharedFragment ? await decryptFlowShare(window.location.hash) : null;
+      if (!active) return;
+
+      if (shared) {
+        setFlow(shared.flow);
+        setSampleMessage(shared.sampleMessage);
+        setShareStatus("imported");
+        window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+      } else if (sharedFragment) {
+        setShareStatus("error");
       }
-    } catch {
-      setDraftStatus("unavailable");
-    }
-    setDraftReady(true);
+
+      if (!shared) {
+        const stored = await loadFlowDraft();
+        if (!active) return;
+        const restored = parseFlowDraft(stored.raw);
+        if (restored) {
+          setFlow(restored.flow);
+          setSampleMessage(restored.sampleMessage);
+        }
+        setDraftStatus(stored.storage);
+      }
+      setDraftReady(true);
+    };
+    void restoreDraft();
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
     if (!draftReady) return;
-
     const timeout = window.setTimeout(() => {
-      try {
-        window.localStorage.setItem(
-          BOTFORGE_FLOW_DRAFT_KEY,
-          serializeFlowDraft({ flow, sampleMessage }),
-        );
-        setDraftStatus("saved");
-      } catch {
-        setDraftStatus("unavailable");
-      }
+      const serialized = serializeFlowDraft({ flow, sampleMessage });
+      void saveFlowDraft(serialized).then(setDraftStatus);
     }, 250);
-
     return () => window.clearTimeout(timeout);
   }, [draftReady, flow, sampleMessage]);
   const errors = useMemo(() => validateFlowSketch(flow), [flow]);
@@ -164,8 +181,22 @@ export function FlowSketcher({ lang }: Props) {
     downloadText(`${slug}.ts`, createFlowTypeScript(flow), "text/typescript");
   };
 
+  const shareFlow = async () => {
+    setShareStatus("working");
+    try {
+      const fragment = await encryptFlowShare({ flow, sampleMessage });
+      const url = new URL(window.location.href);
+      url.hash = fragment;
+      await navigator.clipboard.writeText(url.toString());
+      setShareStatus("copied");
+    } catch {
+      setShareStatus("error");
+    }
+  };
+
   const message = (key: string) => {
     const labels: Record<string, { id: string; en: string }> = {
+      "unsupported-platform": { id: "Platform belum didukung.", en: "This platform is not supported." },
       required: { id: "Wajib diisi.", en: "This field is required." },
       "too-long": { id: "Terlalu panjang.", en: "This field is too long." },
       "invalid-control-character": {
@@ -188,24 +219,26 @@ export function FlowSketcher({ lang }: Props) {
             {isId ? "Penyusun alur" : "Flow Sketcher"}
           </p>
           <h2 id="bf-flow-title">
-            {isId ? "Uji alur pesan." : "Test a message flow."}
+            {isId ? "Rancang sekali. Ekspor dengan bebas." : "Design once. Export without lock-in."}
           </h2>
         </div>
         <p>
           {isId
-            ? "Susun pemicu, kondisi, dan balasan. Uji dengan pesan contoh, lalu ekspor sebagai JSON atau TypeScript."
-            : "Connect a trigger, a condition, and a reply. Test it with a sample message, then export JSON or TypeScript."}
+            ? "Pilih adapter Discord, Telegram, atau WhatsApp Cloud API resmi. Uji secara lokal, lalu ekspor IR netral-platform atau TypeScript untuk runtime milik Anda."
+            : "Choose Discord, Telegram, or the official WhatsApp Cloud API. Simulate locally, then export platform-neutral IR or TypeScript for a runtime you control."}
         </p>
       </div>
 
       <div className="bf-flow__draft-bar">
         {draftStatus !== "loading" ? (
           <p className="bf-flow__draft-status" role="status" aria-live="polite">
-            {draftStatus === "saved"
-              ? (isId ? "Disimpan otomatis di perangkat ini." : "Autosaved on this device.")
-              : (isId
-                  ? "Penyimpanan lokal tidak tersedia; gunakan ekspor untuk menyimpan salinan."
-                  : "Local storage is unavailable; use export to keep a copy.")}
+            {draftStatus === "indexeddb"
+              ? (isId ? "Draf tersimpan otomatis di IndexedDB." : "Draft autosaved in IndexedDB.")
+              : draftStatus === "localstorage"
+                ? (isId ? "Draf tersimpan di penyimpanan lokal browser." : "Draft saved in browser local storage.")
+                : (isId
+                    ? "Penyimpanan lokal tidak tersedia; ekspor JSON untuk menyimpan salinan."
+                    : "Browser storage is unavailable; export JSON to keep a copy.")}
           </p>
         ) : null}
         <button type="button" onClick={resetDraft}>
@@ -247,7 +280,7 @@ export function FlowSketcher({ lang }: Props) {
         <div className="bf-flow-node">
           <span>Trigger</span>
           <strong>{isId ? "Pesan diterima" : "Message received"}</strong>
-          <small>discord.message.received</small>
+          <small>{flow.platform}</small>
         </div>
         <ArrowRight className="bf-flow__arrow" aria-hidden="true" />
         <div className="bf-flow-node bf-flow-node--condition">
@@ -259,7 +292,7 @@ export function FlowSketcher({ lang }: Props) {
         <div className="bf-flow-node bf-flow-node--action">
           <span>Action</span>
           <strong>{isId ? "Kirim balasan" : "Send reply"}</strong>
-          <small>{isId ? "Hanya saat cocok" : "On match only"}</small>
+          <small>{isId ? "Saat cocok · " : "On match · "}{flow.platform}</small>
         </div>
       </div>
 
@@ -277,6 +310,23 @@ export function FlowSketcher({ lang }: Props) {
             {errors.name ? (
               <small className="bf-flow__error">{message(errors.name)}</small>
             ) : null}
+          </label>
+          <label className="bf-flow__field" htmlFor="bf-flow-platform">
+            <span>{isId ? "Platform / adapter" : "Platform / adapter"}</span>
+            <select
+              id="bf-flow-platform"
+              value={flow.platform}
+              onChange={(event) => {
+                const platform = event.target.value;
+                if (!isBotForgeAdapter(platform)) return;
+                setFlow((current) => ({ ...current, platform }));
+                setSimulation(null);
+              }}
+            >
+              {Object.entries(BOTFORGE_ADAPTERS).map(([value, adapter]) => (
+                <option key={value} value={value}>{adapter.label}</option>
+              ))}
+            </select>
           </label>
           <label className="bf-flow__field" htmlFor="bf-flow-keyword">
             <span>{isId ? "Kata pemicu" : "Match keyword"}</span>
@@ -311,6 +361,10 @@ export function FlowSketcher({ lang }: Props) {
               <small className="bf-flow__error">{message(errors.reply)}</small>
             ) : null}
           </label>
+          <div className="bf-flow__adapter-note" role="note">
+            <strong>{isId ? "Catatan adapter" : "Adapter notes"}</strong>
+            <p>{BOTFORGE_ADAPTERS[flow.platform].notes[isId ? "id" : "en"]}</p>
+          </div>
         </div>
 
         <div className="bf-flow__simulator">
@@ -387,26 +441,34 @@ export function FlowSketcher({ lang }: Props) {
           </span>
         </div>
         <div className="bf-flow__export-actions">
-          <button
-            type="button"
-            onClick={() => exportFlow("json")}
-            disabled={!isValid}
-          >
+          <button type="button" onClick={() => exportFlow("json")} disabled={!isValid}>
             <Download size={14} aria-hidden="true" /> JSON IR
           </button>
-          <button
-            type="button"
-            onClick={() => exportFlow("typescript")}
-            disabled={!isValid}
-          >
+          <button type="button" onClick={() => exportFlow("typescript")} disabled={!isValid}>
             <Download size={14} aria-hidden="true" /> TypeScript
+          </button>
+          <button type="button" onClick={() => void shareFlow()} disabled={!isValid || shareStatus === "working"}>
+            {shareStatus === "working"
+              ? (isId ? "Membuat tautan…" : "Preparing link…")
+              : (isId ? "Salin tautan terenkripsi" : "Copy encrypted link")}
           </button>
         </div>
       </div>
+      {shareStatus !== "idle" ? (
+        <p className="bf-flow__share-status" role="status" aria-live="polite">
+          {shareStatus === "copied"
+            ? (isId ? "Tautan terenkripsi disalin. Siapa pun yang memiliki tautan lengkap dapat membuka draf ini." : "Encrypted link copied. Anyone with the complete link can open this draft.")
+            : shareStatus === "imported"
+              ? (isId ? "Draf terenkripsi berhasil dibuka dan disimpan di browser ini." : "Encrypted draft opened and saved in this browser.")
+              : shareStatus === "working"
+                ? (isId ? "Mengenkripsi draf secara lokal…" : "Encrypting the draft locally…")
+                : (isId ? "Tautan tidak dapat dibuat atau dibuka. Periksa dukungan browser dan coba ekspor JSON." : "The share link could not be created or opened. Check browser support or export JSON instead.")}
+        </p>
+      ) : null}
       <p className="bf-flow__disclaimer">
         {isId
-          ? "Flow ini diuji di browser. Draf disimpan lokal di perangkat ini; tidak ada data yang dikirim ke server dan tidak ada token atau kredensial yang disimpan."
-          : "This flow is browser-only. Its draft stays in this browser; no data is sent to a server and no tokens or credentials are stored."}
+          ? "Draf disimpan di perangkat ini. Tautan memakai AES-GCM; kunci berada di fragmen URL, bukan dikirim ke server. Siapa pun yang memiliki tautan lengkap dapat membacanya. Jangan masukkan token atau kredensial."
+          : "Drafts stay on this device. Share links use AES-GCM; the key stays in the URL fragment and is not sent to the server. Anyone with the complete link can decrypt it. Keep tokens and credentials out of drafts."}
       </p>
     </section>
   );

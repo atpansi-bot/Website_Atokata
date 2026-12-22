@@ -24,8 +24,8 @@ export const subdomains = {
     host: "botforge.atokata.my.id",
     url: "https://botforge.atokata.my.id",
     path: "/botforge",
-    brand: "Botforge",
-    tagline: "Small bots maintained for everyday community tasks.",
+    brand: "BotForge",
+    tagline: "A local-first workbench for portable, multi-platform bot flows.",
   },
   help: {
     host: "help.atokata.my.id",
