@@ -41,17 +41,17 @@ test("validates required fields, limits, and control characters", () => {
 
 test("compiles a portable IR with a visible simulation-only boundary", () => {
   const ir = createFlowIR(validFlow);
-  assert.equal(ir.schemaVersion, "botforge.flow.v1");
+  assert.equal(ir.schemaVersion, "botforge.flow.v2");
+  assert.equal(ir.adapter.id, "discord");
+  assert.equal(ir.adapter.officialApiOnly, true);
   assert.deepEqual(
     ir.nodes.map((node) => node.type),
-    ["discord.message.received", "text.contains", "discord.message.reply"],
+    ["trigger.message.received", "condition.text.contains", "action.message.send"],
   );
   assert.equal(ir.nodes[1].caseSensitive, false);
   assert.equal(ir.execution.mode, "simulation-only");
-  assert.deepEqual(ir.execution.requiredPermissions, [
-    "ViewChannel",
-    "SendMessages",
-  ]);
+  assert.equal(ir.execution.credentialPolicy, "external-runtime-environment");
+  assert.deepEqual(ir.execution.requiredCapabilities, ["message.read", "message.send"]);
   assert.equal("token" in ir, false);
   assert.deepEqual(JSON.parse(serializeFlowIR(validFlow)), ir);
 });
@@ -80,7 +80,7 @@ test("generates safe TypeScript string literals for user-authored content", () =
   assert.ok(source.includes(JSON.stringify(maliciousLooking.keyword)));
   assert.ok(source.includes(JSON.stringify(maliciousLooking.reply)));
   assert.equal(source.includes("\n</script>\n"), false);
-  assert.equal(source.includes("not a deployed Discord bot"), true);
+  assert.equal(source.includes("not a connected bot runtime"), true);
   const compiled = ts.transpileModule(source, { reportDiagnostics: true });
   assert.equal(
     compiled.diagnostics?.some(
