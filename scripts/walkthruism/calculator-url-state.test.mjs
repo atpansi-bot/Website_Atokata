@@ -5,7 +5,7 @@ import {
   encodeDamageCalculatorState,
 } from "../../src/lib/walkthruism/calculator-url-state.ts";
 
-const validState: DamageCalculatorUrlState = {
+const validState = {
   version: 1,
   gameSlug: "genshin-impact",
   engineId: "genshin-like",
