@@ -52,3 +52,51 @@ test("Hub and Help keep the shared monochrome header and footer", () => {
   assert.match(css, /\.site-shell--main \.site-footer\.clean-footer[\s\S]*?background:\s*#0b0b0b\s*!important/);
   assert.match(css, /\.site-shell--help \.site-footer\.clean-footer[\s\S]*?background:\s*#0b0b0b\s*!important/);
 });
+
+
+test("shared page headings do not depend on scroll-reveal or micro-label styling", () => {
+  const header = read("src/components/layout/page-header.tsx");
+  assert.doesNotMatch(header, /stagger-in|font-mono.*tracking-wider/);
+  assert.match(header, /font-serif/);
+});
+
+test("each product family declares its own readable type pairing", () => {
+  const css = read("src/styles/product-type.css");
+  assert.ok(css.includes('--font-sans: "Avenir Next"'));
+  assert.ok(css.includes("--font-sans: Tahoma"));
+  assert.ok(css.includes('--font-sans: "Trebuchet MS"'));
+  assert.ok(css.includes("--font-sans: Verdana"));
+  assert.ok(css.includes('--font-serif: "Palatino Linotype"'));
+  assert.ok(css.includes("--font-mono: Consolas"));
+});
+
+test("game cards and comparison panels do not use decorative score stars or micro-labels", () => {
+  const game = read("src/components/common/game-card.tsx");
+  const compare = read("src/components/common/compare-panel.tsx");
+  assert.doesNotMatch(game, /★/);
+  assert.doesNotMatch(compare, /Entitas A|Entitas B/);
+});
+
+test("product typography loads after the shared art direction layer", () => {
+  const shell = read("src/components/layout/site-shell.tsx");
+  assert.ok(shell.indexOf('import "@/styles/product-type.css"') > shell.indexOf('import "@/styles/art-direction.css"'));
+});
+
+
+test("shared product styles contain no gradient, glow blur, or glass header treatment", () => {
+  for (const path of [
+    "src/styles.css",
+    "src/styles/clean-archive.css",
+    "src/styles/monochrome-refresh.css",
+    "src/styles/product-type.css",
+  ]) {
+    const css = read(path);
+    assert.ok(!css.includes("radial-gradient("), path);
+    assert.ok(!css.includes("linear-gradient("), path);
+    assert.ok(!css.includes("conic-gradient("), path);
+    assert.ok(!css.includes("backdrop-filter: blur"), path);
+    assert.ok(!css.includes("filter: blur"), path);
+  }
+  const clean = read("src/styles/clean-archive.css");
+  assert.ok(!clean.includes("border-radius: 999px"));
+});

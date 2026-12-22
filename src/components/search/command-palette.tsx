@@ -286,9 +286,6 @@ function TargetIcon({ type }: { type: QuickTarget["iconType"] | string }) {
   }
 }
 
-function getBadgeStyle(_category: string) {
-  return "bg-secondary text-muted-foreground border-border";
-}
 
 export function CommandPalette() {
   const isOpen = useUiStore((s) => s.searchOpen);
@@ -398,7 +395,7 @@ export function CommandPalette() {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogContent
-        className="max-w-2xl overflow-hidden p-0 border-2 border-border/80 bg-background shadow-2xl rounded-2xl"
+        className="max-w-2xl overflow-hidden p-0 border border-border/80 bg-background shadow-none rounded-sm"
         aria-describedby="command-palette-desc"
       >
         <DialogTitle className="sr-only">Search</DialogTitle>
@@ -424,7 +421,7 @@ export function CommandPalette() {
               <button
                 type="button"
                 onClick={() => setSearch("")}
-                className="rounded-full p-1 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+                className="rounded-sm p-1 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
                 aria-label={t.common.clear}
               >
                 <X className="size-4" />
@@ -447,9 +444,9 @@ export function CommandPalette() {
                   key={tab.id}
                   type="button"
                   onClick={() => setSelectedFilter(tab.id as FilterCategory)}
-                  className={`rounded-full px-3 py-1 text-xs font-bold transition-colors whitespace-nowrap ${
+                  className={`rounded-sm px-3 py-1 text-xs font-bold transition-colors whitespace-nowrap ${
                     active
-                      ? "bg-primary text-white shadow-2xs"
+                      ? "bg-primary text-white shadow-none"
                       : "bg-card text-muted-foreground hover:bg-secondary hover:text-foreground border border-border/60"
                   }`}
                 >
@@ -469,7 +466,7 @@ export function CommandPalette() {
             {!search && recentSearches.length > 0 ? (
               <Command.Group
                 heading={
-                  <div className="flex items-center justify-between px-2 pb-1.5 pt-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  <div className="flex items-center justify-between px-2 pb-1.5 pt-2 text-[11px] font-bold  text-muted-foreground">
                     <span className="flex items-center gap-1.5">
                       <History className="size-3.5" />
                       {t.common.recentSearches}
@@ -491,7 +488,7 @@ export function CommandPalette() {
                       key={term}
                       type="button"
                       onClick={() => setSearch(term)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card px-3 py-1 text-xs font-semibold text-foreground hover:border-primary/50 hover:bg-secondary transition-all"
+                      className="inline-flex items-center gap-1.5 rounded-sm border border-border/70 bg-card px-3 py-1 text-xs font-semibold text-foreground hover:border-primary/50 hover:bg-secondary transition-colors"
                     >
                       <span>{term}</span>
                       <ArrowRight className="size-3 text-muted-foreground" />
@@ -505,7 +502,7 @@ export function CommandPalette() {
             {filteredQuickTargets.length > 0 ? (
               <Command.Group
                 heading={
-                  <div className="px-2 pb-1.5 pt-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  <div className="px-2 pb-1.5 pt-2 text-[11px] font-bold  text-muted-foreground">
                     {t.common.quickTargets}
                   </div>
                 }
@@ -515,10 +512,10 @@ export function CommandPalette() {
                     key={target.id}
                     value={target.id}
                     onSelect={() => handleNavigate(target.href, target.title)}
-                    className="group flex min-h-12 cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 transition-all aria-selected:bg-secondary data-[selected=true]:bg-secondary hover:bg-secondary"
+                    className="group flex min-h-12 cursor-pointer items-center justify-between rounded-sm px-3 py-2.5 transition-colors aria-selected:bg-secondary data-[selected=true]:bg-secondary hover:bg-secondary"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/80 bg-card shadow-2xs group-aria-selected:border-primary/50">
+                      <div className="flex size-5 shrink-0 items-center justify-center text-muted-foreground">
                         <TargetIcon type={target.iconType} />
                       </div>
                       <div className="min-w-0">
@@ -527,9 +524,7 @@ export function CommandPalette() {
                             {target.title}
                           </span>
                           <span
-                            className={`rounded-full border px-2 py-0.2 text-[9px] font-bold uppercase tracking-wider ${getBadgeStyle(
-                              target.badge,
-                            )}`}
+                            className="text-[10px] font-medium text-muted-foreground"
                           >
                             {target.badge}
                           </span>
@@ -539,7 +534,7 @@ export function CommandPalette() {
                         </p>
                       </div>
                     </div>
-                    <ArrowRight className="size-4 shrink-0 text-muted-foreground/60 transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
+                    <ArrowRight className="size-4 shrink-0 text-muted-foreground/60 transition-transform group-hover:text-primary" />
                   </Command.Item>
                 ))}
               </Command.Group>
@@ -549,7 +544,7 @@ export function CommandPalette() {
             {dynamicSearchResults.length > 0 ? (
               <Command.Group
                 heading={
-                  <div className="px-2 pb-1.5 pt-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                  <div className="px-2 pb-1.5 pt-2 text-[11px] font-bold  text-muted-foreground">
                     {t.common.otherResults} ({dynamicSearchResults.length})
                   </div>
                 }
@@ -559,10 +554,10 @@ export function CommandPalette() {
                     key={hit.id}
                     value={`hit-${hit.id}`}
                     onSelect={() => handleNavigate(hit.href, hit.title)}
-                    className="group flex min-h-12 cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 transition-all aria-selected:bg-secondary data-[selected=true]:bg-secondary hover:bg-secondary"
+                    className="group flex min-h-12 cursor-pointer items-center justify-between rounded-sm px-3 py-2.5 transition-colors aria-selected:bg-secondary data-[selected=true]:bg-secondary hover:bg-secondary"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/80 bg-card shadow-2xs group-aria-selected:border-primary/50">
+                      <div className="flex size-8 shrink-0 items-center justify-center rounded-sm border border-border/80 bg-card shadow-none group-aria-selected:border-primary/50">
                         <TargetIcon type={hit.category} />
                       </div>
                       <div className="min-w-0">
@@ -571,9 +566,7 @@ export function CommandPalette() {
                             {hit.title}
                           </span>
                           <span
-                            className={`rounded-full border px-2 py-0.2 text-[9px] font-bold uppercase tracking-wider ${getBadgeStyle(
-                              hit.category,
-                            )}`}
+                            className="text-[10px] font-medium text-muted-foreground"
                           >
                             {hit.category}
                           </span>
@@ -594,22 +587,22 @@ export function CommandPalette() {
           <div className="flex items-center justify-between border-t-2 border-border/70 bg-card px-4 py-2.5 text-xs text-muted-foreground">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
-                <kbd className="rounded bg-card border border-border px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground shadow-2xs">
+                <kbd className="rounded bg-card border border-border px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground shadow-none">
                   ↑
                 </kbd>
-                <kbd className="rounded bg-card border border-border px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground shadow-2xs">
+                <kbd className="rounded bg-card border border-border px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground shadow-none">
                   ↓
                 </kbd>
                 <span>{t.common.select}</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="rounded bg-card border border-border px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground shadow-2xs">
+                <kbd className="rounded bg-card border border-border px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground shadow-none">
                   ↵
                 </kbd>
                 <span>{t.common.open}</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="rounded bg-card border border-border px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground shadow-2xs">
+                <kbd className="rounded bg-card border border-border px-1.5 py-0.5 font-mono text-[10px] font-bold text-foreground shadow-none">
                   ESC
                 </kbd>
                 <span>{t.common.close}</span>

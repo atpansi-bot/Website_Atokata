@@ -304,9 +304,7 @@
   isolation: isolate;
   min-height: 100dvh;
   overflow-x: clip;
-  background:
-    radial-gradient(ellipse at 50% -20%, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 52%),
-    var(--color-background);
+  background: var(--color-background);
   color: var(--color-foreground);
 }
 
@@ -316,12 +314,11 @@
   inset: 0 0 auto;
   height: min(760px, 86vh);
   pointer-events: none;
-  content: "";
+  content: none;
   opacity: 0.92;
-  background:
-    radial-gradient(ellipse at 8% 8%, color-mix(in srgb, var(--color-primary) 11%, transparent), transparent 42%),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-card) 44%, transparent), transparent 76%);
-}
+  background: none;
+
+  display: none;}
 
 .site-shell--main {
   --color-primary: #f2a28a;
@@ -486,18 +483,14 @@
 }
 
 .site-shell--help::before {
-  background:
-    radial-gradient(ellipse at 88% 7%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 38%),
-    radial-gradient(ellipse at 12% 28%, color-mix(in srgb, #4f8fe8 10%, transparent), transparent 45%),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-card) 70%, transparent), transparent 74%);
-}
+  background: none;
+
+  display: none;}
 
 .site-shell--botforge::before {
-  background:
-    radial-gradient(ellipse at 84% 2%, color-mix(in srgb, var(--color-primary) 19%, transparent), transparent 35%),
-    radial-gradient(ellipse at 8% 24%, color-mix(in srgb, #a3e635 8%, transparent), transparent 35%),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-card) 54%, transparent), transparent 72%);
-}
+  background: none;
+
+  display: none;}
 
 .site-shell--botforge::after {
   position: absolute;
@@ -505,21 +498,18 @@
   inset: 0 0 auto;
   height: 560px;
   pointer-events: none;
-  content: "";
+  content: none;
   opacity: 0.16;
-  background-image:
-    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+  background-image: none;
   background-size: 44px 44px;
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
-}
+  mask-image: none;
+
+  display: none;}
 
 .site-shell--walkthruism::before {
-  background:
-    radial-gradient(ellipse at 90% 3%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 37%),
-    radial-gradient(ellipse at 5% 30%, color-mix(in srgb, #e7bd72 9%, transparent), transparent 36%),
-    linear-gradient(180deg, color-mix(in srgb, var(--color-card) 62%, transparent), transparent 76%);
-}
+  background: none;
+
+  display: none;}
 
 .site-shell > header {
   position: sticky;
@@ -528,7 +518,7 @@
   border-color: color-mix(in srgb, var(--color-border) 82%, transparent);
   background: color-mix(in srgb, var(--color-background) 86%, transparent);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--color-border) 55%, transparent);
-  backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: none;
 }
 
 .site-shell > header > div {
@@ -550,7 +540,7 @@
 }
 
 .site-shell > header button {
-  border-radius: 999px;
+  border-radius: 2px;
 }
 
 .site-shell .site-main {
@@ -579,9 +569,8 @@
 }
 
 .site-shell .site-main .rounded-xl.border.border-border.bg-card {
-  border-radius: 1.25rem;
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--color-card) 96%, white 4%), var(--color-card));
+  border-radius: 2px;
+  background: var(--color-card);
   box-shadow: 0 12px 36px color-mix(in srgb, var(--color-background) 64%, transparent);
 }
 
@@ -631,17 +620,15 @@
   border-color: color-mix(in srgb, var(--color-border) 90%, transparent);
   background: color-mix(in srgb, var(--color-card) 90%, transparent);
   box-shadow: 0 -12px 34px color-mix(in srgb, var(--color-background) 55%, transparent);
-  backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: none;
 }
 
 .site-shell--main .site-main > section:first-child {
   margin-top: 0.25rem;
   padding: clamp(1.25rem, 3.4vw, 3.25rem);
   border: 1px solid color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
-  border-radius: 1.8rem;
-  background:
-    radial-gradient(ellipse at 88% 5%, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 40%),
-    linear-gradient(145deg, color-mix(in srgb, var(--color-card) 86%, transparent), color-mix(in srgb, var(--color-background) 82%, transparent));
+  border-radius: 2px;
+  background: var(--color-card);
   box-shadow: 0 28px 80px color-mix(in srgb, var(--color-background) 42%, transparent);
 }
 
@@ -660,17 +647,15 @@
 }
 
 .site-shell--main .site-main > section:first-child .rounded-xl.border {
-  border-radius: 1.35rem;
+  border-radius: 2px;
 }
 
 .site-shell--help .site-main > header {
   margin-top: 1rem;
   padding: clamp(1.5rem, 4vw, 3rem);
   border: 1px solid color-mix(in srgb, var(--color-primary) 25%, var(--color-border));
-  border-radius: 1.65rem;
-  background:
-    radial-gradient(ellipse at 95% 0%, color-mix(in srgb, var(--color-primary) 15%, transparent), transparent 42%),
-    linear-gradient(140deg, color-mix(in srgb, var(--color-card) 92%, transparent), var(--color-card));
+  border-radius: 2px;
+  background: var(--color-card);
   box-shadow: 0 20px 56px color-mix(in srgb, var(--color-background) 38%, transparent);
 }
 
@@ -684,17 +669,15 @@
 
 .site-shell--help .site-main > div:first-of-type a {
   min-height: 2.65rem;
-  border-radius: 999px;
+  border-radius: 2px;
   padding-inline: 1.1rem;
 }
 
 .site-shell--botforge .site-main > header {
   padding: clamp(1.5rem, 4vw, 3rem);
   border: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
-  border-radius: 1.65rem;
-  background:
-    radial-gradient(ellipse at 90% 8%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 38%),
-    linear-gradient(135deg, color-mix(in srgb, var(--color-card) 92%, transparent), var(--color-card));
+  border-radius: 2px;
+  background: var(--color-card);
   box-shadow: 0 22px 70px color-mix(in srgb, var(--color-background) 50%, transparent);
 }
 
@@ -722,10 +705,8 @@
 .site-shell--walkthruism .site-main > header {
   padding: clamp(1.5rem, 4vw, 3rem);
   border: 1px solid color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
-  border-radius: 1.65rem;
-  background:
-    radial-gradient(ellipse at 92% 2%, color-mix(in srgb, var(--color-primary) 14%, transparent), transparent 38%),
-    linear-gradient(145deg, color-mix(in srgb, var(--color-card) 92%, transparent), var(--color-card));
+  border-radius: 2px;
+  background: var(--color-card);
   box-shadow: 0 22px 70px color-mix(in srgb, var(--color-background) 50%, transparent);
 }
 
@@ -739,8 +720,7 @@
 
 .site-shell--walkthruism .site-main > section[aria-labelledby="highlights-heading"] li {
   min-height: 10rem;
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--color-card) 96%, white 4%), var(--color-card));
+  background: var(--color-card);
 }
 
 .site-shell--walkthruism .site-main details summary {
@@ -752,10 +732,8 @@
   margin-top: 2.75rem;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
-  border-radius: 1.6rem;
-  background:
-    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 42%),
-    var(--color-card);
+  border-radius: 2px;
+  background: var(--color-card);
   box-shadow: 0 24px 72px color-mix(in srgb, var(--color-background) 46%, transparent);
 }
 
@@ -792,7 +770,7 @@
   gap: 0.4rem;
   padding: 0.3rem;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: 2px;
   background: color-mix(in srgb, var(--color-background) 74%, transparent);
 }
 
@@ -802,7 +780,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0 0.95rem;
-  border-radius: 999px;
+  border-radius: 2px;
   color: var(--color-muted-foreground);
   font-size: 0.75rem;
   font-weight: 650;
@@ -894,9 +872,8 @@
   top: 6.5rem;
   padding: 1.2rem;
   border: 1px solid color-mix(in srgb, var(--color-primary) 35%, var(--color-border));
-  border-radius: 1.1rem;
-  background:
-    linear-gradient(145deg, color-mix(in srgb, var(--color-primary) 8%, var(--color-card)), var(--color-card));
+  border-radius: 2px;
+  background: var(--color-card);
 }
 
 .botforge-output__label {
@@ -1128,7 +1105,7 @@
   .site-shell--help .site-main > header,
   .site-shell--botforge .site-main > header,
   .site-shell--walkthruism .site-main > header {
-    border-radius: 1.2rem;
+    border-radius: 2px;
   }
 
   .botforge-tabs {
@@ -1194,10 +1171,7 @@
   --secondary-foreground: #27336e;
   --muted: #e9eafa;
   --muted-foreground: #626985;
-  background:
-    radial-gradient(circle at 2% 18%, rgba(255, 119, 98, 0.09), transparent 25rem),
-    radial-gradient(circle at 96% 42%, rgba(85, 225, 206, 0.12), transparent 28rem),
-    #f5f6fc;
+  background: var(--color-background);
   color: #171a36;
 }
 
@@ -1227,10 +1201,7 @@
   --secondary-foreground: #e6eaff;
   --muted: #202746;
   --muted-foreground: #a5accd;
-  background:
-    radial-gradient(circle at 2% 18%, rgba(255, 119, 98, 0.1), transparent 25rem),
-    radial-gradient(circle at 96% 42%, rgba(85, 225, 206, 0.1), transparent 28rem),
-    #11142a;
+  background: var(--color-background);
   color: #f5f5ff;
 }
 
@@ -1260,10 +1231,7 @@
   --secondary-foreground: #294a92;
   --muted: #eaf0fb;
   --muted-foreground: #64738f;
-  background:
-    radial-gradient(circle at 96% 4%, rgba(50, 101, 233, 0.11), transparent 27rem),
-    radial-gradient(circle at 0% 48%, rgba(91, 221, 207, 0.1), transparent 24rem),
-    #f3f7ff;
+  background: var(--color-background);
   color: #182845;
 }
 
@@ -1293,10 +1261,7 @@
   --secondary-foreground: #e2ecff;
   --muted: #1c304b;
   --muted-foreground: #b0bfd7;
-  background:
-    radial-gradient(circle at 96% 4%, rgba(91, 131, 239, 0.13), transparent 27rem),
-    radial-gradient(circle at 0% 48%, rgba(91, 221, 207, 0.08), transparent 24rem),
-    #101a30;
+  background: var(--color-background);
   color: #f0f5ff;
 }
 
@@ -1324,8 +1289,8 @@
   border-bottom: 1px solid rgba(113, 129, 173, 0.17);
   background: rgba(248, 249, 255, 0.88);
   color: #18203f;
-  backdrop-filter: blur(20px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 :root[data-theme="dark"] .site-header {
@@ -1415,7 +1380,7 @@
   gap: 0.25rem;
   padding: 0.3rem;
   border: 1px solid rgba(113, 129, 173, 0.13);
-  border-radius: 999px;
+  border-radius: 2px;
   background: rgba(230, 234, 249, 0.57);
 }
 
@@ -1430,7 +1395,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.4rem 0.85rem;
-  border-radius: 999px;
+  border-radius: 2px;
   color: #626b8b;
   font-size: 0.75rem;
   font-weight: 750;
@@ -1474,7 +1439,7 @@
   gap: 0.45rem;
   padding: 0 0.75rem;
   border: 1px solid rgba(113, 129, 173, 0.2);
-  border-radius: 999px;
+  border-radius: 2px;
   color: inherit;
   font-size: 0.69rem;
   font-weight: 750;
@@ -1609,10 +1574,7 @@
   overflow: hidden;
   padding: clamp(1.6rem, 4.4vw, 4.3rem);
   border-radius: 32px;
-  background:
-    radial-gradient(circle at 13% 90%, rgba(255, 134, 113, 0.28), transparent 20rem),
-    radial-gradient(circle at 82% 5%, rgba(98, 239, 218, 0.2), transparent 21rem),
-    linear-gradient(128deg, #2736a7 0%, #344ce1 50%, #2630a0 100%);
+  background: var(--color-card);
   color: #ffffff;
   box-shadow: 0 28px 80px rgba(41, 55, 156, 0.23);
 }
@@ -1642,7 +1604,7 @@
   height: 370px;
   border-radius: 50%;
   background: rgba(100, 244, 219, 0.1);
-  filter: blur(2px);
+  filter: none;
 }
 
 .home-hero__copy,
@@ -1717,7 +1679,7 @@
   gap: 0.65rem;
   padding: 0.7rem 1.2rem;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 2px;
   font-size: 0.78rem;
   font-weight: 850;
   text-decoration: none;
@@ -1775,7 +1737,7 @@
 .home-hero__art {
   padding: 0.9rem;
   border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 24px;
+  border-radius: 2px;
   background: #f7f7fc;
   color: #1d2341;
   box-shadow: 0 28px 52px rgba(5, 11, 65, 0.24);
@@ -2026,7 +1988,7 @@
   justify-content: space-between;
   padding: 1.45rem;
   border: 1px solid transparent;
-  border-radius: 20px;
+  border-radius: 2px;
   color: #ffffff;
   text-decoration: none;
   transition: transform 220ms ease, box-shadow 220ms ease;
@@ -2038,16 +2000,16 @@
 }
 
 .home-space-card--01 {
-  background: linear-gradient(140deg, #2639ad, #5068f7);
+  background: var(--color-card);
 }
 
 .home-space-card--02 {
-  background: linear-gradient(145deg, #ef826d, #ffab85);
+  background: var(--color-card);
   color: #42263a;
 }
 
 .home-space-card--03 {
-  background: linear-gradient(140deg, #1d797a, #48c5b2);
+  background: var(--color-card);
   color: #102f3e;
 }
 
@@ -2259,7 +2221,7 @@
   margin-top: clamp(4rem, 8vw, 7rem);
   padding: clamp(2rem, 5vw, 4.5rem);
   border-radius: 26px;
-  background: linear-gradient(115deg, #19265f, #344de0 70%, #4259eb);
+  background: var(--color-card);
   color: #ffffff;
 }
 
@@ -2319,17 +2281,13 @@
   overflow: hidden;
   padding: clamp(1.7rem, 5vw, 4.8rem);
   border-radius: 30px;
-  background:
-    radial-gradient(circle at 90% 15%, rgba(137, 185, 255, 0.24), transparent 20rem),
-    linear-gradient(125deg, #172d64, #2d61d8 68%, #3778e8);
+  background: var(--color-card);
   color: #ffffff;
   box-shadow: 0 28px 70px rgba(35, 85, 180, 0.18);
 }
 
 :root[data-theme="dark"] .help-hero {
-  background:
-    radial-gradient(circle at 90% 15%, rgba(137, 185, 255, 0.2), transparent 20rem),
-    linear-gradient(125deg, #17284c, #234a99 68%, #255da9);
+  background: var(--color-card);
 }
 
 .help-hero__content {
@@ -2526,7 +2484,7 @@
   gap: 0.5rem;
   padding: 0.5rem 0.8rem;
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
+  border-radius: 2px;
   color: #ffffff;
   font-size: 0.7rem;
   font-weight: 750;
@@ -2919,12 +2877,12 @@
   margin-top: 1rem;
   padding: clamp(1.6rem, 4vw, 2.8rem);
   border-radius: 22px;
-  background: linear-gradient(115deg, #c6f8ef, #dfeaff);
+  background: var(--color-card);
   color: #193d4b;
 }
 
 :root[data-theme="dark"] .help-contact-band {
-  background: linear-gradient(115deg, #1b4c4b, #263d69);
+  background: var(--color-card);
   color: #efffff;
 }
 
@@ -2958,7 +2916,7 @@
   align-items: center;
   gap: 0.55rem;
   padding: 0 1.15rem;
-  border-radius: 999px;
+  border-radius: 2px;
   background: #2457d9;
   color: #ffffff;
   font-size: 0.76rem;

@@ -52,9 +52,9 @@ export function Drawer({
   if (!open) return null;
 
   const positionClasses = {
-    bottom: "inset-x-0 bottom-0 max-h-[85vh] rounded-t-3xl border-t animate-in slide-in-from-bottom duration-300",
-    left: "inset-y-0 left-0 w-full max-w-md border-r animate-in slide-in-from-left duration-300",
-    right: "inset-y-0 right-0 w-full max-w-md border-l animate-in slide-in-from-right duration-300",
+    bottom: "inset-x-0 bottom-0 max-h-[85vh] rounded-t-sm border-t",
+    left: "inset-y-0 left-0 w-full max-w-md border-r",
+    right: "inset-y-0 right-0 w-full max-w-md border-l",
   };
 
   return (
@@ -73,9 +73,6 @@ export function Drawer({
         ref={drawerRef}
         className={`relative z-10 flex flex-col bg-background border-border shadow-none overflow-hidden ${positionClasses[position]} ${className}`}
       >
-        {position === "bottom" && (
-          <div className="w-12 h-1.5 bg-muted-foreground/30 rounded-full mx-auto mt-3 shrink-0" aria-hidden="true" />
-        )}
 
         {/* Drawer Header */}
         <div className="flex items-center justify-between border-b border-border/60 px-5 py-4 shrink-0">

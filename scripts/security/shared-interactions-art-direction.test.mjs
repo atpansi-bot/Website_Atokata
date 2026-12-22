@@ -53,3 +53,30 @@ test("shared interaction surfaces are flattened consistently", () => {
   assert.match(css, /\[class\*="shadow-"\][\s\S]*?box-shadow:\s*none\s*!important/);
   assert.match(css, /\[class\*="backdrop-blur"\][\s\S]*?backdrop-filter:\s*none\s*!important/);
 });
+
+
+test("portaled dialogs, search palette, and notifications use restrained surfaces", () => {
+  for (const path of [
+    "src/components/ui/dialog.tsx",
+    "src/components/search/command-palette.tsx",
+    "src/components/ui/toast.tsx",
+    "src/components/common/drawer.tsx",
+  ]) {
+    const source = read(path);
+    assert.doesNotMatch(
+      source,
+      /backdrop-blur|rounded-(?:full|xl|2xl|3xl)|rounded-t-3xl|shadow-(?:lg|xl|2xl)|animate-in|uppercase tracking-wider/,
+    );
+  }
+});
+
+test("shared game cards and comparison tables avoid oversized card styling", () => {
+  for (const path of [
+    "src/components/common/game-card.tsx",
+    "src/components/common/compare-panel.tsx",
+    "src/components/common/entity-table.tsx",
+  ]) {
+    const source = read(path);
+    assert.doesNotMatch(source, /rounded-(?:full|xl|2xl|3xl)|shadow-(?:lg|xl|2xl)|uppercase tracking-wider/);
+  }
+});

@@ -16,10 +16,10 @@ export function DialogContent({
 }: ComponentProps<typeof DialogPrimitive.Content>) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/70 data-[state=open]:animate-in" />
+      <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-ink/70" />
       <DialogPrimitive.Content
         className={cn(
-          "fixed inset-x-3 top-[10%] z-50 mx-auto max-h-[80dvh] w-auto max-w-2xl overflow-auto rounded-2xl bg-card p-5 text-card-foreground shadow-[var(--shadow-border)] md:p-6",
+          "fixed inset-x-3 top-[10%] z-50 mx-auto max-h-[80dvh] w-auto max-w-2xl overflow-auto rounded-sm border border-border bg-card p-5 text-card-foreground shadow-none md:p-6",
           className,
         )}
         {...props}

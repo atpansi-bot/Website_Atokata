@@ -37,11 +37,8 @@ export function ComparePanel({
       {/* Side-by-side Headers */}
       <div className="grid grid-cols-2 gap-4">
         {/* Entity A */}
-        <div className="rounded-2xl border-2 border-primary/40 bg-card p-5 shadow-[var(--shadow-border)] text-left flex flex-col justify-between">
+        <div className="rounded-sm border border-primary/40 bg-card p-5 shadow-none text-left flex flex-col justify-between">
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-wider text-primary font-bold">
-              Entitas A
-            </div>
             <h3 className="mt-1 font-serif text-xl sm:text-2xl font-bold text-foreground">
               {entityA.href ? (
                 <Link to={entityA.href as any} className="hover:text-primary transition-colors">
@@ -63,11 +60,8 @@ export function ComparePanel({
         </div>
 
         {/* Entity B */}
-        <div className="rounded-2xl border-2 border-border/80 bg-card p-5 shadow-[var(--shadow-border)] text-left flex flex-col justify-between">
+        <div className="rounded-sm border border-border/80 bg-card p-5 shadow-none text-left flex flex-col justify-between">
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground font-bold">
-              Entitas B
-            </div>
             <h3 className="mt-1 font-serif text-xl sm:text-2xl font-bold text-foreground">
               {entityB.href ? (
                 <Link to={entityB.href as any} className="hover:text-primary transition-colors">
@@ -90,7 +84,7 @@ export function ComparePanel({
       </div>
 
       {/* Comparison Matrix Table */}
-      <div className="w-full overflow-hidden rounded-2xl border border-border/80 bg-card shadow-[var(--shadow-border)]">
+      <div className="w-full overflow-hidden rounded-sm border border-border/80 bg-card shadow-none">
         <div className="w-full overflow-x-auto -webkit-overflow-scrolling-touch">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
