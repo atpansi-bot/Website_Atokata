@@ -243,6 +243,105 @@
   color: #171815 !important;
 }
 
+/* Final shared interaction surfaces; product identity stays in typography and content structure. */
+.site-shell .site-header,
+.site-shell--main .site-header,
+.site-shell--help .site-header,
+.site-shell--botforge .site-header,
+.site-shell--walkthruism .site-header {
+  border-bottom: 1px solid var(--border) !important;
+  background: var(--background) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  color: var(--foreground) !important;
+}
+
+.site-shell .site-header a,
+.site-shell .site-header button,
+.site-shell .site-header__nav-link,
+.site-shell .site-header__nav-link.is-active,
+.site-shell .site-header__search,
+.site-shell .site-header__crosslink {
+  color: var(--foreground) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.site-shell .site-header__nav-link {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.site-shell .site-main,
+.site-shell .site-main h1,
+.site-shell .site-main h2,
+.site-shell .site-main h3,
+.site-shell .site-main h4 {
+  color: var(--foreground);
+}
+
+.site-shell .site-main [class*="rounded-"] {
+  border-radius: 2px !important;
+}
+
+.site-shell .site-main [class*="shadow-"] {
+  box-shadow: none !important;
+}
+
+.site-shell .site-main [class*="backdrop-blur"],
+.site-shell .site-main [style*="backdrop-filter"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.site-shell .site-main [class*="border-l-"] {
+  border-left-color: var(--border) !important;
+}
+
+.site-shell .site-main input:not([type="checkbox"]):not([type="radio"]),
+.site-shell .site-main select,
+.site-shell .site-main textarea {
+  border-color: var(--border);
+  border-radius: 2px !important;
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.site-shell .site-main > header,
+.site-shell--main .site-main > section:first-child,
+.site-shell--help .site-main > header,
+.site-shell--botforge .site-main > header,
+.site-shell--walkthruism .site-main > header {
+  background: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.site-shell .site-footer,
+.site-shell--main .site-footer.clean-footer,
+.site-shell--help .site-footer.clean-footer {
+  border-top: 1px solid var(--border) !important;
+  background: var(--card) !important;
+  color: var(--foreground) !important;
+  box-shadow: none !important;
+}
+
+.site-shell .site-footer a,
+.site-shell .site-footer p,
+.site-shell .site-footer span {
+  color: var(--muted-foreground);
+}
+
+.site-shell .site-main .studio-section-number,
+.site-shell .site-main .studio-section-number *,
+.site-shell .site-main .support-section-number,
+.site-shell .site-main .support-section-number * {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
 /* No repeated micro-label choreography; labels read like labels, not UI decoration. */
 .site-shell .site-main .studio-section-number,
 .site-shell .site-main .studio-section-number *,
