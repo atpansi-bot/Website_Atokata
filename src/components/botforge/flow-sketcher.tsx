@@ -1,7 +1,7 @@
 import "@/styles/botforge-flow-sketcher.css";
 import { useEffect, useMemo, useState } from "react";
 import { ContentCarousel } from "@/components/common/content-carousel";
-import { ArrowRight, Download, Play, Workflow } from "lucide-react";
+import { ArrowRight, Download, Play } from "lucide-react";
 import {
   BOTFORGE_FLOW_DRAFT_KEY,
   createDefaultFlowDraft,
@@ -185,10 +185,10 @@ export function FlowSketcher({ lang }: Props) {
       <div className="bf-flow__heading">
         <div>
           <p className="bf-eyebrow">
-            {isId ? "BUILDER / EKSPERIMEN 03" : "BUILDER / EXPERIMENT 03"}
+            {isId ? "Penyusun alur" : "Flow Sketcher"}
           </p>
           <h2 id="bf-flow-title">
-            {isId ? "Rangkai alur kecil." : "Sketch a small flow."}
+            {isId ? "Uji alur pesan." : "Test a message flow."}
           </h2>
         </div>
         <p>
@@ -199,15 +199,15 @@ export function FlowSketcher({ lang }: Props) {
       </div>
 
       <div className="bf-flow__draft-bar">
-        <p className="bf-flow__draft-status" role="status" aria-live="polite">
-          {draftStatus === "loading"
-            ? (isId ? "Memuat draf lokal…" : "Loading local draft…")
-            : draftStatus === "saved"
+        {draftStatus !== "loading" ? (
+          <p className="bf-flow__draft-status" role="status" aria-live="polite">
+            {draftStatus === "saved"
               ? (isId ? "Disimpan otomatis di perangkat ini." : "Autosaved on this device.")
               : (isId
                   ? "Penyimpanan lokal tidak tersedia; gunakan ekspor untuk menyimpan salinan."
                   : "Local storage is unavailable; use export to keep a copy.")}
-        </p>
+          </p>
+        ) : null}
         <button type="button" onClick={resetDraft}>
           {isId ? "Reset draf" : "Reset draft"}
         </button>
@@ -215,11 +215,11 @@ export function FlowSketcher({ lang }: Props) {
 
       <div className="bf-flow__preset-section">
         <div className="bf-flow__preset-heading">
-          <span>{isId ? "MULAI DARI TEMPLATE" : "START FROM A TEMPLATE"}</span>
+          <span>{isId ? "Template" : "Templates"}</span>
           <p>{isId ? "Pilih pola yang paling dekat, lalu sesuaikan." : "Choose a close starting point, then adapt it."}</p>
         </div>
         <ContentCarousel label={isId ? "Template alur BotForge" : "BotForge flow templates"} className="bf-flow__presets">
-          {FLOW_PRESETS.map((preset, index) => (
+          {FLOW_PRESETS.map((preset) => (
             <button
               key={preset.id}
               type="button"
@@ -230,7 +230,6 @@ export function FlowSketcher({ lang }: Props) {
                 setSimulation(null);
               }}
             >
-              <span>{String(index + 1).padStart(2, "0")} / TEMPLATE</span>
               <strong>{isId ? preset.titleId : preset.titleEn}</strong>
               <small>{isId ? preset.descriptionId : preset.descriptionEn}</small>
               <em>{isId ? "Gunakan template" : "Use template"}</em>
@@ -242,23 +241,23 @@ export function FlowSketcher({ lang }: Props) {
       <div
         className="bf-flow__canvas"
         aria-label={
-          isId ? "Diagram alur tiga langkah" : "Three-step flow diagram"
+          isId ? "Diagram alur pesan" : "Message flow diagram"
         }
       >
         <div className="bf-flow-node">
-          <span>01 / TRIGGER</span>
+          <span>Trigger</span>
           <strong>{isId ? "Pesan diterima" : "Message received"}</strong>
           <small>discord.message.received</small>
         </div>
         <ArrowRight className="bf-flow__arrow" aria-hidden="true" />
         <div className="bf-flow-node bf-flow-node--condition">
-          <span>02 / CONDITION</span>
+          <span>Condition</span>
           <strong>{isId ? "Pesan memuat kata" : "Message contains"}</strong>
           <small>{flow.keyword.trim() || "…"}</small>
         </div>
         <ArrowRight className="bf-flow__arrow" aria-hidden="true" />
         <div className="bf-flow-node bf-flow-node--action">
-          <span>03 / ACTION</span>
+          <span>Action</span>
           <strong>{isId ? "Kirim balasan" : "Send reply"}</strong>
           <small>{isId ? "Hanya saat cocok" : "On match only"}</small>
         </div>
@@ -317,7 +316,7 @@ export function FlowSketcher({ lang }: Props) {
         <div className="bf-flow__simulator">
           <div className="bf-flow__simulator-head">
             <span>
-              {isId ? "SIMULATOR / PESAN UJI" : "SIMULATOR / TEST MESSAGE"}
+              {isId ? "Pesan contoh" : "Sample message"}
             </span>
             <span>
               {isId ? "Tanpa koneksi Discord" : "No Discord connection"}
@@ -381,11 +380,10 @@ export function FlowSketcher({ lang }: Props) {
 
       <div className="bf-flow__export">
         <div>
-          <Workflow size={17} aria-hidden="true" />
           <span>
             {isId
-              ? "Ekspor netral. Lanjutkan di stack pilihan Anda."
-              : "Neutral exports. Continue in the stack you choose."}
+              ? "Ekspor draf sebagai JSON atau TypeScript."
+              : "Export the draft as JSON or TypeScript."}
           </span>
         </div>
         <div className="bf-flow__export-actions">

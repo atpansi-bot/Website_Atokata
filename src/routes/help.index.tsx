@@ -83,7 +83,7 @@ function HelpHome() {
     <div className="clean-page clean-help">
       <section className="clean-help-hero" aria-labelledby="help-title">
         
-        <h1 id="help-title">{isId ? "Pusat bantuan." : "Help center."}</h1>
+        <h1 id="help-title">{isId ? "Panduan dan bantuan." : "Guides and support."}</h1>
         <p className="clean-help-intro">
           {isId ? "Panduan untuk Atokata, BotForge, dan Walkthruism." : "Guides for Atokata, BotForge and Walkthruism."}
         </p>
