@@ -25,7 +25,7 @@ function normalizeDraft(value: unknown): FlowDraft | null {
   const { name, keyword, reply } = value.flow;
   const { sampleMessage } = value;
   const rawPlatform = value.flow.platform;
-  const platform: unknown = rawPlatform === undefined && version === 1 ? "discord" : rawPlatform;
+  const platform: unknown = rawPlatform === undefined ? "discord" : rawPlatform;
 
   if (
     typeof name !== "string" ||
