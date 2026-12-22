@@ -136,8 +136,10 @@ test("tampered, malformed and unrelated fragments are rejected", async () => {
   assert.equal(await decryptFlowShare("#other=data"), null);
   assert.equal(await decryptFlowShare("#bfshare=bad.value.key"), null);
   const fragment = await encryptFlowShare({ flow: baseFlow, sampleMessage: "!help" });
-  const last = fragment.at(-1) === "A" ? "B" : "A";
-  assert.equal(await decryptFlowShare("#" + fragment.slice(0, -1) + last), null);
+  const [iv, ciphertext, key] = fragment.slice("bfshare=".length).split(".");
+  const replacement = ciphertext[0] === "A" ? "B" : "A";
+  const tampered = `#bfshare=${iv}.${replacement}${ciphertext.slice(1)}.${key}`;
+  assert.equal(await decryptFlowShare(tampered), null);
 });
 
 test("storage gracefully degrades when IndexedDB and browser storage are unavailable", async () => {
