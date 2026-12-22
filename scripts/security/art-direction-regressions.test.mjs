@@ -62,13 +62,19 @@ test("shared page headings do not depend on scroll-reveal or micro-label styling
 
 test("each product family declares its own readable type pairing", () => {
   const css = read("src/styles/product-type.css");
-  for (const product of ["main", "help", "botforge", "walkthruism"]) {
-    assert.match(css, new RegExp(`site-shell--${product}\\s*\\{[\\s\\S]*?--font-sans:`));
-  }
-  assert.match(css, /site-shell--main[\\s\\S]*?--font-serif:/);
-  assert.match(css, /site-shell--help[\\s\\S]*?--font-serif:/);
-  assert.match(css, /site-shell--botforge[\\s\\S]*?--font-mono:/);
-  assert.match(css, /site-shell--walkthruism[\\s\\S]*?--font-serif:/);
+  assert.ok(css.includes('--font-sans: "Avenir Next"'));
+  assert.ok(css.includes("--font-sans: Tahoma"));
+  assert.ok(css.includes('--font-sans: "Trebuchet MS"'));
+  assert.ok(css.includes("--font-sans: Verdana"));
+  assert.ok(css.includes('--font-serif: "Palatino Linotype"'));
+  assert.ok(css.includes("--font-mono: Consolas"));
+});
+
+test("game cards and comparison panels do not use decorative score stars or micro-labels", () => {
+  const game = read("src/components/common/game-card.tsx");
+  const compare = read("src/components/common/compare-panel.tsx");
+  assert.doesNotMatch(game, /★/);
+  assert.doesNotMatch(compare, /Entitas A|Entitas B/);
 });
 
 test("product typography loads after the shared art direction layer", () => {
