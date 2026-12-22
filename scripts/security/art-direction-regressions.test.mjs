@@ -4,13 +4,14 @@ import test from "node:test";
 
 const read = (path) => readFileSync(path, "utf8");
 
-test("the active art-direction layer has no gradient or glass treatments", () => {
-  const css = read("src/styles/art-direction.css");
-  assert.doesNotMatch(css, /(?:radial|linear|conic)-gradient\s*\(/i);
-  assert.doesNotMatch(css, /backdrop-filter\s*:\s*blur/i);
-  assert.match(css, /site-shell::before[\s\S]*?display:\s*none/i);
-  assert.match(css, /site-shell--botforge\s*\{[\s\S]*?--color-primary:\s*#8c5037/i);
-  assert.match(css, /site-shell--walkthruism\s*\{[\s\S]*?--color-primary:\s*#50644c/i);
+test("the final art direction layer uses one shared ink-and-stone palette", () => {
+  const art = read("src/styles/art-direction.css");
+  const finalLayer = read("src/styles/product-type.css");
+  assert.doesNotMatch(art, /(?:radial|linear|conic)-gradient\s*\(/i);
+  assert.doesNotMatch(art, /backdrop-filter\s*:\s*blur/i);
+  for (const token of ["#0c0d0c", "#141513", "#f0eee8", "#8f8d85", "#c8ccd4"]) {
+    assert.ok(finalLayer.includes(token), token);
+  }
 });
 
 test("the active art-direction stylesheet is loaded after the product styles", () => {
@@ -19,13 +20,14 @@ test("the active art-direction stylesheet is loaded after the product styles", (
   assert.doesNotMatch(shell, /template-layout\.css/);
 });
 
-test("first visit is light in both server rendering and the pre-hydration script", () => {
+test("first visit uses ink black in server rendering and before hydration", () => {
   const theme = read("src/lib/theme.ts");
   const root = read("src/routes/__root.tsx");
-  assert.match(theme, /if \(typeof window === "undefined"\) return "light"/);
-  assert.match(theme, /useState<Theme>\("light"\)/);
-  assert.match(theme, /useState<ResolvedTheme>\("light"\)/);
-  assert.doesNotMatch(root, /s==="dark"\|\|!s/);
+  assert.match(theme, /if \(typeof window === "undefined"\) return "dark"/);
+  assert.match(theme, /useState<Theme>\("dark"\)/);
+  assert.match(theme, /useState<ResolvedTheme>\("dark"\)/);
+  assert.ok(root.includes('s==="light"?false:'));
+  assert.ok(root.includes(":true;"));
 });
 
 test("BotForge no longer presents a fake terminal index", () => {
@@ -45,14 +47,13 @@ test("Walkthruism home directs visitors by task rather than showing a numbered s
   assert.ok(walk.includes('to="/walkthruism/updates"'));
 });
 
-test("Hub and Help keep the shared monochrome header and footer", () => {
-  const css = read("src/styles/clean-archive.css");
-  assert.match(css, /\.site-shell--main \.site-header[\s\S]*?background:\s*#fff\s*!important/);
-  assert.match(css, /\.site-shell--help \.site-header[\s\S]*?background:\s*#fff\s*!important/);
-  assert.match(css, /\.site-shell--main \.site-footer\.clean-footer[\s\S]*?background:\s*#0b0b0b\s*!important/);
-  assert.match(css, /\.site-shell--help \.site-footer\.clean-footer[\s\S]*?background:\s*#0b0b0b\s*!important/);
+test("Hub and Help use the same solid header and footer tokens", () => {
+  const css = read("src/styles/product-type.css");
+  assert.ok(css.includes(".site-shell .site-header"));
+  assert.ok(css.includes("background: var(--background) !important;"));
+  assert.ok(css.includes(".site-shell .site-footer"));
+  assert.ok(css.includes("background: var(--card) !important;"));
 });
-
 
 test("shared page headings do not depend on scroll-reveal or micro-label styling", () => {
   const header = read("src/components/layout/page-header.tsx");
@@ -115,9 +116,10 @@ test("all four products inherit the same ink, paper and stone color system", () 
   assert.ok(!css.includes("backdrop-filter: blur"));
 });
 
-test("the shared shell has no decorative left rail, floating shadow or reveal motion", () => {
+test("shared shells remove decorative left rails, floating shadows, and reveal motion", () => {
   const css = read("src/styles/product-type.css");
-  assert.match(css, /border-left-color:\s*var\\(--border\\)\\s*!important/);
-  assert.match(css, /box-shadow:\s*none\\s*!important/);
-  assert.match(css, /\.stagger-in[\\s\\S]*?animation:\s*none\\s*!important/);
+  assert.ok(css.includes("border-left-color: var(--border) !important"));
+  assert.ok(css.includes("box-shadow: none !important"));
+  assert.ok(css.includes(".site-shell .stagger-in"));
+  assert.ok(css.includes("animation: none !important"));
 });
