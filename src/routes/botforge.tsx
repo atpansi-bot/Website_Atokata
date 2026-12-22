@@ -14,7 +14,7 @@ const rawProject = getProject("botforge")!;
 export const Route = createFileRoute("/botforge")({
   head: () => ({
     ...pageHead({
-      title: "BotForge · Multi-platform bot workbench",
+      title: "Multi-platform bot workbench",
       description:
         "A local-first bot workbench for designing message flows, simulating adapters, and exporting platform-neutral IR and TypeScript.",
       path: "/botforge",

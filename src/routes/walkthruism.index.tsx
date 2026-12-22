@@ -20,7 +20,7 @@ export const Route = createFileRoute("/walkthruism/")({
   },
   head: () => ({
     ...pageHead({
-      title: "Walkthruism · Game database, guides and tools",
+      title: "Game database, guides and tools",
       description: project.descriptionEn,
       path: "/walkthruism",
       type: "website",

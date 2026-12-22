@@ -16,7 +16,7 @@ export const Route = createFileRoute("/help/")({
   validateSearch: validateHelpSearchParams,
   head: () =>
     pageHead({
-      title: "Help — Atokata",
+      title: "Guides and support",
       description: "Find help articles, frequently asked questions, and contact information.",
       path: "/help",
     }),

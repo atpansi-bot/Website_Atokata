@@ -129,6 +129,20 @@ test("Product pages use their own canonical hostname and brand metadata", () => 
   }
 });
 
+test("product page titles append each site's brand only once", () => {
+  const cases = [
+    { path: "/help", title: "Guides and support", expected: "Guides and support · Help" },
+    { path: "/botforge", title: "Multi-platform bot workbench", expected: "Multi-platform bot workbench · BotForge" },
+    { path: "/walkthruism", title: "Game database, guides and tools", expected: "Game database, guides and tools · Walkthruism" },
+  ];
+
+  for (const item of cases) {
+    const head = pageHead({ title: item.title, description: "Product page.", path: item.path });
+    const title = head.meta.find((meta) => "title" in meta);
+    assert.equal(title && "title" in title ? title.title : undefined, item.expected);
+  }
+});
+
 test("Game structured data never fabricates an aggregate rating count", () => {
   const jsonLd = createGameJsonLd(
     { title: "Unrated Game", slug: "unrated-game", rating: { score: 88, scale: 100 } },
