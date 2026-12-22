@@ -11,7 +11,7 @@ export function getSystemTheme(): ResolvedTheme {
 }
 
 export function getStoredTheme(): Theme {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   try {
     const val = window.localStorage.getItem(THEME_KEY);
     if (val === "light" || val === "dark" || val === "system") {

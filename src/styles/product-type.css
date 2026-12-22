@@ -133,226 +133,114 @@
   --wt-library-line: var(--border);
 }
 
-/* Keep all existing Tailwind semantic aliases in lockstep with the brand tokens. */
+/* Every shell uses the same semantic tokens; only its typography differs. */
 .site-shell,
 .site-shell--main,
 .site-shell--help,
 .site-shell--botforge,
 .site-shell--walkthruism {
-  color-scheme: inherit;
-  --background: var(--background, #0c0d0c);
-  --foreground: var(--foreground, #f0eee8);
-  --card: var(--card, #141513);
-  --card-foreground: var(--card-foreground, #f0eee8);
-  --popover: var(--popover, #141513);
-  --popover-foreground: var(--popover-foreground, #f0eee8);
-  --primary: var(--primary, #c8ccd4);
-  --primary-foreground: var(--primary-foreground, #0c0d0c);
-  --secondary: var(--secondary, #1a1c19);
-  --secondary-foreground: var(--secondary-foreground, #f0eee8);
-  --muted: var(--muted, #1a1c19);
-  --muted-foreground: var(--muted-foreground, #8f8d85);
-  --accent: var(--accent, #c8ccd4);
-  --accent-foreground: var(--accent-foreground, #0c0d0c);
-  --border: var(--border, #2b2d29);
-  --input: var(--input, #3a3d37);
-  --ring: var(--ring, #c8ccd4);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ok: var(--ok, #9aa69a);
-  --color-warn: var(--warn, #a49e90);
-  --color-paper: var(--paper, #0c0d0c);
-  --color-ink: var(--ink, #f0eee8);
-  background: var(--background) !important;
+  color-scheme: dark;
+  --background: #0c0d0c;
+  --foreground: #f0eee8;
+  --card: #141513;
+  --card-foreground: #f0eee8;
+  --popover: #141513;
+  --popover-foreground: #f0eee8;
+  --primary: #c8ccd4;
+  --primary-foreground: #0c0d0c;
+  --secondary: #1a1c19;
+  --secondary-foreground: #f0eee8;
+  --muted: #1a1c19;
+  --muted-foreground: #8f8d85;
+  --accent: #c8ccd4;
+  --accent-foreground: #0c0d0c;
+  --destructive: #c87970;
+  --border: #2b2d29;
+  --input: #3a3d37;
+  --ring: #c8ccd4;
+  --ok: #9aa69a;
+  --warn: #a49e90;
+  --paper: #0c0d0c;
+  --ink: #f0eee8;
+  --color-background: #0c0d0c;
+  --color-foreground: #f0eee8;
+  --color-card: #141513;
+  --color-card-foreground: #f0eee8;
+  --color-popover: #141513;
+  --color-popover-foreground: #f0eee8;
+  --color-primary: #c8ccd4;
+  --color-primary-foreground: #0c0d0c;
+  --color-secondary: #1a1c19;
+  --color-secondary-foreground: #f0eee8;
+  --color-muted: #1a1c19;
+  --color-muted-foreground: #8f8d85;
+  --color-accent: #c8ccd4;
+  --color-accent-foreground: #0c0d0c;
+  --color-destructive: #c87970;
+  --color-border: #2b2d29;
+  --color-input: #3a3d37;
+  --color-ring: #c8ccd4;
+  --color-ok: #9aa69a;
+  --color-warn: #a49e90;
+  --color-paper: #0c0d0c;
+  --color-ink: #f0eee8;
+  background: #0c0d0c !important;
   background-image: none !important;
-  color: var(--foreground) !important;
+  color: #f0eee8 !important;
 }
 
-.site-shell::before,
-.site-shell::after {
-  display: none !important;
-  content: none !important;
-  background: none !important;
-}
-
-.site-shell .site-header,
-.site-shell--main .site-header,
-.site-shell--help .site-header,
-.site-shell--botforge .site-header,
-.site-shell--walkthruism .site-header {
-  border-bottom: 1px solid var(--border) !important;
-  background: var(--background) !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  color: var(--foreground) !important;
-}
-
-.site-shell .site-header a,
-.site-shell .site-header button,
-.site-shell .site-header__nav-link,
-.site-shell .site-header__nav-link.is-active,
-.site-shell .site-header__search,
-.site-shell .site-header__crosslink {
-  color: var(--foreground) !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-.site-shell .site-header__nav-link {
-  letter-spacing: 0 !important;
-  text-transform: none !important;
-  text-decoration: none;
-}
-
-.site-shell .site-header__nav-link:hover,
-.site-shell .site-header__nav-link.is-active {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-.site-shell .site-brand__mark {
-  border: 1px solid var(--border);
-  border-radius: 2px !important;
-  background: var(--card) !important;
-  color: var(--foreground) !important;
-  transform: none !important;
-}
-
-.site-shell .site-main {
-  background: transparent !important;
-  color: var(--foreground);
-}
-
-.site-shell .site-main h1,
-.site-shell .site-main h2,
-.site-shell .site-main h3,
-.site-shell .site-main h4 {
-  color: var(--foreground);
-}
-
-.site-shell .site-main [class*="rounded-"] {
-  border-radius: 2px !important;
-}
-
-.site-shell .site-main [class*="shadow-"] {
-  box-shadow: none !important;
-}
-
-.site-shell .site-main [class*="backdrop-blur"],
-.site-shell .site-main [style*="backdrop-filter"] {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-.site-shell .site-main [class*="border-l-"] {
-  border-left-color: var(--border) !important;
-}
-
-.site-shell .site-main input:not([type="checkbox"]):not([type="radio"]),
-.site-shell .site-main select,
-.site-shell .site-main textarea {
-  border-color: var(--border);
-  border-radius: 2px !important;
-  background: var(--card);
-  color: var(--foreground);
-}
-
-.site-shell .site-main button,
-.site-shell .site-main a {
-  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
-}
-
-.site-shell .site-main a:hover,
-.site-shell .site-main button:hover:not(:disabled) {
-  box-shadow: none !important;
-}
-
-.site-shell .site-main > header,
-.site-shell--main .site-main > section:first-child,
-.site-shell--help .site-main > header,
-.site-shell--botforge .site-main > header,
-.site-shell--walkthruism .site-main > header {
-  background: transparent !important;
-  background-image: none !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-
-.site-shell footer,
-.site-shell .site-footer,
-.site-shell--main .site-footer.clean-footer,
-.site-shell--help .site-footer.clean-footer {
-  border-top: 1px solid var(--border) !important;
-  background: var(--card) !important;
-  color: var(--foreground) !important;
-  box-shadow: none !important;
-}
-
-.site-shell footer a,
-.site-shell .site-footer a,
-.site-shell .site-footer p,
-.site-shell .site-footer span {
-  color: var(--muted-foreground);
-}
-
-.site-shell [aria-label$="mobile navigation"] {
-  border: 1px solid var(--border) !important;
-  border-radius: 2px !important;
-  background: var(--card) !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  color: var(--foreground) !important;
-}
-
-.site-shell .clean-project-card,
-.site-shell .clean-art-card,
-.site-shell .botforge-workbench,
-.site-shell .botforge-output,
-.site-shell--walkthruism .site-main > section[aria-labelledby="highlights-heading"] li {
-  border-color: var(--border) !important;
-  border-radius: 2px !important;
-  background-color: var(--card) !important;
-  background-image: none !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
-
-.site-shell .clean-project-card:hover,
-.site-shell .clean-art-card:hover,
-.site-shell .botforge-workbench:hover,
-.site-shell .botforge-output:hover {
-  border-color: var(--primary) !important;
-  transform: none !important;
-}
-
-.site-shell .clean-art-card::before {
-  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .32)) !important;
-}
-
-.site-shell .clean-footer__brand {
-  color: var(--foreground) !important;
-}
-
-.site-shell .clean-footer__links a,
-.site-shell .clean-footer__legal a,
-.site-shell .clean-footer__year {
-  color: var(--muted-foreground) !important;
+:root[data-theme="light"] .site-shell,
+:root[data-theme="light"] .site-shell--main,
+:root[data-theme="light"] .site-shell--help,
+:root[data-theme="light"] .site-shell--botforge,
+:root[data-theme="light"] .site-shell--walkthruism {
+  color-scheme: light;
+  --background: #f0eee8;
+  --foreground: #171815;
+  --card: #e7e5de;
+  --card-foreground: #171815;
+  --popover: #e7e5de;
+  --popover-foreground: #171815;
+  --primary: #343a43;
+  --primary-foreground: #f0eee8;
+  --secondary: #e1dfd8;
+  --secondary-foreground: #272a2d;
+  --muted: #e4e2db;
+  --muted-foreground: #555650;
+  --accent: #343a43;
+  --accent-foreground: #f0eee8;
+  --destructive: #a7473e;
+  --border: #cfcdc5;
+  --input: #b9b8b0;
+  --ring: #343a43;
+  --ok: #526c58;
+  --warn: #645d4f;
+  --paper: #f0eee8;
+  --ink: #171815;
+  --color-background: #f0eee8;
+  --color-foreground: #171815;
+  --color-card: #e7e5de;
+  --color-card-foreground: #171815;
+  --color-popover: #e7e5de;
+  --color-popover-foreground: #171815;
+  --color-primary: #343a43;
+  --color-primary-foreground: #f0eee8;
+  --color-secondary: #e1dfd8;
+  --color-secondary-foreground: #272a2d;
+  --color-muted: #e4e2db;
+  --color-muted-foreground: #555650;
+  --color-accent: #343a43;
+  --color-accent-foreground: #f0eee8;
+  --color-destructive: #a7473e;
+  --color-border: #cfcdc5;
+  --color-input: #b9b8b0;
+  --color-ring: #343a43;
+  --color-ok: #526c58;
+  --color-warn: #645d4f;
+  --color-paper: #f0eee8;
+  --color-ink: #171815;
+  background: #f0eee8 !important;
+  color: #171815 !important;
 }
 
 /* No repeated micro-label choreography; labels read like labels, not UI decoration. */

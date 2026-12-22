@@ -110,7 +110,9 @@ test("all four products inherit the same ink, paper and stone color system", () 
   for (const product of ["main", "help", "botforge", "walkthruism"]) {
     assert.match(css, new RegExp(`\\.site-shell--${product}\\s*\\{[\\s\\S]*?--font-sans:`));
   }
-  assert.doesNotMatch(css, /radial-gradient\\s*\\(|backdrop-filter:\\s*blur/);
+  assert.ok(!css.includes("radial-gradient("));
+  assert.ok(!css.includes("linear-gradient("));
+  assert.ok(!css.includes("backdrop-filter: blur"));
 });
 
 test("the shared shell has no decorative left rail, floating shadow or reveal motion", () => {
