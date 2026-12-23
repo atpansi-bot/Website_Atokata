@@ -7,6 +7,7 @@ import "@/styles/clean-archive.css";
 import "@/styles/accessible-controls.css";
 import "@/styles/art-direction.css";
 import "@/styles/product-type.css";
+import "@/styles/site-experience-refresh.css";
 import { BackToTop } from "./back-to-top";
 import { Footer } from "./footer";
 import { Header } from "./header";

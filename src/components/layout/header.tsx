@@ -53,33 +53,30 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
   return (
     <header className="site-header" data-header-site={variant}>
       <div className="site-header__inner">
-        <Link to={brand.to} className="site-brand" aria-label={brand.aria}>
+        <Link
+          to={brand.to}
+          className={`site-brand site-brand--${variant}`}
+          aria-label={brand.aria}
+        >
           {isHub ? (
             <img
-              className="site-brand__wordmark"
+              className="site-brand__wordmark site-brand__wordmark--atokata"
               src="/images/atokata-wordmark.webp"
               alt=""
               width={128}
               height={27}
             />
           ) : (
-            <>
-              <span className="site-brand__mark" aria-hidden="true">
-                {variant === "walkthruism" ? "W" : variant === "botforge" ? "B" : (
-                  <img
-                    className="site-brand__mascot"
-                    src="/images/atokata-mascot-compact.webp"
-                    alt=""
-                    width={32}
-                    height={32}
-                  />
-                )}
-              </span>
-              <span className="site-brand__wording">
-                <strong>{brand.label}</strong>
-                <small>{variant === "walkthruism" ? copy.brand.walkthruism.descriptor : copy.brand.botforge.descriptor}</small>
-              </span>
-            </>
+            <img
+              className={`site-brand__wordmark site-brand__wordmark--${variant}`}
+              src={variant === "walkthruism"
+                ? "/images/walkthruism-wordmark.webp"
+                : "/images/botforge-wordmark.webp"}
+              alt=""
+              width={260}
+              height={variant === "walkthruism" ? 45 : 83}
+              fetchPriority="high"
+            />
           )}
         </Link>
 
