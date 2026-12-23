@@ -10,10 +10,9 @@ import {
   House,
   Image as ImageIcon,
   LifeBuoy,
-  Library,
   Search,
-  ShieldCheck,
   Tags,
+  ShieldCheck,
   Wrench,
 } from "lucide-react";
 import type { SiteVariant } from "@/data/site";
@@ -30,24 +29,25 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
     return (
       <nav
         aria-label={copy.mobileNavigation.botforge}
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
+        data-mobile-nav-site="botforge"
+        className="site-mobile-nav fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
       >
-        <ul className="grid grid-cols-3">
+        <ul className="site-mobile-nav__items grid grid-cols-3">
           <li>
-            <a href="#toolbox">
-              <Wrench aria-hidden="true" />
+            <a className="site-mobile-nav__link" href="#toolbox">
+              <Wrench className="site-mobile-nav__icon" aria-hidden="true" />
               <span>{copy.botforge.workspace}</span>
             </a>
           </li>
           <li>
-            <a href="#principles">
-              <ShieldCheck aria-hidden="true" />
+            <a className="site-mobile-nav__link" href="#principles">
+              <ShieldCheck className="site-mobile-nav__icon" aria-hidden="true" />
               <span>{copy.botforge.guidelines}</span>
             </a>
           </li>
           <li>
-            <a href="#project-notes">
-              <Code2 aria-hidden="true" />
+            <a className="site-mobile-nav__link" href="#project-notes">
+              <Code2 className="site-mobile-nav__icon" aria-hidden="true" />
               <span>{copy.botforge.project}</span>
             </a>
           </li>
@@ -78,7 +78,6 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
     { to: "/walkthruism/guides", label: t.walkthruism.guidesButton, icon: BookText },
     { to: "/walkthruism/calculator", label: t.nav.calculator, icon: Calculator },
     { to: "/walkthruism/taxonomy", label: t.nav.taxonomy, icon: Tags },
-    { to: "/walkthruism/library", label: t.nav.library, icon: Library },
   ] as const;
 
   const items =
@@ -91,9 +90,10 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
   return (
     <nav
       aria-label={copy.mobileNavigation[variant]}
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
+      data-mobile-nav-site={variant}
+      className="site-mobile-nav fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <ul className={cn("grid", variant === "walkthruism" ? "grid-cols-6" : "grid-cols-5")}>
+      <ul className={cn("site-mobile-nav__items grid", variant === "walkthruism" ? "grid-cols-5" : "grid-cols-5")}>
         {items.map((item) => {
           const Icon = item.icon;
           const exactOnly =
@@ -106,13 +106,13 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
               <Link
                 to={item.to}
                 className={cn(
-                  "flex min-h-13 flex-col items-center justify-center gap-1 font-medium transition-colors",
-                  variant === "walkthruism" ? "text-[9px]" : "text-[11px]",
+                  "site-mobile-nav__link flex min-h-13 flex-col items-center justify-center gap-1 font-medium transition-colors",
+                  variant === "walkthruism" ? "text-[10px]" : "text-[11px]",
                   active ? "text-primary" : "text-muted-foreground hover:text-foreground",
                 )}
                 aria-current={active ? "page" : undefined}
               >
-                <Icon className="size-4" aria-hidden="true" />
+                <Icon className="site-mobile-nav__icon size-4" aria-hidden="true" />
                 <span>{item.label}</span>
               </Link>
             </li>
