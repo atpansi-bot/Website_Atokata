@@ -262,7 +262,8 @@
   min-width: 0;
   overflow-wrap: anywhere;
   font-size: 0.7rem;
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .site-shell--main .clean-footer__legal,

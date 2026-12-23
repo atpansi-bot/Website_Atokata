@@ -66,35 +66,33 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
               width={128}
               height={27}
             />
+          ) : variant === "walkthruism" ? (
+            <img
+              className="site-brand__wordmark site-brand__wordmark--walkthruism"
+              src="/images/walkthruism-wordmark.webp"
+              alt=""
+              width={260}
+              height={45}
+              fetchPriority="high"
+            />
+          ) : variant === "botforge" ? (
+            <img
+              className="site-brand__wordmark site-brand__wordmark--botforge"
+              src="/images/botforge-wordmark.webp"
+              alt=""
+              width={260}
+              height={83}
+              fetchPriority="high"
+            />
           ) : (
-            {variant === "walkthruism" ? (
-              <img
-                className="site-brand__wordmark site-brand__wordmark--walkthruism"
-                src="/images/walkthruism-wordmark.webp"
-                alt=""
-                width={260}
-                height={45}
-                fetchPriority="high"
-              />
-            ) : variant === "botforge" ? (
-              <img
-                className="site-brand__wordmark site-brand__wordmark--botforge"
-                src="/images/botforge-wordmark.webp"
-                alt=""
-                width={260}
-                height={83}
-                fetchPriority="high"
-              />
-            ) : (
-              <img
-                className="site-brand__mascot"
-                src="/images/atokata-mascot-compact.webp"
-                alt=""
-                width={32}
-                height={32}
-              />
-            )}
-          )}
+            <img
+              className="site-brand__mascot"
+              src="/images/atokata-mascot-compact.webp"
+              alt=""
+              width={32}
+              height={32}
+            />
+          )
         </Link>
 
         <nav className="site-header__nav" aria-label={copy.headerNavigation[variant]}>
