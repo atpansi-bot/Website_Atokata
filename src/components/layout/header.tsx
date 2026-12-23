@@ -67,16 +67,33 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
               height={27}
             />
           ) : (
-            <img
-              className={`site-brand__wordmark site-brand__wordmark--${variant}`}
-              src={variant === "walkthruism"
-                ? "/images/walkthruism-wordmark.webp"
-                : "/images/botforge-wordmark.webp"}
-              alt=""
-              width={260}
-              height={variant === "walkthruism" ? 45 : 83}
-              fetchPriority="high"
-            />
+            {variant === "walkthruism" ? (
+              <img
+                className="site-brand__wordmark site-brand__wordmark--walkthruism"
+                src="/images/walkthruism-wordmark.webp"
+                alt=""
+                width={260}
+                height={45}
+                fetchPriority="high"
+              />
+            ) : variant === "botforge" ? (
+              <img
+                className="site-brand__wordmark site-brand__wordmark--botforge"
+                src="/images/botforge-wordmark.webp"
+                alt=""
+                width={260}
+                height={83}
+                fetchPriority="high"
+              />
+            ) : (
+              <img
+                className="site-brand__mascot"
+                src="/images/atokata-mascot-compact.webp"
+                alt=""
+                width={32}
+                height={32}
+              />
+            )}
           )}
         </Link>
 

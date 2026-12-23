@@ -23,7 +23,7 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
     ];
 
     return (
-      <footer className="site-footer clean-footer" data-footer-site={variant}>
+      <footer className="site-footer clean-footer" data-footer-site="hub">
         <div className="clean-footer__inner">
           <a href={siteConfig.canonicalUrl} className="clean-footer__brand">Atokata</a>
           <nav className="clean-footer__links" aria-label="Atokata navigation">
@@ -61,7 +61,7 @@ export function Footer({ variant = "main" }: { variant?: SiteVariant }) {
             <strong>{site.brand}</strong>
             <p>{tagline}</p>
             <a href={siteConfig.canonicalUrl} className="product-footer__home">
-              Atokata home <span aria-hidden="true">↗</span>
+              Atokata home
             </a>
           </div>
 

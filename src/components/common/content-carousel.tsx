@@ -72,8 +72,9 @@ export function ContentCarousel({ label, children, className = "" }: ContentCaro
     if (!target) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const left = node.scrollLeft + target.getBoundingClientRect().left - node.getBoundingClientRect().left;
-    node.scrollTo({ left, behavior: reducedMotion ? "auto" : "smooth" });
+    const targetLeft = node.scrollLeft + target.getBoundingClientRect().left - node.getBoundingClientRect().left;
+    const distance = targetLeft - node.scrollLeft;
+    node.scrollBy({ left: distance, behavior: reducedMotion ? "auto" : "smooth" });
   };
 
   const current = Math.min(itemCount, activeIndex + 1);

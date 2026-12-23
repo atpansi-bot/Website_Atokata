@@ -11,6 +11,7 @@ import {
   Image as ImageIcon,
   LifeBuoy,
   Search,
+  Tags,
   ShieldCheck,
   Wrench,
 } from "lucide-react";
@@ -76,6 +77,7 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
     { to: "/walkthruism/games", label: t.nav.search, icon: Search },
     { to: "/walkthruism/guides", label: t.walkthruism.guidesButton, icon: BookText },
     { to: "/walkthruism/calculator", label: t.nav.calculator, icon: Calculator },
+    { to: "/walkthruism/taxonomy", label: t.nav.taxonomy, icon: Tags },
   ] as const;
 
   const items =
@@ -91,7 +93,7 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
       data-mobile-nav-site={variant}
       className="site-mobile-nav fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <ul className={cn("site-mobile-nav__items grid", variant === "walkthruism" ? "grid-cols-4" : "grid-cols-5")}>
+      <ul className={cn("site-mobile-nav__items grid", variant === "walkthruism" ? "grid-cols-5" : "grid-cols-5")}>
         {items.map((item) => {
           const Icon = item.icon;
           const exactOnly =
