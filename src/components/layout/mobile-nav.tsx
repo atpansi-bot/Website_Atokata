@@ -33,20 +33,20 @@ export function MobileNav({ variant = "main" }: { variant?: SiteVariant }) {
       >
         <ul className="site-mobile-nav__items grid grid-cols-3">
           <li>
-            <a href="#toolbox">
-              <Wrench aria-hidden="true" />
+            <a className="site-mobile-nav__link" href="#toolbox">
+              <Wrench className="site-mobile-nav__icon" aria-hidden="true" />
               <span>{copy.botforge.workspace}</span>
             </a>
           </li>
           <li>
-            <a href="#principles">
-              <ShieldCheck aria-hidden="true" />
+            <a className="site-mobile-nav__link" href="#principles">
+              <ShieldCheck className="site-mobile-nav__icon" aria-hidden="true" />
               <span>{copy.botforge.guidelines}</span>
             </a>
           </li>
           <li>
-            <a href="#project-notes">
-              <Code2 aria-hidden="true" />
+            <a className="site-mobile-nav__link" href="#project-notes">
+              <Code2 className="site-mobile-nav__icon" aria-hidden="true" />
               <span>{copy.botforge.project}</span>
             </a>
           </li>
