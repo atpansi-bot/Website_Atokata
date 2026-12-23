@@ -92,7 +92,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
               width={32}
               height={32}
             />
-          )
+          )}
         </Link>
 
         <nav className="site-header__nav" aria-label={copy.headerNavigation[variant]}>
