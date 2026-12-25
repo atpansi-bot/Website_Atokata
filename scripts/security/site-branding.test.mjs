@@ -39,6 +39,9 @@ test("each product has its own monochrome, yellow, or blue identity in both them
   assert.ok(styles.includes("--primary: #171717"));
   assert.ok(styles.includes("--primary: #49a5f7"));
   assert.ok(styles.includes("--primary: #f1ce34"));
+  assert.ok(styles.includes(".site-shell--main .site-header__nav-link.is-active"));
+  assert.ok(styles.includes(".site-shell--help .site-header__nav-link.is-active"));
+  assert.ok(styles.includes("background: var(--foreground) !important"));
 });
 
 test("Atokata and Help footer text, divider, and surface follow the active theme", () => {

@@ -291,3 +291,41 @@
     flex-basis: min(88%, 390px);
   }
 }
+
+
+/* Keep legacy shared navigation and utility surfaces on each product palette. */
+.site-shell--main .site-header__nav,
+.site-shell--help .site-header__nav {
+  border-color: var(--border) !important;
+  background: var(--muted) !important;
+  box-shadow: none !important;
+}
+
+.site-shell--main .site-header__nav-link:hover,
+.site-shell--help .site-header__nav-link:hover {
+  background: var(--secondary) !important;
+  color: var(--foreground) !important;
+  box-shadow: none !important;
+}
+
+.site-shell--main .site-header__nav-link.is-active,
+.site-shell--help .site-header__nav-link.is-active {
+  background: var(--foreground) !important;
+  color: var(--background) !important;
+  box-shadow: none !important;
+}
+
+.site-shell--main .site-header__crosslink,
+.site-shell--help .site-header__crosslink {
+  border: 1px solid var(--border) !important;
+  background: var(--secondary) !important;
+  color: var(--foreground) !important;
+  box-shadow: none !important;
+}
+
+.site-shell--main .site-header__search,
+.site-shell--help .site-header__search {
+  border-color: var(--border) !important;
+  background: transparent !important;
+  color: var(--foreground) !important;
+}
