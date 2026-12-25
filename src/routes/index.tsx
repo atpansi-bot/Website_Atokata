@@ -1,5 +1,6 @@
 import { Link, createFileRoute, redirect } from "@tanstack/react-router";
 import { ContentCarousel } from "@/components/common/content-carousel";
+import { ArtworkFrame } from "@/components/gallery/artwork-frame";
 import { SiteShell } from "@/components/layout/site-shell";
 import { galleryArtworks, localizeGalleryArtwork } from "@/data/gallery";
 import { filterLogbookEntries, localizeLogbookEntry } from "@/data/logbook";
@@ -72,14 +73,33 @@ function Home() {
           </header>
           <ContentCarousel label={isId ? "Proyek Atokata" : "Atokata projects"} className="clean-project-carousel">
             <a className="content-carousel__item clean-project-card clean-project-card--walk" href={walkthruism.subdomain}>
-              
-              <h3>Walkthruism</h3>
-              <p>{isId ? "Katalog game dan panduan." : "Game catalog and guides."}</p>
+              <img
+                className="clean-project-card__wordmark"
+                src="/images/walkthruism-wordmark.webp"
+                alt="Walkthruism"
+                width={260}
+                height={45}
+                loading="lazy"
+              />
+              <div>
+                <h3>Walkthruism</h3>
+                <p>{isId ? "Katalog game dan panduan." : "Game catalog and guides."}</p>
+              </div>
               <span className="clean-card-action">{isId ? "Jelajahi" : "Explore"} </span>
             </a>
             <a className="content-carousel__item clean-project-card clean-project-card--bot" href={botforge.subdomain}>
-              <h3>BotForge</h3>
-              <p>{isId ? "Perancang alur bot lintas platform." : "Multi-platform bot flow design and portable exports."}</p>
+              <img
+                className="clean-project-card__wordmark"
+                src="/images/botforge-wordmark.webp"
+                alt="BotForge"
+                width={260}
+                height={83}
+                loading="lazy"
+              />
+              <div>
+                <h3>BotForge</h3>
+                <p>{isId ? "Perancang alur bot lintas platform." : "Multi-platform bot flow design and portable exports."}</p>
+              </div>
               <span className="clean-card-action">{isId ? "Buka workspace" : "Open workspace"} </span>
             </a>
           </ContentCarousel>
@@ -94,18 +114,12 @@ function Home() {
           </header>
           <ContentCarousel label={isId ? "Galeri gambar Atokata" : "Atokata drawing gallery"} className="clean-art-carousel">
             {art.map((entry, index) => (
-              <a
-                className={"content-carousel__item clean-art-card clean-art-card--" + (index + 1)}
+              <ArtworkFrame
                 key={entry.id}
-                href={entry.sourceUrl}
-                target="_blank"
-                rel="noreferrer noopener"
-                aria-label={(isId ? "Lihat gambar: " : "View drawing: ") + entry.displayTitle}
-              >
-                <span>{entry.figureCode}</span>
-                <strong>{entry.displayTitle}</strong>
-                
-              </a>
+                artwork={entry}
+                priority={index === 0}
+                className="content-carousel__item clean-art-embed"
+              />
             ))}
           </ContentCarousel>
           <div className="clean-section__foot">

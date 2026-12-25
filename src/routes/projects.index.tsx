@@ -3,7 +3,6 @@ import { ArrowRight } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { EcosystemLink } from "@/components/layout/ecosystem-link";
 import { PageHeader } from "@/components/layout/page-header";
-import { Badge } from "@/components/ui/badge";
 import { labItems } from "@/data/lab";
 import { localizeProject, projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
@@ -14,9 +13,9 @@ import { formatDate } from "@/lib/utils";
 export const Route = createFileRoute("/projects/")({
   head: () => ({
     ...pageHead({
-      title: "Projects & Technical Breakdown",
+      title: "Projects",
       description:
-        "Project notes, implementation details, and release status for Walkthruism and Botforge.",
+        "An overview of Atokata's independent projects, what they do, and where to explore them.",
       path: "/projects",
     }),
     scripts: [
@@ -69,13 +68,10 @@ function ProjectsIndex() {
 
       {/* Core Projects Showcase */}
       <section aria-labelledby="core-projects-heading">
-        <div className="mb-6 flex items-baseline justify-between">
+        <div className="mb-6">
           <h2 id="core-projects-heading" className="text-lg font-bold text-foreground">
             {t.projects.coreHeading}
           </h2>
-          <span className="font-mono text-xs text-muted-foreground tabular-nums">
-            {t.projects.activeCount.replace("{count}", String(localizedProjects.length))}
-          </span>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -100,7 +96,6 @@ function ProjectsIndex() {
                       </Link>
                     </h3>
                   </div>
-                  <Badge tone={project.releaseStage === "experimental" ? "warn" : "ok"}>{project.releaseStageText}</Badge>
                 </div>
 
                 <p className="mt-4 text-sm leading-relaxed text-foreground/90">

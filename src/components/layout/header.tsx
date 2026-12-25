@@ -61,7 +61,7 @@ export function Header({ variant = "main" }: { variant?: SiteVariant }) {
           {isHub ? (
             <img
               className="site-brand__wordmark site-brand__wordmark--atokata"
-              src="/images/atokata-wordmark.webp"
+              src="/images/atokata-wordmark.svg"
               alt=""
               width={128}
               height={27}

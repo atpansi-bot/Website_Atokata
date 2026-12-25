@@ -1,0 +1,293 @@
+/* Product identities use the supplied wordmarks as their colour reference. */
+.site-shell--main,
+.site-shell--help {
+  --background: #fbfaf7;
+  --foreground: #171717;
+  --card: #ffffff;
+  --card-foreground: #171717;
+  --popover: #ffffff;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #ffffff;
+  --secondary: #efeeea;
+  --secondary-foreground: #252525;
+  --muted: #f1f0ec;
+  --muted-foreground: #666560;
+  --accent: #e7e6e1;
+  --accent-foreground: #202020;
+  --border: #deddd7;
+  --input: #d2d0c8;
+  --ring: #171717;
+  --slate-accent: #171717;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-slate-accent: var(--slate-accent);
+}
+
+:root[data-theme="dark"] .site-shell--main,
+:root[data-theme="dark"] .site-shell--help {
+  --background: #111110;
+  --foreground: #f3f2ee;
+  --card: #1b1b19;
+  --card-foreground: #f3f2ee;
+  --popover: #1b1b19;
+  --popover-foreground: #f3f2ee;
+  --primary: #f3f2ee;
+  --primary-foreground: #111110;
+  --secondary: #262624;
+  --secondary-foreground: #e8e7e2;
+  --muted: #20201e;
+  --muted-foreground: #aaa9a2;
+  --accent: #30302d;
+  --accent-foreground: #f3f2ee;
+  --border: #393936;
+  --input: #4a4a45;
+  --ring: #f3f2ee;
+  --slate-accent: #f3f2ee;
+}
+
+/* BotForge: restrained blues, neutral surfaces. */
+.site-shell--botforge {
+  --background: #0c1118;
+  --foreground: #eaf2fc;
+  --card: #141e29;
+  --card-foreground: #eaf2fc;
+  --popover: #141e29;
+  --popover-foreground: #eaf2fc;
+  --primary: #49a5f7;
+  --primary-foreground: #071522;
+  --secondary: #1d2b3a;
+  --secondary-foreground: #deebf8;
+  --muted: #18232f;
+  --muted-foreground: #9aaec1;
+  --accent: #223b54;
+  --accent-foreground: #eaf2fc;
+  --border: #2d4256;
+  --input: #3a536a;
+  --ring: #61b5ff;
+  --slate-accent: #49a5f7;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-slate-accent: var(--slate-accent);
+}
+
+:root[data-theme="light"] .site-shell--botforge {
+  --background: #f5f8fc;
+  --foreground: #172b40;
+  --card: #ffffff;
+  --card-foreground: #172b40;
+  --popover: #ffffff;
+  --popover-foreground: #172b40;
+  --primary: #1c70c6;
+  --primary-foreground: #ffffff;
+  --secondary: #e8f1fa;
+  --secondary-foreground: #244c73;
+  --muted: #edf3f9;
+  --muted-foreground: #596d81;
+  --accent: #e1eefb;
+  --accent-foreground: #1c4e7f;
+  --border: #d3e0ed;
+  --input: #c3d3e2;
+  --ring: #1c70c6;
+  --slate-accent: #1c70c6;
+}
+
+/* Walkthruism: warm yellow, with dark ink and parchment-like neutrals. */
+.site-shell--walkthruism {
+  --background: #10100c;
+  --foreground: #f7f1d7;
+  --card: #1b1a13;
+  --card-foreground: #f7f1d7;
+  --popover: #1b1a13;
+  --popover-foreground: #f7f1d7;
+  --primary: #f1ce34;
+  --primary-foreground: #211d05;
+  --secondary: #282412;
+  --secondary-foreground: #eee4b9;
+  --muted: #201e15;
+  --muted-foreground: #b9b18d;
+  --accent: #332d12;
+  --accent-foreground: #f7e8a2;
+  --border: #46401f;
+  --input: #5e5325;
+  --ring: #f1ce34;
+  --slate-accent: #f1ce34;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-slate-accent: var(--slate-accent);
+}
+
+:root[data-theme="light"] .site-shell--walkthruism {
+  --background: #fffdf3;
+  --foreground: #28230f;
+  --card: #ffffff;
+  --card-foreground: #28230f;
+  --popover: #ffffff;
+  --popover-foreground: #28230f;
+  --primary: #a88700;
+  --primary-foreground: #ffffff;
+  --secondary: #f4edc9;
+  --secondary-foreground: #4b3e09;
+  --muted: #f7f2dd;
+  --muted-foreground: #756b42;
+  --accent: #f6edb1;
+  --accent-foreground: #4b3e09;
+  --border: #e4d8a3;
+  --input: #d8cb8a;
+  --ring: #a88700;
+  --slate-accent: #a88700;
+}
+
+/* Atokata and Help share the supplied wordmark and monochrome footer. */
+.site-shell--main .site-brand__wordmark--atokata,
+.site-shell--help .site-brand__wordmark--atokata {
+  display: block;
+  width: 138px;
+  height: auto;
+  max-height: 48px;
+  object-fit: contain;
+  filter: none;
+}
+
+:root[data-theme="dark"] .site-shell--main .site-brand__wordmark--atokata,
+:root[data-theme="dark"] .site-shell--help .site-brand__wordmark--atokata {
+  filter: invert(1);
+}
+
+.site-shell--main .site-footer.clean-footer,
+.site-shell--help .site-footer.clean-footer {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border) !important;
+  background: var(--background) !important;
+  color: var(--foreground) !important;
+}
+
+.site-shell--main .clean-footer__brand,
+.site-shell--help .clean-footer__brand {
+  color: var(--foreground) !important;
+}
+
+.site-shell--main .clean-footer__links a,
+.site-shell--main .clean-footer__legal a,
+.site-shell--main .clean-footer__year,
+.site-shell--help .clean-footer__links a,
+.site-shell--help .clean-footer__legal a,
+.site-shell--help .clean-footer__year {
+  color: var(--muted-foreground) !important;
+}
+
+.site-shell--main .clean-footer__links a:hover,
+.site-shell--main .clean-footer__legal a:hover,
+.site-shell--help .clean-footer__links a:hover,
+.site-shell--help .clean-footer__legal a:hover {
+  color: var(--foreground) !important;
+}
+
+.site-shell--main .clean-footer__legal,
+.site-shell--help .clean-footer__legal {
+  border-top: 1px solid var(--border) !important;
+}
+
+@media (max-width: 1023px) {
+  .site-shell--main .site-brand__wordmark--atokata,
+  .site-shell--help .site-brand__wordmark--atokata {
+    width: 116px;
+    max-height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-shell--main .site-brand__wordmark--atokata,
+  .site-shell--help .site-brand__wordmark--atokata {
+    width: 108px;
+    max-height: 39px;
+  }
+}
+
+/* Actual product marks replace the low-detail text-only project cards. */
+.clean-project-card__wordmark {
+  display: block;
+  width: min(100%, 210px);
+  height: 54px;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 2px;
+  background: #ffffff;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.clean-project-card--walk {
+  border-top: 3px solid #d2b51c;
+}
+
+.clean-project-card--bot {
+  border-top: 3px solid #287fc9;
+}
+
+/* Instagram's original artwork is loaded into each carousel card, not sliced
+   from one low-resolution collage image. */
+.clean-art-carousel .clean-art-embed {
+  flex-basis: clamp(300px, 34%, 390px);
+  align-self: flex-start;
+  border-radius: 2px;
+  background: var(--card);
+}
+
+.clean-art-carousel .clean-art-embed .instagram-media {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 320px;
+}
+
+@media (max-width: 760px) {
+  .clean-art-carousel .clean-art-embed {
+    flex-basis: min(88%, 390px);
+  }
+}
