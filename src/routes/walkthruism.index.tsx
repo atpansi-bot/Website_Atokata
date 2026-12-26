@@ -60,7 +60,7 @@ function WalkthruismHome() {
     <div className="wt-home">
       <div className="wt-masthead">
         <span>Walkthruism / Game reference</span>
-        <span>{stats.generatedAt ? (isId ? "Data diperbarui " : "Data updated ") + formatDate(stats.generatedAt, lang) : (isId ? "Katalog game" : "Game catalog")}</span>
+        <span>{(stats.sourceUpdatedAt || stats.generatedAt) ? (isId ? "Data diperbarui " : "Data updated ") + formatDate(stats.sourceUpdatedAt || stats.generatedAt!, lang) : (isId ? "Katalog game" : "Game catalog")}</span>
       </div>
 
       <section className="wt-hero" aria-labelledby="wt-home-title">

@@ -11,7 +11,7 @@ test("normalizes the catalog lineage without inventing missing timestamps", () =
       ingestionSource: "github-json",
       freshness: "live",
       sourceStatus: "ok",
-      freshnessWindowDays: 14,
+      freshnessWindowDays: 30,
       isSnapshotFallback: false,
     }),
     {
@@ -21,7 +21,7 @@ test("normalizes the catalog lineage without inventing missing timestamps", () =
       ingestionSource: "github-json",
       freshness: "live",
       sourceStatus: "ok",
-      freshnessWindowDays: 14,
+      freshnessWindowDays: 30,
       isSnapshotFallback: false,
       freshnessWarning: null,
       completeGameRecords: null,
@@ -61,7 +61,7 @@ test("maps the build freshness manifest's primary source to the visible lineage"
     freshness: "live",
     sourceStatus: "ok",
     primarySource: "github-json",
-    freshnessWindowDays: 14,
+    freshnessWindowDays: 30,
     isSnapshotFallback: false,
     warning: null,
     dataQuality: {
@@ -80,7 +80,7 @@ test("maps the build freshness manifest's primary source to the visible lineage"
   assert.equal(result?.freshness, "live");
   assert.equal(result?.sourceStatus, "ok");
   assert.equal(result?.ingestionSource, "github-json");
-  assert.equal(result?.freshnessWindowDays, 14);
+  assert.equal(result?.freshnessWindowDays, 30);
 });
 
 test("retains snapshot fallback warnings as provenance, not as a live source date", () => {
