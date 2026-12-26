@@ -34,7 +34,7 @@ test("main Hub and Help share one wordmark and the same monochrome header/footer
   ].map((path) => readFileSync(join(root, path), "utf8"));
 
   assert.ok(header.includes('variant === "main" || variant === "help"'));
-  assert.ok(header.includes('src="/images/atokata-wordmark.webp"'));
+  assert.ok(header.includes('src="/images/atokata-wordmark.svg"'));
   assert.ok(header.includes("siteConfig.canonicalUrl + \"/#projects\""));
   assert.ok(footer.includes('data-footer-site="hub"'));
   assert.ok(footer.includes('subdomains.help.url + "/help/faq"'));
