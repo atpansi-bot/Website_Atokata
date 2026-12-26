@@ -20,7 +20,7 @@ test("article outline creates stable anchors and concise excerpts", () => {
   const outline = buildArticleOutline([
     "Open the catalog and choose Browse to start filtering.",
     "Select a platform and genre to narrow the results.",
-    "Clear filters when no matching result…",
+    "Clear filters when no matching result remains.",
   ]);
 
   assert.deepEqual(outline.map((item) => item.id), [
@@ -31,7 +31,7 @@ test("article outline creates stable anchors and concise excerpts", () => {
   assert.deepEqual(outline.map((item) => item.label), [
     "Open the catalog and choose Browse…",
     "Select a platform and genre to…",
-    "Clear filters when no matching result remains.",
+    "Clear filters when no matching result…",
   ]);
 });
 

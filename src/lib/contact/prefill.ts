@@ -1,4 +1,4 @@
-import { contactCategories, contactProjects } from "@/lib/contact/schema";
+import { contactCategories, contactProjects } from "./schema";
 
 export type ContactPrefill = {
   subject?: string;
