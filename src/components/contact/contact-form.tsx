@@ -9,7 +9,14 @@ import { contactCategories, contactProjects, parseContact } from "@/lib/contact/
 import { submitContact } from "@/lib/functions";
 import { useI18n } from "@/lib/i18n";
 
-export function ContactForm() {
+type ContactFormPrefill = {
+  subject?: string;
+  message?: string;
+  category?: (typeof contactCategories)[number]["id"];
+  project?: (typeof contactProjects)[number]["id"];
+};
+
+export function ContactForm({ initialValues }: { initialValues?: ContactFormPrefill }) {
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
@@ -127,6 +134,7 @@ export function ContactForm() {
           id="subject"
           name="subject"
           placeholder="Subject"
+          defaultValue={initialValues?.subject}
           required
           aria-invalid={Boolean(fieldErrors.subject)}
           aria-describedby={fieldErrors.subject ? "subject-error" : undefined}
@@ -144,7 +152,7 @@ export function ContactForm() {
             id="category"
             name="category"
             className="h-11 rounded-lg border border-border bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            defaultValue="umum"
+            defaultValue={initialValues?.category ?? "umum"}
           >
             {contactCategories.map((item) => (
               <option key={item.id} value={item.id}>
@@ -159,7 +167,7 @@ export function ContactForm() {
             id="project"
             name="project"
             className="h-11 rounded-lg border border-border bg-card px-3 text-sm text-foreground shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-            defaultValue=""
+            defaultValue={initialValues?.project ?? ""}
           >
             {contactProjects.map((item) => (
               <option key={item.id || "none"} value={item.id}>
@@ -179,6 +187,7 @@ export function ContactForm() {
           name="message"
           rows={5}
           placeholder="Write your message here..."
+          defaultValue={initialValues?.message}
           required
           aria-invalid={Boolean(fieldErrors.message)}
           aria-describedby={fieldErrors.message ? "message-error" : undefined}
