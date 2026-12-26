@@ -53,7 +53,7 @@ test("Game Detail SEO - generates comprehensive metadata and OpenGraph with actu
   const ogType = head.meta.find((m) => "property" in m && m.property === "og:type") as
     | { content: string }
     | undefined;
-  assert.equal(ogType?.content, "video.other");
+  assert.equal(ogType?.content, "article");
 
   // 4. Twitter / X Social Preview
   const twitterCard = head.meta.find((m) => "name" in m && m.name === "twitter:card") as
@@ -120,6 +120,9 @@ test("Product pages use their own canonical hostname and brand metadata", () => 
     { path: "/help/faq", canonical: "https://help.atokata.my.id/faq", brand: "Help" },
     { path: "/botforge", canonical: "https://botforge.atokata.my.id", brand: "BotForge" },
     { path: "/walkthruism/games", canonical: "https://walkthruism.atokata.my.id/games", brand: "Walkthruism" },
+    { path: "/walkthruism/guides", canonical: "https://walkthruism.atokata.my.id/guides", brand: "Walkthruism" },
+    { path: "/walkthruism/calculator", canonical: "https://walkthruism.atokata.my.id/calculator", brand: "Walkthruism" },
+    { path: "/help/status", canonical: "https://help.atokata.my.id/status", brand: "Help" },
   ];
 
   for (const item of cases) {

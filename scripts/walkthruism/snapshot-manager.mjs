@@ -12,9 +12,10 @@ import { readFile, writeFile, mkdir, access } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SOURCE_FRESHNESS_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
+export const SOURCE_FRESHNESS_WINDOW_DAYS = 30;
+const SOURCE_FRESHNESS_WINDOW_MS = SOURCE_FRESHNESS_WINDOW_DAYS * 24 * 60 * 60 * 1000;
 
-function classifySourceFreshness(sourceUpdatedAt, now = new Date()) {
+export function classifySourceFreshness(sourceUpdatedAt, now = new Date()) {
   if (!sourceUpdatedAt) return "unavailable";
   const timestamp = Date.parse(sourceUpdatedAt);
   if (!Number.isFinite(timestamp)) return "unavailable";
@@ -81,6 +82,7 @@ export async function saveValidatedSnapshot({
     stages,
     status: "valid",
     freshness: classifySourceFreshness(sourceUpdatedAt, new Date(now)),
+    freshnessWindowDays: SOURCE_FRESHNESS_WINDOW_DAYS,
     isSnapshotFallback: false,
     itemCounts: {
       games: games.length,
@@ -117,6 +119,7 @@ export async function saveValidatedSnapshot({
     sourceUpdatedAt,
     datasetVersion,
     freshness: classifySourceFreshness(sourceUpdatedAt, new Date(now)),
+    freshnessWindowDays: SOURCE_FRESHNESS_WINDOW_DAYS,
     isSnapshotFallback: false,
     sourceStatus: classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "live" ? "ok" : classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "stale" ? "stale" : "partial",
     primarySource: source,
@@ -126,7 +129,7 @@ export async function saveValidatedSnapshot({
     itemCounts: metadata.itemCounts,
     warning:
       classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "stale"
-        ? `The latest verifiable source update is ${sourceUpdatedAt}; it is older than the 14-day freshness window.`
+        ? `The latest verifiable source update is ${sourceUpdatedAt}; it is older than the ${SOURCE_FRESHNESS_WINDOW_DAYS}-day freshness window.`
         : classifySourceFreshness(sourceUpdatedAt, new Date(now)) === "unavailable"
           ? "No verifiable upstream source timestamp was recorded."
           : null,
@@ -323,6 +326,7 @@ export async function writeFreshnessMetadata(freshness) {
           ? "stale"
           : "partial",
     datasetVersion: freshness.datasetVersion || (freshness.itemCounts?.games ? `snapshot-${freshness.itemCounts.games}g` : "snapshot-unknown"),
+    freshnessWindowDays: freshness.freshnessWindowDays ?? SOURCE_FRESHNESS_WINDOW_DAYS,
   };
   await mkdir(publicDataDir, { recursive: true });
   await mkdir(generatedDir, { recursive: true });

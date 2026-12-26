@@ -6,6 +6,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SOURCE_FRESHNESS_WINDOW_DAYS } from "./snapshot-manager.mjs";
 
 async function main() {
   console.log("[walkthruism:ensure] start");
@@ -22,7 +23,7 @@ async function main() {
         ? { sourceUpdatedAt: freshness.sourceUpdatedAt }
         : {}),
       freshness: typeof freshness.freshness === "string" ? freshness.freshness : null,
-      freshnessWindowDays: typeof freshness.freshnessWindowDays === "number" ? freshness.freshnessWindowDays : 14,
+      freshnessWindowDays: typeof freshness.freshnessWindowDays === "number" ? freshness.freshnessWindowDays : SOURCE_FRESHNESS_WINDOW_DAYS,
       isSnapshotFallback: freshness.isSnapshotFallback === true,
       sourceStatus: typeof freshness.sourceStatus === "string" ? freshness.sourceStatus : null,
       ingestionSource: typeof freshness.primarySource === "string" ? freshness.primarySource : null,

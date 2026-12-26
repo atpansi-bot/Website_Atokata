@@ -25,7 +25,7 @@ export function LanguageSwitcher({ variant }: { variant?: SiteVariant }) {
   const activeOption = languages.find((l) => l.code === lang) || languages[0];
 
   return (
-    <div className="language-switcher relative inline-block text-left" ref={containerRef}>
+    <div className="language-switcher relative inline-block text-left" data-site-variant={variant} ref={containerRef}>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -34,7 +34,7 @@ export function LanguageSwitcher({ variant }: { variant?: SiteVariant }) {
         aria-expanded={open}
       >
         <Globe className="size-3.5 text-muted-foreground" aria-hidden="true" />
-        <span className={`font-mono text-[11px] font-medium uppercase tracking-wider ${variant === "help" || variant === "main" ? "text-[#171717]" : "text-foreground"}`}>{activeOption.code}</span>
+        <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-foreground">{activeOption.code}</span>
       </button>
 
       {open && (

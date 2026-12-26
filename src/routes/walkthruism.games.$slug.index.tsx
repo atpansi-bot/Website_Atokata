@@ -3,7 +3,6 @@ import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 import { WikimediaMediaCarousel } from "@/components/walkthruism/wikimedia-media-carousel";
 import { useI18n } from "@/lib/i18n";
 import { gameDetailHead } from "@/lib/seo";
-import { formatDate } from "@/lib/utils";
 import { getGameDetailViewWithGuides } from "@/lib/walkthruism/db/detail";
 import { listGames } from "@/lib/walkthruism/db/client";
 import { getModuleForGame } from "@/lib/walkthruism/universal";
@@ -260,87 +259,77 @@ function GameDetailPage() {
           )}
         </Section>
 
-        <Section title={t.walkthruism.engineLabel}>
-          {engines.length ? (
+        {engines.length > 0 ? (
+          <Section title={t.walkthruism.engineLabel}>
             <ul className="space-y-2 text-sm">
               {engines.map((e) => (
                 <li key={e.id}>
-                  <Link
-                    to="/walkthruism/games"
-                    search={{ q: e.name } as never}
-                    className="font-medium text-primary hover:underline"
-                  >
+                  <Link to="/walkthruism/games" search={{ q: e.name } as never} className="font-medium text-primary hover:underline">
                     {e.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          ) : (
-            <p className="text-sm text-muted-foreground">{t.walkthruism.notRecordedYet}</p>
-          )}
-        </Section>
+          </Section>
+        ) : null}
 
-        <Section title={t.walkthruism.tagsLabel}>
-          {tags.length ? (
+        {tags.length > 0 ? (
+          <Section title={t.walkthruism.tagsLabel}>
             <ul className="flex flex-wrap gap-x-3 gap-y-1.5 font-mono text-xs">
               {tags.map((tag) => (
                 <li key={tag.id}>
-                  <Link
-                    to="/walkthruism/games"
-                    search={{ tag: tag.name } as never}
-                    className="text-primary hover:underline"
-                  >
+                  <Link to="/walkthruism/games" search={{ tag: tag.name } as never} className="text-primary hover:underline">
                     #{tag.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          ) : (
-            <Empty />
-          )}
-        </Section>
-      </div>
+          </Section>
+        ) : null}
+
+              </div>
 
       <Section title={t.walkthruism.releaseStatusHeading} className="mt-8">
         <dl className="grid gap-3 text-sm sm:grid-cols-2">
-          <div>
-            <dt className="font-mono text-xs text-muted-foreground">{t.walkthruism.statusFieldLabel}</dt>
-            <dd className="mt-0.5 text-foreground">{game.status}</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-xs text-muted-foreground">{t.walkthruism.yearFieldLabel}</dt>
-            <dd className="mt-0.5 font-mono tabular-nums text-foreground">{game.releaseYear ?? "—"}</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-xs text-muted-foreground">{t.walkthruism.releaseDateFieldLabel}</dt>
-            <dd className="mt-0.5 font-mono tabular-nums text-foreground">{game.releaseDate ?? "—"}</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-xs text-muted-foreground">{t.walkthruism.updatedFieldLabel}</dt>
-            <dd className="mt-0.5 font-mono tabular-nums text-foreground">
-              {game.updatedAt ? formatDate(game.updatedAt, lang) : "—"}
-            </dd>
-          </div>
+          {game.status ? (
+            <div>
+              <dt className="font-mono text-xs text-muted-foreground">{t.walkthruism.statusFieldLabel}</dt>
+              <dd className="mt-0.5 text-foreground">{game.status}</dd>
+            </div>
+          ) : null}
+          {game.releaseYear != null ? (
+            <div>
+              <dt className="font-mono text-xs text-muted-foreground">{t.walkthruism.yearFieldLabel}</dt>
+              <dd className="mt-0.5 font-mono tabular-nums text-foreground">{game.releaseYear}</dd>
+            </div>
+          ) : null}
+          {game.releaseDate ? (
+            <div>
+              <dt className="font-mono text-xs text-muted-foreground">{t.walkthruism.releaseDateFieldLabel}</dt>
+              <dd className="mt-0.5 font-mono tabular-nums text-foreground">{game.releaseDate}</dd>
+            </div>
+          ) : null}
         </dl>
         {releases.length > 0 ? (
           <ul className="mt-4 space-y-1 border-t border-border/70 pt-3 font-mono text-xs">
-            {releases.map((r) => (
-              <li key={r.id} className="text-muted-foreground">
-                {r.platformId ? (
-                  <Link
-                    to="/walkthruism/platforms/$slug"
-                    params={{ slug: r.platformId }}
-                    className="inline-flex min-h-6 items-center text-primary hover:underline"
-                  >
-                    {r.platformId}
-                  </Link>
-                ) : (
-                  "—"
-                )}
-                {r.releaseDate ? ` · ${r.releaseDate}` : ""}
-                {r.versionLabel ? ` · ${r.versionLabel}` : ""}
-              </li>
-            ))}
+            {releases.map((r) => {
+              const releasePlatform = platforms.find((platform) => platform.id === r.platformId);
+              return (
+                <li key={r.id} className="text-muted-foreground">
+                  {releasePlatform ? (
+                    <Link
+                      to="/walkthruism/platforms/$slug"
+                      params={{ slug: releasePlatform.slug || releasePlatform.id }}
+                      className="inline-flex min-h-6 items-center text-primary hover:underline"
+                    >
+                      {releasePlatform.name}
+                    </Link>
+                  ) : null}
+                  {r.releaseDate ? ` · ${r.releaseDate}` : ""}
+                  {r.versionLabel ? ` · ${r.versionLabel}` : ""}
+                </li>
+              );
+            })}
           </ul>
         ) : null}
         {versions.length > 0 ? (
@@ -461,8 +450,10 @@ function GameDetailPage() {
         )}
       </Section>
 
-      <Section title={t.walkthruism.graphHeading} className="mt-6">
-        <p className="mb-3 text-xs text-muted-foreground">{t.walkthruism.graphDesc}</p>
+      <details className="mt-6 rounded-lg border border-border bg-card/60 p-4">
+        <summary className="cursor-pointer font-semibold text-foreground">{t.walkthruism.graphHeading}</summary>
+        <div className="mt-3">
+          <p className="mb-3 text-xs text-muted-foreground">{t.walkthruism.graphDesc}</p>
         <ul className="space-y-2 text-sm">
           {graph.developers.length > 0 ? (
             <li>
@@ -537,39 +528,11 @@ function GameDetailPage() {
             </li>
           ) : null}
         </ul>
-        <GameRelationBlocks byKind={graph.byKind} noRelationsNote={t.walkthruism.noRelationsNote} />
-      </Section>
+          <GameRelationBlocks byKind={graph.byKind} noRelationsNote={t.walkthruism.noRelationsNote} />
+        </div>
+      </details>
 
       <DamageCalculator gameId={game.id} gameSlug={game.slug} caps={caps} />
-
-      <Section title={t.walkthruism.entitiesDebugHeading} className="mt-6">
-        <dl className="grid gap-2 font-mono text-xs text-muted-foreground sm:grid-cols-2">
-          <div>
-            <dt>id</dt>
-            <dd className="text-foreground">{game.id}</dd>
-          </div>
-          <div>
-            <dt>slug</dt>
-            <dd className="text-foreground">{game.slug}</dd>
-          </div>
-          <div>
-            <dt>developerIds</dt>
-            <dd className="text-foreground">{game.developerIds.join(", ") || "—"}</dd>
-          </div>
-          <div>
-            <dt>publisherIds</dt>
-            <dd className="text-foreground">{game.publisherIds.join(", ") || "—"}</dd>
-          </div>
-          <div>
-            <dt>genreIds</dt>
-            <dd className="text-foreground">{game.genreIds.join(", ") || "—"}</dd>
-          </div>
-          <div>
-            <dt>platformIds</dt>
-            <dd className="text-foreground">{game.platformIds.join(", ") || "—"}</dd>
-          </div>
-        </dl>
-      </Section>
 
       {/* Previous / Next Game Navigation */}
       <nav aria-label="Game catalog navigation" className="mt-10 border-t border-border pt-6">

@@ -653,3 +653,19 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Accessible selected-state pair for the Atokata and Help mobile navigation.
+   The selected item owns its surface so its text contrast is stable in both themes. */
+.site-shell--main .site-mobile-nav__link[aria-current="page"],
+.site-shell--help .site-mobile-nav__link[aria-current="page"] {
+  border-radius: 3px;
+  background-color: #171717 !important;
+  color: #ffffff !important;
+}
+
+:root[data-theme="dark"] .site-shell--main .site-mobile-nav__link[aria-current="page"],
+:root[data-theme="dark"] .site-shell--help .site-mobile-nav__link[aria-current="page"] {
+  background-color: #f3f2ee !important;
+  color: #111110 !important;
+}

@@ -21,6 +21,8 @@ import {
   saveValidatedSnapshot,
   loadValidatedSnapshot,
   writeFreshnessMetadata,
+  classifySourceFreshness,
+  SOURCE_FRESHNESS_WINDOW_DAYS,
 } from "./snapshot-manager.mjs";
 import { validateDataIntegrity } from "./validate-data-integrity.mjs";
 import { resolveGuideGameReference } from "./guide-relations.mjs";
@@ -31,16 +33,6 @@ const generatedDir = join(root, "src/data/walkthruism/generated");
 const publicData = join(root, "public/walkthruism/data");
 const mdGuidesDir = join(root, "content/guides");
 
-const SOURCE_FRESHNESS_WINDOW_MS = 14 * 24 * 60 * 60 * 1000;
-
-function classifySourceFreshness(sourceUpdatedAt, now = new Date()) {
-  if (!sourceUpdatedAt) return "unavailable";
-  const timestamp = Date.parse(sourceUpdatedAt);
-  if (!Number.isFinite(timestamp)) return "unavailable";
-  const age = now.getTime() - timestamp;
-  if (age < -5 * 60 * 1000) return "unavailable";
-  return age <= SOURCE_FRESHNESS_WINDOW_MS ? "live" : "stale";
-}
 function createDatasetVersion({ games, genres, platforms, guides }) {
   const digest = createHash("sha256")
     .update(JSON.stringify({ games, genres, platforms, guides }))
@@ -624,7 +616,7 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
 
   const sourceFreshness = classifySourceFreshness(sourceUpdatedAt, new Date(now));
   const freshnessWarning = sourceFreshness === "stale"
-    ? `The latest verifiable source update is ${sourceUpdatedAt}; it is older than the 14-day freshness window.`
+    ? `The latest verifiable source update is ${sourceUpdatedAt}; it is older than the ${SOURCE_FRESHNESS_WINDOW_DAYS}-day freshness window.`
     : sourceFreshness === "unavailable"
       ? "No verifiable upstream source update timestamp was recorded for this build."
       : null;
@@ -641,7 +633,7 @@ async function emit(games, genres, platforms, guides, gamesBySlug, guidesBySlug,
     pipeline: "ingest→validate→normalize→relations→index→static",
     ingestionSource: stages.source,
     freshness: isSnapshotFallback ? "snapshot-fallback" : sourceFreshness,
-    freshnessWindowDays: 14,
+    freshnessWindowDays: SOURCE_FRESHNESS_WINDOW_DAYS,
     isSnapshotFallback,
     snapshotTimestamp: stages.snapshotTimestamp || null,
     sourceStatus: isSnapshotFallback ? "unavailable" : sourceFreshness === "live" ? "ok" : sourceFreshness === "stale" ? "stale" : "partial",

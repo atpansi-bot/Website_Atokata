@@ -242,7 +242,7 @@ export function gameDetailHead(game: GameSeoInput) {
       { name: "application-name", content: brandSuffix },
 
       // Open Graph
-      { property: "og:type", content: "video.other" },
+      { property: "og:type", content: "article" },
       { property: "og:title", content: pageTitle },
       { property: "og:description", content: rawDesc },
       { property: "og:url", content: canonicalUrl },

@@ -95,6 +95,31 @@ export function ArtworkFrame({
     };
   }, [failed, shouldLoad]);
 
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    const artworkLabel = isId
+      ? `Sematan Instagram untuk karya ${artwork.title} oleh @atart_tm`
+      : `Instagram embed for ${artwork.title} by @atart_tm`;
+
+    const applyFrameTitles = () => {
+      const embeds = frame.querySelectorAll("iframe");
+      embeds.forEach((embed, index) => {
+        if (!embed.title.trim()) {
+          embed.title = embeds.length > 1 ? `${artworkLabel} — ${index + 1}` : artworkLabel;
+        }
+      });
+    };
+
+    applyFrameTitles();
+    if (!shouldLoad || failed || typeof MutationObserver === "undefined") return;
+
+    const observer = new MutationObserver(applyFrameTitles);
+    observer.observe(frame, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [artwork.title, failed, isId, shouldLoad]);
+
   const embedStyle: CSSProperties = {
     background: "#ffffff",
     border: 0,
