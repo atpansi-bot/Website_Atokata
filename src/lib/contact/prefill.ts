@@ -1,4 +1,4 @@
-import { contactCategories, contactProjects } from "./schema";
+import { contactCategories, contactProjects } from "./schema.ts";
 
 export type ContactPrefill = {
   subject?: string;
