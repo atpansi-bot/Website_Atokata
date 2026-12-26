@@ -28,7 +28,7 @@ export function estimateReadingTime(
 export function buildArticleOutline(
   paragraphs: readonly string[],
   minimumSections = 3,
-  labelWordLimit = 8,
+  labelWordLimit = 6,
 ): ArticleOutlineItem[] {
   if (paragraphs.length < minimumSections) return [];
 
